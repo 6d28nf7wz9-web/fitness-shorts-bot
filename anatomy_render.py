@@ -1,5 +1,5 @@
 """Offline BodyParts3D loop selector/renderer; never imports bpy."""
-import hashlib, json, os, shutil, subprocess, sys
+import argparse, hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
@@ -63,7 +63,35 @@ def _fixture_loop(path):
     subprocess.run(["ffmpeg","-y","-loglevel","error","-f","lavfi","-i","color=c=0x176b87:s=540x960:r=30:d=2",
                     "-vf","drawbox=x=100:y=200:w=340:h=560:color=white@0.25:t=fill","-c:v","libx264","-pix_fmt","yuv420p",str(path)],check=True)
 
+def build_loop(loop_id):
+    loops=load_loops()
+    loop=next((x for x in loops if x["id"]==loop_id),None)
+    if not loop: raise SystemExit("Unknown anatomy loop: "+loop_id)
+    spec={"structures":loop["structures"],"camera":loop["camera"],"look":loop["look"],
+          "seconds":float(loop["camera"]["seconds"]),"width":540,"height":960,"fps":30}
+    specfile=ROOT/"output"/("anatomy_"+loop_id+".json")
+    outdir=ROOT/"output"/("anatomy_frames_"+loop_id)
+    specfile.parent.mkdir(parents=True,exist_ok=True)
+    specfile.write_text(json.dumps(spec),encoding="utf-8")
+    subprocess.run([os.getenv("BLENDER_BIN","blender"),"-b",str(ROOT/"anatomy_library.blend"),
+                    "-P",str(ROOT/"anatomy_render_scene.py"),"--","--spec",str(specfile),"--out",str(outdir)],
+                   check=True,timeout=2400)
+    frames=outdir/"frame_%04d.png"
+    target=ROOT/loop["file"]; target.parent.mkdir(parents=True,exist_ok=True)
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate","30","-i",str(frames),
+                    "-vf","scale=1080:1920:flags=lanczos","-c:v","libx264","-crf","20",
+                    "-pix_fmt","yuv420p","-an",str(target)],check=True,timeout=900)
+    print("Built BodyParts3D loop:",target)
+
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--build-loop",help="Build one manifest loop using an installed Blender runtime")
+    args=parser.parse_args()
+    if args.build_loop:
+        build_loop(args.build_loop)
+        return
+    if os.getenv("ANATOMY_ENABLED","1").lower() in {"0","false","no","off"}:
+        INFO.parent.mkdir(parents=True,exist_ok=True); INFO.write_text("[]",encoding="utf-8"); return
     script=json.loads((ROOT/"output/script.json").read_text(encoding="utf-8"))
     audio=json.loads((ROOT/"output/audio_info.json").read_text(encoding="utf-8"))
     if len(script.get("scenes",[]))!=len(audio): raise ValueError("script/audio scene count mismatch")
