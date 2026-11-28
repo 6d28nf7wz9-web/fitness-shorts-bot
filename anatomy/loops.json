@@ -18,7 +18,7 @@
       ],
       "camera": {
         "preset": "orbit",
-        "degrees": 35,
+        "degrees": 360,
         "seconds": 5
       },
       "look": "xray",
@@ -59,7 +59,7 @@
       ],
       "camera": {
         "preset": "orbit",
-        "degrees": 30,
+        "degrees": 360,
         "seconds": 5
       },
       "look": "xray",
@@ -79,7 +79,7 @@
       ],
       "camera": {
         "preset": "orbit",
-        "degrees": 28,
+        "degrees": 360,
         "seconds": 5
       },
       "look": "muscle",
@@ -100,7 +100,7 @@
       ],
       "camera": {
         "preset": "orbit",
-        "degrees": 30,
+        "degrees": 360,
         "seconds": 5
       },
       "look": "muscle",
@@ -161,7 +161,7 @@
       ],
       "camera": {
         "preset": "orbit",
-        "degrees": 25,
+        "degrees": 360,
         "seconds": 5
       },
       "look": "muscle",
