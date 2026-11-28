@@ -49,12 +49,18 @@ def main():
     print("BodyParts3D structures found:",", ".join(sorted(found)))
     print("BodyParts3D structures missing:",", ".join(missing) if missing else "none")
     if missing: raise SystemExit("Missing required anatomy structures: "+", ".join(missing))
-    # Look presets are materials applied to imported mesh objects only.
+    # Store both authored looks on each imported mesh; the renderer selects
+    # the requested material slot for each loop without changing source geometry.
+    mats=[]
     for look,color,metal in (("xray",(0.22,0.65,0.86,1),0.18),("muscle",(0.62,0.12,0.16,1),0.05)):
         mat=bpy.data.materials.new("FitFuel_"+look); mat.diffuse_color=color; mat.use_nodes=True
-        bs=mat.node_tree.nodes.get("Principled BSDF"); bs.inputs["Base Color"].default_value=color; bs.inputs["Metallic"].default_value=metal
-        for name,paths in found.items():
-            for obj in bpy.data.collections[name].objects:
-                if not obj.data.materials: obj.data.materials.append(mat)
+        bs=mat.node_tree.nodes.get("Principled BSDF")
+        bs.inputs["Base Color"].default_value=color; bs.inputs["Metallic"].default_value=metal
+        mats.append(mat)
+    for col in bpy.data.collections:
+        for obj in col.objects:
+            if obj.type=="MESH":
+                obj.data.materials.clear()
+                for mat in mats: obj.data.materials.append(mat)
     bpy.ops.wm.save_as_mainfile(filepath="anatomy_library.blend")
 if __name__=="__main__": main()
