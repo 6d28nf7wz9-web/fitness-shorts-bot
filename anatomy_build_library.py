@@ -20,7 +20,13 @@ def main():
     for line in (root/files["elements"]).read_text(encoding="utf-8",errors="replace").splitlines():
         cols=line.split("\\t")
         if len(cols)>=3: elements.setdefault(cols[0].strip(),[]).append(cols[2].strip())
-    aliases={"lung_r":["right lung"],"lung_l":["left lung"],"trachea":["trachea"],"bronchi":["bronchus","bronchi"],"diaphragm":["diaphragm"],"ribs":["rib"],"heart":["heart"],"vessels":["artery","vein","blood vessel"],"biceps":["biceps brachii"],"humerus":["humerus"],"quadriceps":["quadriceps","rectus femoris","vastus"],"femur":["femur"],"patella":["patella"],"skeletal_muscle":["skeletal muscle"],"muscle_fiber":["muscle fiber"],"spine":["vertebral column","vertebra"]}
+    partof_file=root/"partof_parts_list_e.txt"
+    if not partof_file.exists():
+        urllib.request.urlretrieve(BASE+"partof_parts_list_e.txt",partof_file)
+    for line in partof_file.read_text(encoding="utf-8",errors="replace").splitlines():
+        cols=line.split(chr(9))
+        if len(cols)>=3: labels[cols[1].strip()]=cols[2].strip()
+    aliases={"lung_r":["right lung"],"lung_l":["left lung"],"trachea":["trachea"],"bronchi":["bronchus","bronchi"],"diaphragm":["diaphragm"],"ribs":["rib"],"heart":["heart"],"vessels":["artery","vein","blood vessel"],"biceps":["biceps brachii"],"humerus":["humerus"],"quadriceps":["quadriceps","rectus femoris","vastus"],"femur":["femur"],"patella":["patella"],"skeletal_muscle":["muscle of upper limb","muscle of lower limb","skeletal muscle"],"spine":["vertebral column","vertebra"]}
     archive=list((root/"obj").rglob("*.obj")); found={}
     for name,terms in aliases.items():
         ids=set()
