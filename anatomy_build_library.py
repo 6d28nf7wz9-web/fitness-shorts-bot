@@ -12,21 +12,26 @@ def main():
         dest=root/name
         if not dest.exists(): urllib.request.urlretrieve(BASE+name,dest)
     with zipfile.ZipFile(root/files["mesh"]) as z: z.extractall(root/"obj")
-    rows=[]
+    labels={}
     for line in (root/files["parts"]).read_text(encoding="utf-8",errors="replace").splitlines():
-        cols=line.split("\t")
-        if len(cols)>=3: rows.append((cols[1].strip(),cols[2].strip()))
+        cols=line.split("\\t")
+        if len(cols)>=3: labels[cols[1].strip()]=cols[2].strip()
     elements={}
     for line in (root/files["elements"]).read_text(encoding="utf-8",errors="replace").splitlines():
-        cols=line.split("\t")
+        cols=line.split("\\t")
         if len(cols)>=3: elements.setdefault(cols[0].strip(),[]).append(cols[2].strip())
-    aliases={"lung_r":["right lung"],"lung_l":["left lung"],"trachea":["trachea"],"bronchi":["bronchus","bronchi"],"diaphragm":["diaphragm"],"ribs":["rib"],"heart":["heart"],"vessels":["artery","vein","blood vessel"],"biceps":["biceps brachii"],"humerus":["humerus"],"quadriceps":["quadriceps","rectus femoris","vastus"],"femur":["femur"],"patella":["patella"],"skeletal_muscle":["skeletal muscle","muscle"],"muscle_fiber":["muscle fiber"],"spine":["vertebral column","vertebra"],"lung_r":["right lung"],"lung_l":["left lung"]}
+    aliases={"lung_r":["right lung"],"lung_l":["left lung"],"trachea":["trachea"],"bronchi":["bronchus","bronchi"],"diaphragm":["diaphragm"],"ribs":["rib"],"heart":["heart"],"vessels":["artery","vein","blood vessel"],"biceps":["biceps brachii"],"humerus":["humerus"],"quadriceps":["quadriceps","rectus femoris","vastus"],"femur":["femur"],"patella":["patella"],"skeletal_muscle":["skeletal muscle"],"muscle_fiber":["muscle fiber"],"spine":["vertebral column","vertebra"]}
     archive=list((root/"obj").rglob("*.obj")); found={}
     for name,terms in aliases.items():
-        matches=[path for path in archive if any(term.replace(" ","_").lower() in path.stem.lower() or term.lower() in path.stem.lower() for term in terms)]
-        if not matches:
-            matches=[path for path in archive if any(any(term in label.lower() for term in terms) and re.search(r"[A-Za-z0-9]+",path.stem) for label in [x[1] for x in rows])]
-        if matches: found[name]=matches[:24]
+        ids=set()
+        for representation_id,label in labels.items():
+            if any(term in label.lower() for term in terms): ids.add(representation_id)
+        # Include atomic mesh IDs from compound definitions whose compound label matches.
+        for compound_id,label in labels.items():
+            if any(term in label.lower() for term in terms):
+                ids.update(elements.get(compound_id,[]))
+        matches=[path for path in archive if path.stem in ids or path.name in ids]
+        if matches: found[name]=matches
     # Rebuild named collections from real OBJ files. No procedural anatomy geometry.
     for col in list(bpy.data.collections):
         if col.name!="Collection": bpy.data.collections.remove(col)
