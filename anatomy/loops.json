@@ -1,0 +1,171 @@
+{
+  "license": "BodyParts3D © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "loops": [
+    {
+      "id": "lungs_breathing",
+      "file": "anatomy_loops/lungs_breathing.mp4",
+      "focus": [
+        "lungs",
+        "breathing",
+        "oxygen"
+      ],
+      "structures": [
+        "lung_r",
+        "lung_l",
+        "trachea",
+        "bronchi",
+        "diaphragm"
+      ],
+      "camera": {
+        "preset": "orbit",
+        "degrees": 35,
+        "seconds": 5
+      },
+      "look": "xray",
+      "credit": "BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0"
+    },
+    {
+      "id": "airway",
+      "file": "anatomy_loops/airway.mp4",
+      "focus": [
+        "airway",
+        "breathing"
+      ],
+      "structures": [
+        "trachea",
+        "bronchi",
+        "lung_r",
+        "lung_l"
+      ],
+      "camera": {
+        "preset": "dolly",
+        "degrees": 0,
+        "seconds": 5
+      },
+      "look": "xray",
+      "credit": "BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0"
+    },
+    {
+      "id": "heart_circulation",
+      "file": "anatomy_loops/heart_circulation.mp4",
+      "focus": [
+        "heart",
+        "circulation",
+        "blood"
+      ],
+      "structures": [
+        "heart",
+        "vessels"
+      ],
+      "camera": {
+        "preset": "orbit",
+        "degrees": 30,
+        "seconds": 5
+      },
+      "look": "xray",
+      "credit": "BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0"
+    },
+    {
+      "id": "biceps_action",
+      "file": "anatomy_loops/biceps_action.mp4",
+      "focus": [
+        "biceps",
+        "elbow",
+        "arm_muscle"
+      ],
+      "structures": [
+        "biceps",
+        "humerus"
+      ],
+      "camera": {
+        "preset": "orbit",
+        "degrees": 28,
+        "seconds": 5
+      },
+      "look": "muscle",
+      "credit": "BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0"
+    },
+    {
+      "id": "quadriceps",
+      "file": "anatomy_loops/quadriceps.mp4",
+      "focus": [
+        "quadriceps",
+        "knee",
+        "leg_muscle"
+      ],
+      "structures": [
+        "quadriceps",
+        "femur",
+        "patella"
+      ],
+      "camera": {
+        "preset": "orbit",
+        "degrees": 30,
+        "seconds": 5
+      },
+      "look": "muscle",
+      "credit": "BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0"
+    },
+    {
+      "id": "muscle_fiber_sarcomere",
+      "file": "anatomy_loops/muscle_fiber_sarcomere.mp4",
+      "focus": [
+        "muscle_fiber",
+        "sarcomere",
+        "contraction"
+      ],
+      "structures": [
+        "skeletal_muscle",
+        "muscle_fiber"
+      ],
+      "camera": {
+        "preset": "zoom_in",
+        "degrees": 0,
+        "seconds": 5
+      },
+      "look": "muscle",
+      "credit": "BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0"
+    },
+    {
+      "id": "spine_posture",
+      "file": "anatomy_loops/spine_posture.mp4",
+      "focus": [
+        "spine",
+        "posture",
+        "vertebrae"
+      ],
+      "structures": [
+        "spine",
+        "ribs"
+      ],
+      "camera": {
+        "preset": "dolly",
+        "degrees": 0,
+        "seconds": 5
+      },
+      "look": "xray",
+      "credit": "BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0"
+    },
+    {
+      "id": "full_body_muscle_map",
+      "file": "anatomy_loops/full_body_muscle_map.mp4",
+      "focus": [
+        "muscle_map",
+        "muscles",
+        "anatomy"
+      ],
+      "structures": [
+        "skeletal_muscle",
+        "biceps",
+        "quadriceps"
+      ],
+      "camera": {
+        "preset": "orbit",
+        "degrees": 25,
+        "seconds": 5
+      },
+      "look": "muscle",
+      "credit": "BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0"
+    }
+  ]
+}
