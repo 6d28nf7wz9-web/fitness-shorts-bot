@@ -115,8 +115,7 @@
         "contraction"
       ],
       "structures": [
-        "skeletal_muscle",
-        "muscle_fiber"
+        "biceps"
       ],
       "camera": {
         "preset": "zoom_in",
