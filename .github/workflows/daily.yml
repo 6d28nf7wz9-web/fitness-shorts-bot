@@ -7,6 +7,8 @@ on:
       - ".github/workflows/daily.yml"
       - "gen_script.py"
       - "voice.py"
+      - "anatomy_render.py"
+      - "anatomy/loops.json"
       - "clips_fast.py"
       - "quality_check.py"
       - "assemble.py"
@@ -88,6 +90,12 @@ jobs:
 
       - name: Voiceover
         run: python voice.py
+
+      - name: Anatomy loops
+        env:
+          ANATOMY_RENDER_MODE: library
+          ANATOMY_ENABLED: "1"
+        run: python anatomy_render.py
 
       - name: Fetch relevant free stock footage (Pixabay + Coverr + Pexels + NASA + local Mixkit/Videvo)
         env:
