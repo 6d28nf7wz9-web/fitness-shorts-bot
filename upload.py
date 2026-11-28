@@ -98,6 +98,7 @@ def main():
         with open("output/clips_info.json", encoding="utf-8") as f:
             clip_data = json.load(f)
         providers, creators = set(), set()
+        used_anatomy = any(scene.get("source") == "anatomy" for scene in clip_data if isinstance(scene, dict))
         for scene in clip_data if isinstance(clip_data, list) else []:
             for clip in scene.get("clips", []):
                 asset_id = str(clip.get("pixabay_id", ""))
@@ -126,6 +127,8 @@ def main():
             if creators:
                 attribution += "\nContributors/assets: " + "; ".join(sorted(creators)[:8])
             script["description"] = script.get("description", "").rstrip() + "\n\n" + attribution
+        if used_anatomy:
+            script["description"] = script.get("description", "").rstrip() + "\n\n3D anatomy: BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
     except (OSError, ValueError, TypeError):
         pass
 
