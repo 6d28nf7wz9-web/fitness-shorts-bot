@@ -30,13 +30,23 @@ def main():
     scene.camera=cam
     preset=spec.get("camera",{}).get("preset","static")
     degrees=float(spec.get("camera",{}).get("degrees",0))
-    target=Vector((0,0,0))
+    points=[]
+    for obj in bpy.data.objects:
+        if obj.type=="MESH" and any(col.name in wanted for col in obj.users_collection):
+            points.extend(obj.matrix_world @ Vector(corner) for corner in obj.bound_box)
+    if not points: raise RuntimeError("No imported mesh objects found for requested structures")
+    minimum=Vector((min(p.x for p in points),min(p.y for p in points),min(p.z for p in points)))
+    maximum=Vector((max(p.x for p in points),max(p.y for p in points),max(p.z for p in points)))
+    target=(minimum+maximum)*0.5
+    radius=max((maximum-minimum).length*0.5,0.5)
+    distance=radius*2.8
     for frame in (1,scene.frame_end):
         angle=math.radians(degrees)*(frame-1)/(scene.frame_end-1)
         if preset=="orbit":
-            cam.location=(4*math.sin(angle),-7*math.cos(angle),2.5)
-        elif preset=="dolly": cam.location=(0,-7+1.0*(frame-1)/(scene.frame_end-1),2.2)
-        elif preset=="zoom_in": cam.location=(0,-8+2.0*(frame-1)/(scene.frame_end-1),2.2)
+            cam.location=(target.x+distance*math.sin(angle),target.y-distance*math.cos(angle),target.z+radius*0.65)
+        elif preset=="dolly": cam.location=(target.x,target.y-distance*(1.15-0.15*(frame-1)/(scene.frame_end-1)),target.z+radius*0.45)
+        elif preset=="zoom_in": cam.location=(target.x,target.y-distance*(1.35-0.35*(frame-1)/(scene.frame_end-1)),target.z+radius*0.35)
+        else: cam.location=(target.x,target.y-distance,target.z+radius*0.4)
         cam.rotation_euler=(Vector(target)-cam.location).to_track_quat("-Z","Y").to_euler()
         cam.keyframe_insert(data_path="location",frame=frame); cam.keyframe_insert(data_path="rotation_euler",frame=frame)
     for f in range(scene.frame_start,scene.frame_end+1): scene.frame_set(f)
