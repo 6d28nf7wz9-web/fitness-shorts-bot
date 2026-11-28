@@ -107,7 +107,7 @@ def retrieve(board,used):
     info=pick_file(hit)
     if not info: continue
     url,width,height=info; relevance,matched=score_clip(hit,scene["narration"],scene["keywords"])
-    if relevance<float(os.getenv("CLEANROOM_MIN_RELEVANCE","0.34")): continue
+    if relevance<float(os.getenv("CLEANROOM_MIN_RELEVANCE","0.70")): continue
     rank=(relevance,bool(height>width),int(hit.get("duration") or 0))
     if ident not in candidates or rank>candidates[ident]["rank"]:
      candidates[ident]={"rank":rank,"id":ident,"url":url,"width":width,"height":height,
