@@ -21,8 +21,11 @@ Set `HYPERFRAMES_RENDER=0` only for an explicit legacy FFmpeg fallback.
 ## Stock-first visuals with optional Wan assistance
 
 The production visual path uses relevant real footage from **Coverr and Pixabay**
-(and optional Pexels/NASA/local licensed assets). Blender/CGI rendering has been
-removed from the video assembly path.
+(and optional Pexels/NASA/local licensed assets). Real BodyParts3D anatomy is available through a pre-rendered offline loop library.
+The daily job only selects and trims validated loops; it never installs or runs
+Blender. If no loop is available or a scene does not match, the existing stock
+footage path remains the fallback. Meshes are licensed CC BY 4.0 and attribution
+is added to the upload description.
 
 Wan is an optional enhancement to one selected stock segment:
 - The pipeline first selects and downloads a relevant Coverr/Pixabay clip.
