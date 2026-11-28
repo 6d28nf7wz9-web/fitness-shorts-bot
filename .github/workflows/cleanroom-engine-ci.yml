@@ -4,7 +4,13 @@ on:
     branches: [main]
     paths:
       - 'fitfuel_cleanroom.py'
+      - 'anatomy_render.py'
+      - 'anatomy_render_scene.py'
+      - 'anatomy_build_library.py'
+      - 'clips_fast.py'
+      - 'quality_check.py'
       - 'tests/test_fitfuel_cleanroom.py'
+      - 'tests/test_anatomy_render.py'
       - '.github/workflows/cleanroom-engine-ci.yml'
   push:
     branches: [feat/fitfuel-clean-room-engine]
@@ -26,7 +32,9 @@ jobs:
           python-version: '3.12'
       - name: Install only stock adapter dependency
         run: python -m pip install requests
-      - name: Compile clean-room engine
-        run: python -m py_compile fitfuel_cleanroom.py
+      - name: Compile all Python files
+        run: python -m compileall -q .
       - name: Run clean-room contracts
         run: python -m unittest discover -s tests -p 'test_fitfuel_cleanroom.py' -v
+      - name: Run offline anatomy pipeline tests
+        run: python -m unittest discover -s tests -p 'test_anatomy_render.py' -v
