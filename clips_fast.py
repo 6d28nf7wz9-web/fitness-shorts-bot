@@ -108,6 +108,11 @@ def main():
 
     used_ids = set()
     info = []
+    try:
+        with open("output/anatomy_info.json", encoding="utf-8") as f:
+            anatomy_info = {int(x["scene"]): x for x in json.load(f)}
+    except (OSError, ValueError, TypeError, KeyError):
+        anatomy_info = {}
 
     for scene_index, scene in enumerate(scenes, 1):
         seconds = float(
@@ -123,6 +128,11 @@ def main():
         narration = str(
             scene.get("narration", "")
         ).strip()
+
+        if scene_index in anatomy_info and os.path.isfile(anatomy_info[scene_index].get("file", "")):
+            info.append(anatomy_info[scene_index])
+            print("Scene", scene_index, "selected anatomy loop", anatomy_info[scene_index].get("loop"))
+            continue
 
         keywords = _ordered_keywords(scene)
         output_file = os.path.join(
