@@ -12,13 +12,14 @@ def main():
         dest=root/name
         if not dest.exists(): urllib.request.urlretrieve(BASE+name,dest)
     with zipfile.ZipFile(root/files["mesh"]) as z: z.extractall(root/"obj")
+    with zipfile.ZipFile(root/files["partof_mesh"]) as z: z.extractall(root/"obj")
     labels={}
     for line in (root/files["parts"]).read_text(encoding="utf-8",errors="replace").splitlines():
         cols=line.split(chr(9))
         if len(cols)>=3: labels[cols[1].strip()]=cols[2].strip()
     elements={}
     for line in (root/files["elements"]).read_text(encoding="utf-8",errors="replace").splitlines():
-        cols=line.split("\\t")
+        cols=line.split(chr(9))
         if len(cols)>=3: elements.setdefault(cols[0].strip(),[]).append(cols[2].strip())
     partof_file=root/"partof_parts_list_e.txt"
     if not partof_file.exists():
