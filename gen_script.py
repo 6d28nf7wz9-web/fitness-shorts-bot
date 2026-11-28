@@ -609,7 +609,7 @@ Return ONLY valid JSON with exactly these keys:
   "description": "one or two concise sentences",
   "hashtags": ["4 to 6 relevant hashtags without #"],\n  "sources": ["PubMed PMID from supplied list"],
   "scenes": [
-    {{"narration": "one complete spoken sentence", "visual_title": "short slide headline", "visual_subtitle": "3-6 word takeaway", "visual_type": "one supported science visual type", "visual_instruction": "specific anatomical or physiological scene with objects, movement, and labels", "keyword": "filmable search 1 | filmable search 2 | filmable search 3"}}
+    {{"narration": "one complete spoken sentence", "visual_title": "short slide headline", "visual_subtitle": "3-6 word takeaway", "visual_type": "one supported science visual type", "visual_instruction": "specific anatomical or physiological scene with objects, movement, and labels", "keyword": "filmable search 1 | filmable search 2 | filmable search 3", "anatomy_focus": "one exact allowed focus value or null"}}
   ]
 }}
 
@@ -635,6 +635,11 @@ Keep each scene focused on one thought.
 4) PAYOFF / LOOP:
 Deliver the promised answer.
 End with a short phrase that naturally echoes the opening idea.
+
+ANATOMY FOCUS (OPTIONAL):
+Set anatomy_focus only when a real BodyParts3D loop directly supports the sentence; otherwise use null.
+Allowed values: lungs, breathing, oxygen, airway, heart, circulation, blood, biceps, elbow, arm_muscle, quadriceps, knee, leg_muscle, muscle_fiber, sarcomere, contraction, spine, posture, vertebrae, muscle_map, muscles, anatomy.
+Missing or unknown values are allowed and are ignored by the pipeline.
 
 STRICT SCRIPT RULES:
 
