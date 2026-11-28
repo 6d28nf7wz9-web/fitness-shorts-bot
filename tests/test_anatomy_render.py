@@ -64,9 +64,9 @@ class AnatomyRenderTests(unittest.TestCase):
             (root / "output").mkdir()
             scenes = [
                 {"narration": "Why does your body need stronger muscles today"},
-                {"narration": "The lungs expand as the diaphragm moves downward"},
-                {"narration": "Your heart sends oxygen rich blood to working muscles"},
-                {"narration": "This simple change can improve your next training session"}
+                {"narration": "The lungs expand as the diaphragm moves downward slowly with every deep breath"},
+                {"narration": "Your heart sends oxygen rich blood toward working muscles during exercise"},
+                {"narration": "This simple breathing change can improve your next training session today"}
             ]
             (root / "output/script.json").write_text(json.dumps({"title": "Anatomy", "scenes": scenes}))
             anatomy_file = root / "output/clips/scene_2.mp4"
