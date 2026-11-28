@@ -83,10 +83,10 @@ def build_loop(loop_id):
                     "-pix_fmt","yuv420p","-an",str(target)],check=True,timeout=900)
     print("Built BodyParts3D loop:",target)
 
-def main():
+def main(argv=None):
     parser=argparse.ArgumentParser()
     parser.add_argument("--build-loop",help="Build one manifest loop using an installed Blender runtime")
-    args=parser.parse_args()
+    args=parser.parse_args(argv)
     if args.build_loop:
         build_loop(args.build_loop)
         return
