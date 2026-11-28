@@ -74,8 +74,8 @@ def main():
     css = """
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111d;color:#f5f8ff;font-family:Arial,'DejaVu Sans',sans-serif}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#07111d}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.48) saturate(.78)}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,18,.82) 0%,rgba(5,13,23,.20) 34%,rgba(5,13,23,.30) 58%,rgba(4,10,18,.88) 100%)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.48) saturate(.78)}\n.bg.anatomy{filter:brightness(.84) saturate(1.05)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,18,.82) 0%,rgba(5,13,23,.20) 34%,rgba(5,13,23,.30) 58%,rgba(4,10,18,.88) 100%)}\n.shade.anatomy{background:linear-gradient(180deg,rgba(4,10,18,.48) 0%,rgba(5,13,23,.04) 34%,rgba(5,13,23,.08) 58%,rgba(4,10,18,.62) 100%)}
 .grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(#6ea4c8 1px,transparent 1px),linear-gradient(90deg,#6ea4c8 1px,transparent 1px);background-size:72px 72px}
 .brand{position:absolute;left:84px;right:84px;top:120px;text-align:center;font-size:25px;letter-spacing:7px;color:#72e6c2;font-weight:800}
 .titlebox{position:absolute;left:90px;right:90px;top:420px;height:300px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -101,11 +101,19 @@ def main():
         if not source.exists() or source.stat().st_size < 10_000:
             raise SystemExit(f"Missing visual scene {i}: {source}")
         shutil.copy2(source, assets / f"scene_{i}.mp4")
-        blocks.append(f'<video id="bg{i}" data-start="{start}" data-duration="{enddur}" data-track-index="0" data-volume="0" muted src="assets/scene_{i}.mp4"></video>')
-        _, science_panel = build_visual_panel(scene, i)
+        try:
+            clip_data = json.loads(Path("output/clips_info.json").read_text(encoding="utf-8"))
+            scene_info = next((x for x in clip_data if int(x.get("scene", 0)) == i), {})
+        except (OSError, ValueError, TypeError):
+            scene_info = {}
+        is_anatomy = scene_info.get("source") == "anatomy"
+        bg_class = "bg anatomy" if is_anatomy else "bg"
+        shade_class = "shade anatomy" if is_anatomy else "shade"
+        blocks.append(f'<video id="bg{i}" class="{bg_class}" data-start="{start}" data-duration="{enddur}" data-track-index="0" data-volume="0" muted src="assets/scene_{i}.mp4"></video>')
+        _, science_panel = (None, "") if is_anatomy else build_visual_panel(scene, i)
         blocks.append(f"""
 <div id="overlay{i}" class="clip" data-start="{start}" data-duration="{enddur}" data-track-index="2">
- <div class="shade"></div><div class="grid"></div>
+ <div class="{shade_class}"></div><div class="grid"></div>
  <div class="brand">FITFUEL / SCIENCE EXPLAINED</div>
  <div class="titlebox"><div class="title" style="font-size:{title_size}px">{title_html}</div></div>
  <div class="subbox"><div class="sub" style="font-size:{sub_size}px">{sub_html}</div></div>
