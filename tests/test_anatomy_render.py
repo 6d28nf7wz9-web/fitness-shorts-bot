@@ -66,7 +66,7 @@ class AnatomyRenderTests(unittest.TestCase):
                 {"narration": "Why does your body need stronger muscles today"},
                 {"narration": "The lungs expand as the diaphragm moves downward slowly with every deep breath"},
                 {"narration": "Your heart sends oxygen rich blood toward working muscles during exercise"},
-                {"narration": "This simple breathing change can improve your next training session today safely"}
+                {"narration": "This simple breathing change can improve your next training session today safely and consistently"}
             ]
             (root / "output/script.json").write_text(json.dumps({"title": "Anatomy", "scenes": scenes}))
             anatomy_file = root / "output/clips/scene_2.mp4"
@@ -121,7 +121,7 @@ class AnatomyRenderTests(unittest.TestCase):
     def test_spec_hash_cache_hits_without_blender(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            spec = {"structures": ["lung_r"], "camera": {"preset": "static"}, "look": "xray", "seconds": 5}
+            spec = {"structures": ["lung_r"], "camera": {"preset": "static"}, "look": "xray", "seconds": 5, "width": 540, "height": 960, "fps": 30}
             digest = hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
             cache = root / "anatomy_cache" / (digest + ".mp4")
             cache.parent.mkdir()
