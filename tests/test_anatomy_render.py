@@ -130,7 +130,7 @@ class AnatomyRenderTests(unittest.TestCase):
             loop = {"structures": ["lung_r"], "camera": {"preset": "static"}, "look": "xray"}
             with patch.object(ar, "ROOT", root), patch("subprocess.run", side_effect=AssertionError("Blender should not run")):
                 self.assertTrue(ar._render_live(loop, 5, out))
-            self.assertEqual(out.read_bytes(), b"cached render")
+            self.assertEqual(out.read_bytes(), b"x" * 12000)
 
 
 if __name__ == "__main__":
