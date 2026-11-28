@@ -38,3 +38,21 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_fitfuel_cleanroom.py' -v
       - name: Run offline anatomy pipeline tests
         run: python -m unittest discover -s tests -p 'test_anatomy_render.py' -v
+      - name: Validate synthetic anatomy loop fixture without Blender
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          mkdir -p output
+          python - <<'PY'
+          import json
+          scenes = [
+              {"narration":"The lungs expand during breathing","keyword":"lungs breathing","anatomy_focus":"lungs"},
+              {"narration":"Your heart pumps blood through the body","keyword":"heart blood","anatomy_focus":"heart"}
+          ]
+          json.dump({"scenes":scenes},open("output/script.json","w"))
+          json.dump([{"seconds":2.0},{"seconds":2.0}],open("output/audio_info.json","w"))
+          PY
+          ANATOMY_FIXTURE=1 python anatomy_render.py
+          for clip in output/clips/scene_1.mp4 output/clips/scene_2.mp4; do
+            ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$clip" | grep -E '^1080,1920,30/1
+
+          done
