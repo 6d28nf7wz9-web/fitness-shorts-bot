@@ -44,17 +44,7 @@ jobs:
         if: steps.select.outputs.run == 'true'
         env:
           LOOP_ID: ${{ matrix.loop }}
-        run: |
-          python - <<'PY'
-          import json, os
-          loops=json.load(open("anatomy/loops.json"))["loops"]
-          loop=next(x for x in loops if x["id"]==os.environ["LOOP_ID"])
-          spec={"structures":loop["structures"],"camera":loop["camera"],"look":loop["look"],"seconds":loop["camera"]["seconds"],"width":540,"height":960,"fps":30}
-          json.dump(spec,open("loop_spec.json","w"))
-          PY
-          mkdir -p rendered
-          blender -b anatomy_library.blend -P anatomy_render_scene.py -- --spec loop_spec.json --out rendered
-          ffmpeg -y -loglevel error -framerate 30 -i rendered/frame_%04d.png -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 20 -pix_fmt yuv420p -an "anatomy_loops/$LOOP_ID.mp4"
+        run: python anatomy_render.py --build-loop "$LOOP_ID"
       - uses: actions/upload-artifact@v4
         if: steps.select.outputs.run == 'true'
         with:
