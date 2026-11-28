@@ -41,10 +41,19 @@ def select_visual(scene):
         # anatomy asset. Never label a generic full-body asset as a joint motion.
         if kind == "biomechanics":
             candidates.append(("anatomy_clips", SCIENCE_DIR / "anatomy-clips" / "bone_muscle.mp4"))
-        candidates.append(("open_anatomy_3d", SCIENCE_DIR / "open-anatomy" / "anatomy-muscle-cinematic.mp4"))
+        for path in (
+            SCIENCE_DIR / "open-anatomy" / "anatomy-muscle-cinematic.mp4",
+            SCIENCE_DIR / "open-anatomy" / "fitfuel-cgi" / "anatomy-muscle-cinematic.mp4",
+            SCIENCE_DIR / "anatomy-muscle-cinematic.mp4",
+        ):
+            candidates.append(("open_anatomy_3d", path))
     elif kind == "molecular":
         candidates.append(("molecular_animation", SCIENCE_DIR / "molecular" / "molecular.mp4"))
+    seen = set()
     for source, path in candidates:
+        if path in seen:
+            continue
+        seen.add(path)
         if path.is_file() and path.stat().st_size > 100_000:
             return {"kind": kind, "source": source, "path": str(path),
                     "repo": SOURCES[source], "fallback": False}
