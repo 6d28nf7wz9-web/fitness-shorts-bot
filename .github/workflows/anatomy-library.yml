@@ -1,0 +1,64 @@
+name: Build offline anatomy loops
+on:
+  workflow_dispatch:
+    inputs:
+      loops:
+        description: "Comma-separated loop IDs, or all"
+        required: true
+        default: "all"
+        type: string
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        loop: [lungs_breathing, airway, heart_circulation, biceps_action, quadriceps, muscle_fiber_sarcomere, spine_posture, full_body_muscle_map]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select requested loop
+        id: select
+        env:
+          REQUESTED: ${{ inputs.loops }}
+          LOOP: ${{ matrix.loop }}
+        run: |
+          if [ "$REQUESTED" = "all" ] || [[ ",$REQUESTED," == *",$LOOP,"* ]]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.select.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - name: Install Blender 4.2 and FFmpeg
+        if: steps.select.outputs.run == 'true'
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          curl -fL https://download.blender.org/release/Blender4.2/blender-4.2.0-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          mkdir -p "$HOME/blender" && tar -xJf /tmp/blender.tar.xz -C "$HOME/blender" --strip-components=1
+          echo "$HOME/blender" >> "$GITHUB_PATH"
+      - name: Build validated anatomy library
+        if: steps.select.outputs.run == 'true'
+        run: blender -b --python anatomy_build_library.py
+      - name: Render loop
+        if: steps.select.outputs.run == 'true'
+        env:
+          LOOP_ID: ${{ matrix.loop }}
+        run: |
+          python - <<'PY'
+          import json, os
+          loops=json.load(open("anatomy/loops.json"))["loops"]
+          loop=next(x for x in loops if x["id"]==os.environ["LOOP_ID"])
+          spec={"structures":loop["structures"],"camera":loop["camera"],"look":loop["look"],"seconds":loop["camera"]["seconds"],"width":540,"height":960,"fps":30}
+          json.dump(spec,open("loop_spec.json","w"))
+          PY
+          mkdir -p rendered
+          blender -b anatomy_library.blend -P anatomy_render_scene.py -- --spec loop_spec.json --out rendered
+          ffmpeg -y -loglevel error -framerate 30 -i rendered/frame_%04d.png -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 20 -pix_fmt yuv420p -an "anatomy_loops/$LOOP_ID.mp4"
+      - uses: actions/upload-artifact@v4
+        if: steps.select.outputs.run == 'true'
+        with:
+          name: anatomy-loop-${{ matrix.loop }}
+          path: anatomy_loops/*.mp4
+          retention-days: 30
+          if-no-files-found: error
