@@ -125,7 +125,7 @@ class AnatomyRenderTests(unittest.TestCase):
             digest = hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
             cache = root / "anatomy_cache" / (digest + ".mp4")
             cache.parent.mkdir()
-            cache.write_bytes(b"cached render")
+            cache.write_bytes(b"x" * 12000)
             out = root / "cached.mp4"
             loop = {"structures": ["lung_r"], "camera": {"preset": "static"}, "look": "xray"}
             with patch.object(ar, "ROOT", root), patch("subprocess.run", side_effect=AssertionError("Blender should not run")):
