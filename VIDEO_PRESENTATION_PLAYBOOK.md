@@ -1,6 +1,11 @@
 # FitFuel 2D Motion & Presentation Playbook
 
-This is the production direction for FitFuel Shorts. **3D/Blender is discontinued.** Do not add Blender, Three.js, WebGL, Manim, GPU rendering, or paid image/video generation to the production path.
+This is the production direction for FitFuel Shorts. Real anatomical 3D is supported
+only as an offline library of pre-rendered BodyParts3D mesh loops (CC BY 4.0).
+Blender may run during manual asset preparation or a manually dispatched library
+build; it must never run in the daily job. Daily production only selects and trims
+existing loops, with stock footage as the non-failing fallback. No procedural
+human bodies, GPU rendering in CI, or paid image/video generation.
 
 ## Upstream repositories reviewed
 
@@ -16,7 +21,7 @@ This is the production direction for FitFuel Shorts. **3D/Blender is discontinue
 
 1. Hook in the first 1–2 seconds: one clear curiosity gap, bold visual claim, or concrete problem. No long logo intro.
 2. Every narration sentence gets a visual intent: presenter, relevant B-roll, or a purpose-built 2D scientific illustration. Never repeat the same generic diagram for unrelated scenes.
-3. Prefer lightweight 2D: SVG paths, CSS transforms/opacity, animated charts, callouts, flow diagrams, timelines, iconography, labels, and split-screen comparisons.
+3. Prefer lightweight 2D for non-anatomical concepts. For anatomy-specific scenes, prefer a relevant pre-rendered real-mesh BodyParts3D loop; use the topic-specific 2D illustration or stock fallback when no loop fits.
 4. Match motion to meaning: flow for circulation, branching for hormones/signals, progressive fill for energy/nutrition, line draw for movement mechanics, count-up for metrics, and restrained pulse for emphasis.
 5. Use kinetic typography sparingly but deliberately: emphasize the spoken keyword at the moment it is said; keep captions separate from titles and within 9:16 safe zones.
 6. Alternate visual scale and composition every few seconds: presenter close/medium, full-frame B-roll, diagram, comparison, metric card. Avoid identical scene layouts back-to-back.
