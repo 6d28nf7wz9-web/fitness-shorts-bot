@@ -41,11 +41,13 @@ def main():
     radius=max((maximum-minimum).length*0.5,0.5)
     distance=radius*2.8
     for frame in (1,scene.frame_end):
-        angle=math.radians(degrees)*(frame-1)/(scene.frame_end-1)
+        progress=(frame-1)/(scene.frame_end-1)
+        angle=math.radians(degrees)*progress
+        pulse=math.sin(math.pi*progress)
         if preset=="orbit":
             cam.location=(target.x+distance*math.sin(angle),target.y-distance*math.cos(angle),target.z+radius*0.65)
-        elif preset=="dolly": cam.location=(target.x,target.y-distance*(1.15-0.15*(frame-1)/(scene.frame_end-1)),target.z+radius*0.45)
-        elif preset=="zoom_in": cam.location=(target.x,target.y-distance*(1.35-0.35*(frame-1)/(scene.frame_end-1)),target.z+radius*0.35)
+        elif preset=="dolly": cam.location=(target.x,target.y-distance*(1.0+0.15*pulse),target.z+radius*0.45)
+        elif preset=="zoom_in": cam.location=(target.x,target.y-distance*(1.0+0.35*pulse),target.z+radius*0.35)
         else: cam.location=(target.x,target.y-distance,target.z+radius*0.4)
         cam.rotation_euler=(Vector(target)-cam.location).to_track_quat("-Z","Y").to_euler()
         cam.keyframe_insert(data_path="location",frame=frame); cam.keyframe_insert(data_path="rotation_euler",frame=frame)
