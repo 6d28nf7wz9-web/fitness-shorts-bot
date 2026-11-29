@@ -134,8 +134,8 @@ class AnatomyTests(unittest.TestCase):
                                  "Your diaphragm contracts and pulls air into the lungs, where oxygen enters your bloodstream.")
                     scenes.append({"narration": narration})
                     clip = Path(f"output/clips/scene_{index}.mp4")
-                    clip.write_bytes(b"anatomy clip")
-                    clips.append({"scene": index, "source": "anatomy",
+                    clip.write_bytes(b"visual clip")
+                    clips.append({"scene": index, "source": "anatomy" if index <= 2 else "i2v",
                                   "file": str(clip), "clips": []})
                 Path("output/script.json").write_text(json.dumps({
                     "title": "How Your Lungs Move Oxygen", "scenes": scenes}))
