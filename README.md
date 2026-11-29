@@ -27,6 +27,18 @@ pre-rendered BodyParts3D anatomy loops under CC BY 4.0; the daily job only picks
 and trims those files. If no loop fits a scene, the existing stock path remains
 the fallback.
 
+### Offline BodyParts3D anatomy loops
+
+The loop manifest is `anatomy/loops.json`. Prepare the mesh library once with
+`blender -b -P anatomy_build_library.py`, then render a loop with
+`python anatomy_render.py --build-loop lungs_breathing`. The manual
+`Build anatomy loop library` Actions workflow renders selected loop IDs in
+separate jobs and uploads each MP4 as an artifact. Download the artifacts into
+`anatomy_loops/` and commit the MP4s for the daily pipeline to use. The daily
+workflow never downloads meshes or runs Blender. Missing or invalid loops are
+skipped and the scene stays on the normal stock path. The builder reports every
+requested structure and fails rather than inventing missing anatomy.
+
 Wan is an optional enhancement to one selected stock segment:
 - The pipeline first selects and downloads a relevant Coverr/Pixabay clip.
 - If explicitly enabled, it extracts a frame from that exact clip and sends the
