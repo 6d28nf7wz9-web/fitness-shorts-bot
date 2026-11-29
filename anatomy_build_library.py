@@ -9,6 +9,11 @@ from urllib.parse import urljoin
 
 README = "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html"
 LICENSE = "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html"
+ARCHIVE = "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip"
+MAPPING_FILES = (
+    "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_parts_list_e.txt",
+    "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_element_parts.txt",
+)
 ALIASES = {
     "lung_r": ("right lung",), "lung_l": ("left lung",),
     "trachea": ("trachea",), "bronchi": ("bronchus", "bronchi"),
@@ -57,22 +62,14 @@ def main():
     requested = sorted({name for loop in manifest for name in loop["structures"]})
     with urlopen(Request(README, headers={"User-Agent": "FitFuel-BodyParts3D-builder/1.0"}), timeout=60) as response:
         html = response.read().decode("utf-8", "replace")
-    links = re.findall('href="([^"]+)"', html, re.I)
-    zip_links = [urljoin(README, link) for link in links if re.search(r"obj_99\\.zip$", link, re.I)]
-    text_links = [urljoin(README, link) for link in links if link.lower().endswith(".txt")]
-    if not zip_links:
-        raise SystemExit("Official README did not expose the BodyParts3D 4.0 OBJ 99% ZIP link")
     found = {name: [] for name in requested}
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
         archive = root / "bodyparts3d_obj_99.zip"
-        fetch(zip_links[0], archive)
-        for link in text_links:
-            target = root / link.rsplit("/", 1)[-1]
-            try:
-                fetch(link, target)
-            except Exception as exc:
-                print(f"Optional mapping file skipped: {target.name}: {exc}")
+        fetch(ARCHIVE, archive)
+        for url in MAPPING_FILES:
+            target = root / url.rsplit("/", 1)[-1]
+            fetch(url, target)
         extract = root / "meshes"
         extract.mkdir()
         with zipfile.ZipFile(archive) as bundle:
