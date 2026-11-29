@@ -1,62 +1,59 @@
-"""Blender-only deterministic scene renderer; invoked with blender -b ... -P."""
-import argparse, json, math, os, sys
+"""Deterministic portrait BodyParts3D preview renderer; run inside Blender 4.2."""
+import argparse, json, math
 from pathlib import Path
 import bpy
+from mathutils import Vector
 
-def args():
-    argv=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
-    p=argparse.ArgumentParser(); p.add_argument("--spec",required=True); p.add_argument("--out",required=True)
+def parse_args():
+    import sys
+    argv = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
+    p = argparse.ArgumentParser()
+    p.add_argument("--spec", required=True); p.add_argument("--out", required=True)
+    p.add_argument("--mode", choices=("still","loop"), default="still")
+    p.add_argument("--angle", type=float, default=0); p.add_argument("--elevation", type=float, default=8)
+    p.add_argument("--frames", type=int, default=12); p.add_argument("--samples", type=int, default=16)
     return p.parse_args(argv)
 
 def main():
-    a=args(); spec=json.loads(Path(a.spec).read_text()); wanted=set(spec["structures"])
+    a=parse_args(); spec=json.loads(Path(a.spec).read_text())
+    wanted=set(spec["structures"]); scene=bpy.context.scene
+    visible=[]
     for col in bpy.data.collections:
         col.hide_render=col.name not in wanted
-    scene=bpy.context.scene; scene.render.engine="CYCLES"; scene.cycles.device="CPU"
-    scene.cycles.samples=40; scene.cycles.use_denoising=True
-    scene.render.resolution_x=540; scene.render.resolution_y=960; scene.render.resolution_percentage=100
-    scene.render.fps=30; scene.render.film_transparent=False
-    scene.world.color=(7/255,17/255,29/255)
+        if col.name in wanted: visible.extend(o for o in col.objects if o.type=="MESH")
+    if not visible: raise RuntimeError("No visible mesh objects for requested structures")
+    corners=[o.matrix_world @ Vector(c) for o in visible for c in o.bound_box]
+    lo=Vector(tuple(min(v[i] for v in corners) for i in range(3)))
+    hi=Vector(tuple(max(v[i] for v in corners) for i in range(3)))
+    center=(lo+hi)/2; vertical_extent=max(hi.z-lo.z,1.0); lens=50.0
+    distance=(vertical_extent/2)/math.tan(math.atan(12/lens))*1.2
+    scene.render.engine="CYCLES"; scene.cycles.device="CPU"
+    scene.cycles.samples=a.samples; scene.cycles.use_denoising=True
+    scene.render.resolution_percentage=100; scene.render.film_transparent=False
+    scene.view_settings.view_transform="AgX"
+    scene.world=bpy.data.worlds.new("FitFuelPreviewWorld") if not scene.world else scene.world
     scene.world.use_nodes=True
     scene.world.node_tree.nodes["Background"].inputs["Color"].default_value=(7/255,17/255,29/255,1)
-    cam=scene.camera
-    if cam is None:
-        data=bpy.data.cameras.new("AnatomyCamera"); cam=bpy.data.objects.new("AnatomyCamera",data); scene.collection.objects.link(cam); scene.camera=cam
-    preset=spec["camera"].get("preset","static"); duration=float(spec.get("seconds",5)); end=max(2,int(duration*30))
-    cam.location=(0,-8,1.5); cam.rotation_euler=(math.radians(78),0,0)
-    pivot=bpy.data.objects.new("AnatomyCameraPivot",None); scene.collection.objects.link(pivot); cam.parent=pivot
-    if preset=="orbit":
-        pivot.rotation_euler.z=0; pivot.keyframe_insert(data_path="rotation_euler",frame=1)
-        pivot.rotation_euler.z=math.radians(float(spec["camera"].get("degrees",30))); pivot.keyframe_insert(data_path="rotation_euler",frame=max(2,end//2))
-        pivot.rotation_euler.z=0; pivot.keyframe_insert(data_path="rotation_euler",frame=end)
-    elif preset in ("dolly","zoom_in"):
-        cam.keyframe_insert(data_path="location",frame=1); cam.location.y=-6.5; cam.keyframe_insert(data_path="location",frame=max(2,end//2))
-        cam.location.y=-8; cam.keyframe_insert(data_path="location",frame=end)
-    scene.frame_start=1; scene.frame_end=end
-    look=spec.get("look","xray")
-    visible_objects=set()
-    for structure in wanted:
-        collection=bpy.data.collections.get(structure)
-        if collection:
-            visible_objects.update(collection.objects)
-    for obj in visible_objects:
-        if obj.type=="MESH":
-            mat=bpy.data.materials.new("FitFuel_"+look); mat.use_nodes=True
-            color=(0.18,0.65,0.9,1) if look=="xray" else (0.75,0.16,0.22,1)
-            mat.diffuse_color=color
-            shader=mat.node_tree.nodes.get("Principled BSDF")
-            if shader:
-                shader.inputs["Base Color"].default_value=color
-                shader.inputs["Metallic"].default_value=0.18 if look=="xray" else 0.05
-                shader.inputs["Roughness"].default_value=0.32
-                shader.inputs["Emission Color"].default_value=color
-                shader.inputs["Emission Strength"].default_value=0.12 if look=="xray" else 0.02
-            obj.data.materials.clear(); obj.data.materials.append(mat)
-    if not any(obj.type=="LIGHT" for obj in bpy.data.objects):
-        light_data=bpy.data.lights.new("AnatomyKeyLight","AREA"); light_data.energy=1400; light_data.shape="DISK"; light_data.size=6
-        light=bpy.data.objects.new("AnatomyKeyLight",light_data); scene.collection.objects.link(light); light.location=(0,-5,6); light.rotation_euler=(math.radians(35),0,0)
+    scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=0.8
+    data=bpy.data.cameras.new("FitFuelPreviewCamera"); data.lens=lens; data.sensor_fit="VERTICAL"
+    camera=bpy.data.objects.new("FitFuelPreviewCamera",data); scene.collection.objects.link(camera); scene.camera=camera
+    pivot=bpy.data.objects.new("FitFuelCameraPivot",None); scene.collection.objects.link(pivot); pivot.location=center; camera.parent=pivot
+    camera.location=(0,-distance,0); camera.rotation_euler=(math.radians(90-a.elevation),0,0)
+    def orient(degrees): pivot.rotation_euler=(0,0,math.radians(degrees))
+    if not any(o.type=="LIGHT" for o in bpy.data.objects):
+        ld=bpy.data.lights.new("FitFuelArea","AREA"); ld.energy=1800; ld.shape="DISK"; ld.size=max(vertical_extent*.8,1)
+        light=bpy.data.objects.new("FitFuelArea",ld); scene.collection.objects.link(light)
+        light.location=center+Vector((distance*.35,-distance*.65,vertical_extent*.65))
+        light.rotation_euler=(Vector(center)-light.location).to_track_quat("-Z","Y").to_euler()
     out=Path(a.out); out.mkdir(parents=True,exist_ok=True)
-    scene.render.image_settings.file_format="PNG"
-    scene.render.filepath=str(out/"frame_")
-    bpy.ops.render.render(animation=True)
+    if a.mode=="still":
+        scene.render.resolution_x=540; scene.render.resolution_y=960
+        orient(a.angle); scene.frame_set(1); scene.render.image_settings.file_format="PNG"
+        scene.render.filepath=str(out/"still.png"); bpy.ops.render.render(write_still=True)
+    else:
+        scene.render.resolution_x=270; scene.render.resolution_y=480
+        scene.render.image_settings.file_format="PNG"; scene.frame_start=1; scene.frame_end=a.frames
+        for frame in range(1,a.frames+1):
+            scene.frame_set(frame); orient(30*(frame-1)/max(a.frames-1,1))
+            scene.render.filepath=str(out/f"frame_{frame:04d}.png"); bpy.ops.render.render(write_still=True)
 if __name__=="__main__": main()
