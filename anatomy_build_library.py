@@ -1,122 +1,116 @@
-"""One-time offline BodyParts3D 4.0 OBJ importer. Run with Blender 4.2: blender -b -P anatomy_build_library.py."""
-import json
+"""Build a deterministic BodyParts3D 4.0 anatomy library with Blender 4.2."""
+import argparse
+import csv
 import re
-import tempfile
-import zipfile
 from pathlib import Path
-from urllib.request import Request, urlopen
-from urllib.parse import urljoin
 
-README = "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html"
-LICENSE = "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html"
-ARCHIVE = "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip"
-MAPPING_FILES = (
-    "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_parts_list_e.txt",
-    "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_element_parts.txt",
-)
-ALIASES = {
-    "lung_r": ("right lung",), "lung_l": ("left lung",),
-    "trachea": ("trachea",), "bronchi": ("bronchus", "bronchi"),
-    "diaphragm": ("diaphragm",), "ribs": ("rib",),
-    "heart": ("heart",), "vessels": ("artery", "vein", "blood vessel", "aorta"),
-    "biceps": ("biceps",), "humerus": ("humerus",),
-    "quadriceps": ("quadriceps", "vastus", "rectus femoris"),
-    "femur": ("femur",), "patella": ("patella",),
-    "muscle_fiber": ("muscle fiber", "muscle fibre"),
-    "sarcomere": ("sarcomere",), "spine": ("spine",),
-    "vertebrae": ("vertebra",), "muscle_groups": ("muscle",),
-}
+def parse_mapping(path):
+    groups = {}
+    with Path(path).open(encoding="utf-8", errors="replace") as handle:
+        for row in csv.reader(handle, delimiter="\\t"):
+            if len(row) < 3:
+                continue
+            concept, name, element_id = (part.strip() for part in row[:3])
+            if element_id and name:
+                groups.setdefault(name.casefold(), set()).add(element_id)
+    return groups
 
-def fetch(url, destination):
-    request = Request(url, headers={"User-Agent": "FitFuel-BodyParts3D-builder/1.0"})
-    with urlopen(request, timeout=180) as response, Path(destination).open("wb") as output:
-        while True:
-            chunk = response.read(1024 * 1024)
-            if not chunk:
-                break
-            output.write(chunk)
-
-def parse_name_maps(root):
-    names = {}
-    for path in root.rglob("*.txt"):
-        try:
-            rows = path.read_text(encoding="utf-8", errors="replace").splitlines()
-        except OSError:
-            continue
-        for row in rows:
-            cols = [x.strip() for x in row.split("\t")]
-            if len(cols) >= 3:
-                # Current README defines (concept id, representation id, English name)
-                names.setdefault(cols[1], set()).add(cols[2].lower())
-                # Compound-element maps define (concept id, compound name, element file id)
-                if path.name.endswith("element_parts.txt"):
-                    names.setdefault(cols[2], set()).add(cols[1].lower())
-    return names
+def resolve(mapping, requested):
+    aliases = {
+        "heart": ("heart",),
+        "right lung": ("right lung",),
+        "left lung": ("left lung",),
+        "trachea": ("trachea",),
+        "diaphragm": ("diaphragm",),
+        "sternum": ("sternum",),
+        "right humerus": ("right humerus",),
+        "left humerus": ("left humerus",),
+    }
+    terms = aliases.get(requested.casefold(), (requested.casefold(),))
+    ids = set()
+    for name, values in mapping.items():
+        if any(term == name or term in name for term in terms):
+            ids.update(values)
+    return sorted(ids)
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--structures", default="heart,right lung,left lung,trachea,diaphragm")
+    parser.add_argument("--mesh-dir", default="bp3d/obj")
+    parser.add_argument("--mapping", default="bp3d/partof_element_parts.txt")
+    parser.add_argument("--output", default="anatomy_library.blend")
+    args = parser.parse_args()
     import bpy
-    # Remove Blender's startup cube/camera/light so the library contains only downloaded anatomy meshes.
+    from mathutils import Vector
+    structures = [item.strip() for item in args.structures.split(",") if item.strip()]
+    mapping = parse_mapping(args.mapping)
+    mesh_root = Path(args.mesh_dir)
+    obj_files = {p.stem.casefold(): p for p in mesh_root.rglob("*.obj")}
+    missing = []
+    rows = []
     for obj in list(bpy.data.objects):
         bpy.data.objects.remove(obj, do_unlink=True)
-    manifest = json.loads(Path("anatomy/loops.json").read_text(encoding="utf-8"))
-    requested = sorted({name for loop in manifest for name in loop["structures"]})
-    with urlopen(Request(README, headers={"User-Agent": "FitFuel-BodyParts3D-builder/1.0"}), timeout=60) as response:
-        html = response.read().decode("utf-8", "replace")
-    found = {name: [] for name in requested}
-    with tempfile.TemporaryDirectory() as temp:
-        root = Path(temp)
-        archive = root / "bodyparts3d_obj_99.zip"
-        fetch(ARCHIVE, archive)
-        for url in MAPPING_FILES:
-            target = root / url.rsplit("/", 1)[-1]
-            fetch(url, target)
-        extract = root / "meshes"
-        extract.mkdir()
-        with zipfile.ZipFile(archive) as bundle:
-            bundle.extractall(extract)
-        name_map = parse_name_maps(root)
-        for obj_path in extract.rglob("*.obj"):
-            labels = set(name_map.get(obj_path.stem, set()))
-            labels.add(obj_path.stem.lower())
-            matched = [key for key, terms in ALIASES.items()
-                       if any(term in label for term in terms for label in labels)]
-            if not matched:
-                continue
-            bpy.ops.wm.obj_import(filepath=str(obj_path))
-            imported = list(bpy.context.selected_objects)
-            for obj in imported:
-                for old_collection in list(obj.users_collection):
-                    old_collection.objects.unlink(obj)
-                obj.name = obj_path.stem + "_" + obj.name
-            for structure in matched:
-                collection = bpy.data.collections.get(structure)
-                if collection is None:
-                    collection = bpy.data.collections.new(structure)
-                    bpy.context.scene.collection.children.link(collection)
-                for obj in imported:
-                    collection.objects.link(obj)
-                found[structure].append(obj_path.name)
-        # A full-body overview uses all imported anatomical mesh objects.
-        all_meshes = [obj for obj in bpy.data.objects if obj.type == "MESH"]
-        if all_meshes:
-            collection = bpy.data.collections.get("full_body") or bpy.data.collections.new("full_body")
-            if collection.name not in [c.name for c in bpy.context.scene.collection.children]:
-                bpy.context.scene.collection.children.link(collection)
-            for obj in all_meshes:
-                if obj.name not in collection.objects:
-                    collection.objects.link(obj)
-            found.setdefault("full_body", []).extend(obj.name for obj in all_meshes)
-    for structure in requested:
-        count = len(found.get(structure, []))
-        print(f"{structure}: {'FOUND ' + str(count) if count else 'MISSING'}")
-    missing = [structure for structure in requested if not found.get(structure)]
+    colors = {
+        "heart": (0.34, 0.025, 0.045, 1),
+        "right lung": (0.82, 0.28, 0.42, 1),
+        "left lung": (0.82, 0.28, 0.42, 1),
+        "trachea": (0.88, 0.82, 0.67, 1),
+        "diaphragm": (0.55, 0.16, 0.20, 1),
+        "sternum": (0.88, 0.82, 0.67, 1),
+        "right humerus": (0.88, 0.82, 0.67, 1),
+        "left humerus": (0.88, 0.82, 0.67, 1),
+    }
+    for structure in structures:
+        element_ids = resolve(mapping, structure)
+        paths = [obj_files[x.casefold()] for x in element_ids if x.casefold() in obj_files]
+        if not paths:
+            missing.append(structure)
+            print(f"ERROR: {structure}: 0 meshes (mapping ids={len(element_ids)})")
+            continue
+        imported = []
+        for path in paths:
+            before = set(bpy.data.objects)
+            bpy.ops.wm.obj_import(filepath=str(path))
+            imported.extend(o for o in bpy.data.objects if o not in before and o.type == "MESH")
+        if not imported:
+            missing.append(structure)
+            continue
+        bpy.ops.object.select_all(action="DESELECT")
+        for obj in imported:
+            obj.select_set(True)
+        bpy.context.view_layer.objects.active = imported[0]
+        if len(imported) > 1:
+            bpy.ops.object.join()
+        obj = bpy.context.view_layer.objects.active
+        obj.name = structure
+        obj.rotation_euler.x = 1.5707963267948966
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+        material = bpy.data.materials.new("BodyParts3D_" + re.sub(r"[^A-Za-z0-9]+", "_", structure))
+        material.diffuse_color = colors.get(structure.casefold(), (0.8, 0.65, 0.55, 1))
+        material.use_nodes = True
+        material.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = material.diffuse_color
+        material.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.48
+        obj.data.materials.clear()
+        obj.data.materials.append(material)
+        for face in obj.data.polygons:
+            face.use_smooth = True
+        collection = bpy.data.collections.new(structure)
+        bpy.context.scene.collection.children.link(collection)
+        for old in list(obj.users_collection):
+            old.objects.unlink(obj)
+        collection.objects.link(obj)
+        coords = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+        mins = [min(v[i] for v in coords) for i in range(3)]
+        maxs = [max(v[i] for v in coords) for i in range(3)]
+        verts = len(obj.data.vertices)
+        rows.append((structure, len(paths), verts, [round(maxs[i]-mins[i], 1) for i in range(3)]))
+    print("\\nSTRUCTURE | ELEMENTS | VERTS | BBOX (X,Y,Z) mm")
+    for name, count, verts, bbox in rows:
+        print(f"{name} | {count} | {verts} | {bbox}")
     if missing:
-        raise SystemExit("Missing requested BodyParts3D structures: " + ", ".join(missing))
-    bpy.ops.wm.save_as_mainfile(filepath="anatomy_library.blend")
-    print("Saved anatomy_library.blend")
-    print("Source: " + README)
-    print("License: " + LICENSE)
-    print("Required credit: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International")
+        raise SystemExit("Refusing to save incomplete anatomy library; missing: " + ", ".join(missing))
+    bpy.ops.wm.save_as_mainfile(filepath=args.output)
+    print(f"Saved {args.output}")
 
 if __name__ == "__main__":
     main()
