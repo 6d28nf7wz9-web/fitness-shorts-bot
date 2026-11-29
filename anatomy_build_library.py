@@ -84,17 +84,17 @@ def main():
                 continue
             bpy.ops.wm.obj_import(filepath=str(obj_path))
             imported = list(bpy.context.selected_objects)
+            for obj in imported:
+                for old_collection in list(obj.users_collection):
+                    old_collection.objects.unlink(obj)
+                obj.name = obj_path.stem + "_" + obj.name
             for structure in matched:
                 collection = bpy.data.collections.get(structure)
                 if collection is None:
                     collection = bpy.data.collections.new(structure)
                     bpy.context.scene.collection.children.link(collection)
                 for obj in imported:
-                    for old_collection in list(obj.users_collection):
-                        old_collection.objects.unlink(obj)
-                    if obj.name not in collection.objects:
-                        collection.objects.link(obj)
-                    obj.name = structure + "_" + obj.name
+                    collection.objects.link(obj)
                 found[structure].append(obj_path.name)
         # A full-body overview uses all imported anatomical mesh objects.
         all_meshes = [obj for obj in bpy.data.objects if obj.type == "MESH"]
