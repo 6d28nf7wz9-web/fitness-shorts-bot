@@ -6,9 +6,7 @@ FitFuel Shorts and long-form explainers use a stock-first visual workflow. The
 primary visual sources are relevant, licensed Coverr and Pixabay footage, with
 Pexels, NASA and imported licensed stock as optional supporting sources.
 
-Blender/CGI character rendering has been removed from the production and preview
-paths. Do not reintroduce procedural 3D people, exercise rigs or anatomy scenes
-as production footage.
+Live Blender rendering is not part of the daily production or preview path. A separate offline anatomy-loop library may contain real BodyParts3D anatomical meshes, licensed CC BY 4.0. The daily runner only selects and trims already-rendered loops; it never installs or launches Blender. If no matching anatomy loop is available, use the existing stock path. Do not recreate procedural people, exercise rigs, or anatomy from primitive shapes.
 
 ## Scene matching and assembly
 
