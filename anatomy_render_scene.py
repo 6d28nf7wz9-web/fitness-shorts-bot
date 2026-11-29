@@ -34,8 +34,13 @@ def main():
         cam.location.y=-8; cam.keyframe_insert(data_path="location",frame=end)
     scene.frame_start=1; scene.frame_end=end
     look=spec.get("look","xray")
-    for obj in bpy.data.objects:
-        if obj.type=="MESH" and any(obj.name.lower().startswith(s.lower()) for s in wanted):
+    visible_objects=set()
+    for structure in wanted:
+        collection=bpy.data.collections.get(structure)
+        if collection:
+            visible_objects.update(collection.objects)
+    for obj in visible_objects:
+        if obj.type=="MESH":
             mat=bpy.data.materials.new("FitFuel_"+look); mat.use_nodes=True
             color=(0.18,0.65,0.9,1) if look=="xray" else (0.75,0.16,0.22,1)
             mat.diffuse_color=color
