@@ -68,7 +68,7 @@ def _live(loop, scene, seconds):
         subprocess.run(["ffmpeg","-y","-framerate","30","-i",str(Path(td)/"frame_%04d.png"),"-t",str(seconds),"-an","-c:v","libx264","-pix_fmt","yuv420p",str(cache)],check=True)
     return cache
 
-def run(fixture=False):
+def _run(fixture=False):
     Path("output").mkdir(exist_ok=True); CLIPS.mkdir(parents=True,exist_ok=True)
     script=json.loads(Path("output/script.json").read_text(encoding="utf-8"))
     audio=json.loads(Path("output/audio_info.json").read_text(encoding="utf-8"))
@@ -98,6 +98,18 @@ def run(fixture=False):
             print(f"Anatomy skipped for scene {i}: {exc}")
     Path("output/anatomy_info.json").write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding="utf-8")
     return info
+
+def run(fixture=False):
+    try:
+        return _run(fixture=fixture)
+    except Exception as exc:
+        print(f"Anatomy adapter disabled for this run; continuing with stock fallback: {exc}")
+        try:
+            Path("output").mkdir(exist_ok=True)
+            Path("output/anatomy_info.json").write_text("[]", encoding="utf-8")
+        except OSError:
+            pass
+        return []
 
 if __name__=="__main__":
     if "--build-loop" in sys.argv:
