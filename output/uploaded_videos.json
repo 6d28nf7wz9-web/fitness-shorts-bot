@@ -812,5 +812,19 @@
     "uploaded_at": "2026-11-28T22:53:07.131380+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "v_pXdBkVtsg",
+    "title": "Why hormone signs need testing not guesses",
+    "topic": "Medical hormone testing",
+    "series": "Hormone Lab",
+    "episode_number": 12,
+    "episode_topic": "Why hormone symptoms need medical testing—not guesses",
+    "hook": "Your unexplained fatigue might not be hormonal",
+    "script_word_count": 50,
+    "scene_count": 5,
+    "uploaded_at": "2026-11-29T14:25:33.807701+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
