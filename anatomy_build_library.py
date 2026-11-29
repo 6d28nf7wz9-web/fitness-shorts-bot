@@ -25,7 +25,7 @@ def resolve(mapping, requested):
     terms = aliases.get(requested.casefold(), (requested.casefold(),))
     ids = set()
     for name, values in mapping.items():
-        if any(term == name or term in name for term in terms):
+        if any(term == name for term in terms):
             ids.update(values)
     return sorted(ids)
 
