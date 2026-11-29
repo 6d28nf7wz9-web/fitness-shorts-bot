@@ -1,7 +1,8 @@
 """One-time local BodyParts3D OBJ importer; requires requests and Blender Python."""
 import json, os, re, sys, zipfile, tempfile
 from pathlib import Path
-import requests
+from urllib.request import Request, urlopen
+from urllib.parse import urljoin
 
 README="https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html"
 LICENSE="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html"
