@@ -14,6 +14,9 @@ on:
       - "visual_engine.py"
       - "scene_presentation_director.py"
       - "avatar.py"
+      - "anatomy_render.py"
+      - "anatomy/loops.json"
+      - "anatomy_render_scene.py"
   schedule:
     - cron: "17 5 * * *"
     - cron: "17 11 * * *"
@@ -88,6 +91,12 @@ jobs:
 
       - name: Voiceover
         run: python voice.py
+
+      - name: Anatomy loops
+        env:
+          ANATOMY_RENDER_MODE: library
+          ANATOMY_ENABLED: "1"
+        run: python anatomy_render.py
 
       - name: Fetch relevant free stock footage (Pixabay + Coverr + Pexels + NASA + local Mixkit/Videvo)
         env:
