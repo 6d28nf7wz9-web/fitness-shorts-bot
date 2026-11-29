@@ -107,6 +107,10 @@ if __name__=="__main__":
         spec={"structures":loop["structures"],"camera":loop["camera"],"look":loop["look"],"seconds":loop["camera"].get("seconds",5)}
         Path("output").mkdir(exist_ok=True)
         specfile=Path("output")/"anatomy_build_spec.json"; specfile.write_text(json.dumps(spec),encoding="utf-8")
-        subprocess.run(["blender","-b","anatomy_library.blend","-P","anatomy_render_scene.py","--","--spec",str(specfile),"--out","anatomy_loops"],check=True,timeout=1800)
+        outdir=Path(td)/"frames"; outdir.mkdir()
+        subprocess.run(["blender","-b","anatomy_library.blend","-P","anatomy_render_scene.py","--","--spec",str(specfile),"--out",str(outdir)],check=True,timeout=1800)
+        target=Path(loop["file"]); target.parent.mkdir(parents=True,exist_ok=True)
+        subprocess.run(["ffmpeg","-y","-framerate","30","-i",str(outdir/"frame_%04d.png"),"-frames:v",str(int(spec["seconds"]*30)),"-vf","scale=1080:1920:flags=lanczos","-an","-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-r","30",str(target)],check=True)
+        print(f"Built {target}")
     else:
         run(fixture=os.getenv("ANATOMY_FIXTURE")=="1")
