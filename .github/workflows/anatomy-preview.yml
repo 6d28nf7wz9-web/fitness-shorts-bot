@@ -1,0 +1,102 @@
+name: BodyParts3D anatomy preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      structures:
+        description: "Comma-separated BodyParts3D structures"
+        required: true
+        type: string
+        default: "heart,right lung,left lung,trachea,diaphragm"
+      frames:
+        description: "Unique loop frames"
+        required: true
+        type: number
+        default: 12
+      samples:
+        description: "Cycles CPU samples"
+        required: true
+        type: number
+        default: 16
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      STRUCTURES: ${{ inputs.structures }}
+      FRAMES: ${{ inputs.frames }}
+      SAMPLES: ${{ inputs.samples }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore BodyParts3D mesh cache
+        id: bp3d-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: bp3d
+          key: bp3d-partof-4.0-obj99
+
+      - name: Download BodyParts3D archive and mapping on cache miss
+        if: steps.bp3d-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bp3d/obj
+          curl -fL --retry 1 --retry-delay 2 \
+            https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip \
+            -o bp3d/bodyparts3d_obj_99.zip
+          curl -fL --retry 1 --retry-delay 2 \
+            https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_element_parts.txt \
+            -o bp3d/partof_element_parts.txt
+          unzip -q bp3d/bodyparts3d_obj_99.zip -d bp3d/obj
+          test "$(find bp3d/obj -type f -name '*.obj' | wc -l)" -gt 0
+          test -s bp3d/partof_element_parts.txt
+
+      - name: Save BodyParts3D mesh cache
+        if: steps.bp3d-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: bp3d
+          key: bp3d-partof-4.0-obj99
+
+      - name: Install pinned Blender 4.2.23
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 1 --retry-delay 2 \
+            https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz \
+            -o "$RUNNER_TEMP/blender-4.2.23.tar.xz"
+          mkdir -p "$RUNNER_TEMP/blender-4.2.23"
+          tar -xf "$RUNNER_TEMP/blender-4.2.23.tar.xz" \
+            -C "$RUNNER_TEMP/blender-4.2.23" --strip-components=1
+          echo "$RUNNER_TEMP/blender-4.2.23" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/blender-4.2.23/blender" --version
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Build requested BodyParts3D library
+        run: |
+          blender -b -t 4 --python-exit-code 1 -P anatomy_build_library.py -- \
+            --structures "$STRUCTURES" --mesh-dir bp3d/obj \
+            --mapping bp3d/partof_element_parts.txt --output anatomy_library.blend
+
+      - name: Render isolated preview
+        run: |
+          python anatomy_render.py --preview --structures "$STRUCTURES" \
+            --frames "$FRAMES" --samples "$SAMPLES"
+
+      - name: Upload watchable preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bodyparts3d-anatomy-preview
+          path: output/anatomy_preview/
+          if-no-files-found: error
+          retention-days: 14
