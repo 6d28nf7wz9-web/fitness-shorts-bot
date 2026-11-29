@@ -131,7 +131,7 @@ class AnatomyTests(unittest.TestCase):
                 clips = []
                 for index in range(1, 5):
                     narration = ("Hook words are clear now." if index == 1 else
-                                 "Your lungs move oxygen through the body with every breath.")
+                                 "Your diaphragm contracts and pulls air into the lungs, where oxygen enters your bloodstream.")
                     scenes.append({"narration": narration})
                     clip = Path(f"output/clips/scene_{index}.mp4")
                     clip.write_bytes(b"anatomy clip")
