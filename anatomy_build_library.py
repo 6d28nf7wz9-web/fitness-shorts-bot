@@ -1,13 +1,14 @@
 """Build a deterministic BodyParts3D 4.0 anatomy library with Blender 4.2."""
 import argparse
 import csv
+import json
 import re
 from pathlib import Path
 
 def parse_mapping(path):
     groups = {}
     with Path(path).open(encoding="utf-8", errors="replace") as handle:
-        for row in csv.reader(handle, delimiter="\\t"):
+        for row in csv.reader(handle, delimiter="\t"):
             if len(row) < 3:
                 continue
             concept, name, element_id = (part.strip() for part in row[:3])
@@ -17,14 +18,9 @@ def parse_mapping(path):
 
 def resolve(mapping, requested):
     aliases = {
-        "heart": ("heart",),
-        "right lung": ("right lung",),
-        "left lung": ("left lung",),
-        "trachea": ("trachea",),
-        "diaphragm": ("diaphragm",),
-        "sternum": ("sternum",),
-        "right humerus": ("right humerus",),
-        "left humerus": ("left humerus",),
+        "heart": ("heart",), "right lung": ("right lung",), "left lung": ("left lung",),
+        "trachea": ("trachea",), "diaphragm": ("diaphragm",), "sternum": ("sternum",),
+        "right humerus": ("right humerus",), "left humerus": ("left humerus",),
     }
     terms = aliases.get(requested.casefold(), (requested.casefold(),))
     ids = set()
@@ -44,21 +40,15 @@ def main():
     from mathutils import Vector
     structures = [item.strip() for item in args.structures.split(",") if item.strip()]
     mapping = parse_mapping(args.mapping)
-    mesh_root = Path(args.mesh_dir)
-    obj_files = {p.stem.casefold(): p for p in mesh_root.rglob("*.obj")}
-    missing = []
-    rows = []
+    obj_files = {p.stem.casefold(): p for p in Path(args.mesh_dir).rglob("*.obj")}
+    missing, rows = [], []
     for obj in list(bpy.data.objects):
         bpy.data.objects.remove(obj, do_unlink=True)
     colors = {
-        "heart": (0.34, 0.025, 0.045, 1),
-        "right lung": (0.82, 0.28, 0.42, 1),
-        "left lung": (0.82, 0.28, 0.42, 1),
-        "trachea": (0.88, 0.82, 0.67, 1),
-        "diaphragm": (0.55, 0.16, 0.20, 1),
-        "sternum": (0.88, 0.82, 0.67, 1),
-        "right humerus": (0.88, 0.82, 0.67, 1),
-        "left humerus": (0.88, 0.82, 0.67, 1),
+        "heart": (0.34, 0.025, 0.045, 1), "right lung": (0.82, 0.28, 0.42, 1),
+        "left lung": (0.82, 0.28, 0.42, 1), "trachea": (0.88, 0.82, 0.67, 1),
+        "diaphragm": (0.55, 0.16, 0.20, 1), "sternum": (0.88, 0.82, 0.67, 1),
+        "right humerus": (0.88, 0.82, 0.67, 1), "left humerus": (0.88, 0.82, 0.67, 1),
     }
     for structure in structures:
         element_ids = resolve(mapping, structure)
@@ -102,11 +92,12 @@ def main():
         coords = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
         mins = [min(v[i] for v in coords) for i in range(3)]
         maxs = [max(v[i] for v in coords) for i in range(3)]
-        verts = len(obj.data.vertices)
-        rows.append((structure, len(paths), verts, [round(maxs[i]-mins[i], 1) for i in range(3)]))
-    print("\\nSTRUCTURE | ELEMENTS | VERTS | BBOX (X,Y,Z) mm")
-    for name, count, verts, bbox in rows:
-        print(f"{name} | {count} | {verts} | {bbox}")
+        rows.append({"structure": structure, "elements": len(paths), "verts": len(obj.data.vertices),
+                     "bbox_mm": [round(maxs[i]-mins[i], 1) for i in range(3)]})
+    print("\nSTRUCTURE | ELEMENTS | VERTS | BBOX (X,Y,Z) mm")
+    for row in rows:
+        print(f"{row['structure']} | {row['elements']} | {row['verts']} | {row['bbox_mm']}")
+    Path("bp3d/build_report.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
     if missing:
         raise SystemExit("Refusing to save incomplete anatomy library; missing: " + ", ".join(missing))
     bpy.ops.wm.save_as_mainfile(filepath=args.output)
