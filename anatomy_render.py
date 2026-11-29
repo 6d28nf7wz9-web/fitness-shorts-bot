@@ -1,5 +1,5 @@
 """Offline anatomy-loop planner and clip adapter. Blender is never imported here."""
-import hashlib, json, os, shutil, subprocess, sys
+import argparse, hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 
 MANIFEST = Path("anatomy/loops.json")
