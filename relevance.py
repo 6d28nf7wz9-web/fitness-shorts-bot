@@ -164,6 +164,9 @@ def keyword_is_relevant(text, context=""):
 def relevance(hit, keyword, context=""):
     """0=off-topic, 1=category match, 2=specific keyword match."""
 
+    if gate_rejects(hit, keyword, context):
+        return 0
+
     hw = hit_words(hit)
     query_words = keyword_words(keyword)
     ambiguous = {"bench", "press", "row", "lat", "water", "bottle", "weight"}
@@ -202,6 +205,72 @@ def relevance(hit, keyword, context=""):
         return 1
 
     return 0
+
+# --- Fix 1: hard relevance gate for barbell / exercise scenes -------------
+# Scenery, aerial and ocean footage must never illustrate a lifting sentence,
+# even when its tags also contain a generic word such as "sport" or "fitness".
+SCENERY_BLOCKLIST = {
+    "landscape", "mountain", "mountains", "ocean", "sea", "wave", "waves",
+    "surf", "surfing", "surfer", "beach", "shore", "coast", "drone",
+    "aerial", "sunset", "sunrise", "city", "cityscape", "traffic", "nature",
+    "road", "highway", "skyline", "forest", "lake", "island", "travel",
+}
+
+# Exercise noun -> concrete search query (visible object + action).
+EXERCISE_QUERIES = {
+    "romanian deadlift": "barbell romanian deadlift gym",
+    "deadlift": "barbell deadlift gym",
+    "squat": "barbell squat gym",
+    "bench": "barbell bench press gym",
+    "overhead press": "barbell overhead press gym",
+    "pullup": "pull up bar gym",
+    "pushup": "push up exercise floor",
+    "lunge": "dumbbell lunge gym",
+    "barbell row": "barbell row gym",
+    "hip hinge": "barbell deadlift gym",
+    "barbell": "barbell lifting gym",
+}
+
+# A clip for a lifting scene must show at least one of these in its metadata.
+LIFT_PROOF = {
+    "barbell", "deadlift", "weightlifting", "powerlifting", "dumbbell",
+    "kettlebell", "squat", "bench", "gym", "bodybuilding", "crossfit",
+    "workout", "lifting", "weights", "weight", "barbells", "fitness",
+    "exercise", "training", "strength",
+}
+_SCENERY = {norm(w) for w in SCENERY_BLOCKLIST}
+_LIFT_PROOF = {norm(w) for w in LIFT_PROOF}
+_LIFT_SCENE = {norm(w) for w in (
+    "deadlift", "barbell", "squat", "bench", "powerlifting", "weightlifting",
+    "lunge", "pullup", "pushup", "hinge", "dumbbell", "kettlebell")}
+
+
+def is_lifting_scene(keyword, context=""):
+    return bool(words_of(f"{keyword} {context}") & _LIFT_SCENE)
+
+
+def concrete_queries(keyword, context=""):
+    """Concrete visible-noun queries for the exercise a scene names."""
+    text = f"{keyword} {context}".lower()
+    found = []
+    for noun, query in EXERCISE_QUERIES.items():
+        if re.search(r"\b" + re.escape(noun) + r"s?\b", text) and query not in found:
+            found.append(query)
+    return found
+
+
+def gate_rejects(hit, keyword, context=""):
+    """True when a clip must not be used for this scene.
+
+    For lifting scenes: scenery tags reject outright, and the clip must carry
+    at least one gym/lifting tag. Applies on top of the normal score.
+    """
+    if not is_lifting_scene(keyword, context):
+        return False
+    hw = hit_words(hit)
+    if hw & _SCENERY:
+        return True
+    return not (hw & _LIFT_PROOF)
 
 
 def category(text):
