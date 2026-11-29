@@ -20,13 +20,15 @@ def main():
     cam=scene.camera
     if cam is None:
         data=bpy.data.cameras.new("AnatomyCamera"); cam=bpy.data.objects.new("AnatomyCamera",data); scene.collection.objects.link(cam); scene.camera=cam
-    preset=spec["camera"].get("preset","static"); duration=float(spec.get("seconds",5)); end=max(1,int(duration*30)-1)
+    preset=spec["camera"].get("preset","static"); duration=float(spec.get("seconds",5)); end=max(2,int(duration*30))
     cam.location=(0,-8,1.5); cam.rotation_euler=(math.radians(78),0,0)
     if preset=="orbit":
         cam.keyframe_insert(data_path="location",frame=1); cam.rotation_euler.z=0; cam.keyframe_insert(data_path="rotation_euler",frame=1)
-        cam.rotation_euler.z=math.radians(float(spec["camera"].get("degrees",30))); cam.keyframe_insert(data_path="rotation_euler",frame=end)
+        cam.rotation_euler.z=math.radians(float(spec["camera"].get("degrees",30))); cam.keyframe_insert(data_path="rotation_euler",frame=max(2,end//2))
+        cam.rotation_euler.z=0; cam.keyframe_insert(data_path="rotation_euler",frame=end)
     elif preset in ("dolly","zoom_in"):
-        cam.keyframe_insert(data_path="location",frame=1); cam.location.y=-6.5; cam.keyframe_insert(data_path="location",frame=end)
+        cam.keyframe_insert(data_path="location",frame=1); cam.location.y=-6.5; cam.keyframe_insert(data_path="location",frame=max(2,end//2))
+        cam.location.y=-8; cam.keyframe_insert(data_path="location",frame=end)
     scene.frame_start=1; scene.frame_end=end
     look=spec.get("look","xray")
     for obj in bpy.data.objects:
