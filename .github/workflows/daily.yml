@@ -82,6 +82,22 @@ jobs:
       - name: Install Python packages
         run: pip install -r requirements.txt
 
+      - name: Offline anatomy regression checks
+        run: |
+          python -m compileall -q .
+          python -m unittest discover -s tests -p "test_anatomy_render.py" -v
+          FIXTURE_DIR=$(mktemp -d)
+          mkdir -p "$FIXTURE_DIR/anatomy" "$FIXTURE_DIR/output"
+          cp anatomy/loops.json "$FIXTURE_DIR/anatomy/loops.json"
+          cat > "$FIXTURE_DIR/output/script.json" <<'JSON'
+          {"scenes":[{"narration":"Your lungs expand as you breathe."}]}
+          JSON
+          cat > "$FIXTURE_DIR/output/audio_info.json" <<'JSON'
+          [{"seconds":2.0}]
+          JSON
+          (cd "$FIXTURE_DIR" && ANATOMY_FIXTURE=1 python "$GITHUB_WORKSPACE/anatomy_render.py")
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$FIXTURE_DIR/output/clips/scene_1.mp4" | grep -Fx "1080,1920,30/1"
+
       - name: Write script
         # The generator can make 2 Gemini attempts across 3 models, then try
         # Groq and OpenRouter with bounded retries. Keep the step timeout above
