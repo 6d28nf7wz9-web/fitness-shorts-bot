@@ -54,7 +54,7 @@ def main():
     requested = sorted({name for loop in manifest for name in loop["structures"]})
     with urlopen(Request(README, headers={"User-Agent": "FitFuel-BodyParts3D-builder/1.0"}), timeout=60) as response:
         html = response.read().decode("utf-8", "replace")
-    links = re.findall(r'href=["\\']([^"\\']+)["\\']', html, re.I)
+    links = re.findall('href="([^"]+)"', html, re.I)
     zip_links = [urljoin(README, link) for link in links if re.search(r"obj_99\\.zip$", link, re.I)]
     text_links = [urljoin(README, link) for link in links if link.lower().endswith(".txt")]
     if not zip_links:
