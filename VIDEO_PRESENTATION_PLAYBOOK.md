@@ -1,6 +1,6 @@
 # FitFuel 2D Motion & Presentation Playbook
 
-This is the production direction for FitFuel Shorts. **3D/Blender is discontinued.** Do not add Blender, Three.js, WebGL, Manim, GPU rendering, or paid image/video generation to the production path.
+This is the production direction for FitFuel Shorts. Blender is permitted only for offline preparation of a reusable anatomy-loop library from real BodyParts3D meshes (CC BY 4.0). The daily workflow never runs Blender or performs live rendering; it only selects and trims pre-rendered loops. If a matching loop is unavailable, retain stock footage as fallback. Do not use procedural primitive-built bodies, Three.js, WebGL, Manim, GPU rendering, or paid image/video generation in the daily path.
 
 ## Upstream repositories reviewed
 
@@ -48,7 +48,7 @@ If metadata is absent, infer it from the narration with a safe 2D fallback. Keep
 
 ## Free-first implementation order
 
-1. Keep HyperFrames + FFmpeg as the single composition/render path.
+1. Keep HyperFrames + FFmpeg as the single composition/render path; treat offline BodyParts3D loops as optional visual assets.
 2. Strengthen script-to-scene intent and hook/payoff structure.
 3. Expand the category-specific SVG/2D illustration library and its motion grammar.
 4. Improve sentence-level B-roll matching and use 2D illustrations as fallback.
