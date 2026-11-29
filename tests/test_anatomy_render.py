@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -71,7 +72,9 @@ class AnatomyTests(unittest.TestCase):
                 Path("output/script.json").write_text(json.dumps({
                     "scenes": [{"narration": "Your lungs expand with each breath."}]}))
                 Path("output/audio_info.json").write_text(json.dumps([{"seconds": 2}]))
-                with patch.dict(os.environ, {"ANATOMY_RENDER_MODE": "live"}):
+                with patch.dict(os.environ, {"ANATOMY_RENDER_MODE": "live"}), \
+                     patch("anatomy_render.shutil.which", return_value="/fake/blender"), \
+                     patch("anatomy_render.subprocess.run", side_effect=subprocess.CalledProcessError(1, ["blender"])):
                     self.assertEqual(anatomy_render.run(), [])
                 self.assertTrue(Path("output/anatomy_info.json").exists())
             finally:
