@@ -108,6 +108,11 @@ def main():
 
     used_ids = set()
     info = []
+    try:
+        with open("output/anatomy_info.json", encoding="utf-8") as f:
+            anatomy_info = {int(x["scene"]): x for x in json.load(f)}
+    except (OSError, ValueError, TypeError, KeyError):
+        anatomy_info = {}
 
     for scene_index, scene in enumerate(scenes, 1):
         seconds = float(
@@ -129,6 +134,10 @@ def main():
             CLIPS_DIR,
             f"scene_{scene_index}.mp4"
         )
+        if scene_index in anatomy_info:
+            info.append(anatomy_info[scene_index])
+            print(f"  scene {scene_index}: using pre-rendered anatomy loop")
+            continue
 
         print(
             f"\nScene {scene_index} "
