@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import re
+import sys
 from pathlib import Path
 
 def parse_mapping(path):
@@ -35,7 +36,8 @@ def main():
     parser.add_argument("--mesh-dir", default="bp3d/obj")
     parser.add_argument("--mapping", default="bp3d/partof_element_parts.txt")
     parser.add_argument("--output", default="anatomy_library.blend")
-    args = parser.parse_args()
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    args = parser.parse_args(argv)
     import bpy
     from mathutils import Vector
     structures = [item.strip() for item in args.structures.split(",") if item.strip()]
