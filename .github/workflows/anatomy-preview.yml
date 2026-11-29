@@ -64,18 +64,43 @@ jobs:
           path: bp3d
           key: bp3d-partof-4.0-obj99
 
-      - name: Install pinned Blender 4.2.23
+      - name: Install Blender 4.2.23 (official mirror-first; apt fallback)
         shell: bash
         run: |
           set -euo pipefail
-          curl -fL --retry 1 --retry-delay 2 \
-            https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz \
-            -o "$RUNNER_TEMP/blender-4.2.23.tar.xz"
-          mkdir -p "$RUNNER_TEMP/blender-4.2.23"
-          tar -xf "$RUNNER_TEMP/blender-4.2.23.tar.xz" \
-            -C "$RUNNER_TEMP/blender-4.2.23" --strip-components=1
-          echo "$RUNNER_TEMP/blender-4.2.23" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/blender-4.2.23/blender" --version
+          archive="$RUNNER_TEMP/blender.tar.xz"
+          ok=""
+          for url in \
+            "https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz" \
+            "https://mirror.clarkson.edu/blender/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz" \
+            "https://mirrors.dotsrc.org/blender/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz" \
+            "https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz"
+          do
+            echo "trying $url"
+            if curl -fL --retry 3 --retry-delay 2 --max-time 600 \
+                 -A "Mozilla/5.0 (X11; Linux x86_64)" -o "$archive" "$url" \
+               && [ "$(stat -c%s "$archive")" -eq 350707672 ]; then
+              echo "BLENDER_TARBALL_OK $url"
+              ok="$url"
+              break
+            fi
+            rm -f "$archive"
+          done
+
+          if [ -n "$ok" ]; then
+            mkdir -p "$RUNNER_TEMP/blender"
+            tar -xJf "$archive" --strip-components=1 -C "$RUNNER_TEMP/blender"
+            echo "$RUNNER_TEMP/blender" >> "$GITHUB_PATH"
+            version_output="$("$RUNNER_TEMP/blender/blender" --background --factory-startup --python-expr "import bpy; print('BLENDER_VERSION', bpy.app.version_string)" 2>&1)"
+            echo "$version_output"
+            echo "$version_output" | grep -Eq 'BLENDER_VERSION 4\.2\.23([[:space:]]|$)'
+          else
+            echo "All Blender mirrors failed; falling back to Ubuntu 24.04 package"
+            sudo apt-get update
+            sudo apt-get install -y blender
+            blender --version
+            blender --background --factory-startup --python-expr "import bpy; print('BLENDER_VERSION', bpy.app.version_string)"
+          fi
 
       - name: Install FFmpeg
         run: |
