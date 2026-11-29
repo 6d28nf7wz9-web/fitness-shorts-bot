@@ -50,6 +50,9 @@ def parse_name_maps(root):
 
 def main():
     import bpy
+    # Remove Blender's startup cube/camera/light so the library contains only downloaded anatomy meshes.
+    for obj in list(bpy.data.objects):
+        bpy.data.objects.remove(obj, do_unlink=True)
     manifest = json.loads(Path("anatomy/loops.json").read_text(encoding="utf-8"))
     requested = sorted({name for loop in manifest for name in loop["structures"]})
     with urlopen(Request(README, headers={"User-Agent": "FitFuel-BodyParts3D-builder/1.0"}), timeout=60) as response:
