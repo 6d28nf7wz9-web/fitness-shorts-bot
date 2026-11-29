@@ -134,7 +134,7 @@ def main():
             CLIPS_DIR,
             f"scene_{scene_index}.mp4"
         )
-        if scene_index in anatomy_info:
+        if scene_index in anatomy_info and os.path.isfile(anatomy_info[scene_index].get("file", "")):
             info.append(anatomy_info[scene_index])
             print(f"  scene {scene_index}: using pre-rendered anatomy loop")
             continue
