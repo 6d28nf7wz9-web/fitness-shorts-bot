@@ -115,6 +115,59 @@ def run(fixture=False):
             pass
         return []
 
+
+def preview(structures, frames=12, samples=16):
+    """Render an isolated, watchable preview; never touches production clip paths."""
+    import time
+    root=Path("output/anatomy_preview")
+    root.mkdir(parents=True,exist_ok=True)
+    spec=Path("bp3d/preview_spec.json")
+    spec.write_text(json.dumps({"structures":structures},indent=2),encoding="utf-8")
+    blender=shutil.which("blender")
+    if not blender:
+        raise RuntimeError("Blender 4.2.23 is required on PATH")
+    version=subprocess.run([blender,"--version"],capture_output=True,text=True,check=True).stdout.splitlines()[0]
+    started=time.monotonic()
+    with __import__("tempfile").TemporaryDirectory(prefix="fitfuel-anatomy-") as td:
+        tmp=Path(td)
+        def render(mode, name, angle=0, elevation=8):
+            out=tmp/name
+            subprocess.run([blender,"-b","-t","4","anatomy_library.blend","-P","anatomy_render_scene.py","--",
+                "--spec",str(spec),"--out",str(out),"--mode",mode,"--angle",str(angle),
+                "--elevation",str(elevation),"--frames",str(frames),"--samples",str(samples)],
+                check=True,timeout=1200)
+            return out
+        front=render("still","front",0,8)/"still.png"
+        three=render("still","threequarter",30,8)/"still.png"
+        shutil.copy2(front,root/"still_front.png")
+        shutil.copy2(three,root/"still_three_quarter.png")
+        loopdir=render("loop","loop",0,8)
+        base=tmp/"loop_base.mp4"
+        subprocess.run(["ffmpeg","-y","-framerate","12","-i",str(loopdir/"frame_%04d.png"),
+            "-frames:v",str(frames),"-an","-c:v","libx264","-preset","veryfast","-crf","19",
+            "-pix_fmt","yuv420p",str(base)],check=True)
+        subprocess.run(["ffmpeg","-y","-stream_loop","2","-i",str(base),"-c","copy",
+            "-movflags","+faststart",str(root/"loop.mp4")],check=True)
+        angle_files=[]
+        for elevation in (0,15,30):
+            angle_files.append(render("still",f"elev{elevation}",0,elevation)/"still.png")
+        subprocess.run(["ffmpeg","-y","-i",str(angle_files[0]),"-i",str(angle_files[1]),"-i",str(angle_files[2]),
+            "-filter_complex","[0:v][1:v][2:v]hstack=inputs=3[v]","-map","[v]","-frames:v","1",
+            str(root/"angles.png")],check=True)
+    elapsed=time.monotonic()-started
+    build=json.loads(Path("bp3d/build_report.json").read_text(encoding="utf-8"))
+    selected=[x for x in build if x["structure"] in structures]
+    lines=["FitFuel BodyParts3D Preview",f"Structures: {', '.join(structures)}",
+        f"Mesh counts (elements): {sum(x['elements'] for x in selected)}",
+        f"Vertex count: {sum(x['verts'] for x in selected)}",
+        f"Frames: {frames} unique frames, 12 fps, repeated 3x",
+        f"Samples: {samples}",f"Render seconds: {elapsed:.2f}",f"Blender: {version}","",
+        "Per structure:","structure | elements | verts | bbox_mm"]
+    lines.extend(f"{x['structure']} | {x['elements']} | {x['verts']} | {x['bbox_mm']}" for x in selected)
+    (root/"report.txt").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    print("\n".join(lines))
+    return root
+
 if __name__=="__main__":
     if "--build-loop" in sys.argv:
         idx=sys.argv.index("--build-loop"); loop_id=sys.argv[idx+1]
