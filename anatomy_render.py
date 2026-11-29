@@ -69,6 +69,10 @@ def _live(loop, scene, seconds):
     return cache
 
 def _run(fixture=False):
+    if os.getenv("ANATOMY_ENABLED", "1").strip().lower() in {"0", "false", "no", "off"}:
+        Path("output").mkdir(exist_ok=True)
+        Path("output/anatomy_info.json").write_text("[]", encoding="utf-8")
+        return []
     Path("output").mkdir(exist_ok=True); CLIPS.mkdir(parents=True,exist_ok=True)
     script=json.loads(Path("output/script.json").read_text(encoding="utf-8"))
     audio=json.loads(Path("output/audio_info.json").read_text(encoding="utf-8"))
