@@ -1,0 +1,60 @@
+name: Build anatomy loop library
+on:
+  workflow_dispatch:
+    inputs:
+      loop_ids:
+        description: "Comma-separated loop IDs (ignored when all=true)"
+        required: false
+        type: string
+        default: "lungs_breathing"
+      all:
+        description: "Build every manifest loop"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    outputs:
+      loops: ${{ steps.pick.outputs.loops }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        shell: bash
+        run: |
+          if [[ "${{ inputs.all }}" == "true" ]]; then
+            IDS=$(python -c "import json; print(','.join(x['id'] for x in json.load(open('anatomy/loops.json'))))")
+          else
+            IDS="${{ inputs.loop_ids }}"
+          fi
+          python -c "import json,os; ids=[x.strip() for x in '''$IDS'''.split(',') if x.strip()]; print('loops='+json.dumps(ids))" >> "$GITHUB_OUTPUT"
+  build:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        loop: ${{ fromJson(needs.select.outputs.loops) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Blender 4.2 and FFmpeg
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          curl -fL https://download.blender.org/release/Blender4.2/blender-4.2.0-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          mkdir -p "$HOME/blender"
+          tar -xf /tmp/blender.tar.xz -C "$HOME/blender" --strip-components=1
+          echo "$HOME/blender" >> "$GITHUB_PATH"
+      - name: Build selected loop
+        run: python anatomy_render.py --build-loop "${{ matrix.loop }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anatomy-loop-${{ matrix.loop }}
+          path: anatomy_loops/*.mp4
+          if-no-files-found: error
+          retention-days: 30
