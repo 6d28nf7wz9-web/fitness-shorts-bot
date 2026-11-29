@@ -169,7 +169,15 @@ def preview(structures, frames=12, samples=16):
     return root
 
 if __name__=="__main__":
-    if "--build-loop" in sys.argv:
+    if "--preview" in sys.argv:
+        parser=argparse.ArgumentParser()
+        parser.add_argument("--preview",action="store_true")
+        parser.add_argument("--structures",default="heart,right lung,left lung,trachea,diaphragm")
+        parser.add_argument("--frames",type=int,default=12)
+        parser.add_argument("--samples",type=int,default=16)
+        args=parser.parse_args()
+        preview([x.strip() for x in args.structures.split(",") if x.strip()],args.frames,args.samples)
+    elif "--build-loop" in sys.argv:
         idx=sys.argv.index("--build-loop"); loop_id=sys.argv[idx+1]
         loops=load_library(); loop=next((x for x in loops if x["id"]==loop_id),None)
         if not loop: raise SystemExit(f"Unknown loop id: {loop_id}")
