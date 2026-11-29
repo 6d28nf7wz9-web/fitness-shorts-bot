@@ -16,7 +16,7 @@ def main():
     scene.cycles.samples=40; scene.cycles.use_denoising=True
     scene.render.resolution_x=540; scene.render.resolution_y=960; scene.render.resolution_percentage=100
     scene.render.fps=30; scene.render.film_transparent=False
-    scene.world.color=(0.007,0.018,0.035)
+    scene.world.color=(7/255,17/255,29/255)
     cam=scene.camera
     if cam is None:
         data=bpy.data.cameras.new("AnatomyCamera"); cam=bpy.data.objects.new("AnatomyCamera",data); scene.collection.objects.link(cam); scene.camera=cam
