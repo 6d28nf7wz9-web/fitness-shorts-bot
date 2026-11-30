@@ -206,8 +206,11 @@ def main():
     OUT.mkdir(exist_ok=True)
     exercises = load_exercises()
     used = load_used()
-    order = [e for e in exercises if e["id"] == args.id] if args.id else \\
-        sorted(exercises, key=lambda e: used.count(e["id"]))
+    order = (
+        [e for e in exercises if e["id"] == args.id]
+        if args.id
+        else sorted(exercises, key=lambda e: used.count(e["id"]))
+    )
     for ex in order:
         print(f"Exercise: {ex['name']}")
         with tempfile.TemporaryDirectory() as tmp:
