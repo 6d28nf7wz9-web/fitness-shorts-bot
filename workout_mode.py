@@ -185,7 +185,7 @@ def write_metadata(exercise, hit, music):
         "series": "Workout Mode",
         "title": f"{name} Challenge: {WORK_SECONDS} Seconds #shorts",
         "description": (f"{exercise['result']}. Do {name.lower()} with me for {WORK_SECONDS} seconds. "
-                        "No equipment needed.\\n\\n" + " ".join("#" + t for t in tags)),
+                        "No equipment needed.\n\n" + " ".join("#" + t for t in tags)),
         "hashtags": tags,
         "scenes": [{"narration": f"{exercise['name']} - {exercise['result']}"}],
     }
