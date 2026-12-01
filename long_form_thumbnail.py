@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont, PngImagePlugin
 
 
 WIDTH = 1280
@@ -27,7 +27,7 @@ VARIANTS = (
     {"name": "electric", "accent": (0, 235, 255), "position": "right"},
     {"name": "energy", "accent": (183, 255, 0), "position": "bottom"},
 )
-FACE_FRAME_POINTS = (0.18, 0.38, 0.58, 0.78)
+FACE_FRAME_POINTS = (0.12, 0.24, 0.36, 0.48, 0.60, 0.72, 0.84, 0.94)
 
 
 class ThumbnailError(RuntimeError):
@@ -53,20 +53,21 @@ def _normal_word(value: str) -> str:
 
 def headline_words(title: str, key_word: str) -> list[str]:
     """Build a truthful 3–5 word headline from title words plus the key word."""
-    title_words = re.findall(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)?", title)
-    key_parts = re.findall(r"[A-Za-z0-9]+", key_word)
-    if not title_words or len(key_parts) != 1:
-        raise ThumbnailError("Provide a title and a single-word key word.")
+    title_words = re.findall(r"[A-Za-z0-9]+(?:[-’'][A-Za-z0-9]+)*", title)
+    key_parts = re.findall(r"[A-Za-z0-9]+(?:[-’'][A-Za-z0-9]+)*", key_word)
+    if len(title_words) < 3 or len(key_parts) != 1:
+        raise ThumbnailError("Provide a title with at least three words and a single-word key word.")
     key = key_parts[0]
-    if _normal_word(key) in {_normal_word(word) for word in title_words}:
-        chosen = title_words[:5]
-        if not any(_normal_word(word) == _normal_word(key) for word in chosen):
-            chosen[-1] = key
-    else:
-        chosen = title_words[:4] + [key]
-    if len(chosen) < 3:
-        chosen += [key] * (3 - len(chosen))
-    return chosen[:5]
+    key_index = next(
+        (index for index, word in enumerate(title_words) if _normal_word(word) == _normal_word(key)),
+        None,
+    )
+    if key_index is None:
+        raise ThumbnailError("The key word must appear in the title; headline text is never invented.")
+    if len(title_words) <= 5:
+        return title_words
+    start = max(0, min(key_index - 2, len(title_words) - 5))
+    return title_words[start:start + 5]
 
 
 def _face_free_frame(video_path: str | Path) -> Image.Image | None:
@@ -87,6 +88,9 @@ def _face_free_frame(video_path: str | Path) -> Image.Image | None:
     )
     profile_path = Path(cv2.data.haarcascades) / "haarcascade_profileface.xml"
     profile = cv2.CascadeClassifier(str(profile_path))
+    if frontal.empty() or profile.empty():
+        video.release()
+        raise ThumbnailError("OpenCV face-detection models are unavailable; refusing an unchecked background.")
     frame_count = int(video.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
     if frame_count <= 0:
         video.release()
@@ -99,8 +103,9 @@ def _face_free_frame(video_path: str | Path) -> Image.Image | None:
                 continue
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
             faces = list(frontal.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5))
-            if profile.empty() is False:
-                faces.extend(profile.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5))
+            faces.extend(profile.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5))
+            flipped = cv2.flip(gray, 1)
+            faces.extend(profile.detectMultiScale(flipped, scaleFactor=1.1, minNeighbors=5))
             if faces:
                 continue
             rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
@@ -241,6 +246,7 @@ class LongFormThumbnailGenerator:
         words = headline_words(title, key_word)
         candidates = _manifest_candidates(manifest)
         background = None
+        selected_clip = None
         for clip in candidates:
             path = Path(clip["local_path"])
             if not path.is_file():
@@ -250,6 +256,7 @@ class LongFormThumbnailGenerator:
             except (OSError, ThumbnailError):
                 continue
             if background is not None:
+                selected_clip = clip
                 break
         if background is None:
             raise ThumbnailError(
@@ -267,7 +274,12 @@ class LongFormThumbnailGenerator:
             canvas = Image.alpha_composite(canvas.convert("RGBA"), overlay).convert("RGB")
             _draw_headline(canvas, words, key_word, variant)
             destination = output / f"thumbnail_{index}_{variant['name']}.png"
-            canvas.save(destination, format="PNG", optimize=True)
+            png_metadata = PngImagePlugin.PngInfo()
+            png_metadata.add_text("B-roll provider", str(selected_clip["provider"]))
+            png_metadata.add_text("B-roll creator", str(selected_clip.get("creator", "Unknown")))
+            png_metadata.add_text("B-roll source", str(selected_clip.get("source_url", "")))
+            png_metadata.add_text("B-roll license", str((selected_clip.get("license") or {}).get("url", "")))
+            canvas.save(destination, format="PNG", optimize=True, pnginfo=png_metadata)
             paths.append(destination)
         return paths
 
