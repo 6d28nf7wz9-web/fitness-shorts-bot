@@ -1,0 +1,139 @@
+name: Build Long-form Video Preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      script_path:
+        description: "Repository path to the long-form script JSON"
+        required: true
+        type: string
+        default: "queue/L001.json"
+      broll_threshold:
+        description: "Minimum B-roll relevance score (0.0–1.0)"
+        required: true
+        type: string
+        default: "0.24"
+      voice_engine:
+        description: "Narration source"
+        required: true
+        type: choice
+        options:
+          - edge_tts
+          - recorded
+        default: edge_tts
+      recorded_audio_path:
+        description: "Repository path to a recorded voice file (required for recorded mode)"
+        required: false
+        type: string
+        default: ""
+      tts_voice:
+        description: "Edge TTS voice name"
+        required: true
+        type: string
+        default: "en-US-AndrewNeural"
+      music_path:
+        description: "Optional royalty-free music file path in the repository"
+        required: false
+        type: string
+        default: ""
+      music_license_url:
+        description: "HTTPS source/license URL for the selected music file"
+        required: false
+        type: string
+        default: ""
+      upload_private:
+        description: "Upload to YouTube as PRIVATE after the preview artifact is saved"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: long-form-video-manual-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile project
+        run: python -m compileall -q .
+      - name: Validate inputs
+        env:
+          SCRIPT_PATH: ${{ inputs.script_path }}
+          VOICE_ENGINE: ${{ inputs.voice_engine }}
+          RECORDED_AUDIO_PATH: ${{ inputs.recorded_audio_path }}
+          MUSIC_PATH: ${{ inputs.music_path }}
+          MUSIC_LICENSE_URL: ${{ inputs.music_license_url }}
+        run: |
+          test -f "$SCRIPT_PATH"
+          if [ "$VOICE_ENGINE" = "recorded" ]; then
+            test -n "$RECORDED_AUDIO_PATH"
+            test -f "$RECORDED_AUDIO_PATH"
+          fi
+          if [ -n "$MUSIC_PATH" ]; then
+            test -f "$MUSIC_PATH"
+            case "$MUSIC_LICENSE_URL" in https://*) ;; *) echo "Music requires a verified HTTPS license/source URL"; exit 1;; esac
+          fi
+      - name: Build licensed B-roll manifest
+        run: |
+          python long_form_broll.py --script "${{ inputs.script_path }}" \
+            --output output/long_form_broll_manifest.json --threshold "${{ inputs.broll_threshold }}"
+      - name: Assemble 1080p video with captions
+        run: |
+          ARGS=(--script "${{ inputs.script_path }}" \
+            --manifest output/long_form_broll_manifest.json \
+            --output-dir output/long_video \
+            --voice-engine "${{ inputs.voice_engine }}" \
+            --voice "${{ inputs.tts_voice }}")
+          if [ -n "${{ inputs.recorded_audio_path }}" ]; then
+            ARGS+=(--recorded-audio "${{ inputs.recorded_audio_path }}")
+          fi
+          if [ -n "${{ inputs.music_path }}" ]; then
+            ARGS+=(--music "${{ inputs.music_path }}" \
+              --music-license-url "${{ inputs.music_license_url }}")
+          fi
+          python long_form_assembler.py "${ARGS[@]}"
+      - name: Generate three thumbnails
+        run: |
+          python long_form_thumbnail.py \
+            --title "$(python -c 'import json; print(json.load(open("'"'${{ inputs.script_path }}'"'")) .get("title") or json.load(open("'"'${{ inputs.script_path }}'"'")) .get("topic","FitFuel"))')" \
+            --key-word "$(python -c 'import json,re; d=json.load(open("'"'${{ inputs.script_path }}'"'")); t=d.get("title") or d.get("topic",""); w=re.findall(r"[A-Za-z0-9]+",t); print(w[0] if w else "FitFuel")')" \
+            --manifest output/long_form_broll_manifest.json \
+            --output-dir output/long_video/thumbnails
+      - name: Upload preview artifact (MP4 + 3 thumbnails)
+        uses: actions/upload-artifact@v4
+        with:
+          name: fitfuel-long-video-preview-${{ github.run_number }}
+          path: |
+            output/long_video/final_long.mp4
+            output/long_video/thumbnails/*.png
+            output/long_video/captions.srt
+            output/long_video/assembly_metadata.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload to YouTube as PRIVATE only
+        if: ${{ inputs.upload_private == true }}
+        run: |
+          python long_form_private_upload.py --video output/long_video/final_long.mp4 \
+            --script "${{ inputs.script_path }}"
