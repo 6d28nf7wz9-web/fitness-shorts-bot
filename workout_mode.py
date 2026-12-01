@@ -223,7 +223,7 @@ def main():
                 # overlay unchanged; only replace the background footage source.
                 raw = Path(tmp) / "pushup_3d.mp4"
                 subprocess.run([
-                    "blender", "-b", "--python-exit-code", "1", "-P", "render.py",
+                    "blender", "-b", "-noaudio", "--python-exit-code", "1", "-P", "render.py",
                     "--", "--input", "output/pushup_asset/push_up.glb",
                     "--output", str(raw),
                     "--duration", f"{HOOK_SECONDS + WORK_SECONDS:.2f}",
