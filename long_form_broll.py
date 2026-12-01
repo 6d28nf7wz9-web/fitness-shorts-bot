@@ -379,7 +379,7 @@ class BrollBank:
                 cursor += segment_length
 
             covered = sum(item["duration_seconds"] for item in assignments if item["status"] == "covered")
-            if not accepted or covered == 0:
+            if not candidates or covered == 0:
                 self.logger(
                     f"[b-roll] NO GOOD CLIP for section '{scene['section']}' "
                     f"(keywords: {', '.join(scene['keywords']) or 'none'})"
