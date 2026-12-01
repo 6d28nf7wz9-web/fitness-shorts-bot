@@ -115,10 +115,13 @@ jobs:
           fi
           python long_form_assembler.py "${ARGS[@]}"
       - name: Generate three thumbnails
+        env:
+          SCRIPT_PATH: ${{ inputs.script_path }}
         run: |
+          TITLE="$(python -c 'import json,os; d=json.load(open(os.environ["SCRIPT_PATH"])); print(d.get("title") or d.get("topic","FitFuel"))')"
+          KEY_WORD="$(python -c 'import json,os,re; d=json.load(open(os.environ["SCRIPT_PATH"])); t=d.get("title") or d.get("topic","FitFuel"); w=re.findall(r"[A-Za-z0-9]+",t); print(w[0] if w else "FitFuel")')"
           python long_form_thumbnail.py \
-            --title "$(python -c 'import json; print(json.load(open("'"'${{ inputs.script_path }}'"'")) .get("title") or json.load(open("'"'${{ inputs.script_path }}'"'")) .get("topic","FitFuel"))')" \
-            --key-word "$(python -c 'import json,re; d=json.load(open("'"'${{ inputs.script_path }}'"'")); t=d.get("title") or d.get("topic",""); w=re.findall(r"[A-Za-z0-9]+",t); print(w[0] if w else "FitFuel")')" \
+            --title "$TITLE" --key-word "$KEY_WORD" \
             --manifest output/long_form_broll_manifest.json \
             --output-dir output/long_video/thumbnails
       - name: Upload preview artifact (MP4 + 3 thumbnails)
