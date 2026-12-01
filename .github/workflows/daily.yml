@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/daily.yml"
       - "gen_script.py"
+      - "relevance.py"
       - "voice.py"
       - "clips_fast.py"
       - "quality_check.py"
