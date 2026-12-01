@@ -224,7 +224,8 @@ def main():
                 raw = Path(tmp) / "pushup_3d.mp4"
                 subprocess.run([
                     "blender", "-b", "--python-exit-code", "1", "-P", "render.py",
-                    "--", "--output", str(raw),
+                    "--", "--input", "output/pushup_asset/push_up.glb",
+                    "--output", str(raw),
                     "--duration", f"{HOOK_SECONDS + WORK_SECONDS:.2f}",
                 ], check=True)
                 hit = {
