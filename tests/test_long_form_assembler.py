@@ -44,13 +44,15 @@ class LongFormAssemblerTests(unittest.TestCase):
             clip = Path(directory) / "clip.mp4"
             clip.write_bytes(b"clip")
             manifest = {"sections": [{"section": "hook", "clips": [
-                {"status": "covered", "duration_seconds": 13,
+                {"status": "covered", "start_seconds": 0, "duration_seconds": 13,
                  "clip": {"local_path": str(clip)}},
-                {"status": "uncovered_no_eligible_clip", "duration_seconds": 3},
+                {"status": "uncovered_no_eligible_clip", "start_seconds": 13, "duration_seconds": 3},
             ]}]}
             segments = assembler._manifest_segments(manifest, 16)
-            self.assertEqual([round(s["duration"], 1) for s in segments], [6.0, 6.0, 1.0, 3.0])
+            self.assertEqual([round(s["duration"], 1) for s in segments], [5.3, 5.3, 5.3])
+            self.assertIsNotNone(segments[0]["path"])
             self.assertIsNone(segments[-1]["path"])
+            self.assertTrue(all(4 <= s["duration"] <= 8 for s in segments))
 
     def test_caption_srt_timestamp_format(self):
         self.assertEqual(assembler._timestamp(65.25), "00:01:05,250")
