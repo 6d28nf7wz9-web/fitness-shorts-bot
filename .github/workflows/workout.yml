@@ -1,21 +1,13 @@
 name: Workout Mode Short
 
 on:
-  schedule:
-    - cron: "17 11 * * *"
   workflow_dispatch:
-    inputs:
-      preview_only:
-        description: "Render a preview artifact without uploading"
-        required: false
-        type: boolean
-        default: true
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: fitness-video-pipelines
+  group: workout-mode-preview
   cancel-in-progress: false
 
 jobs:
@@ -25,38 +17,27 @@ jobs:
     env:
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-      UPLOAD_PRIVACY: public
-      SKIP_UPLOAD: ${{ (github.event_name == 'workflow_dispatch' && inputs.preview_only) && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - run: |
+      - name: Install video dependencies
+        run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
           pip install -r requirements.txt
-      - run: python -m unittest tests/test_workout_mode.py -v
-      - run: python workout_mode.py
-      - name: Upload to YouTube
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.preview_only) }}
-        run: python upload.py
-      - uses: actions/upload-artifact@v4
+      - name: Compile all Python files
+        run: python -m compileall -q .
+      - name: Run Workout Mode tests
+        run: python -m unittest tests/test_workout_mode.py -v
+      - name: Render preview
+        run: python workout_mode.py
+      - name: Save preview artifact
+        uses: actions/upload-artifact@v4
         with:
           name: workout-short-preview
           path: output/final.mp4
           retention-days: 7
           if-no-files-found: error
-      - name: Save history
-        if: success()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f output/workout_used.json output/uploaded_videos.json used_topics.json
-          git diff --staged --quiet || git commit -m "Save workout history"
-          git pull --rebase
-          git push
