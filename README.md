@@ -53,6 +53,22 @@ Wan is an optional enhancement to one selected stock segment:
   It remains unsuitable as an automatic renderer on the free T4 setup based on
   the one-second/poor-motion preview.
 
+### Manual Workout Mode 3D push-up preview
+
+The separate **Workout Mode Short** workflow is manual-only (`workflow_dispatch`).
+For the push-up exercise it checks out the pinned `ankitsingh2022/3d-visuals`
+pipeline, builds the muscular MakeHuman figure (CC0) and retargets the
+Mesh2Motion `human-addon-animations.glb#Pushup` motion (CC0) in Blender
+headless. `render.py` then imports the animated GLB and renders a portrait
+1080×1920 EEVEE loop with a dark gym set and three-point studio lighting.
+The existing FFmpeg hook/countdown/overlay and music stage remain unchanged;
+other exercises continue using their strict-match stock path.
+
+The workflow only uploads the MP4 as the `workout-short-preview` Actions
+artifact. It has no YouTube upload step and no schedule. The upstream
+`3d-visuals` build code is MIT; its asset library records the generated
+MakeHuman figure and Mesh2Motion push-up motion as CC0 inputs.
+
 ## Multi-source free footage
 
 The Shorts clip selector now aggregates:
