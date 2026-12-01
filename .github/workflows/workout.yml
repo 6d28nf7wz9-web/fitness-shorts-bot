@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: ankitsingh2022/3d-visuals
-          ref: ea3a60130fdcfb3c4771e44d09f84ebab4ee9bae
+          ref: 0322b014c7d6909ae3822b48de20be00cc013b2e
           path: .cache/opengym3d
       - uses: actions/setup-python@v5
         with:
