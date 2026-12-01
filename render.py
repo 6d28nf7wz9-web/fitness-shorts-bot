@@ -6,7 +6,7 @@ GLB is rendered here with EEVEE; the upstream source is checked out separately
 by the manual-only GitHub Actions workflow.
 
 Usage:
-  blender -b --python-exit-code 1 -P render.py -- --output output/pushup.mp4 --duration 21.6
+  blender -b -noaudio --python-exit-code 1 -P render.py -- --input output/pushup_asset/push_up.glb --output output/pushup.mp4 --duration 21.6
 """
 import argparse
 import math
@@ -172,15 +172,15 @@ def render_loop(glb: Path, output: Path, duration: float):
         workdir = Path(temp)
         clear_scene()
         _, action = import_animated_character(glb)
-        mins, maxs = world_bounds(list(bpy.context.scene.objects))
-        setup_studio(mins, maxs)
-
         scene = bpy.context.scene
         first = max(0, int(math.floor(action.frame_range[0])))
         last = max(first + 1, int(math.ceil(action.frame_range[1])))
         cycle_frames = last - first + 1
         scene.frame_start = first
         scene.frame_end = last
+        scene.frame_set(first)
+        mins, maxs = world_bounds(list(scene.objects))
+        setup_studio(mins, maxs)
         frames_dir = workdir / "frames"
         frames_dir.mkdir()
         scene.render.filepath = str(frames_dir / "frame_")
