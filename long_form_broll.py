@@ -11,7 +11,6 @@ import math
 import os
 import re
 import sys
-import time
 from pathlib import Path
 from typing import Any, Iterable
 from urllib.parse import urlparse
@@ -36,7 +35,7 @@ DEFAULT_WPM = 145
 DEFAULT_THRESHOLD = 0.24
 DEFAULT_CLIP_SECONDS = 12
 DEFAULT_COOLDOWN_SECONDS = 60
-MAX_QUERY_KEYWORDS = 4
+MAX_QUERY_KEYWORDS = 6
 STOP_WORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "how",
     "in", "into", "is", "it", "of", "on", "or", "the", "this", "to", "up",
@@ -335,7 +334,19 @@ class BrollBank:
                     and cursor - used_at.get((clip["provider"], clip["id"]), -10**9) >= self.cooldown_seconds
                 ]
                 if not available:
-                    gap_end = min(scene_end, cursor + 1)
+                    eligible_pool = [
+                        clip for clip in candidates
+                        if (clip["provider"], clip["id"]) not in failed_downloads
+                    ]
+                    if eligible_pool:
+                        next_available_at = min(
+                            used_at.get((clip["provider"], clip["id"]), -self.cooldown_seconds)
+                            + self.cooldown_seconds
+                            for clip in eligible_pool
+                        )
+                        gap_end = min(scene_end, max(cursor + 1, next_available_at))
+                    else:
+                        gap_end = scene_end
                     assignments.append({
                         "start_seconds": cursor,
                         "duration_seconds": gap_end - cursor,
