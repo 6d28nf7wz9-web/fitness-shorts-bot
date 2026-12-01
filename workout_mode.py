@@ -1,8 +1,9 @@
 """Workout-mode Short: one no-equipment exercise, hook in the first frame,
 on-screen countdown, music only (no narration).
 
-Free sources only: Pixabay / Pexels / local stock_library clips, free music in
-music/, and ffmpeg drawtext. Writes output/final.mp4 plus output/script.json and
+Free sources only: CC0 Mesh2Motion/MakeHuman for push-ups; Pixabay / Pexels /
+local stock_library clips for other exercises; free music in music/ and
+ffmpeg drawtext. Writes output/final.mp4 plus output/script.json and
 output/clips_info.json so upload.py works unchanged.
 
 Run:  python workout_mode.py            (picks the next unused exercise)
