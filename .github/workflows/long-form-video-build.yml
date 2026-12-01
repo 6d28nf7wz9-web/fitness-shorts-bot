@@ -31,6 +31,11 @@ on:
         required: true
         type: string
         default: "en-US-AndrewNeural"
+      thumbnail_key_word:
+        description: "Optional key word from the title to highlight in all three thumbnails"
+        required: false
+        type: string
+        default: ""
       music_path:
         description: "Optional royalty-free music file path in the repository"
         required: false
@@ -117,9 +122,14 @@ jobs:
       - name: Generate three thumbnails
         env:
           SCRIPT_PATH: ${{ inputs.script_path }}
+          THUMBNAIL_KEY_WORD: ${{ inputs.thumbnail_key_word }}
         run: |
           TITLE="$(python -c 'import json,os; d=json.load(open(os.environ["SCRIPT_PATH"])); print(d.get("title") or d.get("topic","FitFuel"))')"
-          KEY_WORD="$(python -c 'import json,os,re; d=json.load(open(os.environ["SCRIPT_PATH"])); t=d.get("title") or d.get("topic","FitFuel"); w=re.findall(r"[A-Za-z0-9]+",t); print(w[0] if w else "FitFuel")')"
+          if [ -n "$THUMBNAIL_KEY_WORD" ]; then
+            KEY_WORD="$THUMBNAIL_KEY_WORD"
+          else
+            KEY_WORD="$(python -c 'import json,os,re; d=json.load(open(os.environ["SCRIPT_PATH"])); t=d.get("title") or d.get("topic","FitFuel"); stop={"the","and","for","with","how","what","does","your","you","are","from","into","this","that"}; w=[x for x in re.findall(r"[A-Za-z0-9]+",t) if x.lower() not in stop]; print(max(w,key=len) if w else "FitFuel")')"
+          fi
           python long_form_thumbnail.py \
             --title "$TITLE" --key-word "$KEY_WORD" \
             --manifest output/long_form_broll_manifest.json \
