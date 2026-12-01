@@ -11,6 +11,7 @@ import argparse
 import math
 import os
 import subprocess
+import sys
 import tempfile
 import urllib.request
 import zipfile
@@ -243,7 +244,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="output/pushup_3d.mp4")
     parser.add_argument("--duration", type=float, default=21.6)
-    args = parser.parse_args()
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    args = parser.parse_args(argv)
     if args.duration <= 0 or args.duration > 180:
         raise ValueError("--duration must be between 0 and 180 seconds")
     render_loop(Path(args.output).resolve(), args.duration)
