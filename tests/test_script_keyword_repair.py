@@ -3,6 +3,7 @@
 import unittest
 
 from gen_script import repair_keywords
+from relevance import keyword_is_relevant
 
 
 class ScriptKeywordRepairTests(unittest.TestCase):
@@ -35,6 +36,29 @@ class ScriptKeywordRepairTests(unittest.TestCase):
         self.assertEqual(
             repaired["scenes"][0]["keyword"],
             "water bottle hydration",
+        )
+
+    def test_keeps_science_specific_queries_when_the_scene_names_the_subject(self):
+        data = {
+            "scenes": [{
+                "narration": "Testosterone affects male fertility and sperm production.",
+                "visual_title": "Hormone signals",
+                "visual_instruction": "A scientific illustration of testosterone signaling and sperm production.",
+                "keyword": "testosterone hormone medical illustration | sperm production anatomy diagram",
+            }]
+        }
+        repaired = repair_keywords(data)
+        self.assertEqual(
+            repaired["scenes"][0]["keyword"],
+            "testosterone hormone medical illustration | sperm production anatomy diagram",
+        )
+
+    def test_science_specific_term_must_match_the_scene_context(self):
+        self.assertFalse(
+            keyword_is_relevant(
+                "testosterone hormone medical illustration",
+                "Protein supports muscle repair.",
+            )
         )
 
 
