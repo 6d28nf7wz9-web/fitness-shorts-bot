@@ -50,6 +50,41 @@ class SeriesEngineTests(unittest.TestCase):
         self.assertEqual(number, 1)
         self.assertEqual(topic, SERIES[selected][0])
 
+    def test_all_completed_series_request_a_fresh_angle_instead_of_repeating_episode_one(self):
+        rows = []
+        for name, episodes in SERIES.items():
+            rows.extend(
+                {"series": name, "episode_number": i + 1}
+                for i in range(len(episodes) + 6)
+            )
+        self.write_uploads(rows)
+
+        selected, number, topic = next_episode()
+
+        self.assertEqual(selected, list(SERIES)[0])
+        self.assertEqual(number, len(SERIES[selected]) + 7)
+        self.assertNotIn(topic, SERIES[selected])
+        self.assertIn("fresh angle", topic.lower())
+        self.assertIn("avoid all previously covered", topic.lower())
+
+    def test_renewal_prompt_is_series_specific(self):
+        rows = []
+        for name, episodes in SERIES.items():
+            rows.extend(
+                {"series": name, "episode_number": i + 1}
+                for i in range(len(episodes))
+            )
+        # Make Steroid Reality Check the most recently used series so rotation
+        # selects Hormone Lab for its first renewal episode.
+        rows.append({"series": "Steroid Reality Check", "episode_number": 7})
+        self.write_uploads(rows)
+
+        selected, number, topic = next_episode()
+
+        self.assertEqual(selected, "Hormone Lab")
+        self.assertEqual(number, len(SERIES[selected]) + 1)
+        self.assertIn("hormone question", topic.lower())
+
     def test_catalog_contains_safe_controversial_topics(self):
         topics = " ".join(topic.lower() for episodes in SERIES.values() for topic in episodes)
         self.assertIn("steroids", topics)

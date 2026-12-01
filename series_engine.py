@@ -37,6 +37,26 @@ SERIES = {
     ],
 }
 
+# Once every planned episode has been published, keep the series format but
+# ask the writer for a genuinely new subtopic instead of wrapping to episode 1.
+RENEWAL_ANGLES = {
+    "Steroid Reality Check": (
+        "a new evidence-based question about steroid health risks, fertility, "
+        "recovery, or medical supervision"
+    ),
+    "Hormone Lab": (
+        "a new evidence-based hormone question about metabolism, sleep, "
+        "recovery, fertility, or clinical testing"
+    ),
+    "Gym Myth Court": (
+        "a new evidence-based training or nutrition myth with a practical verdict"
+    ),
+    "Natural vs Enhanced": (
+        "a new evidence-based question about natural progress, training, "
+        "recovery, genetics, or supplement claims"
+    ),
+}
+
 
 def _uploads():
     try:
@@ -48,7 +68,7 @@ def _uploads():
 
 
 def next_episode():
-    """Continue a series until its planned episodes are uploaded; previews don't advance it."""
+    """Continue planned episodes, then request a fresh angle; previews don't advance it."""
     uploads = _uploads()
     last_series = next(
         (str(item.get("series", "")) for item in reversed(uploads)
@@ -63,11 +83,23 @@ def next_episode():
     completed = {name: sum(1 for item in uploads if item.get("series") == name)
                  for name in SERIES}
     available = [name for name in SERIES if completed[name] < len(SERIES[name])]
-    if not available:
+    catalog_exhausted = not available
+    if catalog_exhausted:
         available = list(SERIES)
+
     # Rotate to the next series after the most recently completed/used one.
     prior = last_series or ""
     prior_index = list(SERIES).index(prior) if prior in SERIES else -1
     start = (prior_index + 1) % len(SERIES)
     name = available[start % len(available)]
-    return name, completed[name] + 1, SERIES[name][completed[name] % len(SERIES[name])]
+    episode_number = completed[name] + 1
+
+    if catalog_exhausted:
+        topic = (
+            f"Fresh angle: {RENEWAL_ANGLES[name]}. "
+            "Avoid all previously covered episode topics."
+        )
+    else:
+        topic = SERIES[name][completed[name]]
+
+    return name, episode_number, topic
