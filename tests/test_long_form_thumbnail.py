@@ -58,6 +58,8 @@ class LongFormThumbnailTests(unittest.TestCase):
                 with Image.open(path) as image:
                     self.assertEqual(image.size, (WIDTH, HEIGHT))
                     self.assertEqual(image.format, "PNG")
+                    self.assertEqual(image.info["B-roll provider"], "pexels")
+                    self.assertEqual(image.info["B-roll license"], "https://www.pexels.com/license/")
 
     def test_rejects_non_licensed_background_source(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -80,9 +82,11 @@ class LongFormThumbnailTests(unittest.TestCase):
             with self.assertRaises(ThumbnailError):
                 generator.generate("Daily Push Ups Explained", "Push", manifest, root / "out")
 
-    def test_requires_a_single_key_word(self):
+    def test_requires_a_single_key_word_present_in_title(self):
         with self.assertRaises(ThumbnailError):
             headline_words("Daily Push Up Training", "push ups")
+        with self.assertRaises(ThumbnailError):
+            headline_words("Daily Push Up Training", "muscle")
 
 
 if __name__ == "__main__":
