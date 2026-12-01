@@ -48,7 +48,7 @@ jobs:
           FITX_ECORCHE: "0"
         run: |
           mkdir -p output/pushup_asset
-          blender -b --factory-startup --python-exit-code 1 \
+          blender -b -noaudio --factory-startup --python-exit-code 1 \
             -P .cache/opengym3d/pipeline/build_exercise.py -- \
             .cache/opengym3d/exercises/push_up.json output/pushup_asset
           test -s output/pushup_asset/push_up.glb
