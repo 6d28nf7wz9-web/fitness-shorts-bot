@@ -1,0 +1,318 @@
+"""Assemble long-form script, narration, licensed B-roll, captions and music into 1080p MP4."""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Iterable
+
+WIDTH, HEIGHT = 1920, 1080
+CUT_SECONDS = 6.0
+MAX_CUT_SECONDS = 8.0
+DEFAULT_VOICE = "en-US-AndrewNeural"
+
+
+class AssemblyError(RuntimeError):
+    pass
+
+
+def narration_text(script: dict[str, Any]) -> str:
+    parts: list[str] = []
+    hook = script.get("hook") or {}
+    if hook.get("narration"):
+        parts.append(str(hook["narration"]).strip())
+    for section in script.get("sections", []):
+        if section.get("narration"):
+            parts.append(str(section["narration"]).strip())
+    outro = script.get("outro") or {}
+    if outro.get("narration"):
+        parts.append(str(outro["narration"]).strip())
+    if outro.get("disclaimer"):
+        parts.append(str(outro["disclaimer"]).strip())
+    text = "\n\n".join(part for part in parts if part)
+    if not text:
+        raise AssemblyError("Script contains no narration.")
+    return text
+
+
+async def synthesize_edge_tts(text: str, destination: Path, voice: str = DEFAULT_VOICE) -> None:
+    try:
+        import edge_tts
+    except ImportError as exc:
+        raise AssemblyError("edge-tts is required for the edge_tts voice engine.") from exc
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    communicate = edge_tts.Communicate(text=text, voice=voice)
+    await communicate.save(str(destination))
+
+
+def resolve_narration(
+    script: dict[str, Any],
+    voice_engine: str,
+    audio_path: str | Path | None,
+    output_audio: str | Path,
+    voice: str = DEFAULT_VOICE,
+) -> Path:
+    destination = Path(output_audio)
+    if voice_engine == "recorded":
+        if not audio_path:
+            raise AssemblyError("voice_engine=recorded requires --recorded-audio.")
+        source = Path(audio_path)
+        if not source.is_file():
+            raise AssemblyError(f"Recorded narration file not found: {source}")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, destination)
+    elif voice_engine == "edge_tts":
+        if audio_path:
+            raise AssemblyError("Do not pass --recorded-audio when voice_engine=edge_tts.")
+        asyncio.run(synthesize_edge_tts(narration_text(script), destination, voice))
+    else:
+        raise AssemblyError("voice_engine must be edge_tts or recorded.")
+    return destination
+
+
+def probe_duration(path: str | Path) -> float:
+    result = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+        check=True, capture_output=True, text=True,
+    )
+    duration = float(result.stdout.strip())
+    if not math.isfinite(duration) or duration <= 0:
+        raise AssemblyError(f"Invalid media duration for {path}")
+    return duration
+
+
+def validate_music_license(music_path: str | Path | None, license_url: str | None) -> None:
+    if not music_path:
+        return
+    if not Path(music_path).is_file():
+        raise AssemblyError(f"Music file not found: {music_path}")
+    if not license_url or not license_url.startswith("https://"):
+        raise AssemblyError("Music requires an HTTPS royalty-free license/source URL; unverified music is rejected.")
+
+
+def _manifest_segments(manifest: dict[str, Any], target_duration: float) -> list[dict[str, Any]]:
+    segments: list[dict[str, Any]] = []
+    for section in manifest.get("sections", []):
+        for item in section.get("clips", []):
+            duration = float(item.get("duration_seconds", 0))
+            if duration <= 0:
+                continue
+            clip = item.get("clip") if item.get("status") == "covered" else None
+            path = Path(clip["local_path"]) if clip and clip.get("local_path") else None
+            if path and path.is_file():
+                remaining = min(duration, max(0.0, target_duration - sum(s["duration"] for s in segments)))
+                while remaining > 0.01:
+                    length = min(CUT_SECONDS, MAX_CUT_SECONDS, remaining)
+                    segments.append({"path": path, "duration": length, "section": section.get("section", "")})
+                    remaining -= length
+                    if sum(s["duration"] for s in segments) >= target_duration:
+                        break
+            else:
+                remaining = min(duration, max(0.0, target_duration - sum(s["duration"] for s in segments)))
+                while remaining > 0.01:
+                    length = min(CUT_SECONDS, MAX_CUT_SECONDS, remaining)
+                    segments.append({"path": None, "duration": length, "section": section.get("section", "")})
+                    remaining -= length
+            if sum(s["duration"] for s in segments) >= target_duration:
+                break
+        if sum(s["duration"] for s in segments) >= target_duration:
+            break
+    elapsed = sum(s["duration"] for s in segments)
+    while elapsed < target_duration - 0.01:
+        length = min(CUT_SECONDS, MAX_CUT_SECONDS, target_duration - elapsed)
+        segments.append({"path": None, "duration": length, "section": "Visual gap"})
+        elapsed += length
+    return segments
+
+
+def build_video_track(manifest: dict[str, Any], duration: float, work_dir: Path) -> Path:
+    work_dir.mkdir(parents=True, exist_ok=True)
+    segments = _manifest_segments(manifest, duration)
+    concat_file = work_dir / "video_segments.txt"
+    segment_files: list[Path] = []
+    for index, segment in enumerate(segments, start=1):
+        output = work_dir / f"segment_{index:04d}.mp4"
+        seconds = max(0.1, float(segment["duration"]))
+        source = segment["path"]
+        if source:
+            command = [
+                "ffmpeg", "-y", "-ss", "0", "-i", str(source), "-t", f"{seconds:.3f}",
+                "-an", "-vf", f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},setsar=1,fps=30",
+                "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                "-movflags", "+faststart", str(output),
+            ]
+        else:
+            # Explicit neutral slate for uncovered B-roll; never substitute unrelated footage.
+            command = [
+                "ffmpeg", "-y", "-f", "lavfi", "-i",
+                f"color=c=0x171923:s={WIDTH}x{HEIGHT}:r=30:d={seconds:.3f}",
+                "-vf", "format=yuv420p", "-an", "-c:v", "libx264",
+                "-preset", "veryfast", str(output),
+            ]
+        subprocess.run(command, check=True, capture_output=True, text=True)
+        segment_files.append(output)
+    concat_file.write_text(
+        "".join(f"file '{path.resolve().as_posix()}'\n" for path in segment_files),
+        encoding="utf-8",
+    )
+    video_track = work_dir / "video_track.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
+         "-t", f"{duration:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+         "-pix_fmt", "yuv420p", "-r", "30", str(video_track)],
+        check=True, capture_output=True, text=True,
+    )
+    return video_track
+
+
+def _timestamp(seconds: float) -> str:
+    milliseconds = max(0, int(round(seconds * 1000)))
+    hours, remainder = divmod(milliseconds, 3_600_000)
+    minutes, remainder = divmod(remainder, 60_000)
+    whole_seconds, millis = divmod(remainder, 1000)
+    return f"{hours:02}:{minutes:02}:{whole_seconds:02},{millis:03}"
+
+
+def transcribe_to_srt(audio_path: str | Path, destination: str | Path, model_size: str = "base") -> Path:
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError as exc:
+        raise AssemblyError("faster-whisper is required to create timed burned-in captions.") from exc
+    model = WhisperModel(model_size, device="cpu", compute_type="int8")
+    segments, _info = model.transcribe(str(audio_path), word_timestamps=True, vad_filter=True)
+    words: list[tuple[float, float, str]] = []
+    for segment in segments:
+        for word in (getattr(segment, "words", None) or []):
+            token = str(getattr(word, "word", "")).strip()
+            if token:
+                words.append((float(word.start), float(word.end), token))
+    if not words:
+        raise AssemblyError("Speech transcription returned no timed words; refusing to render without captions.")
+    captions = []
+    current: list[tuple[float, float, str]] = []
+    for word in words:
+        current.append(word)
+        text = " ".join(item[2] for item in current)
+        if len(current) >= 8 or re.search(r"[.!?]$", word[2]):
+            captions.append(current)
+            current = []
+    if current:
+        captions.append(current)
+    lines = []
+    for index, group in enumerate(captions, start=1):
+        text = " ".join(item[2] for item in group).replace("-->", "→")
+        lines.extend([str(index), f"{_timestamp(group[0][0])} --> {_timestamp(group[-1][1])}", text, ""])
+    output = Path(destination)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text("\n".join(lines), encoding="utf-8")
+    return output
+
+
+def render_final(
+    video_track: str | Path,
+    narration: str | Path,
+    srt_path: str | Path,
+    output: str | Path,
+    music_path: str | Path | None = None,
+    music_license_url: str | None = None,
+    music_volume: float = 0.08,
+) -> Path:
+    validate_music_license(music_path, music_license_url)
+    destination = Path(output)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    subtitle_path = Path(srt_path).resolve().as_posix().replace(":", "\\:").replace("'", "\\'")
+    video_filter = (
+        f"subtitles='{subtitle_path}':force_style='FontName=DejaVu Sans,FontSize=24,"
+        "Bold=1,Outline=2,Shadow=1,MarginV=54,Alignment=2'"
+    )
+    command = ["ffmpeg", "-y", "-i", str(video_track), "-i", str(narration)]
+    if music_path:
+        command += ["-stream_loop", "-1", "-i", str(music_path)]
+        filter_complex = (
+            f"[0:v]{video_filter}[v];"
+            f"[1:a]volume=1.0[voice];[2:a]volume={music_volume:.3f}[music];"
+            "[voice][music]amix=inputs=2:duration=first:dropout_transition=2[a]"
+        )
+        command += ["-filter_complex", filter_complex, "-map", "[v]", "-map", "[a]"]
+    else:
+        command += ["-vf", video_filter, "-map", "0:v:0", "-map", "1:a:0"]
+    command += [
+        "-t", str(probe_duration(narration)), "-c:v", "libx264", "-preset", "medium",
+        "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+        "-movflags", "+faststart", str(destination),
+    ]
+    subprocess.run(command, check=True, capture_output=True, text=True)
+    return destination
+
+
+def assemble(
+    script_path: str | Path,
+    manifest_path: str | Path,
+    output_dir: str | Path,
+    voice_engine: str = "edge_tts",
+    recorded_audio: str | Path | None = None,
+    voice: str = DEFAULT_VOICE,
+    music_path: str | Path | None = None,
+    music_license_url: str | None = None,
+) -> Path:
+    script = json.loads(Path(script_path).read_text(encoding="utf-8"))
+    manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    if not isinstance(script, dict) or not isinstance(manifest, dict):
+        raise AssemblyError("Script and B-roll manifest must be JSON objects.")
+    validate_music_license(music_path, music_license_url)
+    output = Path(output_dir)
+    output.mkdir(parents=True, exist_ok=True)
+    audio = resolve_narration(script, voice_engine, recorded_audio, output / "narration.mp3", voice)
+    duration = probe_duration(audio)
+    video_track = build_video_track(manifest, duration, output / "segments")
+    captions = transcribe_to_srt(audio, output / "captions.srt")
+    final = render_final(video_track, audio, captions, output / "final_long.mp4",
+                         music_path, music_license_url)
+    (output / "assembly_metadata.json").write_text(json.dumps({
+        "topic": script.get("topic", ""),
+        "duration_seconds": duration,
+        "resolution": "1920x1080",
+        "frame_rate": 30,
+        "voice_engine": voice_engine,
+        "voice": voice if voice_engine == "edge_tts" else "recorded",
+        "music": str(music_path) if music_path else None,
+        "music_license_url": music_license_url if music_path else None,
+        "music_volume": 0.08 if music_path else 0,
+        "caption_file": str(captions),
+        "cut_target_seconds": CUT_SECONDS,
+        "broll_uncovered_seconds": manifest.get("uncovered_seconds", 0),
+    }, indent=2), encoding="utf-8")
+    return final
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Assemble a 1080p 16:9 long-form video.")
+    parser.add_argument("--script", required=True)
+    parser.add_argument("--manifest", required=True)
+    parser.add_argument("--output-dir", default="output/long_video")
+    parser.add_argument("--voice-engine", choices=("edge_tts", "recorded"), default="edge_tts")
+    parser.add_argument("--recorded-audio")
+    parser.add_argument("--voice", default=os.getenv("LONG_FORM_TTS_VOICE", DEFAULT_VOICE))
+    parser.add_argument("--music")
+    parser.add_argument("--music-license-url")
+    args = parser.parse_args(argv)
+    try:
+        result = assemble(args.script, args.manifest, args.output_dir, args.voice_engine,
+                          args.recorded_audio, args.voice, args.music, args.music_license_url)
+        print(f"Rendered 1080p video: {result}")
+        return 0
+    except (OSError, ValueError, AssemblyError, subprocess.CalledProcessError) as exc:
+        print(f"Assembly failed: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
