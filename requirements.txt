@@ -6,4 +6,4 @@ google-auth-oauthlib
 faster-whisper
 pillow
 numpy
-opencv-python-headless
+opencv-python-headless==4.11.0.86
