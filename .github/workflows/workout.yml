@@ -1,0 +1,43 @@
+name: Workout Mode Short
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workout-mode-preview
+  cancel-in-progress: false
+
+jobs:
+  workout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install video dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+      - name: Compile all Python files
+        run: python -m compileall -q .
+      - name: Run Workout Mode tests
+        run: python -m unittest tests/test_workout_mode.py -v
+      - name: Render preview
+        run: python workout_mode.py
+      - name: Save preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: workout-short-preview
+          path: output/final.mp4
+          retention-days: 7
+          if-no-files-found: error
