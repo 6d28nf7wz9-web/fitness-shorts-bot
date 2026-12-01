@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       script_path:
-        description: "Repository path to the long-form script JSON"
+        description: "Repository-relative path to the long-form script JSON"
         required: true
         type: string
         default: "queue/L001.json"
@@ -22,7 +22,7 @@ on:
           - recorded
         default: edge_tts
       recorded_audio_path:
-        description: "Repository path to a recorded voice file (required for recorded mode)"
+        description: "Repository-relative recording path (required for recorded mode)"
         required: false
         type: string
         default: ""
@@ -37,15 +37,20 @@ on:
         type: string
         default: ""
       music_path:
-        description: "Repository path to the royalty-free background music file"
+        description: "Repository-relative royalty-free music file path"
         required: true
         type: string
       music_license_url:
-        description: "HTTPS source/license URL for the selected music file"
+        description: "HTTPS license/source URL (URL format only is checked; verify rights manually)"
         required: true
         type: string
+      confirm_music_rights:
+        description: "I have manually verified I have rights to use this music in this video"
+        required: true
+        type: boolean
+        default: false
       upload_private:
-        description: "Upload to YouTube as PRIVATE after the preview artifact is saved"
+        description: "Optional YouTube upload as PRIVATE after the preview artifact is saved"
         required: true
         type: boolean
         default: false
@@ -64,6 +69,16 @@ jobs:
     env:
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      SCRIPT_PATH: ${{ inputs.script_path }}
+      BROLL_THRESHOLD: ${{ inputs.broll_threshold }}
+      VOICE_ENGINE: ${{ inputs.voice_engine }}
+      RECORDED_AUDIO_PATH: ${{ inputs.recorded_audio_path }}
+      TTS_VOICE: ${{ inputs.tts_voice }}
+      THUMBNAIL_KEY_WORD: ${{ inputs.thumbnail_key_word }}
+      MUSIC_PATH: ${{ inputs.music_path }}
+      MUSIC_LICENSE_URL: ${{ inputs.music_license_url }}
+      CONFIRM_MUSIC_RIGHTS: ${{ inputs.confirm_music_rights }}
+      UPLOAD_PRIVATE: ${{ inputs.upload_private }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -78,45 +93,80 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Compile project
         run: python -m compileall -q .
-      - name: Validate inputs
-        env:
-          SCRIPT_PATH: ${{ inputs.script_path }}
-          VOICE_ENGINE: ${{ inputs.voice_engine }}
-          RECORDED_AUDIO_PATH: ${{ inputs.recorded_audio_path }}
-          MUSIC_PATH: ${{ inputs.music_path }}
-          MUSIC_LICENSE_URL: ${{ inputs.music_license_url }}
+      - name: Validate all inputs and repository paths
         run: |
-          test -f "$SCRIPT_PATH"
-          if [ "$VOICE_ENGINE" = "recorded" ]; then
-            test -n "$RECORDED_AUDIO_PATH"
-            test -f "$RECORDED_AUDIO_PATH"
-          fi
-          test -n "$MUSIC_PATH"
-          test -f "$MUSIC_PATH"
-          case "$MUSIC_LICENSE_URL" in https://*) ;; *) echo "Music requires a verified HTTPS license/source URL"; exit 1;; esac
+          python - <<'PY'
+          import math
+          import os
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          workspace = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+
+          def repo_file(env_name, required=True):
+              raw = os.environ.get(env_name, "")
+              if not raw:
+                  if required:
+                      raise SystemExit(f"{env_name} is required")
+                  return None
+              candidate = Path(raw)
+              if candidate.is_absolute():
+                  raise SystemExit(f"{env_name} must be repository-relative")
+              resolved = (workspace / candidate).resolve()
+              try:
+                  resolved.relative_to(workspace)
+              except ValueError:
+                  raise SystemExit(f"{env_name} must not escape the repository")
+              if not resolved.is_file():
+                  raise SystemExit(f"{env_name} does not point to an existing file")
+              return resolved
+
+          script = repo_file("SCRIPT_PATH")
+          music = repo_file("MUSIC_PATH")
+          engine = os.environ["VOICE_ENGINE"]
+          if engine not in {"edge_tts", "recorded"}:
+              raise SystemExit("VOICE_ENGINE must be edge_tts or recorded")
+          recording = repo_file("RECORDED_AUDIO_PATH", required=(engine == "recorded"))
+          if engine == "edge_tts" and os.environ.get("RECORDED_AUDIO_PATH"):
+              raise SystemExit("RECORDED_AUDIO_PATH must be empty when using edge_tts")
+
+          try:
+              threshold = float(os.environ["BROLL_THRESHOLD"])
+          except ValueError:
+              raise SystemExit("BROLL_THRESHOLD must be a number from 0 to 1")
+          if not math.isfinite(threshold) or not 0.0 <= threshold <= 1.0:
+              raise SystemExit("BROLL_THRESHOLD must be a finite number from 0 to 1")
+
+          license_url = os.environ["MUSIC_LICENSE_URL"]
+          parsed = urlparse(license_url)
+          if parsed.scheme != "https" or not parsed.netloc:
+              raise SystemExit("MUSIC_LICENSE_URL must be a valid HTTPS URL")
+          if os.environ["CONFIRM_MUSIC_RIGHTS"].lower() != "true":
+              raise SystemExit("Manually confirm that you have rights to use this music")
+          if not os.environ.get("TTS_VOICE", "").strip():
+              raise SystemExit("TTS_VOICE must not be empty")
+          print(f"Validated script: {script.name}; music: {music.name}")
+          if recording:
+              print(f"Validated recorded narration: {recording.name}")
+          PY
       - name: Build licensed B-roll manifest
         run: |
-          python long_form_broll.py --script "${{ inputs.script_path }}" \
-            --output output/long_form_broll_manifest.json --threshold "${{ inputs.broll_threshold }}"
+          python long_form_broll.py --script "$SCRIPT_PATH" \
+            --output output/long_form_broll_manifest.json --threshold "$BROLL_THRESHOLD"
       - name: Assemble 1080p video with captions
         run: |
-          ARGS=(--script "${{ inputs.script_path }}" \
-            --manifest output/long_form_broll_manifest.json \
-            --output-dir output/long_video \
-            --voice-engine "${{ inputs.voice_engine }}" \
-            --voice "${{ inputs.tts_voice }}")
-          if [ -n "${{ inputs.recorded_audio_path }}" ]; then
-            ARGS+=(--recorded-audio "${{ inputs.recorded_audio_path }}")
-          fi
-          if [ -n "${{ inputs.music_path }}" ]; then
-            ARGS+=(--music "${{ inputs.music_path }}" \
-              --music-license-url "${{ inputs.music_license_url }}")
+          ARGS=(--script "$SCRIPT_PATH"
+            --manifest output/long_form_broll_manifest.json
+            --output-dir output/long_video
+            --voice-engine "$VOICE_ENGINE"
+            --voice "$TTS_VOICE"
+            --music "$MUSIC_PATH"
+            --music-license-url "$MUSIC_LICENSE_URL")
+          if [ "$VOICE_ENGINE" = "recorded" ]; then
+            ARGS+=(--recorded-audio "$RECORDED_AUDIO_PATH")
           fi
           python long_form_assembler.py "${ARGS[@]}"
       - name: Generate three thumbnails
-        env:
-          SCRIPT_PATH: ${{ inputs.script_path }}
-          THUMBNAIL_KEY_WORD: ${{ inputs.thumbnail_key_word }}
         run: |
           TITLE="$(python -c 'import json,os; d=json.load(open(os.environ["SCRIPT_PATH"])); print(d.get("title") or d.get("topic","FitFuel"))')"
           if [ -n "$THUMBNAIL_KEY_WORD" ]; then
@@ -128,6 +178,12 @@ jobs:
             --title "$TITLE" --key-word "$KEY_WORD" \
             --manifest output/long_form_broll_manifest.json \
             --output-dir output/long_video/thumbnails
+      - name: Verify expected outputs before artifact upload
+        run: |
+          test -s output/long_video/final_long.mp4
+          test -s output/long_video/captions.srt
+          test -s output/long_video/assembly_metadata.json
+          test "$(find output/long_video/thumbnails -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 3
       - name: Upload preview artifact (MP4 + 3 thumbnails)
         uses: actions/upload-artifact@v4
         with:
@@ -140,11 +196,11 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload to YouTube as PRIVATE only
-        if: ${{ inputs.upload_private == true }}
+        if: ${{ env.UPLOAD_PRIVATE == 'true' }}
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           python long_form_private_upload.py --video output/long_video/final_long.mp4 \
-            --script "${{ inputs.script_path }}"
+            --script "$SCRIPT_PATH"
