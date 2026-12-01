@@ -219,7 +219,7 @@ def main():
             if args.clip:
                 raw, hit = Path(args.clip), {"id": "local", "tags": ex["aliases"][0]}
             elif ex["id"] == "pushup":
-                # Push-ups use the CC0 Mesh2Motion character + motion render.
+                # Push-ups use a CC0 muscular MakeHuman body + Mesh2Motion motion render.
                 # Keep the existing FFmpeg hook, countdown, typography and music
                 # overlay unchanged; only replace the background footage source.
                 raw = Path(tmp) / "pushup_3d.mp4"
