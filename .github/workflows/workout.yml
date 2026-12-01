@@ -43,6 +43,17 @@ jobs:
           echo "$BLENDER_DIR" >> "$GITHUB_PATH"
           "$BLENDER_DIR/blender" --version
           pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.config/blender/4.5/extensions
+          key: mpfb-2.0.16
+      - name: Download MPFB add-on
+        run: |
+          if [ ! -d "$HOME/.config/blender/4.5/extensions/user_default/mpfb" ]; then
+            curl -fL --retry 3 --retry-all-errors \
+              "https://extensions.blender.org/download/sha256:b5cdc8b08147e0c6463e4faa01147491b13a0b062f73415363f029debd11c934/add-on-mpfb-v2.0.16.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0" \
+              -o /tmp/mpfb.zip
+          fi
       - name: Build muscular push-up rig from CC0 sources
         env:
           FITX_ECORCHE: "0"
