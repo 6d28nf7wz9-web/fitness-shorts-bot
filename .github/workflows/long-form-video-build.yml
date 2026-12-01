@@ -37,15 +37,13 @@ on:
         type: string
         default: ""
       music_path:
-        description: "Optional royalty-free music file path in the repository"
-        required: false
+        description: "Repository path to the royalty-free background music file"
+        required: true
         type: string
-        default: ""
       music_license_url:
         description: "HTTPS source/license URL for the selected music file"
-        required: false
+        required: true
         type: string
-        default: ""
       upload_private:
         description: "Upload to YouTube as PRIVATE after the preview artifact is saved"
         required: true
@@ -66,9 +64,6 @@ jobs:
     env:
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -96,10 +91,9 @@ jobs:
             test -n "$RECORDED_AUDIO_PATH"
             test -f "$RECORDED_AUDIO_PATH"
           fi
-          if [ -n "$MUSIC_PATH" ]; then
-            test -f "$MUSIC_PATH"
-            case "$MUSIC_LICENSE_URL" in https://*) ;; *) echo "Music requires a verified HTTPS license/source URL"; exit 1;; esac
-          fi
+          test -n "$MUSIC_PATH"
+          test -f "$MUSIC_PATH"
+          case "$MUSIC_LICENSE_URL" in https://*) ;; *) echo "Music requires a verified HTTPS license/source URL"; exit 1;; esac
       - name: Build licensed B-roll manifest
         run: |
           python long_form_broll.py --script "${{ inputs.script_path }}" \
@@ -147,6 +141,10 @@ jobs:
           retention-days: 14
       - name: Upload to YouTube as PRIVATE only
         if: ${{ inputs.upload_private == true }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           python long_form_private_upload.py --video output/long_video/final_long.mp4 \
             --script "${{ inputs.script_path }}"
