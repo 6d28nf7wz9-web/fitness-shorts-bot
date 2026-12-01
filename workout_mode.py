@@ -217,6 +217,22 @@ def main():
             raw = Path(tmp) / "raw.mp4"
             if args.clip:
                 raw, hit = Path(args.clip), {"id": "local", "tags": ex["aliases"][0]}
+            elif ex["id"] == "pushup":
+                # Push-ups use the CC0 Mesh2Motion character + motion render.
+                # Keep the existing FFmpeg hook, countdown, typography and music
+                # overlay unchanged; only replace the background footage source.
+                raw = Path(tmp) / "pushup_3d.mp4"
+                subprocess.run([
+                    "blender", "-b", "--python-exit-code", "1", "-P", "render.py",
+                    "--", "--output", str(raw),
+                    "--duration", f"{HOOK_SECONDS + WORK_SECONDS:.2f}",
+                ], check=True)
+                hit = {
+                    "id": "mesh2motion-cc0-pushup",
+                    "pageURL": "https://github.com/Mesh2Motion/mesh2motion-assets",
+                    "user": "Mesh2Motion",
+                    "tags": "CC0 humanoid push-up animation",
+                }
             else:
                 hit = find_clip(ex)
                 if not hit:
