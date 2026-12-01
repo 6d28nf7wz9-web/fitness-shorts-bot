@@ -1,8 +1,9 @@
 """Render a CC0 Mesh2Motion push-up animation with Blender in background mode.
 
-The exercise pack is published by the supplied 3d-visuals reference project.
-Its push-up motion is sourced from Mesh2Motion (CC0); the source project's
-asset library records the human and motion as redistributable CC0 assets.
+The supplied 3d-visuals reference pipeline builds a muscular MakeHuman body
+(CC0) and retargets the Mesh2Motion Pushup clip (CC0) onto it. The resulting
+GLB is rendered here with EEVEE; the upstream source is checked out separately
+by the manual-only GitHub Actions workflow.
 
 Usage:
   blender -b --python-exit-code 1 -P render.py -- --output output/pushup.mp4 --duration 21.6
@@ -12,46 +13,12 @@ import math
 import subprocess
 import sys
 import tempfile
-import urllib.request
-import zipfile
 from pathlib import Path
 
 import bpy
 from mathutils import Vector
 
-PACK_URL = (
-    "https://raw.githubusercontent.com/ankitsingh2022/3d-visuals/"
-    "main/dist/opengym3d-exercise-pack-v1.zip"
-)
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
-
-
-def fetch_pushup_glb(workdir: Path) -> Path:
-    archive = workdir / "opengym3d-exercise-pack-v1.zip"
-    request = urllib.request.Request(
-        PACK_URL, headers={"User-Agent": "FitFuel-WorkoutPreview/1.0"}
-    )
-    with urllib.request.urlopen(request, timeout=120) as response:
-        archive.write_bytes(response.read())
-
-    with zipfile.ZipFile(archive) as bundle:
-        names = [
-            name for name in bundle.namelist()
-            if name.lower().endswith(".glb")
-            and ("push_up" in name.lower() or "pushup" in name.lower())
-        ]
-        if not names:
-            available = [n for n in bundle.namelist() if n.lower().endswith(".glb")]
-            raise RuntimeError(
-                "The CC0 exercise pack contains no push-up GLB. "
-                f"Available GLBs: {available[:30]}"
-            )
-        # Prefer the canonical exercise export over thumbnails or variants.
-        names.sort(key=lambda n: ("/assets/" not in n.lower(), len(n)))
-        target = workdir / "push_up.glb"
-        target.write_bytes(bundle.read(names[0]))
-    print(f"Using CC0 Mesh2Motion push-up asset: {names[0]}")
-    return target
 
 
 def clear_scene():
@@ -60,7 +27,14 @@ def clear_scene():
 
 
 def import_animated_character(glb: Path):
+    if not glb.is_file():
+        raise FileNotFoundError(f"CC0 push-up GLB not found: {glb}")
     bpy.ops.import_scene.gltf(filepath=str(glb))
+    # The source export can include its preview camera; this renderer owns the
+    # final studio camera and lighting.
+    for obj in list(bpy.context.scene.objects):
+        if obj.type in {"CAMERA", "LIGHT"}:
+            bpy.data.objects.remove(obj, do_unlink=True)
     armatures = [o for o in bpy.context.scene.objects if o.type == "ARMATURE"]
     if not armatures:
         raise RuntimeError("Imported push-up GLB has no armature.")
@@ -192,11 +166,10 @@ def setup_studio(mins, maxs):
     scene.view_settings.gamma = 1
 
 
-def render_loop(output: Path, duration: float):
+def render_loop(glb: Path, output: Path, duration: float):
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="fitfuel-pushup-") as temp:
         workdir = Path(temp)
-        glb = fetch_pushup_glb(workdir)
         clear_scene()
         _, action = import_animated_character(glb)
         mins, maxs = world_bounds(list(bpy.context.scene.objects))
@@ -237,13 +210,14 @@ def render_loop(output: Path, duration: float):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--input", required=True, help="CC0 animated push_up.glb built from Mesh2Motion sources")
     parser.add_argument("--output", default="output/pushup_3d.mp4")
     parser.add_argument("--duration", type=float, default=21.6)
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     args = parser.parse_args(argv)
     if args.duration <= 0 or args.duration > 180:
         raise ValueError("--duration must be between 0 and 180 seconds")
-    render_loop(Path(args.output).resolve(), args.duration)
+    render_loop(Path(args.input).resolve(), Path(args.output).resolve(), args.duration)
 
 
 if __name__ == "__main__":
