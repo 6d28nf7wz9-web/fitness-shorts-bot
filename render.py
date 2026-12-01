@@ -9,7 +9,6 @@ Usage:
 """
 import argparse
 import math
-import os
 import subprocess
 import sys
 import tempfile
@@ -58,10 +57,6 @@ def fetch_pushup_glb(workdir: Path) -> Path:
 def clear_scene():
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    for datablocks in (bpy.data.meshes, bpy.data.curves, bpy.data.cameras,
-                       bpy.data.lights, bpy.data.armatures, bpy.data.actions):
-        # Keep no stale data from the startup file.
-        pass
 
 
 def import_animated_character(glb: Path):
