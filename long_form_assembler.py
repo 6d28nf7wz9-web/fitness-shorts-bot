@@ -99,37 +99,47 @@ def validate_music_license(music_path: str | Path | None, license_url: str | Non
 
 
 def _manifest_segments(manifest: dict[str, Any], target_duration: float) -> list[dict[str, Any]]:
-    segments: list[dict[str, Any]] = []
+    # Use a near-six-second rhythm while balancing the final remainder so normal
+    # cuts stay between four and eight seconds (except videos shorter than 4s).
+    if target_duration <= 0:
+        raise AssemblyError("Narration duration must be positive.")
+    count = max(1, math.ceil(target_duration / CUT_SECONDS))
+    while count > 1 and target_duration / count < 4.0:
+        count -= 1
+    slot = target_duration / count
+    assignments = []
     for section in manifest.get("sections", []):
         for item in section.get("clips", []):
+            start = float(item.get("start_seconds", 0))
             duration = float(item.get("duration_seconds", 0))
             if duration <= 0:
                 continue
             clip = item.get("clip") if item.get("status") == "covered" else None
             path = Path(clip["local_path"]) if clip and clip.get("local_path") else None
-            if path and path.is_file():
-                remaining = min(duration, max(0.0, target_duration - sum(s["duration"] for s in segments)))
-                while remaining > 0.01:
-                    length = min(CUT_SECONDS, MAX_CUT_SECONDS, remaining)
-                    segments.append({"path": path, "duration": length, "section": section.get("section", "")})
-                    remaining -= length
-                    if sum(s["duration"] for s in segments) >= target_duration:
-                        break
-            else:
-                remaining = min(duration, max(0.0, target_duration - sum(s["duration"] for s in segments)))
-                while remaining > 0.01:
-                    length = min(CUT_SECONDS, MAX_CUT_SECONDS, remaining)
-                    segments.append({"path": None, "duration": length, "section": section.get("section", "")})
-                    remaining -= length
-            if sum(s["duration"] for s in segments) >= target_duration:
-                break
-        if sum(s["duration"] for s in segments) >= target_duration:
-            break
-    elapsed = sum(s["duration"] for s in segments)
-    while elapsed < target_duration - 0.01:
-        length = min(CUT_SECONDS, MAX_CUT_SECONDS, target_duration - elapsed)
-        segments.append({"path": None, "duration": length, "section": "Visual gap"})
-        elapsed += length
+            assignments.append({
+                "start": start,
+                "end": start + duration,
+                "path": path if path and path.is_file() else None,
+                "section": section.get("section", ""),
+            })
+
+    segments = []
+    for index in range(count):
+        start = index * slot
+        end = target_duration if index == count - 1 else (index + 1) * slot
+        midpoint = (start + end) / 2
+        matching = next(
+            (item for item in assignments
+             if item["path"] and item["start"] <= start + 0.01 and item["end"] >= end - 0.01),
+            None,
+        )
+        source_start = max(0.0, start - matching["start"]) if matching else 0.0
+        segments.append({
+            "path": matching["path"] if matching else None,
+            "source_start": source_start,
+            "duration": end - start,
+            "section": matching["section"] if matching else "Visual gap",
+        })
     return segments
 
 
