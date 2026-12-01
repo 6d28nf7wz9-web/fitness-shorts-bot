@@ -280,7 +280,8 @@ def assemble(
     validate_music_license(music_path, music_license_url)
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
-    audio = resolve_narration(script, voice_engine, recorded_audio, output / "narration.mp3", voice)
+    audio_suffix = Path(recorded_audio).suffix if voice_engine == "recorded" and recorded_audio else ".mp3"
+    audio = resolve_narration(script, voice_engine, recorded_audio, output / f"narration{audio_suffix}", voice)
     duration = probe_duration(audio)
     video_track = build_video_track(manifest, duration, output / "segments")
     captions = transcribe_to_srt(audio, output / "captions.srt")
