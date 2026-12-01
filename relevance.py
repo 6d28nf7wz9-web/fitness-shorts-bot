@@ -136,6 +136,13 @@ def keyword_is_relevant(text, context=""):
     if w & _STRONG:
         return True
 
+    # Keep a specific scientific search when the narration or visual
+    # instruction is explicitly about that same subject. These terms are
+    # deliberately high-confidence (e.g. testosterone, insulin, cortisol),
+    # unlike generic words such as "medical" or "diagram".
+    if (w & _HIGH_CONFIDENCE_SINGLE) & context_words:
+        return True
+
     if w & _WEAK and ((w & _CONTEXT) or (context_words & _CONTEXT)):
         return True
 
@@ -196,6 +203,7 @@ def relevance(hit, keyword, context=""):
 
     return 0
 
+
 def category(text):
     w = words_of(text)
     food_score = len(w & _FOOD)
@@ -215,6 +223,7 @@ def fallbacks_for(text):
     if target == "training":
         return TRAINING_FALLBACKS
     return TRAINING_FALLBACKS + FOOD_FALLBACKS
+
 
 def popularity(hit):
     try:
