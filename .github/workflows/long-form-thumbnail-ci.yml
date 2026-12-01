@@ -1,0 +1,157 @@
+name: Long-form thumbnail and Shorts compatibility
+
+on:
+  pull_request:
+    branches:
+      - long-form-broll-bank
+    paths:
+      - "requirements.txt"
+      - "long_form_thumbnail.py"
+      - "tests/**"
+      - ".github/workflows/long-form-thumbnail-ci.yml"
+      - "gen_script.py"
+      - "voice.py"
+      - "clips_fast.py"
+      - "assemble.py"
+      - "upload.py"
+  push:
+    branches:
+      - long-form-thumbnail-generator
+    paths:
+      - "requirements.txt"
+      - "long_form_thumbnail.py"
+      - "tests/**"
+      - ".github/workflows/long-form-thumbnail-ci.yml"
+      - "gen_script.py"
+      - "voice.py"
+      - "clips_fast.py"
+      - "assemble.py"
+      - "upload.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: thumbnail-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install-test-and-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install the complete existing requirements
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Compile the Shorts and long-form Python code
+        run: |
+          python -m compileall -q .
+
+      - name: Run repository tests
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Render three real PNG thumbnails from a generated video
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          import cv2
+          import numpy as np
+          from PIL import Image
+
+          root = Path("output/thumbnail-smoke")
+          root.mkdir(parents=True, exist_ok=True)
+          video_path = root / "face-free-broll.mp4"
+          width, height, fps = 1280, 720, 24
+          writer = cv2.VideoWriter(
+              str(video_path),
+              cv2.VideoWriter_fourcc(*"mp4v"),
+              fps,
+              (width, height),
+          )
+          if not writer.isOpened():
+              raise SystemExit("Could not create the synthetic B-roll video")
+          try:
+              for frame_index in range(fps * 3):
+                  frame = np.zeros((height, width, 3), dtype=np.uint8)
+                  frame[:, :, 0] = np.linspace(35, 150, width, dtype=np.uint8)
+                  frame[:, :, 1] = 90 + (frame_index % 30)
+                  frame[:, :, 2] = 125
+                  cv2.putText(
+                      frame,
+                      "FITFUEL B ROLL",
+                      (100, 360),
+                      cv2.FONT_HERSHEY_SIMPLEX,
+                      2.0,
+                      (230, 230, 230),
+                      4,
+                      cv2.LINE_AA,
+                  )
+                  writer.write(frame)
+          finally:
+              writer.release()
+
+          manifest = {
+              "sections": [{
+                  "section": "Push up technique",
+                  "clips": [{
+                      "status": "covered",
+                      "clip": {
+                          "provider": "pexels",
+                          "id": "ci-generated-broll",
+                          "local_path": str(video_path.resolve()),
+                          "relevance_score": 0.99,
+                          "creator": "CI synthetic fixture",
+                          "source_url": "https://www.pexels.com/",
+                          "license": {
+                              "name": "Pexels License",
+                              "url": "https://www.pexels.com/license/",
+                          },
+                      },
+                  }],
+              }],
+          }
+          manifest_path = root / "manifest.json"
+          manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+          output_dir = root / "thumbnails"
+          subprocess.run(
+              [
+                  "python", "long_form_thumbnail.py",
+                  "--title", "What Happens With Daily Push Ups",
+                  "--key-word", "Push",
+                  "--manifest", str(manifest_path),
+                  "--output-dir", str(output_dir),
+              ],
+              check=True,
+          )
+
+          pngs = sorted(output_dir.glob("*.png"))
+          assert len(pngs) == 3, f"Expected 3 PNGs, found {len(pngs)}"
+          for png in pngs:
+              with Image.open(png) as image:
+                  image.verify()
+              with Image.open(png) as image:
+                  assert image.format == "PNG"
+                  assert image.size == (1280, 720), (png, image.size)
+          print("PASS: generated and verified 3 actual 1280x720 PNG thumbnails")
+          for png in pngs:
+              print(f"{png}: {png.stat().st_size} bytes")
+          PY
