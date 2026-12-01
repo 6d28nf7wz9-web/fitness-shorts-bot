@@ -303,6 +303,15 @@ class BrollBank:
                 "narration": section.get("narration", ""),
                 "keywords": section.get("b_roll_keywords") or [],
             })
+        outro = script.get("outro") or {}
+        outro_narration = str(outro.get("narration", ""))
+        disclaimer = str(outro.get("disclaimer", ""))
+        if outro_narration or disclaimer:
+            scene_specs.append({
+                "section": "outro",
+                "narration": (outro_narration + " " + disclaimer).strip(),
+                "keywords": [],
+            })
 
         total_words = sum(len(item["narration"].split()) for item in scene_specs)
         timeline_cursor = 0
@@ -315,19 +324,15 @@ class BrollBank:
             scene_duration = math.ceil(duration * words / max(1, total_words))
             scene_end = min(duration, timeline_cursor + scene_duration)
             candidates = self.search(scene["keywords"])
-            accepted = []
-            for candidate in candidates:
-                try:
-                    accepted.append(self._download(candidate))
-                except (requests.RequestException, OSError, BrollError) as exc:
-                    self.logger(f"[b-roll] download rejected ({candidate['provider']}:{candidate['id']}): {exc}")
-
             assignments = []
             cursor = timeline_cursor
+            failed_downloads: set[tuple[str, str]] = set()
+            downloaded: dict[tuple[str, str], dict[str, Any]] = {}
             while cursor < scene_end:
                 available = [
-                    clip for clip in accepted
-                    if cursor - used_at.get((clip["provider"], clip["id"]), -10**9) >= self.cooldown_seconds
+                    clip for clip in candidates
+                    if (clip["provider"], clip["id"]) not in failed_downloads
+                    and cursor - used_at.get((clip["provider"], clip["id"]), -10**9) >= self.cooldown_seconds
                 ]
                 if not available:
                     gap_end = min(scene_end, cursor + 1)
@@ -339,8 +344,15 @@ class BrollBank:
                     uncovered_total += gap_end - cursor
                     cursor = gap_end
                     continue
-                clip = available[0]
-                key = (clip["provider"], clip["id"])
+                candidate = available[0]
+                key = (candidate["provider"], candidate["id"])
+                try:
+                    clip = downloaded.get(key) or self._download(candidate)
+                    downloaded[key] = clip
+                except (requests.RequestException, OSError, BrollError) as exc:
+                    failed_downloads.add(key)
+                    self.logger(f"[b-roll] download rejected ({key[0]}:{key[1]}): {exc}")
+                    continue
                 segment_length = min(
                     self.clip_seconds,
                     clip["duration_seconds"],
@@ -376,29 +388,6 @@ class BrollBank:
                 "uncovered_seconds": scene_duration - covered,
             })
             timeline_cursor = scene_end
-
-        # The disclaimer is spoken but has no dedicated search keywords; leave it
-        # as an explicit uncovered tail rather than sourcing unrelated footage.
-        outro = script.get("outro") or {}
-        outro_words = len((str(outro.get("narration", "")) + " " + str(outro.get("disclaimer", ""))).split())
-        total_script_words = total_words + outro_words
-        if outro_words:
-            outro_duration = max(0, duration - timeline_cursor)
-            if outro_duration:
-                manifest_sections.append({
-                    "section": "outro",
-                    "start_seconds": timeline_cursor,
-                    "duration_seconds": outro_duration,
-                    "keywords": [],
-                    "clips": [{
-                        "start_seconds": timeline_cursor,
-                        "duration_seconds": outro_duration,
-                        "status": "uncovered_no_section_keywords",
-                    }],
-                    "coverage_seconds": 0,
-                    "uncovered_seconds": outro_duration,
-                })
-                uncovered_total += outro_duration
 
         return {
             "topic": script.get("topic", ""),
