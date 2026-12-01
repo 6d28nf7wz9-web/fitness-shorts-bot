@@ -158,10 +158,9 @@ def setup_studio(mins, maxs):
                 (0.05, 0.035, max(3.0, dims.z + 2)), accent_mat)
 
     scene.world.color = (0.012, 0.015, 0.022)
-    scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in {
-        item.identifier for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items
-    } else "BLENDER_EEVEE"
-    scene.eevee.taa_render_samples = 32 if hasattr(scene, "eevee") else 32
+    scene.render.engine = "BLENDER_EEVEE_NEXT" if bpy.app.version >= (4, 2, 0) else "BLENDER_EEVEE"
+    if hasattr(scene, "eevee"):
+        scene.eevee.taa_render_samples = 32
 
     target = (center.x, center.y, center.z)
     area_light("Key softbox", (center.x + 3.5, center.y - 2.0, center.z + 3.0),
