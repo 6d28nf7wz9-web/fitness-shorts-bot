@@ -224,3 +224,6 @@ output/auth_url.txt
 token.txt
 token.json
 client_secret.json
+
+# Downloaded long-form stock footage (licensed asset cache)
+.cache/long_form_broll/
