@@ -300,7 +300,7 @@ class BrollBank:
             scene_specs.append({
                 "section": section.get("heading") or f"section_{index}",
                 "narration": section.get("narration", ""),
-                "keywords": section.get("b_roll_keywords") or [],
+                "keywords": section.get("b_roll_keywords") or section.get("keywords") or [],
             })
         outro = script.get("outro") or {}
         outro_narration = str(outro.get("narration", ""))
