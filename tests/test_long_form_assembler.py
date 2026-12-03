@@ -23,6 +23,14 @@ class LongFormAssemblerTests(unittest.TestCase):
         with self.assertRaises(assembler.AssemblyError):
             assembler.resolve_narration({}, "recorded", None, "unused.mp3")
 
+    @patch("long_form_assembler._run_checked")
+    def test_probe_falls_back_to_positive_stream_duration(self, probe):
+        probe.return_value.stdout = '{"format":{"duration":"N/A"},"streams":[{"duration":"nan"},{"duration":"2.5"}]}'
+        self.assertEqual(assembler.probe_duration("clip.mp4"), 2.5)
+        probe.return_value.stdout = '{"format":{"duration":"N/A"},"streams":[{}]}'
+        with self.assertRaisesRegex(assembler.AssemblyError, "clip.mp4"):
+            assembler.probe_duration("clip.mp4")
+
     def test_recorded_voice_is_copied_without_edge_tts(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "my_voice.m4a"

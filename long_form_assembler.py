@@ -88,13 +88,24 @@ def _run_checked(command: list[str]) -> subprocess.CompletedProcess:
 
 def probe_duration(path: str | Path) -> float:
     result = _run_checked(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", str(path)]
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=duration",
+         "-of", "json", str(path)]
     )
-    duration = float(result.stdout.strip())
-    if not math.isfinite(duration) or duration <= 0:
-        raise AssemblyError(f"Invalid media duration for {path}")
-    return duration
+    metadata = json.loads(result.stdout)
+    def positive_seconds(value):
+        try:
+            seconds = float(value)
+        except (TypeError, ValueError):
+            return None
+        return seconds if math.isfinite(seconds) and seconds > 0 else None
+    duration = positive_seconds(metadata.get("format", {}).get("duration"))
+    if duration is not None:
+        return duration
+    stream_durations = [positive_seconds(stream.get("duration")) for stream in metadata.get("streams", [])]
+    valid = [value for value in stream_durations if value is not None]
+    if not valid:
+        raise AssemblyError(f"No positive stream or container duration for {path}")
+    return max(valid)
 
 
 def validate_music_license(music_path: str | Path | None, license_url: str | None) -> None:
@@ -160,25 +171,30 @@ def build_video_track(manifest: dict[str, Any], duration: float, work_dir: Path)
         seconds = max(1 / 30, float(segment["duration"]))
         source = segment["path"]
         if source:
-            source_duration = probe_duration(source)
-            source_start = float(segment["source_start"])
-            if source_start >= source_duration:
-                source_start = max(0.0, source_duration - 1 / 30)
-            available = max(1 / 30, source_duration - source_start)
-            hold = max(0.0, seconds - available)
-            video_filter = f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},setsar=1,fps=30"
-            if hold > 0:
-                video_filter += f",tpad=stop_mode=clone:stop_duration={hold:.6f}"
-            _run_checked(["ffmpeg", "-y", "-ss", f"{source_start:.6f}", "-i", str(source),
-                          "-t", f"{seconds:.6f}", "-an", "-vf", video_filter,
-                          "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-                          "-movflags", "+faststart", str(output)])
+            try:
+                source_duration = probe_duration(source)
+                source_start = float(segment["source_start"])
+                if source_start >= source_duration:
+                    source_start = max(0.0, source_duration - 1 / 30)
+                available = max(1 / 30, source_duration - source_start)
+                hold = max(0.0, seconds - available)
+                video_filter = f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},setsar=1,fps=30"
+                if hold > 0:
+                    video_filter += f",tpad=stop_mode=clone:stop_duration={hold:.6f}"
+                _run_checked(["ffmpeg", "-y", "-ss", f"{source_start:.6f}", "-i", str(source),
+                              "-t", f"{seconds:.6f}", "-an", "-vf", video_filter,
+                              "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                              "-movflags", "+faststart", str(output)])
+                actual = probe_duration(output)
+            except AssemblyError as exc:
+                print(f"[visual] unusable stock cut {index}, using a slate: {exc}", file=sys.stderr)
+                source = None
         if not source:
             _run_checked(["ffmpeg", "-y", "-f", "lavfi", "-i",
                           f"color=c=0x171923:s={WIDTH}x{HEIGHT}:r=30:d={seconds:.6f}",
                           "-vf", "format=yuv420p", "-an", "-c:v", "libx264",
                           "-preset", "veryfast", str(output)])
-        actual = probe_duration(output)
+            actual = probe_duration(output)
         kind = "covered" if segment["path"] and source else "slate"
         metrics[f"{kind}_seconds"] += actual
         metrics["segments"].append({"path": str(output), "kind": kind,
