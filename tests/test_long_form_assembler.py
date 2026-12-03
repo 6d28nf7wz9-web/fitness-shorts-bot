@@ -73,43 +73,59 @@ class LongFormAssemblerTests(unittest.TestCase):
             self.assertEqual(segments[1]["source_start"], 5.0)
             self.assertEqual(segments[2]["path"], second)
 
-    def test_offline_ffmpeg_mux_burns_captions_and_keeps_track_within_two_frames(self):
+    def test_offline_ffmpeg_mux_burns_captions_and_honors_nonzero_cut_offset(self):
         import json
+        import math
         import shutil
+        import struct
         import subprocess
         import wave
         self.assertIsNotNone(shutil.which("ffmpeg"), "FFmpeg is required for this integration fixture")
         self.assertIsNotNone(shutil.which("ffprobe"), "ffprobe is required for this integration fixture")
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            video_track = root / "video.mp4"
-            narration = root / "narration.wav"
-            music = root / "music.wav"
-            captions = root / "captions.srt"
-            final = root / "final.mp4"
-            subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i",
-                            "color=c=red:s=320x180:r=30:d=1",
-                            "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(video_track)],
+            first, second = root / "first.mp4", root / "second.mp4"
+            narration, music = root / "narration.wav", root / "music.wav"
+            captions, final = root / "captions.srt", root / "final.mp4"
+            subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=black:s=320x180:r=30:d=8",
+                            "-vf", "drawbox=x=0:y=0:w=iw:h=ih:color=red:t=fill:enable='gte(t,4)'",
+                            "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(first)],
                            check=True, capture_output=True)
+            subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=blue:s=320x180:r=30:d=2",
+                            "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(second)],
+                           check=True, capture_output=True)
+            manifest = {"sections": [{"section": "adjacent clips", "clips": [
+                {"status": "covered", "start_seconds": 0, "duration_seconds": 8,
+                 "clip": {"local_path": str(first)}},
+                {"status": "covered", "start_seconds": 8, "duration_seconds": 2,
+                 "clip": {"local_path": str(second)}},
+            ]}]}
+            track = assembler.build_video_track(manifest, 10.0, root / "segments")
+            # The second cut is at timeline 5s and must seek to source frame 5, not frame zero.
+            offset_segment = root / "segments" / "segment_0002.mp4"
+            frame = subprocess.run(["ffmpeg", "-v", "error", "-i", str(offset_segment),
+                                    "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"],
+                                   check=True, capture_output=True).stdout
+            center = ((540 * 1920) + 960) * 3
+            red, green, blue = frame[center:center + 3]
+            self.assertGreater(red, 150, "nonzero source offset should land after the source turns red")
+            self.assertLess(green, 80)
             for path, frequency in ((narration, 440), (music, 220)):
-                import math
-                import struct
                 samples = b"".join(struct.pack("<h", int(5000 * math.sin(2 * math.pi * frequency * i / 16000)))
-                                   for i in range(32_000))
+                                   for i in range(160_000))
                 with wave.open(str(path), "wb") as wav:
                     wav.setnchannels(1)
                     wav.setsampwidth(2)
                     wav.setframerate(16_000)
                     wav.writeframes(samples)
-            captions.write_text("1\\n00:00:00,200 --> 00:00:01,500\\nOffline caption fixture\\n", encoding="utf-8")
-            # Exercise the actual final 1920x1080 encode, subtitle burn and narration/music mix.
-            assembler.render_final(video_track, narration, captions, final, music,
+            captions.write_text("1\\n00:00:00,200 --> 00:00:09,500\\nOffline caption fixture\\n", encoding="utf-8")
+            assembler.render_final(track, narration, captions, final, music,
                                    "https://example.com/music-license")
             probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
                                     "format=duration:stream=width,height,codec_type",
                                     "-of", "json", str(final)], check=True, capture_output=True, text=True)
             data = json.loads(probe.stdout)
-            self.assertLessEqual(abs(float(data["format"]["duration"]) - 2.0), 2 / 30)
+            self.assertLessEqual(abs(float(data["format"]["duration"]) - 10.0), 2 / 30)
             video = next(stream for stream in data["streams"] if stream["codec_type"] == "video")
             self.assertEqual((video["width"], video["height"]), (1920, 1080))
             self.assertTrue(any(stream["codec_type"] == "audio" for stream in data["streams"]))
