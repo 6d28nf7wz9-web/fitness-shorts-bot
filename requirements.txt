@@ -3,7 +3,8 @@ edge-tts
 requests
 google-api-python-client
 google-auth-oauthlib
-faster-whisper
+faster-whisper==1.2.1
+av==18.0.0
 pillow
 numpy
 opencv-python-headless==4.11.0.86
