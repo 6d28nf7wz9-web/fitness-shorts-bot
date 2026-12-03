@@ -163,10 +163,9 @@ def build_video_track(manifest: dict[str, Any], duration: float, work_dir: Path)
             source_duration = probe_duration(source)
             source_start = float(segment["source_start"])
             if source_start >= source_duration:
-                source = None
-            else:
-                available = max(0.0, source_duration - source_start)
-                hold = max(0.0, seconds - available)
+                source_start = max(0.0, source_duration - 1 / 30)
+            available = max(1 / 30, source_duration - source_start)
+            hold = max(0.0, seconds - available)
                 video_filter = f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},setsar=1,fps=30"
                 if hold > 0:
                     video_filter += f",tpad=stop_mode=clone:stop_duration={hold:.6f}"
