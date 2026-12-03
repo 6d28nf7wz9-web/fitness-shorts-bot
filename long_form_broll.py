@@ -10,6 +10,7 @@ import json
 import math
 import os
 import re
+from collections import Counter
 import sys
 from pathlib import Path
 from typing import Any, Iterable
@@ -85,6 +86,77 @@ def relevance_score(title: str, tags: Iterable[str] | str, keywords: list[str]) 
     return round(min(1.0, weighted + phrase_bonus), 4)
 
 
+# A scene can match one specific visual query; generic activity/person words
+# never constitute evidence on their own. Grouping by query prevents words from
+# unrelated alternatives being combined into a false match.
+GENERIC_VISUAL_TOKENS = {
+    "athlete", "exercise", "fitness", "gym", "healthy", "home", "looking",
+    "man", "person", "people", "sport", "training", "video", "woman", "workout",
+}
+NATURE_TERMS = {"aerial", "beach", "drone", "flower", "landscape", "mountain", "ocean"}
+EXERCISE_VISUAL_TERMS = {"barbell", "deadlift", "dumbbell", "lifting", "plank", "pushup", "squat"}
+
+
+def visually_relevant(clip: dict[str, Any], keywords: list[str]) -> bool:
+    # Pixabay historically used the tag string as both title and tags; counting
+    # it twice lets a generic tag pass the weighted score. Prefer real URL slugs
+    # for title evidence and otherwise fall back to the provider's tags alone.
+    title = str(clip.get("title") or "")
+    tags = clip.get("tags") or []
+    tag_text = tags if isinstance(tags, str) else " ".join(map(str, tags))
+    def visual_tokens(text: str) -> set[str]:
+        return _tokens(re.sub(r"\bpush[- ]?ups?\b", "pushup", text, flags=re.I))
+    evidence = visual_tokens(title) | visual_tokens(tag_text)
+    for keyword in keywords:
+        wanted = visual_tokens(keyword)
+        specific = wanted - GENERIC_VISUAL_TOKENS
+        if not specific:
+            continue
+        matching = evidence & specific
+        if not matching:
+            continue
+        if wanted & EXERCISE_VISUAL_TERMS and not matching & EXERCISE_VISUAL_TERMS:
+            continue
+        if (evidence & NATURE_TERMS) - wanted:
+            continue
+        if len(specific) > 1 and not specific.issubset(evidence):
+            continue
+        return True
+    return False
+
+
+def clip_quality(path: Path) -> str | None:
+    """Reject corrupt files and consistently dark or near-featureless samples."""
+    import cv2
+    import numpy as np
+
+    capture = cv2.VideoCapture(str(path))
+    checks: list[str] = []
+    try:
+        count = capture.get(cv2.CAP_PROP_FRAME_COUNT)
+        if not math.isfinite(count) or count < 1:
+            return "unreadable_video"
+        for fraction in (0.15, 0.45, 0.75):
+            capture.set(cv2.CAP_PROP_POS_FRAMES, int((count - 1) * fraction))
+            ok, frame = capture.read()
+            if not ok or frame is None:
+                continue
+            gray = cv2.cvtColor(cv2.resize(frame, (256, 144), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+            if np.percentile(gray, 90) < 44 and gray.mean() < 28:
+                checks.append("too_dark")
+            elif cv2.Laplacian(gray, cv2.CV_64F).var() < 12 and gray.std() < 22:
+                checks.append("low_detail")
+            else:
+                checks.append("pass")
+    finally:
+        capture.release()
+    if len(checks) < 2:
+        return "unreadable_video"
+    if checks.count("pass") < 2:
+        return max((x for x in checks if x != "pass"), key=checks.count)
+    return None
+
+
 def narration_duration_seconds(script: dict[str, Any], words_per_minute: int = DEFAULT_WPM) -> int:
     if words_per_minute <= 0:
         raise ValueError("words_per_minute must be positive")
@@ -139,7 +211,7 @@ def _video_record(provider: str, item: dict[str, Any]) -> dict[str, Any] | None:
     return {
         "provider": provider,
         "id": video_id,
-        "title": str(item.get("tags") or f"Pixabay video {video_id}"),
+        "title": str(item.get("pageURL") or ""),
         "tags": item.get("tags", ""),
         "duration_seconds": max(1, int(item.get("duration") or 1)),
         "download_url": selected["url"],
@@ -164,6 +236,7 @@ class BrollBank:
         cooldown_seconds: int = DEFAULT_COOLDOWN_SECONDS,
         max_download_mb: int = 250,
         logger=print,
+        inspect_clip=clip_quality,
     ):
         if not 0 <= threshold <= 1:
             raise ValueError("threshold must be between 0 and 1")
@@ -179,6 +252,9 @@ class BrollBank:
         self.cooldown_seconds = cooldown_seconds
         self.max_download_bytes = max_download_mb * 1024 * 1024
         self.logger = logger
+        self.inspect_clip = inspect_clip
+        self.rejections: Counter[str] = Counter()
+        self.quality_cache: dict[Path, str | None] = {}
 
     def _search_pexels(self, query: str) -> list[dict[str, Any]]:
         if not self.pexels_key:
@@ -234,6 +310,9 @@ class BrollBank:
                 try:
                     for clip in searcher(query):
                         key = (clip["provider"], clip["id"])
+                        if not visually_relevant(clip, keywords):
+                            self.rejections["metadata_mismatch"] += 1
+                            continue
                         clip["relevance_score"] = relevance_score(
                             clip["title"], clip["tags"], keywords
                         )
@@ -277,6 +356,12 @@ class BrollBank:
             finally:
                 if temporary.exists():
                     temporary.unlink()
+        if destination not in self.quality_cache:
+            self.quality_cache[destination] = self.inspect_clip(destination)
+        reason = self.quality_cache[destination]
+        if reason:
+            self.rejections[reason] += 1
+            raise BrollError(f"Visual quality: {reason}")
         result = dict(clip)
         result.pop("download_url", None)
         result["local_path"] = str(destination)
@@ -284,6 +369,8 @@ class BrollBank:
         return result
 
     def build(self, script: dict[str, Any], words_per_minute: int = DEFAULT_WPM) -> dict[str, Any]:
+        self.rejections.clear()
+        self.quality_cache.clear()
         sections = script.get("sections")
         if not isinstance(sections, list) or not sections:
             raise BrollError("Script JSON must contain a non-empty sections array.")
@@ -412,6 +499,7 @@ class BrollBank:
                 "before publishing. Attribution and source metadata are retained below."
             ),
             "sections": manifest_sections,
+            "gate_rejections": dict(self.rejections),
             "uncovered_seconds": uncovered_total,
         }
 
