@@ -2,7 +2,7 @@ name: Long-form Assembly CI
 
 on:
   pull_request:
-    branches: [long-form-thumbnail-generator]
+    branches: [main]
     paths:
       - "long_form_assembler.py"
       - "long_form_private_upload.py"
@@ -11,10 +11,18 @@ on:
       - "tests/test_long_form_assembler.py"
       - "tests/test_long_form_thumbnail.py"
       - "tests/test_long_form_broll.py"
+      - "tests/test_faster_whisper_decode.py"
       - "requirements.txt"
       - ".github/workflows/long-form-assembly-ci.yml"
+      - ".github/workflows/long-form-video-build.yml"
   push:
-    branches: [long-form-video-assembly]
+    branches: [main]
+    paths:
+      - "long_form_assembler.py"
+      - "tests/test_long_form_assembler.py"
+      - "tests/test_faster_whisper_decode.py"
+      - "requirements.txt"
+      - ".github/workflows/long-form-assembly-ci.yml"
 
 permissions:
   contents: read
@@ -27,8 +35,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install focused test dependencies
-        run: python -m pip install requests pillow opencv-python-headless google-api-python-client
+          cache: pip
+      - name: Install FFmpeg and subtitle fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install production requirements
+        run: python -m pip install -r requirements.txt
+      - name: Check dependency consistency
+        run: python -m pip check
+      - name: Report resolved decoder versions
+        run: python -c "import av, faster_whisper; print(f'faster-whisper={faster_whisper.__version__}'); print(f'av={av.__version__}')"
+      - name: Smoke-test faster-whisper PyAV decode
+        run: python -m unittest discover -s tests -p "test_faster_whisper_decode.py" -v
       - name: Compile all Python files
         run: python -m compileall -q .
       - name: Test long-form assembly and private upload

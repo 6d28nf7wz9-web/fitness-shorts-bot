@@ -166,6 +166,21 @@ jobs:
             ARGS+=(--recorded-audio "$RECORDED_AUDIO_PATH")
           fi
           python long_form_assembler.py "${ARGS[@]}"
+      - name: Verify and upload primary video preview artifact
+        run: |
+          test -s output/long_video/final_long.mp4
+          test -s output/long_video/captions.srt
+          test -s output/long_video/assembly_metadata.json
+      - name: Upload primary video preview (MP4 + SRT + metadata)
+        uses: actions/upload-artifact@v4
+        with:
+          name: fitfuel-long-video-primary-${{ github.run_number }}
+          path: |
+            output/long_video/final_long.mp4
+            output/long_video/captions.srt
+            output/long_video/assembly_metadata.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Generate three thumbnails
         run: |
           TITLE="$(python -c 'import json,os; d=json.load(open(os.environ["SCRIPT_PATH"])); print(d.get("title") or d.get("topic","FitFuel"))')"
@@ -178,25 +193,28 @@ jobs:
             --title "$TITLE" --key-word "$KEY_WORD" \
             --manifest output/long_form_broll_manifest.json \
             --output-dir output/long_video/thumbnails
-      - name: Verify expected outputs before artifact upload
+      - name: Verify thumbnail QA and mark final package complete
         run: |
-          test -s output/long_video/final_long.mp4
-          test -s output/long_video/captions.srt
-          test -s output/long_video/assembly_metadata.json
           test "$(find output/long_video/thumbnails -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 3
-      - name: Upload preview artifact (MP4 + 3 thumbnails)
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          paths = sorted(Path("output/long_video/thumbnails").glob("*.png"))
+          assert len(paths) == 3, f"expected 3 thumbnails, found {len(paths)}"
+          for path in paths:
+              with Image.open(path) as image:
+                  assert image.format == "PNG" and image.size == (1280, 720), path
+          Path("output/long_video/package_complete").write_text("complete\n")
+          PY
+      - name: Upload thumbnail preview artifact
         uses: actions/upload-artifact@v4
         with:
-          name: fitfuel-long-video-preview-${{ github.run_number }}
-          path: |
-            output/long_video/final_long.mp4
-            output/long_video/thumbnails/*.png
-            output/long_video/captions.srt
-            output/long_video/assembly_metadata.json
+          name: fitfuel-long-video-thumbnails-${{ github.run_number }}
+          path: output/long_video/thumbnails/*.png
           if-no-files-found: error
           retention-days: 14
       - name: Upload to YouTube as PRIVATE only
-        if: ${{ env.UPLOAD_PRIVATE == 'true' }}
+        if: ${{ env.UPLOAD_PRIVATE == 'true' && hashFiles('output/long_video/package_complete') != '' }}
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
