@@ -191,6 +191,14 @@ def build_video_track(manifest: dict[str, Any], duration: float, work_dir: Path)
                   "-t", f"{duration:.6f}", "-c:v", "libx264", "-preset", "veryfast",
                   "-pix_fmt", "yuv420p", "-r", "30", str(video_track)])
     metrics["assembled_track_duration_seconds"] = probe_duration(video_track)
+    # Attribute only frames that survived the final track trim to covered/slate totals.
+    metrics["covered_seconds"] = 0.0
+    metrics["slate_seconds"] = 0.0
+    for item in metrics["segments"]:
+        start = float(item["timeline_start_seconds"])
+        actual = max(0.0, min(float(item["actual_duration_seconds"]),
+                              metrics["assembled_track_duration_seconds"] - start))
+        metrics[f"{item['kind']}_seconds"] += actual
     (work_dir / "video_track_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     return video_track
 
