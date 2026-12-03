@@ -152,6 +152,17 @@ class LongFormAssemblerTests(unittest.TestCase):
             self.assertGreater(metrics["covered_seconds"], 1.9)
             self.assertEqual(metrics["slate_seconds"], 0.0)
 
+    def test_subprocess_error_surfaces_only_bounded_stderr_tail(self):
+        import subprocess
+        cause = "x" * 5000
+        with patch.object(assembler.subprocess, "run",
+                          side_effect=subprocess.CalledProcessError(1, ["ffmpeg"], stderr=cause)):
+            with self.assertRaises(assembler.AssemblyError) as raised:
+                assembler._run_checked(["ffmpeg", "-version"])
+        message = str(raised.exception)
+        self.assertIn("stderr tail:", message)
+        self.assertLessEqual(len(message), 4100)
+        self.assertTrue(message.endswith("x" * 4000))
     def test_caption_srt_timestamp_format(self):
         self.assertEqual(assembler._timestamp(65.25), "00:01:05,250")
 
