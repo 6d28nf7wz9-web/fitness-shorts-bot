@@ -204,7 +204,7 @@ jobs:
           for path in paths:
               with Image.open(path) as image:
                   assert image.format == "PNG" and image.size == (1280, 720), path
-          Path("output/long_video/package_complete").write_text("complete\\n")
+          Path("output/long_video/package_complete").write_text("complete\n")
           PY
       - name: Upload thumbnail preview artifact
         uses: actions/upload-artifact@v4
