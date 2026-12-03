@@ -77,11 +77,19 @@ def resolve_narration(
     return destination
 
 
+def _run_checked(command: list[str]) -> subprocess.CompletedProcess:
+    try:
+        return subprocess.run(command, check=True, capture_output=True, text=True)
+    except subprocess.CalledProcessError as exc:
+        detail = (exc.stderr or exc.stdout or "").strip()
+        tail = detail[-4000:] if detail else "(no stderr captured)"
+        raise AssemblyError(f"Command failed (exit {exc.returncode}); stderr tail:\n{tail}") from exc
+
+
 def probe_duration(path: str | Path) -> float:
-    result = subprocess.run(
+    result = _run_checked(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
-        check=True, capture_output=True, text=True,
+         "-of", "default=noprint_wrappers=1:nokey=1", str(path)]
     )
     duration = float(result.stdout.strip())
     if not math.isfinite(duration) or duration <= 0:
@@ -99,47 +107,40 @@ def validate_music_license(music_path: str | Path | None, license_url: str | Non
 
 
 def _manifest_segments(manifest: dict[str, Any], target_duration: float) -> list[dict[str, Any]]:
-    # Use a near-six-second rhythm while balancing the final remainder so normal
-    # cuts stay between four and eight seconds (except videos shorter than 4s).
+    """Split at assignment boundaries so valid clips are never dropped at slot edges."""
     if target_duration <= 0:
         raise AssemblyError("Narration duration must be positive.")
-    count = max(1, math.ceil(target_duration / CUT_SECONDS))
-    while count > 1 and target_duration / count < 4.0:
-        count -= 1
-    slot = target_duration / count
     assignments = []
+    boundaries = {0.0, float(target_duration)}
     for section in manifest.get("sections", []):
         for item in section.get("clips", []):
-            start = float(item.get("start_seconds", 0))
+            start = max(0.0, float(item.get("start_seconds", 0)))
             duration = float(item.get("duration_seconds", 0))
             if duration <= 0:
                 continue
+            end = min(float(target_duration), start + duration)
+            if end <= start:
+                continue
             clip = item.get("clip") if item.get("status") == "covered" else None
             path = Path(clip["local_path"]) if clip and clip.get("local_path") else None
-            assignments.append({
-                "start": start,
-                "end": start + duration,
-                "path": path if path and path.is_file() else None,
-                "section": section.get("section", ""),
-            })
-
+            assignments.append({"start": start, "end": end,
+                                "path": path if path and path.is_file() else None,
+                                "section": section.get("section", "")})
+            boundaries.update((start, end))
+    ordered = sorted(boundaries)
     segments = []
-    for index in range(count):
-        start = index * slot
-        end = target_duration if index == count - 1 else (index + 1) * slot
-        midpoint = (start + end) / 2
-        matching = next(
-            (item for item in assignments
-             if item["path"] and item["start"] <= start + 0.01 and item["end"] >= end - 0.01),
-            None,
-        )
-        source_start = max(0.0, start - matching["start"]) if matching else 0.0
-        segments.append({
-            "path": matching["path"] if matching else None,
-            "source_start": source_start,
-            "duration": end - start,
-            "section": matching["section"] if matching else "Visual gap",
-        })
+    for start, end in zip(ordered, ordered[1:]):
+        if end - start < 1 / 120:
+            continue
+        matching = next((item for item in assignments
+                         if item["path"] and item["start"] <= start + 1e-6
+                         and item["end"] >= end - 1e-6), None)
+        segments.append({"path": matching["path"] if matching else None,
+                         "source_start": max(0.0, start - matching["start"]) if matching else 0.0,
+                         "duration": end - start,
+                         "section": matching["section"] if matching else "Visual gap"})
+    if not segments:
+        raise AssemblyError("No renderable video segments were produced.")
     return segments
 
 
@@ -148,40 +149,46 @@ def build_video_track(manifest: dict[str, Any], duration: float, work_dir: Path)
     segments = _manifest_segments(manifest, duration)
     concat_file = work_dir / "video_segments.txt"
     segment_files: list[Path] = []
+    metrics = {"covered_seconds": 0.0, "slate_seconds": 0.0, "segments": []}
     for index, segment in enumerate(segments, start=1):
         output = work_dir / f"segment_{index:04d}.mp4"
-        seconds = max(0.1, float(segment["duration"]))
+        seconds = max(1 / 30, float(segment["duration"]))
         source = segment["path"]
         if source:
-            command = [
-                "ffmpeg", "-y", "-ss", "0", "-i", str(source), "-t", f"{seconds:.3f}",
-                "-an", "-vf", f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},setsar=1,fps=30",
-                "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-                "-movflags", "+faststart", str(output),
-            ]
-        else:
-            # Explicit neutral slate for uncovered B-roll; never substitute unrelated footage.
-            command = [
-                "ffmpeg", "-y", "-f", "lavfi", "-i",
-                f"color=c=0x171923:s={WIDTH}x{HEIGHT}:r=30:d={seconds:.3f}",
-                "-vf", "format=yuv420p", "-an", "-c:v", "libx264",
-                "-preset", "veryfast", str(output),
-            ]
-        subprocess.run(command, check=True, capture_output=True, text=True)
+            source_duration = probe_duration(source)
+            source_start = float(segment["source_start"])
+            if source_start >= source_duration:
+                source = None
+            else:
+                available = max(0.0, source_duration - source_start)
+                hold = max(0.0, seconds - available)
+                video_filter = f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},setsar=1,fps=30"
+                if hold > 0:
+                    video_filter += f",tpad=stop_mode=clone:stop_duration={hold:.6f}"
+                _run_checked(["ffmpeg", "-y", "-ss", f"{source_start:.6f}", "-i", str(source),
+                              "-t", f"{seconds:.6f}", "-an", "-vf", video_filter,
+                              "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                              "-movflags", "+faststart", str(output)])
+        if not source:
+            _run_checked(["ffmpeg", "-y", "-f", "lavfi", "-i",
+                          f"color=c=0x171923:s={WIDTH}x{HEIGHT}:r=30:d={seconds:.6f}",
+                          "-vf", "format=yuv420p", "-an", "-c:v", "libx264",
+                          "-preset", "veryfast", str(output)])
+        actual = probe_duration(output)
+        kind = "covered" if segment["path"] and source else "slate"
+        metrics[f"{kind}_seconds"] += actual
+        metrics["segments"].append({"path": str(output), "kind": kind,
+                                    "actual_duration_seconds": actual,
+                                    "timeline_start_seconds": sum(x["actual_duration_seconds"] for x in metrics["segments"])})
         segment_files.append(output)
-    concat_file.write_text(
-        "".join(f"file '{path.resolve().as_posix()}'\n" for path in segment_files),
-        encoding="utf-8",
-    )
+    concat_file.write_text("".join(f"file '{p.resolve().as_posix()}'\\n" for p in segment_files), encoding="utf-8")
     video_track = work_dir / "video_track.mp4"
-    subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
-         "-t", f"{duration:.3f}", "-c:v", "libx264", "-preset", "veryfast",
-         "-pix_fmt", "yuv420p", "-r", "30", str(video_track)],
-        check=True, capture_output=True, text=True,
-    )
+    _run_checked(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
+                  "-t", f"{duration:.6f}", "-c:v", "libx264", "-preset", "veryfast",
+                  "-pix_fmt", "yuv420p", "-r", "30", str(video_track)])
+    metrics["assembled_track_duration_seconds"] = probe_duration(video_track)
+    (work_dir / "video_track_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     return video_track
-
 
 def _timestamp(seconds: float) -> str:
     milliseconds = max(0, int(round(seconds * 1000)))
@@ -259,7 +266,7 @@ def render_final(
         "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart", str(destination),
     ]
-    subprocess.run(command, check=True, capture_output=True, text=True)
+    _run_checked(command)
     return destination
 
 
@@ -283,8 +290,9 @@ def assemble(
     audio_suffix = Path(recorded_audio).suffix if voice_engine == "recorded" and recorded_audio else ".mp3"
     audio = resolve_narration(script, voice_engine, recorded_audio, output / f"narration{audio_suffix}", voice)
     duration = probe_duration(audio)
-    video_track = build_video_track(manifest, duration, output / "segments")
+    # Fail fast on decoder/model errors before rendering the B-roll track.
     captions = transcribe_to_srt(audio, output / "captions.srt")
+    video_track = build_video_track(manifest, duration, output / "segments")
     final = render_final(video_track, audio, captions, output / "final_long.mp4",
                          music_path, music_license_url)
     (output / "assembly_metadata.json").write_text(json.dumps({
@@ -300,6 +308,9 @@ def assemble(
         "caption_file": str(captions),
         "cut_target_seconds": CUT_SECONDS,
         "broll_uncovered_seconds": manifest.get("uncovered_seconds", 0),
+        "broll_covered_seconds_actual": json.loads((output / "segments" / "video_track_metrics.json").read_text(encoding="utf-8"))["covered_seconds"],
+        "broll_slate_seconds_actual": json.loads((output / "segments" / "video_track_metrics.json").read_text(encoding="utf-8"))["slate_seconds"],
+        "video_track_duration_actual": json.loads((output / "segments" / "video_track_metrics.json").read_text(encoding="utf-8"))["assembled_track_duration_seconds"],
     }, indent=2), encoding="utf-8")
     return final
 
@@ -321,7 +332,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Rendered 1080p video: {result}")
         return 0
     except (OSError, ValueError, AssemblyError, subprocess.CalledProcessError) as exc:
-        print(f"Assembly failed: {exc}", file=sys.stderr)
+        print(f"Assembly failed: {str(exc)[-4200:]}", file=sys.stderr)
         return 2
 
 
