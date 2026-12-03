@@ -111,7 +111,12 @@ def _manifest_segments(manifest: dict[str, Any], target_duration: float) -> list
     if target_duration <= 0:
         raise AssemblyError("Narration duration must be positive.")
     assignments = []
+    count = max(1, math.ceil(target_duration / CUT_SECONDS))
+    while count > 1 and target_duration / count < 4.0:
+        count -= 1
+    slot = target_duration / count
     boundaries = {0.0, float(target_duration)}
+    boundaries.update(min(float(target_duration), index * slot) for index in range(1, count))
     for section in manifest.get("sections", []):
         for item in section.get("clips", []):
             start = max(0.0, float(item.get("start_seconds", 0)))
