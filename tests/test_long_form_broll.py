@@ -128,6 +128,7 @@ class LongFormBrollTests(unittest.TestCase):
                 pexels_api_key="pexels-test",
                 pixabay_api_key="pixabay-test",
                 session=session,
+                inspect_clip=lambda path: None,
             )
             clips = bank.search(["push up exercise", "home workout"])
         self.assertEqual({clip["provider"] for clip in clips}, {"pexels", "pixabay"})
@@ -143,6 +144,7 @@ class LongFormBrollTests(unittest.TestCase):
                 pexels_api_key="pexels-test",
                 pixabay_api_key="pixabay-test",
                 session=session,
+                inspect_clip=lambda path: None,
                 clip_seconds=8,
                 logger=logs.append,
             )
@@ -168,6 +170,7 @@ class LongFormBrollTests(unittest.TestCase):
                 pexels_api_key="pexels-test",
                 pixabay_api_key=None,
                 session=session,
+                inspect_clip=lambda path: None,
                 clip_seconds=8,
                 cooldown_seconds=60,
             )
@@ -184,6 +187,49 @@ class LongFormBrollTests(unittest.TestCase):
                 if later_start - start >= 60:
                     break
                 self.assertNotEqual((provider, clip_id), (later_provider, later_id))
+
+    def test_specific_visual_evidence_required(self):
+        targets = ["barbell deadlift", "man lifting dumbbells on bench"]
+        for title, tags in (
+            ("Flower close-up", "gym, fitness, flowers, healthy lifestyle"),
+            ("Mountain aerial at sunrise", "fitness, exercise, gym"),
+            ("Flowers by a barbell", "barbell, deadlift, flower"),
+            ("Person on bench at gym", "fitness, bench, workout"),
+        ):
+            with self.subTest(title=title):
+                self.assertFalse(broll.visually_relevant({"title": title, "tags": tags}, targets))
+        self.assertTrue(broll.visually_relevant(
+            {"title": "Athlete performs barbell deadlifts", "tags": "strength"}, targets))
+        self.assertTrue(broll.visually_relevant(
+            {"title": "Push-ups at home", "tags": "fitness"}, ["push up exercise"]))
+
+    def test_visual_gate_checks_real_frames(self):
+        import cv2
+        import numpy as np
+
+        with tempfile.TemporaryDirectory() as directory:
+            for name, frame, expected in (
+                ("dark", np.full((144, 256, 3), 12, np.uint8), "too_dark"),
+                ("flat", np.full((144, 256, 3), 160, np.uint8), "low_detail"),
+                ("clear", np.repeat(np.tile(np.array([55] * 8 + [200] * 8, np.uint8), (144, 16))[:, :, None], 3, axis=2), None),
+            ):
+                with self.subTest(name=name):
+                    path = Path(directory) / (name + ".avi")
+                    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"MJPG"), 10, (256, 144))
+                    self.assertTrue(writer.isOpened())
+                    for _ in range(10):
+                        writer.write(frame)
+                    writer.release()
+                    self.assertEqual(broll.clip_quality(path), expected)
+
+    def test_dark_candidates_become_uncovered_and_are_counted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bank = broll.BrollBank(cache_dir=directory, pexels_api_key="test",
+                                 session=FakeSession(), inspect_clip=lambda path: "too_dark")
+            manifest = bank.build(sample_script())
+        self.assertGreater(manifest["gate_rejections"].get("too_dark", 0), 0)
+        self.assertFalse(any(slot["status"] == "covered"
+                             for scene in manifest["sections"] for slot in scene["clips"]))
 
     def test_missing_api_keys_produce_explicit_uncovered_section(self):
         logs = []
