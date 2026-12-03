@@ -49,10 +49,92 @@ class LongFormAssemblerTests(unittest.TestCase):
                 {"status": "uncovered_no_eligible_clip", "start_seconds": 13, "duration_seconds": 3},
             ]}]}
             segments = assembler._manifest_segments(manifest, 16)
-            self.assertEqual([round(s["duration"], 1) for s in segments], [5.3, 5.3, 5.3])
+            self.assertEqual(len(segments), 4)  # cut rhythm plus the 13-second assignment boundary
+            self.assertEqual(round(sum(s["duration"] for s in segments), 2), 16.0)
             self.assertIsNotNone(segments[0]["path"])
             self.assertIsNone(segments[-1]["path"])
-            self.assertTrue(all(4 <= s["duration"] <= 8 for s in segments))
+            self.assertEqual(round(segments[2]["duration"], 2), 2.33)
+
+    def test_assignment_boundaries_preserve_adjacent_clips_and_nonzero_source_offset(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            first, second = root / "first.mp4", root / "second.mp4"
+            first.write_bytes(b"first")
+            second.write_bytes(b"second")
+            manifest = {"sections": [{"section": "test", "clips": [
+                {"status": "covered", "start_seconds": 0, "duration_seconds": 8,
+                 "clip": {"local_path": str(first)}},
+                {"status": "covered", "start_seconds": 8, "duration_seconds": 2,
+                 "clip": {"local_path": str(second)}},
+            ]}]}
+            segments = assembler._manifest_segments(manifest, 10)
+            self.assertEqual([round(item["duration"], 2) for item in segments], [5.0, 3.0, 2.0])
+            self.assertEqual(segments[1]["path"], first)
+            self.assertEqual(segments[1]["source_start"], 5.0)
+            self.assertEqual(segments[2]["path"], second)
+
+    def test_offline_ffmpeg_mux_burns_captions_and_keeps_track_within_two_frames(self):
+        import json
+        import shutil
+        import subprocess
+        import wave
+        self.assertIsNotNone(shutil.which("ffmpeg"), "FFmpeg is required for this integration fixture")
+        self.assertIsNotNone(shutil.which("ffprobe"), "ffprobe is required for this integration fixture")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            video_track = root / "video.mp4"
+            narration = root / "narration.wav"
+            music = root / "music.wav"
+            captions = root / "captions.srt"
+            final = root / "final.mp4"
+            subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i",
+                            "color=c=red:s=320x180:r=30:d=1",
+                            "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(video_track)],
+                           check=True, capture_output=True)
+            for path, frequency in ((narration, 440), (music, 220)):
+                import math
+                import struct
+                samples = b"".join(struct.pack("<h", int(5000 * math.sin(2 * math.pi * frequency * i / 16000)))
+                                   for i in range(32_000))
+                with wave.open(str(path), "wb") as wav:
+                    wav.setnchannels(1)
+                    wav.setsampwidth(2)
+                    wav.setframerate(16_000)
+                    wav.writeframes(samples)
+            captions.write_text("1\\n00:00:00,200 --> 00:00:01,500\\nOffline caption fixture\\n", encoding="utf-8")
+            # Exercise the actual final 1920x1080 encode, subtitle burn and narration/music mix.
+            assembler.render_final(video_track, narration, captions, final, music,
+                                   "https://example.com/music-license")
+            probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+                                    "format=duration:stream=width,height,codec_type",
+                                    "-of", "json", str(final)], check=True, capture_output=True, text=True)
+            data = json.loads(probe.stdout)
+            self.assertLessEqual(abs(float(data["format"]["duration"]) - 2.0), 2 / 30)
+            video = next(stream for stream in data["streams"] if stream["codec_type"] == "video")
+            self.assertEqual((video["width"], video["height"]), (1920, 1080))
+            self.assertTrue(any(stream["codec_type"] == "audio" for stream in data["streams"]))
+
+    def test_short_source_is_last_frame_padded_not_replaced_by_slate(self):
+        import json
+        import shutil
+        import subprocess
+        self.assertIsNotNone(shutil.which("ffmpeg"), "FFmpeg is required for this integration fixture")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            clip = root / "one-second.mp4"
+            subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i",
+                            "color=c=green:s=320x180:r=30:d=1",
+                            "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(clip)],
+                           check=True, capture_output=True)
+            manifest = {"sections": [{"section": "short source", "clips": [
+                {"status": "covered", "start_seconds": 0, "duration_seconds": 2,
+                 "clip": {"local_path": str(clip)}}
+            ]}]}
+            track = assembler.build_video_track(manifest, 2.0, root / "segments")
+            metrics = json.loads((root / "segments" / "video_track_metrics.json").read_text())
+            self.assertLessEqual(abs(assembler.probe_duration(track) - 2.0), 2 / 30)
+            self.assertGreater(metrics["covered_seconds"], 1.9)
+            self.assertEqual(metrics["slate_seconds"], 0.0)
 
     def test_caption_srt_timestamp_format(self):
         self.assertEqual(assembler._timestamp(65.25), "00:01:05,250")
