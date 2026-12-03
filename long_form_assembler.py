@@ -166,13 +166,13 @@ def build_video_track(manifest: dict[str, Any], duration: float, work_dir: Path)
                 source_start = max(0.0, source_duration - 1 / 30)
             available = max(1 / 30, source_duration - source_start)
             hold = max(0.0, seconds - available)
-                video_filter = f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},setsar=1,fps=30"
-                if hold > 0:
-                    video_filter += f",tpad=stop_mode=clone:stop_duration={hold:.6f}"
-                _run_checked(["ffmpeg", "-y", "-ss", f"{source_start:.6f}", "-i", str(source),
-                              "-t", f"{seconds:.6f}", "-an", "-vf", video_filter,
-                              "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-                              "-movflags", "+faststart", str(output)])
+            video_filter = f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},setsar=1,fps=30"
+            if hold > 0:
+                video_filter += f",tpad=stop_mode=clone:stop_duration={hold:.6f}"
+            _run_checked(["ffmpeg", "-y", "-ss", f"{source_start:.6f}", "-i", str(source),
+                          "-t", f"{seconds:.6f}", "-an", "-vf", video_filter,
+                          "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                          "-movflags", "+faststart", str(output)])
         if not source:
             _run_checked(["ffmpeg", "-y", "-f", "lavfi", "-i",
                           f"color=c=0x171923:s={WIDTH}x{HEIGHT}:r=30:d={seconds:.6f}",
