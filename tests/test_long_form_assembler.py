@@ -118,7 +118,7 @@ class LongFormAssemblerTests(unittest.TestCase):
                     wav.setsampwidth(2)
                     wav.setframerate(16_000)
                     wav.writeframes(samples)
-            captions.write_text("1\\n00:00:00,200 --> 00:00:09,500\\nOffline caption fixture\\n", encoding="utf-8")
+            captions.write_text("1\n00:00:00,200 --> 00:00:09,500\nOffline caption fixture\n", encoding="utf-8")
             assembler.render_final(track, narration, captions, final, music,
                                    "https://example.com/music-license")
             probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
