@@ -854,5 +854,19 @@
     "uploaded_at": "2026-11-29T23:14:51.599217+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "8s10VJVo0L4",
+    "title": "Steroid Reality Check: Sleep Evidence You Can Track",
+    "topic": "Steroid Recovery Sleep Evidence",
+    "series": "Steroid Reality Check",
+    "episode_number": 13,
+    "episode_topic": "Fresh angle: a new evidence-based question about steroid health risks, fertility, recovery, or medical supervision. Avoid all previously covered episode topics.",
+    "hook": "Most steroid users ignore recovery sleep.",
+    "script_word_count": 53,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-03T15:59:41.489770+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
