@@ -868,5 +868,19 @@
     "uploaded_at": "2026-12-03T15:59:41.489770+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "9u2SF_jVfvI",
+    "title": "Caffeine Sleep Cutoff: When to Stop",
+    "topic": "Caffeine Sleep Cutoff Time",
+    "series": "Hormone Lab",
+    "episode_number": 13,
+    "episode_topic": "Fresh angle: a new evidence-based hormone question about metabolism, sleep, recovery, fertility, or clinical testing. Avoid all previously covered episode topics.",
+    "hook": "Late coffee ruins your sleep quality.",
+    "script_word_count": 50,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-03T18:57:46.184397+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
