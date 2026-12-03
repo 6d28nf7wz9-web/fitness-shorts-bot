@@ -185,7 +185,7 @@ def build_video_track(manifest: dict[str, Any], duration: float, work_dir: Path)
                                     "actual_duration_seconds": actual,
                                     "timeline_start_seconds": sum(x["actual_duration_seconds"] for x in metrics["segments"])})
         segment_files.append(output)
-    concat_file.write_text("".join(f"file '{p.resolve().as_posix()}'\\n" for p in segment_files), encoding="utf-8")
+    concat_file.write_text("".join(f"file '{p.resolve().as_posix()}'\n" for p in segment_files), encoding="utf-8")
     video_track = work_dir / "video_track.mp4"
     _run_checked(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
                   "-t", f"{duration:.6f}", "-c:v", "libx264", "-preset", "veryfast",
