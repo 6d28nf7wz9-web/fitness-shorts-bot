@@ -924,5 +924,19 @@
     "uploaded_at": "2026-12-04T18:08:10.091048+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "glYBUjmslQs",
+    "title": "Sleep Extension Boosts Recovery Gains",
+    "topic": "Sleep Extension Boosts Recovery",
+    "series": "Hormone Lab",
+    "episode_number": 14,
+    "episode_topic": "Fresh angle: a new evidence-based hormone question about metabolism, sleep, recovery, fertility, or clinical testing. Avoid all previously covered episode topics.",
+    "hook": "Better sleep unlocks faster muscle gains for you today",
+    "script_word_count": 50,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-04T19:54:13.125114+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
