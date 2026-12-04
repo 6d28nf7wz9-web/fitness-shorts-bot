@@ -161,6 +161,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add used_topics.json performance_memory.json
+          git add fitfuel_stickman/history.json || true
           git add -f output/uploaded_videos.json
 
           git diff --staged --quiet || git commit -m "Save video history and performance memory"

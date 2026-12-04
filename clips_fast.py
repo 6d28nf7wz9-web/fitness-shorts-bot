@@ -82,20 +82,44 @@ def _concat_parts(part_files, output_file, scene_index):
             os.remove(list_file)
 
 
-def _pick_stickman(text, used):
-    """Best keyword match among stickman scenes, avoiding repeats within a video."""
+HISTORY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fitfuel_stickman", "history.json")
+HISTORY_KEEP = 4
+
+
+def _history():
+    try:
+        with open(HISTORY_FILE, encoding="utf-8") as f:
+            data = json.load(f)
+        return [list(v) for v in data.get("videos", [])]
+    except (OSError, ValueError, AttributeError, TypeError):
+        return []
+
+
+def _save_history(used):
+    videos = _history() + [list(dict.fromkeys(used))]
+    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+        json.dump({"videos": videos[-HISTORY_KEEP:]}, f)
+
+
+def _pick_stickman(text, used, recent=()):
+    """Best keyword match among stickman scenes. Scenes used by the last two videos are
+    avoided unless nothing else is left; repeats within one video come last."""
     low = text.lower()
     scenes = {k: v for k, v in _stickman_scenes().items() if not v.get("alt") and v.get("keywords")}
+
+    def score(sid):
+        return sum(1 for k in scenes[sid]["keywords"] if re.search(r"\b" + re.escape(k), low))
+
+    # Tie-break by a hash of text so two videos with the same topic still differ in art.
     ranked = sorted(
         scenes,
-        key=lambda sid: (sum(1 for k in scenes[sid]["keywords"] if re.search(r"\b" + re.escape(k), low)), sid not in used),
+        key=lambda sid: (sid not in used, sid not in recent, score(sid), hash((sid, low)) % 997),
         reverse=True,
     )
-    for sid in ranked:
-        if sid not in used:
-            return sid
-    # Every image used: take the one used longest ago so repeats are spread out.
-    return min(ranked, key=lambda sid: (used.index(sid), -ranked.index(sid)) if sid in used else (-1, 0))
+    fresh = [sid for sid in ranked if sid not in used]
+    if fresh:
+        return fresh[0]
+    return min(ranked, key=lambda sid: used.index(sid))
 
 
 def main():
@@ -130,6 +154,7 @@ def main():
 
     used_ids = set()
     used_sticks = []
+    recent = {sid for video in _history()[-2:] for sid in video}
     info = []
     try:
         with open("output/anatomy_info.json", encoding="utf-8") as f:
@@ -284,7 +309,7 @@ def main():
             for stale in part_files:
                 if os.path.exists(stale):
                     os.remove(stale)
-            sid = _pick_stickman(f"{narration} {' '.join(keywords)}", used_sticks)
+            sid = _pick_stickman(f"{narration} {' '.join(keywords)}", used_sticks, recent)
             try:
                 stickman_clip(sid, "", seconds, output_file, top_clear=0.36 if scene_index == 1 else 0.0)
                 used_sticks.append(sid)
@@ -340,6 +365,8 @@ def main():
             indent=2,
         )
 
+    _save_history(used_sticks)
+    print(f"Stickman scenes this video: {used_sticks}; avoided from last two videos: {sorted(recent)}")
     print("\nSaved to output/clips_info.json")
 
 
