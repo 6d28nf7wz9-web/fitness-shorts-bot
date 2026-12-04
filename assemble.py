@@ -43,6 +43,11 @@ def clean(text):
     return re.sub(r"[{}\\]", "", text).upper()
 
 
+def _dangling_word(word):
+    from hyperframes_render import _DANGLING
+    return re.sub(r"[^a-z']", "", word.lower()) in _DANGLING
+
+
 def chunk_words(text):
     """Group words into readable captions with bounded width."""
     words = text.replace("\n", " ").split()
@@ -57,6 +62,15 @@ def chunk_words(text):
             current = w
     if current:
         chunks.append(current)
+    # No caption may end on a dangling word: carry it to the next chunk.
+    for i in range(len(chunks) - 1):
+        ws = chunks[i].split()
+        while len(ws) > 1 and _dangling_word(ws[-1]):
+            chunks[i + 1] = ws[-1] + " " + chunks[i + 1]
+            ws.pop()
+        chunks[i] = " ".join(ws)
+    if chunks:
+        chunks[-1] = chunks[-1].rstrip(" ,;:")
     return chunks
 
 

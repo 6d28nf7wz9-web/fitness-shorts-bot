@@ -64,23 +64,44 @@ PUSH_IN_SECONDS = 0.5
 PUSH_IN_ZOOM = 1.06
 
 
+HOOK_WHOLE_MAX_WORDS = 11
+_DANGLING = set("""a an the of to in on at by for with from into onto over under about as and or but nor so if than that
+this these those my your our their its his her is are was were be been being do does did can could will would should may might must
+has have had not no actually really just also very more most less improve improves help helps boost boosts affect affects increase
+increases decrease reduce reduces build builds change changes make makes cause causes get gets give gives need needs keep keeps
+hurt hurts burn burns stop stops lose loses gain gains support supports trigger triggers""".split())
+
+
+def _dangling(words):
+    """True when a hook ends on an article, preposition, conjunction, auxiliary or bare verb."""
+    if not words:
+        return True
+    return re.sub(r"[^a-z']", "", words[-1].lower()) in _DANGLING
+
+
 def hook_text(script, scenes):
-    """Opening promise: authored hook, else first narration sentence, max 6 words."""
+    """Opening promise as a complete sentence: authored hook, else first narration sentence."""
     raw = str(script.get("hook") or "").strip()
     if not raw and scenes:
         raw = str(scenes[0].get("narration") or "").strip()
     raw = re.split(r"(?<=[.!?])\s", raw)[0] if raw else raw
     mark = raw[-1] if raw and raw[-1] in "?!" else ""
     dash = r"\s*[\u2012-\u2015\u2212]+\s*|\s+-+\s+|--+"
-    first = re.split(dash, raw, maxsplit=1)[0]
-    if first != raw and len(first.split()) >= 3:
-        # Break cleanly at the dash: use the first clause alone, no dangling tail.
-        raw, mark = first, ""
+    whole = re.sub(r"[{}<>]", "", re.sub(dash, " ", raw)).split()
+    first = re.sub(r"[{}<>]", "", re.split(dash, raw, maxsplit=1)[0]).split()
+    if len(whole) <= HOOK_WHOLE_MAX_WORDS:
+        # Short enough to keep whole (5 lines max): never leave a fragment.
+        words = whole
+    elif len(first) >= 3 and not _dangling(first) and len(first) <= HOOK_MAX_WORDS + 2:
+        # Long line: the first clause only if it stands alone on a noun or complete thought.
+        words, mark = first, ""
     else:
-        raw = re.sub(dash, " ", raw)
-    words = re.sub(r"[{}<>]", "", raw).split()[:HOOK_MAX_WORDS]
+        words = whole[:HOOK_MAX_WORDS + 2]
+        while len(words) > 3 and _dangling(words):
+            words.pop()
+        if len(words) < len(whole):
+            mark = ""
     text = " ".join(words).upper().rstrip(".,;:?!")
-    # Keep the script's question or exclamation mark even when the six-word cut drops it.
     return text + mark
 
 
@@ -99,7 +120,7 @@ def push_in(src, dst, seconds=PUSH_IN_SECONDS, zoom=PUSH_IN_ZOOM):
     )
 
 
-HOOK_MAX_LINES = 4
+HOOK_MAX_LINES = 5
 HOOK_MIN_SIZE = 78
 HOOK_WIDTH = 840
 
@@ -182,7 +203,7 @@ def main():
         is_stick = clip_meta.get(i, {}).get("source") == "stickman"
         bg_class = "bg anatomy" if is_anatomy else ("bg stick" if is_stick else "bg")
         blocks.append(f'<video id="bg{i}" class="{bg_class}" data-start="{start}" data-duration="{enddur}" data-track-index="0" data-volume="0" muted src="assets/scene_{i}.mp4"></video>')
-        _, science_panel = ("", "") if (is_anatomy or is_stick) else build_visual_panel(scene, i)
+        science_panel = ""  # no science panel on any scene
         if i == 1 and hook:
             # Frame 0 carries the promise: huge hook text, visible from t=0,
             # in place of the brand label, title/subtitle and science panel.

@@ -3,6 +3,8 @@ import os
 import subprocess
 
 from card import make_card_clip
+from relevance import is_literal_scene
+import stock_sources
 import re
 from fitfuel_stickman import render_clip as stickman_clip
 from fitfuel_stickman.render import _scenes as _stickman_scenes
@@ -83,7 +85,7 @@ def _concat_parts(part_files, output_file, scene_index):
 def _pick_stickman(text, used):
     """Best keyword match among stickman scenes, avoiding repeats within a video."""
     low = text.lower()
-    scenes = _stickman_scenes()
+    scenes = {k: v for k, v in _stickman_scenes().items() if not v.get("alt") and v.get("keywords")}
     ranked = sorted(
         scenes,
         key=lambda sid: (sum(1 for k in scenes[sid]["keywords"] if re.search(r"\b" + re.escape(k), low)), sid not in used),
@@ -92,7 +94,8 @@ def _pick_stickman(text, used):
     for sid in ranked:
         if sid not in used:
             return sid
-    return ranked[0]
+    # Every image used: take the one used longest ago so repeats are spread out.
+    return min(ranked, key=lambda sid: (used.index(sid), -ranked.index(sid)) if sid in used else (-1, 0))
 
 
 def main():
@@ -184,6 +187,9 @@ def main():
         card_reason = None
 
         try:
+            if not is_literal_scene(keywords, narration):
+                raise RuntimeError("abstract or unclear subject: stickman by default")
+            stock_sources.begin_scene()
 
             for part_index in range(parts):
                 keyword = "|".join(keywords)
