@@ -10,7 +10,7 @@ on:
       max_hours:
         description: "Start a run if the last upload is older than this many hours"
         required: false
-        default: "9"
+        default: "6"
       preview:
         description: "Dispatch the Daily Short run as a preview (no upload), for testing"
         required: false
@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      MAX_HOURS: ${{ inputs.max_hours || '9' }}
+      MAX_HOURS: ${{ inputs.max_hours || '6' }}
       PREVIEW: ${{ inputs.preview && 'true' || 'false' }}
       IGNORE_WINDOW: ${{ inputs.ignore_window && 'true' || 'false' }}
       # Only start catch-up runs between 04:00 and 19:59 UTC (06:00 to 21:59 Cairo).
