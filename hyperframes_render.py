@@ -69,7 +69,7 @@ _DANGLING = set("""a an the of to in on at by for with from into onto over under
 this these those my your our their its his her is are was were be been being do does did can could will would should may might must
 has have had not no actually really just also very more most less improve improves help helps boost boosts affect affects increase
 increases decrease reduce reduces build builds change changes make makes cause causes get gets give gives need needs keep keeps
-hurt hurts burn burns stop stops lose loses gain gains support supports trigger triggers""".split())
+hurt hurts burn burns stop stops lose loses gain gains support supports trigger triggers follow subscribe like watch try""".split())
 
 
 def _dangling(words):

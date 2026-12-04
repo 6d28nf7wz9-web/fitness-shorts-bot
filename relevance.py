@@ -374,4 +374,7 @@ def is_literal_scene(keywords, context=""):
         return False
     if subject & _ABSTRACT:
         return False
+    # The line being spoken must be concrete too, not just the search keywords.
+    if {_stem(w) for w in words_of(context)} & _ABSTRACT:
+        return False
     return bool(subject & _LITERAL) or is_lifting_scene(keywords, context)
