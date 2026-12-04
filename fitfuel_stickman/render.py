@@ -51,7 +51,7 @@ def _img(scene):
         meta = _scenes()
         if scene not in meta:
             raise KeyError("unknown scene %r; have %s" % (scene, sorted(meta)))
-        _cache[scene] = Image.open(os.path.join(HERE, meta[scene]["file"])).convert("RGB")
+        _cache[scene] = Image.open(os.path.join(HERE, meta[scene]["file"])).convert("RGB").point(lambda v: 255 if v >= 232 else int(v * 255 / 232))
     return _cache[scene]
 
 

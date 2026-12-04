@@ -170,7 +170,7 @@ def main():
 .shade.anatomy-shade{background:linear-gradient(180deg,rgba(4,10,18,.48) 0%,rgba(5,13,23,.05) 38%,rgba(5,13,23,.10) 62%,rgba(4,10,18,.58) 100%)}
 .grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(#6ea4c8 1px,transparent 1px),linear-gradient(90deg,#6ea4c8 1px,transparent 1px);background-size:72px 72px}
 .brand{position:absolute;left:84px;right:84px;top:120px;text-align:center;font-size:25px;letter-spacing:7px;color:#72e6c2;font-weight:800}
-.hookbox.top{top:70px;height:640px}
+.hookbox.top{top:70px;height:640px;left:70px;right:70px}
 .hookbox{position:absolute;left:90px;right:160px;top:430px;height:560px;display:flex;align-items:center;justify-content:center;text-align:center}
 .hook{font-weight:900;line-height:.95;color:#fff;max-width:830px;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:0 6px 24px #000;overflow-wrap:normal}
 .titlebox{position:absolute;left:90px;right:90px;top:420px;height:300px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
