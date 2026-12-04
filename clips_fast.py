@@ -286,7 +286,7 @@ def main():
                     os.remove(stale)
             sid = _pick_stickman(f"{narration} {' '.join(keywords)}", used_sticks)
             try:
-                stickman_clip(sid, "", seconds, output_file)
+                stickman_clip(sid, "", seconds, output_file, top_clear=0.36 if scene_index == 1 else 0.0)
                 used_sticks.append(sid)
                 source_kind, detail = "stickman", sid
                 print(f"  no clearly matching footage ({card_reason}); stickman scene {sid} for scene {scene_index}")

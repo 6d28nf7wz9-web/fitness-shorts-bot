@@ -84,11 +84,12 @@ def _wrap(draw, text, font, maxw):
     return lines
 
 
-def render_frame(scene, text="", t=0.0, duration=3.0, size=(1080, 1920)):
+def render_frame(scene, text="", t=0.0, duration=3.0, size=(1080, 1920), top_clear=0.0):
     """One frame at time t (seconds) of a scene clip. White background, 9:16."""
     W, H = size
     art = _img(scene)
-    s0 = min(W / art.width, H / art.height)
+    avail_h = H * (1 - top_clear)
+    s0 = min(W / art.width, avail_h / art.height)
     motion = _scenes()[scene].get("motion", "pop+push")
     prog = 0.0 if duration <= 0 else max(0.0, min(1.0, t / duration))
     push = 1.0 + 0.06 * prog
@@ -100,7 +101,8 @@ def render_frame(scene, text="", t=0.0, duration=3.0, size=(1080, 1920)):
     if "drift" in motion:
         dx = int(-30 + 60 * prog)
     canvas = Image.new("RGB", (W, H), "white")
-    canvas.paste(im, ((W - w) // 2 + dx, (H - h) // 2 - 40))
+    y0 = (H - h) // 2 - 40 if not top_clear else int(H - h - 30)
+    canvas.paste(im, ((W - w) // 2 + dx, y0))
     if text:
         d = ImageDraw.Draw(canvas)
         font = _font(74)
@@ -116,7 +118,7 @@ def render_frame(scene, text="", t=0.0, duration=3.0, size=(1080, 1920)):
     return canvas
 
 
-def render_clip(scene, text, duration, out_path, fps=30, audio=None, size=(1080, 1920)):
+def render_clip(scene, text, duration, out_path, fps=30, audio=None, size=(1080, 1920), top_clear=0.0):
     """Render an mp4 (h264, yuv420p, 1080x1920 by default). Optional audio file is muxed in.
     Returns out_path."""
     n = max(1, int(round(duration * fps)))
@@ -130,7 +132,7 @@ def render_clip(scene, text, duration, out_path, fps=30, audio=None, size=(1080,
     cmd += [out_path]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(n):
-        p.stdin.write(render_frame(scene, text, i / fps, duration, size).tobytes())
+        p.stdin.write(render_frame(scene, text, i / fps, duration, size, top_clear).tobytes())
     p.stdin.close()
     if p.wait() != 0:
         raise RuntimeError("ffmpeg failed")

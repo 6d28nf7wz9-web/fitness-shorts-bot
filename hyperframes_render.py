@@ -136,10 +136,10 @@ def hook_layout(text):
         size -= 4
 
 
-def hook_html(text):
+def hook_html(text, top=False):
     lines, size = hook_layout(text)
     body = "<br>".join(html.escape(x) for x in lines)
-    return f'<div class="hookbox"><div class="hook" style="font-size:{size}px">{body}</div></div>'
+    return f'<div class="hookbox{" top" if top else ""}"><div class="hook" style="font-size:{size}px">{body}</div></div>'
 
 
 def main():
@@ -170,6 +170,7 @@ def main():
 .shade.anatomy-shade{background:linear-gradient(180deg,rgba(4,10,18,.48) 0%,rgba(5,13,23,.05) 38%,rgba(5,13,23,.10) 62%,rgba(4,10,18,.58) 100%)}
 .grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(#6ea4c8 1px,transparent 1px),linear-gradient(90deg,#6ea4c8 1px,transparent 1px);background-size:72px 72px}
 .brand{position:absolute;left:84px;right:84px;top:120px;text-align:center;font-size:25px;letter-spacing:7px;color:#72e6c2;font-weight:800}
+.hookbox.top{top:70px;height:640px}
 .hookbox{position:absolute;left:90px;right:160px;top:430px;height:560px;display:flex;align-items:center;justify-content:center;text-align:center}
 .hook{font-weight:900;line-height:.95;color:#fff;max-width:830px;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:0 6px 24px #000;overflow-wrap:normal}
 .titlebox{position:absolute;left:90px;right:90px;top:420px;height:300px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -210,7 +211,7 @@ def main():
             blocks.append(f"""
 <div id="overlay{i}" class="clip" data-start="{start}" data-duration="{enddur}" data-track-index="2">
  {"" if is_stick else '<div class="shade"></div>'}
- {hook_html(hook)}
+ {hook_html(hook, top=is_stick)}
 </div>""")
             cursor += dur
             continue
@@ -220,8 +221,7 @@ def main():
             continue
         blocks.append(f"""
 <div id="overlay{i}" class="clip" data-start="{start}" data-duration="{enddur}" data-track-index="2">
- <div class="shade{" anatomy-shade" if is_anatomy else ""}"></div><div class="grid"></div>
- <div class="brand">FITFUEL / SCIENCE EXPLAINED</div>
+ <div class="shade{" anatomy-shade" if is_anatomy else ""}"></div>
  <div class="titlebox"><div class="title" style="font-size:{title_size}px">{title_html}</div></div>
  <div class="subbox"><div class="sub" style="font-size:{sub_size}px">{sub_html}</div></div>
  {science_panel}
