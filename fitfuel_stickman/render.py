@@ -88,7 +88,8 @@ def render_frame(scene, text="", t=0.0, duration=3.0, size=(1080, 1920), top_cle
     """One frame at time t (seconds) of a scene clip. White background, 9:16."""
     W, H = size
     art = _img(scene)
-    avail_h = H * (1 - top_clear)
+    # Normal scenes keep the art above the caption zone (bottom ~22%); the hook scene uses the lower part.
+    avail_h = H * (1 - top_clear) if top_clear else H * 0.76
     s0 = min(W / art.width, avail_h / art.height)
     motion = _scenes()[scene].get("motion", "pop+push")
     prog = 0.0 if duration <= 0 else max(0.0, min(1.0, t / duration))
@@ -101,7 +102,7 @@ def render_frame(scene, text="", t=0.0, duration=3.0, size=(1080, 1920), top_cle
     if "drift" in motion:
         dx = int(-30 + 60 * prog)
     canvas = Image.new("RGB", (W, H), "white")
-    y0 = (H - h) // 2 - 40 if not top_clear else int(H - h - 30)
+    y0 = int((H * 0.76 - h) // 2 + 30) if not top_clear else int(H - h - 30)
     canvas.paste(im, ((W - w) // 2 + dx, y0))
     if text:
         d = ImageDraw.Draw(canvas)
