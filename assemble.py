@@ -48,30 +48,87 @@ def _dangling_word(word):
     return re.sub(r"[^a-z']", "", word.lower()) in _DANGLING
 
 
-def chunk_words(text):
-    """Group words into readable captions with bounded width."""
-    words = text.replace("\n", " ").split()
-    chunks, current = [], ""
+_CONJ = {"and", "but", "or", "so", "because", "while", "which", "that", "when", "if", "then", "yet"}
+_PREP = {"to", "for", "in", "on", "at", "with", "from", "by", "into", "during", "after", "before",
+         "without", "through", "over", "under", "about", "than", "of"}
+MAX_WORDS = 6
+PHRASE_CHARS = 30
+
+
+def _phrases(clause):
+    """Split one clause before conjunctions and prepositions so each piece is a phrase."""
+    words = clause.split()
+    out, cur = [], []
     for w in words:
-        if not current:
-            current = w
-        elif len(current) + 1 + len(w) <= MAX_CHARS and len(current.split()) < 5:
-            current += " " + w
+        lw = re.sub(r"[^a-z']", "", w.lower())
+        if cur and (lw in _CONJ or (lw in _PREP and len(cur) >= 2)):
+            out.append(cur)
+            cur = []
+        cur.append(w)
+    if cur:
+        out.append(cur)
+    return out
+
+
+def _balanced(words):
+    """Split a too-long word list into balanced pieces, never ending a piece on a dangling word."""
+    if len(words) <= MAX_WORDS and len(" ".join(words)) <= PHRASE_CHARS:
+        return [words]
+    n = 2
+    while len(words) / n > MAX_WORDS or len(" ".join(words)) / n > PHRASE_CHARS:
+        n += 1
+    size = len(words) / n
+    cuts, last = [], 0
+    for k in range(1, n):
+        c = int(round(size * k))
+        c = max(c, last + (3 if len(words) >= 6 else 1))
+        c = min(c, len(words) - (3 if len(words) >= 6 else 1))
+        # move the cut so the piece before it does not end on a dangling word
+        while c < len(words) - 1 and _dangling_word(words[c - 1]):
+            c += 1
+        cuts.append(c)
+        last = c
+    pieces, prev = [], 0
+    for c in cuts + [len(words)]:
+        if c > prev:
+            pieces.append(words[prev:c])
+        prev = c
+    return pieces
+
+
+def chunk_words(text):
+    """Caption chunks that read as spoken phrases: split at punctuation, conjunctions and
+    prepositions; balance long clauses; never end a chunk on a dangling word."""
+    text = text.replace("\n", " ")
+    clauses = [c for c in re.split(r"(?<=[,;:.!?])\s+|\s[\u2012-\u2015]\s", text) if c.strip()]
+    chunks = []
+    for clause in clauses:
+        for phrase in _phrases(clause):
+            chunks.extend(_balanced(phrase))
+    # attach any chunk ending on a dangling word to the next one
+    i = 0
+    while i < len(chunks) - 1:
+        if _dangling_word(chunks[i][-1]):
+            chunks[i + 1] = chunks[i] + chunks[i + 1]
+            del chunks[i]
         else:
-            chunks.append(current)
-            current = w
-    if current:
-        chunks.append(current)
-    # No caption may end on a dangling word: carry it to the next chunk.
-    for i in range(len(chunks) - 1):
-        ws = chunks[i].split()
-        while len(ws) > 1 and _dangling_word(ws[-1]):
-            chunks[i + 1] = ws[-1] + " " + chunks[i + 1]
-            ws.pop()
-        chunks[i] = " ".join(ws)
-    if chunks:
-        chunks[-1] = chunks[-1].rstrip(" ,;:")
-    return chunks
+            i += 1
+    # merge one-word fragments into a neighbour when it fits
+    merged = []
+    for ch in chunks:
+        if merged and len(ch) == 1 and len(merged[-1]) + 1 <= MAX_WORDS and \
+                len(" ".join(merged[-1] + ch)) <= PHRASE_CHARS and not re.search(r"[,;:.!?]$", merged[-1][-1]):
+            merged[-1] = merged[-1] + ch
+        else:
+            merged.append(ch)
+    # re-balance any chunk the attachments made too long
+    final = []
+    for ch in merged:
+        final.extend(_balanced(ch))
+    out = [" ".join(c) for c in final]
+    if out:
+        out[-1] = out[-1].rstrip(" ,;:")
+    return out
 
 
 def fit_size(chunk):

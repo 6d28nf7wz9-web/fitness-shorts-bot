@@ -29,7 +29,7 @@
  },
  "s3": {
   "file": "scenes/s3.png",
-  "desc": "stickman asleep in bed, red repaired muscle stitched",
+  "desc": "stickman asleep in bed, clean red muscle glow, no stitches",
   "keywords": [
    "sleep",
    "rest",
@@ -192,12 +192,5 @@
    "chill"
   ],
   "motion": "pop+drift"
- },
- "s3b": {
-  "file": "scenes/s3b.png",
-  "desc": "ALT of s3: sleeping stickman, clean red muscle with no stitches",
-  "keywords": [],
-  "motion": "pop+drift",
-  "alt": true
  }
 }
