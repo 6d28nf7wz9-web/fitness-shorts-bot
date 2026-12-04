@@ -58,6 +58,43 @@ def fit_text(text, max_lines, max_chars, base, minimum):
     return lines, size
 
 
+HOOK_MAX_WORDS = 6
+HOOK_SIZE = 110
+PUSH_IN_SECONDS = 0.5
+PUSH_IN_ZOOM = 1.06
+
+
+def hook_text(script, scenes):
+    """Opening promise: authored hook, else first narration sentence, max 6 words."""
+    raw = str(script.get("hook") or "").strip()
+    if not raw and scenes:
+        raw = str(scenes[0].get("narration") or "").strip()
+    raw = re.split(r"(?<=[.!?])\s", raw)[0] if raw else raw
+    words = re.sub(r"[{}<>]", "", raw).split()[:HOOK_MAX_WORDS]
+    return " ".join(words).upper().rstrip(".,;:")
+
+
+def push_in(src, dst, seconds=PUSH_IN_SECONDS, zoom=PUSH_IN_ZOOM):
+    """Bake a 1.00 -> zoom push-in over the first `seconds`, then hold."""
+    z = f"1+{zoom - 1:.4f}*min(t/{seconds},1)"
+    vf = (
+        f"scale=w='trunc({W}*({z})/2)*2':h='trunc({H}*({z})/2)*2':eval=frame,"
+        f"crop={W}:{H},setsar=1"
+    )
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-an", "-vf", vf,
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-pix_fmt", "yuv420p", str(dst)],
+        check=True,
+    )
+
+
+def hook_html(text):
+    lines = wrap_words(text, 13)
+    body = "<br>".join(html.escape(x) for x in lines)
+    return f'<div class="hookbox"><div class="hook" style="font-size:{HOOK_SIZE}px">{body}</div></div>'
+
+
 def main():
     with open("output/script.json", encoding="utf-8") as f:
         script = json.load(f)
@@ -85,6 +122,8 @@ def main():
 .shade.anatomy-shade{background:linear-gradient(180deg,rgba(4,10,18,.48) 0%,rgba(5,13,23,.05) 38%,rgba(5,13,23,.10) 62%,rgba(4,10,18,.58) 100%)}
 .grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(#6ea4c8 1px,transparent 1px),linear-gradient(90deg,#6ea4c8 1px,transparent 1px);background-size:72px 72px}
 .brand{position:absolute;left:84px;right:84px;top:120px;text-align:center;font-size:25px;letter-spacing:7px;color:#72e6c2;font-weight:800}
+.hookbox{position:absolute;left:90px;right:160px;top:430px;height:560px;display:flex;align-items:center;justify-content:center;text-align:center}
+.hook{font-weight:900;line-height:1.05;color:#fff;max-width:830px;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:0 6px 24px #000;overflow-wrap:normal}
 .titlebox{position:absolute;left:90px;right:90px;top:420px;height:300px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
 .title{font-weight:900;letter-spacing:-2px;line-height:1.06;color:#fff;text-shadow:0 5px 28px #000;max-width:900px;overflow-wrap:anywhere}
 .subbox{position:absolute;left:130px;right:130px;top:790px;height:150px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -92,6 +131,7 @@ def main():
 
 """
     css += visual_css()
+    hook = hook_text(script, scenes)
     blocks = []
     cursor = 0.0
     for i, (scene, meta) in enumerate(zip(scenes, audio), 1):
@@ -107,11 +147,24 @@ def main():
         source = Path("output/clips") / f"scene_{i}.mp4"
         if not source.exists() or source.stat().st_size < 10_000:
             raise SystemExit(f"Missing visual scene {i}: {source}")
-        shutil.copy2(source, assets / f"scene_{i}.mp4")
+        if i == 1 and hook:
+            push_in(source, assets / f"scene_{i}.mp4")
+        else:
+            shutil.copy2(source, assets / f"scene_{i}.mp4")
         is_anatomy = clip_meta.get(i, {}).get("source") == "anatomy"
         bg_class = "bg anatomy" if is_anatomy else "bg"
         blocks.append(f'<video id="bg{i}" class="{bg_class}" data-start="{start}" data-duration="{enddur}" data-track-index="0" data-volume="0" muted src="assets/scene_{i}.mp4"></video>')
         _, science_panel = ("", "") if is_anatomy else build_visual_panel(scene, i)
+        if i == 1 and hook:
+            # Frame 0 carries the promise: huge hook text, visible from t=0,
+            # in place of the brand label, title/subtitle and science panel.
+            blocks.append(f"""
+<div id="overlay{i}" class="clip" data-start="{start}" data-duration="{enddur}" data-track-index="2">
+ <div class="shade"></div>
+ {hook_html(hook)}
+</div>""")
+            cursor += dur
+            continue
         blocks.append(f"""
 <div id="overlay{i}" class="clip" data-start="{start}" data-duration="{enddur}" data-track-index="2">
  <div class="shade{" anatomy-shade" if is_anatomy else ""}"></div><div class="grid"></div>

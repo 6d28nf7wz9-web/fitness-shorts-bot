@@ -7,7 +7,9 @@ import time
 
 import requests
 
-from relevance import keyword_is_relevant, popularity, relevance, fallbacks_for
+from relevance import (
+    concrete_queries, fallbacks_for, keyword_is_relevant, popularity, relevance,
+)
 
 API_URL = "https://pixabay.com/api/videos/"
 RAW_DIR = "output/raw"
@@ -119,7 +121,10 @@ def keyword_variants(keyword, context=""):
     Narration remains available to relevance scoring, but sending it to stock
     providers creates long, noisy queries and can trigger provider HTTP 400s.
     """
-    variants = []
+    # Concrete visible-noun queries first (e.g. "barbell deadlift gym").
+    variants = [
+        _normalize_stock_query(q) for q in concrete_queries(keyword, context)
+    ]
     for raw_term in str(keyword or "").split("|"):
         term = _normalize_stock_query(raw_term)
         if term and keyword_is_relevant(term):
