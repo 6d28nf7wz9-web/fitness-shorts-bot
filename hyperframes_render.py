@@ -70,8 +70,11 @@ def hook_text(script, scenes):
     if not raw and scenes:
         raw = str(scenes[0].get("narration") or "").strip()
     raw = re.split(r"(?<=[.!?])\s", raw)[0] if raw else raw
+    mark = raw[-1] if raw and raw[-1] in "?!" else ""
     words = re.sub(r"[{}<>]", "", raw).split()[:HOOK_MAX_WORDS]
-    return " ".join(words).upper().rstrip(".,;:")
+    text = " ".join(words).upper().rstrip(".,;:?!")
+    # Keep the script's question or exclamation mark even when the six-word cut drops it.
+    return text + mark
 
 
 def push_in(src, dst, seconds=PUSH_IN_SECONDS, zoom=PUSH_IN_ZOOM):

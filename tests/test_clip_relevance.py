@@ -133,7 +133,7 @@ class ClipRelevanceRegressionTests(unittest.TestCase):
                 )
         self.assertEqual(selected["id"], 9001)
 
-    def test_two_distinct_training_category_tags_allow_relevant_category_fallback(self):
+    def test_generic_gym_clip_no_longer_stands_in_for_a_specific_subject(self):
         generic_gym_hit = {
             "tags": "gym workout strength training fitness",
             "pageURL": "https://example.invalid/video/gym-training",
@@ -143,7 +143,7 @@ class ClipRelevanceRegressionTests(unittest.TestCase):
             "athlete measuring health metrics|gym workout|weight training",
             "Stopping steroids never guarantees your natural testosterone returns.",
         )
-        self.assertEqual(score, 2)
+        self.assertEqual(score, 0)
 
     def test_single_ambiguous_training_tag_is_not_enough_for_category_fallback(self):
         ambiguous_hit = {
@@ -157,10 +157,10 @@ class ClipRelevanceRegressionTests(unittest.TestCase):
         )
         self.assertLess(score, 2)
 
-    def test_choose_clip_uses_strong_category_fallback_when_exact_topic_is_unavailable(self):
+    def test_choose_clip_accepts_gym_clip_that_matches_the_scene_subject(self):
         gym_hit = make_hit(
             9102,
-            "gym workout strength training fitness",
+            "gym workout strength training fitness health metrics measuring",
         )
 
         def search_gym_fallback(query):

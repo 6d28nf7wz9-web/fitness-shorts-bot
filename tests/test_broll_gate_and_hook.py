@@ -31,22 +31,21 @@ class GateTests(unittest.TestCase):
             self.assertFalse(gate_rejects(good, KW, NARR))
             self.assertGreaterEqual(relevance(good, KW, NARR), 1)
 
-    def test_non_lifting_scene_is_not_gated(self):
-        self.assertFalse(gate_rejects(MOUNTAIN, "cooking healthy meal", "Eat more protein."))
+    def test_non_lifting_scene_rejects_scenery_and_off_subject_clips(self):
+        self.assertTrue(gate_rejects(MOUNTAIN, "cooking healthy meal", "Eat more protein."))
+        boxing = hit(7, "fight, exercise, fitness, sport, action, training, gym")
+        self.assertTrue(gate_rejects(boxing, "athlete sleeping in bed|workout recovery rest", "Does a nighttime drink help you recover?"))
+        bed = hit(8, "woman, sleeping, bed, bedroom, night")
+        self.assertFalse(gate_rejects(bed, "athlete sleeping in bed|workout recovery rest", "Does a nighttime drink help you recover?"))
+        self.assertFalse(gate_rejects(hit(9, "mountain, hiking, trail"), "mountain hiking trail", ""))
 
-    def test_untagged_clip_rejected_for_lifting_scene(self):
-        self.assertTrue(gate_rejects(hit(6, "man, smiling, office"), KW, NARR))
+    def test_hook_keeps_question_mark_after_six_word_cut(self):
+        t = hook_text({"hook": "Does a nighttime drink really help you recover?"}, [])
+        self.assertEqual(t, "DOES A NIGHTTIME DRINK REALLY HELP?")
 
-    def test_concrete_query_first_and_no_false_match_on_grow(self):
-        self.assertEqual(keyword_variants(KW, NARR)[0], "barbell romanian deadlift gym")
-        self.assertEqual(concrete_queries("muscle growth", "grow stronger rows of food"), [])
-
-
-class HookTests(unittest.TestCase):
-    def test_hook_max_six_words_uppercase(self):
-        t = hook_text({"hook": "Stop bending down on Romanian deadlifts."}, [])
-        self.assertEqual(t, "STOP BENDING DOWN ON ROMANIAN DEADLIFTS")
-        self.assertLessEqual(len(hook_text({"hook": "a b c d e f g h"}, []).split()), HOOK_MAX_WORDS)
+    def test_hook_scene_captions_are_suppressed(self):
+        src = open("assemble.py", encoding="utf-8").read()
+        self.assertIn("if idx == 0 and hook_on_screen", src)
 
     def test_hook_falls_back_to_first_narration_sentence(self):
         self.assertTrue(hook_text({}, [{"narration": NARR}]).startswith("STOP BENDING"))

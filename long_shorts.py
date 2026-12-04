@@ -6,7 +6,6 @@ import subprocess
 
 from gen_script import DISCLAIMER
 from yt import upload_video
-from avatar import add_avatar
 
 OUT_DIR = "output/long"
 SHORT_DIR = f"{OUT_DIR}/shorts"
@@ -192,7 +191,6 @@ def main():
     for n, si in enumerate(picks, 1):
         sec = tl["sections"][si - 1]
         out, dur = render(tl, chunks, si, n, random.choice(music_files))
-        add_avatar(out, tl["recording"], tl["audio_start"] + sec["start"], dur, "short")
         print(f"Rendered {out} ({dur:.0f}s): {sec['heading']}")
         if os.getenv("SKIP_UPLOAD", "").strip().lower() in {"1", "true", "yes"}:
             print("SKIP_UPLOAD is enabled: Short remains local.")

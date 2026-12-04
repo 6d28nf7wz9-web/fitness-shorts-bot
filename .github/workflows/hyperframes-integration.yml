@@ -89,11 +89,6 @@ jobs:
           PY
       - name: Assemble final fixture with captions and audio
         run: python assemble.py
-      - name: Add audio-reactive FitFuel presenter
-        run: |
-          python avatar.py short
-          test -s output/final.mp4.avatar
-
       - name: Verify output dimensions and duration
         run: |
           test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=s=x:p=0 output/final.mp4)" = "1080"
