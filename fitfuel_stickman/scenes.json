@@ -192,5 +192,361 @@
    "chill"
   ],
   "motion": "pop+drift"
+ },
+ "s14": {
+  "file": "scenes/s14.png",
+  "desc": "stickman with beer glass crossed out",
+  "keywords": [
+   "alcohol",
+   "beer",
+   "wine",
+   "nightcap",
+   "drinking",
+   "booze",
+   "liquor",
+   "hangover",
+   "cocktail"
+  ],
+  "motion": "pop+drift"
+ },
+ "s15": {
+  "file": "scenes/s15.png",
+  "desc": "stickman with pill bottle and capsules",
+  "keywords": [
+   "supplement",
+   "pill",
+   "capsule",
+   "creatine",
+   "vitamin",
+   "magnesium",
+   "powder",
+   "stack"
+  ],
+  "motion": "pop+push"
+ },
+ "s16": {
+  "file": "scenes/s16.png",
+  "desc": "stickman rubbing sore thigh",
+  "keywords": [
+   "sore",
+   "soreness",
+   "doms",
+   "pain",
+   "ache",
+   "stiff",
+   "cramp",
+   "hurt"
+  ],
+  "motion": "pop+drift"
+ },
+ "s17": {
+  "file": "scenes/s17.png",
+  "desc": "stickman beside stack of plates, arrow up",
+  "keywords": [
+   "volume",
+   "sets",
+   "reps",
+   "plates",
+   "progressive",
+   "overload",
+   "load",
+   "more weight"
+  ],
+  "motion": "pop+push"
+ },
+ "s18": {
+  "file": "scenes/s18.png",
+  "desc": "stickman with coffee and lightning",
+  "keywords": [
+   "caffeine",
+   "coffee",
+   "energy",
+   "preworkout",
+   "stimulant",
+   "jitter",
+   "awake"
+  ],
+  "motion": "pop+drift"
+ },
+ "s19": {
+  "file": "scenes/s19.png",
+  "desc": "stickman, apple, scale, flame",
+  "keywords": [
+   "calorie",
+   "calories",
+   "kcal",
+   "deficit",
+   "surplus",
+   "energy balance",
+   "burn"
+  ],
+  "motion": "pop+push"
+ },
+ "s20": {
+  "file": "scenes/s20.png",
+  "desc": "lean stickman with tape measure",
+  "keywords": [
+   "cut",
+   "cutting",
+   "lean",
+   "fat loss",
+   "waist",
+   "shred",
+   "slim",
+   "lose fat"
+  ],
+  "motion": "pop+drift"
+ },
+ "s21": {
+  "file": "scenes/s21.png",
+  "desc": "big stickman with burger and dumbbell",
+  "keywords": [
+   "bulk",
+   "bulking",
+   "mass",
+   "gain",
+   "surplus",
+   "eat big",
+   "size"
+  ],
+  "motion": "pop+push"
+ },
+ "s22": {
+  "file": "scenes/s22.png",
+  "desc": "stickman squat with straight back check",
+  "keywords": [
+   "form",
+   "technique",
+   "posture",
+   "squat",
+   "back",
+   "spine",
+   "depth",
+   "cue"
+  ],
+  "motion": "pop+drift"
+ },
+ "s23": {
+  "file": "scenes/s23.png",
+  "desc": "stickman with bandaged knee and crutch",
+  "keywords": [
+   "injury",
+   "injured",
+   "knee",
+   "joint",
+   "pain",
+   "strain",
+   "sprain",
+   "tendon",
+   "physio"
+  ],
+  "motion": "pop+push"
+ },
+ "s24": {
+  "file": "scenes/s24.png",
+  "desc": "split: running vs lifting",
+  "keywords": [
+   "cardio",
+   "running",
+   "versus",
+   "vs",
+   "weights",
+   "aerobic",
+   "endurance",
+   "compare"
+  ],
+  "motion": "pop+drift"
+ },
+ "s25": {
+  "file": "scenes/s25.png",
+  "desc": "stickman eating with big clock",
+  "keywords": [
+   "timing",
+   "meal time",
+   "window",
+   "fasting",
+   "breakfast",
+   "dinner",
+   "before bed",
+   "post workout"
+  ],
+  "motion": "pop+push"
+ },
+ "s26": {
+  "file": "scenes/s26.png",
+  "desc": "stickman with storm cloud over head",
+  "keywords": [
+   "stress",
+   "anxiety",
+   "cortisol",
+   "overwhelm",
+   "worry",
+   "pressure",
+   "burnout"
+  ],
+  "motion": "pop+drift"
+ },
+ "s27": {
+  "file": "scenes/s27.png",
+  "desc": "stickman pointing with subscribe bell",
+  "keywords": [
+   "subscribe",
+   "follow",
+   "cta",
+   "like",
+   "share",
+   "channel",
+   "more tips",
+   "comment"
+  ],
+  "motion": "pop+push"
+ },
+ "s28": {
+  "file": "scenes/s28.png",
+  "desc": "stickman waking up with alarm and sunrise",
+  "keywords": [
+   "morning",
+   "wake",
+   "alarm",
+   "sunrise",
+   "early",
+   "start the day",
+   "routine"
+  ],
+  "motion": "pop+drift"
+ },
+ "s29": {
+  "file": "scenes/s29.png",
+  "desc": "stickman stepping on scale",
+  "keywords": [
+   "weight",
+   "scale",
+   "weigh",
+   "pounds",
+   "kilos",
+   "body weight",
+   "fluctuate"
+  ],
+  "motion": "pop+push"
+ },
+ "s30": {
+  "file": "scenes/s30.png",
+  "desc": "stickman scrolling phone in bed at night",
+  "keywords": [
+   "phone",
+   "screen",
+   "blue light",
+   "scroll",
+   "late night",
+   "insomnia",
+   "melatonin",
+   "darkness"
+  ],
+  "motion": "pop+drift"
+ },
+ "s31": {
+  "file": "scenes/s31.png",
+  "desc": "stickman walking with footprints",
+  "keywords": [
+   "walk",
+   "walking",
+   "steps",
+   "neat",
+   "daily movement",
+   "outdoor",
+   "steady"
+  ],
+  "motion": "pop+push"
+ },
+ "s32": {
+  "file": "scenes/s32.png",
+  "desc": "stickman seated hamstring stretch",
+  "keywords": [
+   "stretch",
+   "mobility",
+   "flexibility",
+   "warm up",
+   "warmup",
+   "cooldown",
+   "tight"
+  ],
+  "motion": "pop+drift"
+ },
+ "s33": {
+  "file": "scenes/s33.png",
+  "desc": "stickman by rising chart",
+  "keywords": [
+   "progress",
+   "results",
+   "improve",
+   "track",
+   "trend",
+   "plateau",
+   "consistent gains",
+   "long term"
+  ],
+  "motion": "pop+push"
+ },
+ "s34": {
+  "file": "scenes/s34.png",
+  "desc": "stickman with heart and sweat",
+  "keywords": [
+   "heart",
+   "heart rate",
+   "cardio",
+   "hiit",
+   "pulse",
+   "blood",
+   "circulation",
+   "sweat"
+  ],
+  "motion": "pop+drift"
+ },
+ "s35": {
+  "file": "scenes/s35.png",
+  "desc": "stickman questioning a myth with red X",
+  "keywords": [
+   "myth",
+   "mistake",
+   "wrong",
+   "truth",
+   "fact",
+   "really",
+   "actually",
+   "does it",
+   "debunk",
+   "ruin"
+  ],
+  "motion": "pop+push"
+ },
+ "s36": {
+  "file": "scenes/s36.png",
+  "desc": "tired stickman vs energetic stickman",
+  "keywords": [
+   "fatigue",
+   "tired",
+   "energy",
+   "compare",
+   "difference",
+   "before and after",
+   "exhausted",
+   "sluggish"
+  ],
+  "motion": "pop+drift"
+ },
+ "s37": {
+  "file": "scenes/s37.png",
+  "desc": "stickman doing pull-up",
+  "keywords": [
+   "pull",
+   "pullup",
+   "back",
+   "upper body",
+   "bar",
+   "calisthenics",
+   "strength",
+   "grip"
+  ],
+  "motion": "pop+push"
  }
 }
