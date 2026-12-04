@@ -310,25 +310,12 @@ def process(raw, out, seconds, portrait):
             temp_out
         ]
 
-        if portrait:
-            vf = (
-                f"scale={W}:{H}:force_original_aspect_ratio=increase,"
-                f"crop={W}:{H},fps={FPS},setsar=1"
-            )
-            cmd = base + ["-vf", vf] + encode
-        else:
-            fc = (
-                f"[0:v]split[a][b];"
-                f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,"
-                f"crop={W}:{H},boxblur=30:5,eq=brightness=-0.15[bg];"
-                f"[b]crop='min(iw,ih)':'min(iw,ih)',scale={W}:{W}[fg];"
-                f"[bg][fg]overlay=(W-w)/2:(H-h)/2,"
-                f"fps={FPS},setsar=1[v]"
-            )
-            cmd = base + [
-                "-filter_complex", fc,
-                "-map", "[v]"
-            ] + encode
+        # Cover-crop every clip to fill 9:16 (no letterbox bars); wide clips lose their sides.
+        vf = (
+            f"scale={W}:{H}:force_original_aspect_ratio=increase,"
+            f"crop={W}:{H},fps={FPS},setsar=1"
+        )
+        cmd = base + ["-vf", vf] + encode
 
         subprocess.run(cmd, check=True)
 
