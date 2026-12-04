@@ -73,8 +73,8 @@ jobs:
           active=$(gh run list --workflow daily.yml --json status,createdAt,event \
             -q '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")] | length')
           recent=$(gh run list --workflow daily.yml --limit 20 --json createdAt,event \
-            -q "[.[] | select(.event!=\"push\") | select((now - (.createdAt|fromdateiso8601)) < 5400)] | length")
-          echo "active=$active recent_non_push_runs_90min=$recent"
+            -q "[.[] | select(.event!=\"push\") | select((now - (.createdAt|fromdateiso8601)) < 900)] | length")
+          echo "active=$active recent_non_push_runs_15min=$recent"
           if [ "$active" != "0" ] || [ "$recent" != "0" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: Start Daily Short
