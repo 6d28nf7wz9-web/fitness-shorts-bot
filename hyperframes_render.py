@@ -71,6 +71,13 @@ def hook_text(script, scenes):
         raw = str(scenes[0].get("narration") or "").strip()
     raw = re.split(r"(?<=[.!?])\s", raw)[0] if raw else raw
     mark = raw[-1] if raw and raw[-1] in "?!" else ""
+    dash = r"\s*[\u2012-\u2015\u2212]+\s*|\s+-+\s+|--+"
+    first = re.split(dash, raw, maxsplit=1)[0]
+    if first != raw and len(first.split()) >= 3:
+        # Break cleanly at the dash: use the first clause alone, no dangling tail.
+        raw, mark = first, ""
+    else:
+        raw = re.sub(dash, " ", raw)
     words = re.sub(r"[{}<>]", "", raw).split()[:HOOK_MAX_WORDS]
     text = " ".join(words).upper().rstrip(".,;:?!")
     # Keep the script's question or exclamation mark even when the six-word cut drops it.
@@ -92,10 +99,26 @@ def push_in(src, dst, seconds=PUSH_IN_SECONDS, zoom=PUSH_IN_ZOOM):
     )
 
 
+HOOK_MAX_LINES = 4
+HOOK_MIN_SIZE = 78
+HOOK_WIDTH = 840
+
+
+def hook_layout(text):
+    """Largest font size (<=HOOK_SIZE) whose wrap fits in HOOK_MAX_LINES lines."""
+    size = HOOK_SIZE
+    while True:
+        chars = max(6, int(HOOK_WIDTH / (size * 0.64)))
+        lines = wrap_words(text, chars)
+        if len(lines) <= HOOK_MAX_LINES or size <= HOOK_MIN_SIZE:
+            return lines, size
+        size -= 4
+
+
 def hook_html(text):
-    lines = wrap_words(text, 13)
+    lines, size = hook_layout(text)
     body = "<br>".join(html.escape(x) for x in lines)
-    return f'<div class="hookbox"><div class="hook" style="font-size:{HOOK_SIZE}px">{body}</div></div>'
+    return f'<div class="hookbox"><div class="hook" style="font-size:{size}px">{body}</div></div>'
 
 
 def main():
@@ -126,7 +149,7 @@ def main():
 .grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(#6ea4c8 1px,transparent 1px),linear-gradient(90deg,#6ea4c8 1px,transparent 1px);background-size:72px 72px}
 .brand{position:absolute;left:84px;right:84px;top:120px;text-align:center;font-size:25px;letter-spacing:7px;color:#72e6c2;font-weight:800}
 .hookbox{position:absolute;left:90px;right:160px;top:430px;height:560px;display:flex;align-items:center;justify-content:center;text-align:center}
-.hook{font-weight:900;line-height:1.05;color:#fff;max-width:830px;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:0 6px 24px #000;overflow-wrap:normal}
+.hook{font-weight:900;line-height:.95;color:#fff;max-width:830px;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:0 6px 24px #000;overflow-wrap:normal}
 .titlebox{position:absolute;left:90px;right:90px;top:420px;height:300px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
 .title{font-weight:900;letter-spacing:-2px;line-height:1.06;color:#fff;text-shadow:0 5px 28px #000;max-width:900px;overflow-wrap:anywhere}
 .subbox{position:absolute;left:130px;right:130px;top:790px;height:150px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
