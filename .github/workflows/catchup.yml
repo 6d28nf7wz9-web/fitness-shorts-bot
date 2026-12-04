@@ -1,0 +1,85 @@
+name: Daily Short catch-up
+
+# GitHub's cron is best effort and silently drops slots. This checks often and starts a real
+# Daily Short run when no video has been uploaded for MAX_HOURS, so a missed slot cannot cost a video.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      max_hours:
+        description: "Start a run if the last upload is older than this many hours"
+        required: false
+        default: "9"
+      preview:
+        description: "Dispatch the Daily Short run as a preview (no upload), for testing"
+        required: false
+        type: boolean
+        default: false
+      ignore_window:
+        description: "Ignore the allowed hours window (testing)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: daily-short-catchup
+  cancel-in-progress: false
+
+jobs:
+  catchup:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MAX_HOURS: ${{ inputs.max_hours || '9' }}
+      PREVIEW: ${{ inputs.preview && 'true' || 'false' }}
+      IGNORE_WINDOW: ${{ inputs.ignore_window && 'true' || 'false' }}
+      # Only start catch-up runs between 04:00 and 19:59 UTC (06:00 to 21:59 Cairo).
+      WINDOW_START: "4"
+      WINDOW_END: "19"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Decide
+        id: decide
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime as dt
+          now = dt.datetime.now(dt.timezone.utc)
+          out = open(os.environ["GITHUB_OUTPUT"], "a")
+          try:
+              vids = json.load(open("output/uploaded_videos.json"))
+              last = max(dt.datetime.fromisoformat(v["uploaded_at"]) for v in vids if v.get("status") == "uploaded")
+          except Exception as exc:
+              print("Cannot read upload history, not starting anything:", exc)
+              out.write("start=false\n"); raise SystemExit(0)
+          age = (now - last).total_seconds() / 3600
+          limit = float(os.environ["MAX_HOURS"])
+          in_window = int(os.environ["WINDOW_START"]) <= now.hour <= int(os.environ["WINDOW_END"]) or os.environ["IGNORE_WINDOW"] == "true"
+          print(f"Last upload {last.isoformat()} ({age:.2f} h ago), limit {limit} h, in window: {in_window}")
+          out.write("start=" + ("true" if age >= limit and in_window else "false") + "\n")
+          PY
+
+      - name: Skip if a Daily Short run is already active or started recently
+        id: busy
+        if: steps.decide.outputs.start == 'true'
+        run: |
+          active=$(gh run list --workflow daily.yml --json status,createdAt,event \
+            -q '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")] | length')
+          recent=$(gh run list --workflow daily.yml --limit 20 --json createdAt,event \
+            -q "[.[] | select(.event!=\"push\") | select((now - (.createdAt|fromdateiso8601)) < 5400)] | length")
+          echo "active=$active recent_non_push_runs_90min=$recent"
+          if [ "$active" != "0" ] || [ "$recent" != "0" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Start Daily Short
+        if: steps.decide.outputs.start == 'true' && steps.busy.outputs.skip == 'false'
+        run: |
+          if [ "$PREVIEW" = "true" ]; then P=true; else P=false; fi
+          echo "Dispatching Daily Short (preview_only=$P)"
+          gh workflow run daily.yml --ref main -f preview_only=$P

@@ -365,7 +365,10 @@ def main():
             indent=2,
         )
 
-    _save_history(used_sticks)
+    if os.getenv("SKIP_UPLOAD") == "1":
+        print("Preview run: stickman history not updated")
+    else:
+        _save_history(used_sticks)
     print(f"Stickman scenes this video: {used_sticks}; avoided from last two videos: {sorted(recent)}")
     print("\nSaved to output/clips_info.json")
 
