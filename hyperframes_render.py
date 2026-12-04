@@ -144,6 +144,7 @@ def main():
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#07111d}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.48) saturate(.78)}
 .bg.anatomy{filter:brightness(.84) saturate(1.05)}
+.bg.stick{filter:none}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,18,.82) 0%,rgba(5,13,23,.20) 34%,rgba(5,13,23,.30) 58%,rgba(4,10,18,.88) 100%)}
 .shade.anatomy-shade{background:linear-gradient(180deg,rgba(4,10,18,.48) 0%,rgba(5,13,23,.05) 38%,rgba(5,13,23,.10) 62%,rgba(4,10,18,.58) 100%)}
 .grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(#6ea4c8 1px,transparent 1px),linear-gradient(90deg,#6ea4c8 1px,transparent 1px);background-size:72px 72px}
@@ -178,17 +179,22 @@ def main():
         else:
             shutil.copy2(source, assets / f"scene_{i}.mp4")
         is_anatomy = clip_meta.get(i, {}).get("source") == "anatomy"
-        bg_class = "bg anatomy" if is_anatomy else "bg"
+        is_stick = clip_meta.get(i, {}).get("source") == "stickman"
+        bg_class = "bg anatomy" if is_anatomy else ("bg stick" if is_stick else "bg")
         blocks.append(f'<video id="bg{i}" class="{bg_class}" data-start="{start}" data-duration="{enddur}" data-track-index="0" data-volume="0" muted src="assets/scene_{i}.mp4"></video>')
-        _, science_panel = ("", "") if is_anatomy else build_visual_panel(scene, i)
+        _, science_panel = ("", "") if (is_anatomy or is_stick) else build_visual_panel(scene, i)
         if i == 1 and hook:
             # Frame 0 carries the promise: huge hook text, visible from t=0,
             # in place of the brand label, title/subtitle and science panel.
             blocks.append(f"""
 <div id="overlay{i}" class="clip" data-start="{start}" data-duration="{enddur}" data-track-index="2">
- <div class="shade"></div>
+ {"" if is_stick else '<div class="shade"></div>'}
  {hook_html(hook)}
 </div>""")
+            cursor += dur
+            continue
+        if is_stick:
+            # Stickman art is the whole visual: no shade, grid, panel or title on top.
             cursor += dur
             continue
         blocks.append(f"""
