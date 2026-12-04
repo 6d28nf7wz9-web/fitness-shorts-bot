@@ -3,6 +3,9 @@ import os
 import subprocess
 
 from card import make_card_clip
+import re
+from fitfuel_stickman import render_clip as stickman_clip
+from fitfuel_stickman.render import _scenes as _stickman_scenes
 from wan_stock_assist import try_animate_stock
 
 from clips import (
@@ -77,6 +80,21 @@ def _concat_parts(part_files, output_file, scene_index):
             os.remove(list_file)
 
 
+def _pick_stickman(text, used):
+    """Best keyword match among stickman scenes, avoiding repeats within a video."""
+    low = text.lower()
+    scenes = _stickman_scenes()
+    ranked = sorted(
+        scenes,
+        key=lambda sid: (sum(1 for k in scenes[sid]["keywords"] if re.search(r"\b" + re.escape(k), low)), sid not in used),
+        reverse=True,
+    )
+    for sid in ranked:
+        if sid not in used:
+            return sid
+    return ranked[0]
+
+
 def main():
     with open("output/script.json", encoding="utf-8") as f:
         script = json.load(f)
@@ -108,6 +126,7 @@ def main():
     os.makedirs("output", exist_ok=True)
 
     used_ids = set()
+    used_sticks = []
     info = []
     try:
         with open("output/anatomy_info.json", encoding="utf-8") as f:
@@ -254,16 +273,25 @@ def main():
             card_reason = str(exc).splitlines()[0][:200]
 
         if card_reason:
-            # No clip passed the subject gate: never kill the run. Use a branded card;
-            # the overlay prints the scene's key line on it.
-            print(f"  NO MATCHING FOOTAGE ({card_reason}); using branded card for scene {scene_index}")
+            # No stock clip clearly supports this line: the stickman is the default visual.
+            # Branded card only if the stickman render itself fails.
             for stale in part_files:
                 if os.path.exists(stale):
                     os.remove(stale)
-            make_card_clip(output_file, seconds, variant=scene_index)
+            sid = _pick_stickman(f"{narration} {' '.join(keywords)}", used_sticks)
+            try:
+                stickman_clip(sid, "", seconds, output_file)
+                used_sticks.append(sid)
+                source_kind, detail = "stickman", sid
+                print(f"  no clearly matching footage ({card_reason}); stickman scene {sid} for scene {scene_index}")
+            except Exception as exc:  # noqa: BLE001
+                make_card_clip(output_file, seconds, variant=scene_index)
+                source_kind, detail = "card", f"stickman failed: {str(exc)[:120]}"
+                print(f"  stickman render failed ({exc}); branded card for scene {scene_index}")
             info.append({
                 "scene": scene_index,
-                "source": "card",
+                "source": source_kind,
+                "stickman_scene": detail,
                 "narration": narration,
                 "keywords": keywords,
                 "file": output_file,

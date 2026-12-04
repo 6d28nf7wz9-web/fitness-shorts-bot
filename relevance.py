@@ -311,9 +311,9 @@ def gate_rejects(hit, keyword, context=""):
     matched = subject & {_stem(w) for w in hw}
     if subject and not matched:
         return True
-    # A scene with 3+ subject words needs 2 of them on the clip, so one
+    # A scene with 2+ subject words needs 2 of them on the clip, so one
     # homonym ("chart", "growth", "spike") cannot carry an unrelated clip.
-    if len(subject) >= 3 and len(matched) < 2 and not is_lifting_scene(keyword, context):
+    if len(subject) >= 2 and len(matched) < 2 and not is_lifting_scene(keyword, context):
         return True
     return False
 

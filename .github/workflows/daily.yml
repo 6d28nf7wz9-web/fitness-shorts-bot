@@ -19,6 +19,9 @@ on:
       - "anatomy_render.py"
       - "anatomy/loops.json"
       - "anatomy_render_scene.py"
+      - "fitfuel_stickman/**"
+      - "card.py"
+      - "clips.py"
   schedule:
     - cron: "17 5 * * *"
     - cron: "17 11 * * *"
