@@ -1,8 +1,203 @@
 {
- "s1": {"file": "scenes/s1.png", "desc": "stickman sweating mid push-up, red burst on arm", "keywords": ["workout","train","sweat","push","lift","hard","hook"], "motion": "pop+push"},
- "s2": {"file": "scenes/s2.png", "desc": "giant flexed arm, muscle fibers with red micro-tears", "keywords": ["tear","tears","fiber","fibers","damage","micro","break"], "motion": "pop+push"},
- "s3": {"file": "scenes/s3.png", "desc": "stickman asleep in bed, red repaired muscle stitched", "keywords": ["sleep","rest","repair","recover","heal","night","grow","grows"], "motion": "pop+drift"},
- "s4": {"file": "scenes/s4.png", "desc": "tired stickman, STOP sign, red damaged muscle", "keywords": ["skip","overtrain","tired","stop","injury","burnout","no rest"], "motion": "pop+drift"},
- "s5": {"file": "scenes/s5.png", "desc": "stickman with shaker, dumbbell, bed, chicken, moon", "keywords": ["eat","protein","food","meal","routine","train eat sleep","shake"], "motion": "pop+push"},
- "s6": {"file": "scenes/s6.png", "desc": "confident stickman flexing, red accent lines", "keywords": ["result","stronger","bigger","follow","subscribe","done","flex","card"], "motion": "pop+push"}
+ "s1": {
+  "file": "scenes/s1.png",
+  "desc": "stickman sweating mid push-up, red burst on arm",
+  "keywords": [
+   "workout",
+   "train",
+   "sweat",
+   "push",
+   "lift",
+   "hard",
+   "hook"
+  ],
+  "motion": "pop+push"
+ },
+ "s2": {
+  "file": "scenes/s2.png",
+  "desc": "giant flexed arm, muscle fibers with red micro-tears",
+  "keywords": [
+   "tear",
+   "tears",
+   "fiber",
+   "fibers",
+   "damage",
+   "micro",
+   "break"
+  ],
+  "motion": "pop+push"
+ },
+ "s3": {
+  "file": "scenes/s3.png",
+  "desc": "stickman asleep in bed, red repaired muscle stitched",
+  "keywords": [
+   "sleep",
+   "rest",
+   "repair",
+   "recover",
+   "heal",
+   "night",
+   "grow",
+   "grows"
+  ],
+  "motion": "pop+drift"
+ },
+ "s4": {
+  "file": "scenes/s4.png",
+  "desc": "tired stickman, STOP sign, red damaged muscle",
+  "keywords": [
+   "skip",
+   "overtrain",
+   "tired",
+   "stop",
+   "injury",
+   "burnout",
+   "no rest"
+  ],
+  "motion": "pop+drift"
+ },
+ "s5": {
+  "file": "scenes/s5.png",
+  "desc": "stickman with shaker, dumbbell, bed, chicken, moon",
+  "keywords": [
+   "eat",
+   "protein",
+   "food",
+   "meal",
+   "routine",
+   "train eat sleep",
+   "shake"
+  ],
+  "motion": "pop+push"
+ },
+ "s6": {
+  "file": "scenes/s6.png",
+  "desc": "confident stickman flexing, red accent lines",
+  "keywords": [
+   "result",
+   "stronger",
+   "bigger",
+   "follow",
+   "subscribe",
+   "done",
+   "flex",
+   "card"
+  ],
+  "motion": "pop+push"
+ },
+ "s7": {
+  "file": "scenes/s7.png",
+  "desc": "stickman on bed edge with a mug at night",
+  "keywords": [
+   "bedtime",
+   "drink",
+   "casein",
+   "night",
+   "evening",
+   "before bed",
+   "tea",
+   "mug",
+   "sedation"
+  ],
+  "motion": "pop+drift"
+ },
+ "s8": {
+  "file": "scenes/s8.png",
+  "desc": "stickman by calendar with check marks and clock",
+  "keywords": [
+   "consisten",
+   "habit",
+   "week",
+   "daily",
+   "schedule",
+   "time",
+   "cycle",
+   "routine",
+   "month"
+  ],
+  "motion": "pop+push"
+ },
+ "s9": {
+  "file": "scenes/s9.png",
+  "desc": "stickman lifting barbell overhead",
+  "keywords": [
+   "strength",
+   "heavy",
+   "barbell",
+   "squat",
+   "deadlift",
+   "bench",
+   "power",
+   "load"
+  ],
+  "motion": "pop+push"
+ },
+ "s10": {
+  "file": "scenes/s10.png",
+  "desc": "stickman eating chicken, rice and egg",
+  "keywords": [
+   "meal",
+   "chicken",
+   "rice",
+   "egg",
+   "calorie",
+   "diet",
+   "nutrition",
+   "carb",
+   "fat"
+  ],
+  "motion": "pop+push"
+ },
+ "s11": {
+  "file": "scenes/s11.png",
+  "desc": "stickman with glowing brain, signals to body",
+  "keywords": [
+   "brain",
+   "hormone",
+   "signal",
+   "nervous",
+   "cortisol",
+   "testosterone",
+   "growth hormone",
+   "mind",
+   "focus",
+   "stress"
+  ],
+  "motion": "pop+drift"
+ },
+ "s12": {
+  "file": "scenes/s12.png",
+  "desc": "stickman drinking water bottle with clock",
+  "keywords": [
+   "water",
+   "hydrat",
+   "drink",
+   "fluid",
+   "thirst",
+   "liquid"
+  ],
+  "motion": "pop+push"
+ },
+ "s13": {
+  "file": "scenes/s13.png",
+  "desc": "stickman relaxing on couch on rest day",
+  "keywords": [
+   "rest day",
+   "relax",
+   "couch",
+   "recovery",
+   "break",
+   "off day",
+   "calm",
+   "chill"
+  ],
+  "motion": "pop+drift"
+ },
+ "s3b": {
+  "file": "scenes/s3b.png",
+  "desc": "ALT of s3: sleeping stickman, clean red muscle with no stitches",
+  "keywords": [],
+  "motion": "pop+drift",
+  "alt": true
+ }
 }

@@ -81,7 +81,30 @@ def _pexels(query):
 
 
 
+_COVERR_STATE = {"scene_used": False, "off": False, "memo": {}}
+
+
+def begin_scene():
+    """Each scene may spend at most one Coverr request (hourly quota is small)."""
+    _COVERR_STATE["scene_used"] = False
+
+
 def _coverr(query):
+    st = _COVERR_STATE
+    if st["off"]:
+        return []
+    qk = query.lower()
+    if qk in st["memo"]:
+        return st["memo"][qk]
+    if st["scene_used"]:
+        return []
+    st["scene_used"] = True
+    hits = _coverr_fetch(query)
+    st["memo"][qk] = hits
+    return hits
+
+
+def _coverr_fetch(query):
     """Search Coverr's official API. Demo keys are limited to 50 requests/hour."""
     key = os.getenv("COVERR_API_KEY", "").strip()
     if not key:
@@ -99,6 +122,10 @@ def _coverr(query):
             },
             timeout=25,
         )
+        if response.status_code in (401, 403, 429):
+            _COVERR_STATE["off"] = True
+            print(f"  Coverr unavailable ({response.status_code}); no footage from Coverr this run")
+            return []
         response.raise_for_status()
         out = []
         for video in response.json().get("hits", []):

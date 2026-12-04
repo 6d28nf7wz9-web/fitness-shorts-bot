@@ -347,3 +347,31 @@ def popularity(hit):
         )
     except (TypeError, ValueError):
         return 0
+
+
+# Footage is opt-in: only a scene about a concrete, physical thing may use a clip.
+# Abstract subjects always get the stickman. Unsure means stickman.
+_LITERAL = {_stem(norm(w)) for w in (
+    "deadlift", "barbell", "squat", "bench", "dumbbell", "kettlebell", "pushup", "pullup",
+    "lunge", "treadmill", "running", "jogging", "cycling", "swimming", "rowing", "plank",
+    "chicken", "rice", "egg", "eggs", "salmon", "steak", "oatmeal", "banana", "avocado",
+    "broccoli", "shake", "smoothie", "cooking", "kitchen", "gym", "stretching", "yoga",
+    "water", "bottle", "supplement", "pill", "pills", "creatine", "powder", "scale")}
+_ABSTRACT = {_stem(norm(w)) for w in (
+    "sleep", "sleeping", "sedation", "rest", "recovery", "hormone", "hormones", "architecture",
+    "cycle", "cycles", "adaptation", "metabolism", "inflammation", "stress", "cortisol",
+    "testosterone", "growth", "science", "brain", "mind", "habit", "consistency", "energy",
+    "fatigue", "focus", "mood", "health", "benefit", "benefits", "effect", "effects",
+    "night", "bedtime", "versus", "myth", "truth", "research", "study", "overtraining")}
+
+
+def is_literal_scene(keywords, context=""):
+    if isinstance(keywords, (list, tuple)):
+        keywords = " ".join(keywords).replace("|", " ")
+    keywords = str(keywords).replace("|", " ")
+    subject = subject_terms(keywords)
+    if not subject:
+        return False
+    if subject & _ABSTRACT:
+        return False
+    return bool(subject & _LITERAL) or is_lifting_scene(keywords, context)
