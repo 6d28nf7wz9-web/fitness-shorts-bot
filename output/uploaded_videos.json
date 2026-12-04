@@ -882,5 +882,19 @@
     "uploaded_at": "2026-12-03T18:57:46.184397+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "YlfPEmomnuw",
+    "title": "Protein for Hunger: Does It Actually Work?",
+    "topic": "Protein Satiety Hunger Myth",
+    "series": "Gym Myth Court",
+    "episode_number": 14,
+    "episode_topic": "Fresh angle: a new evidence-based training or nutrition myth with a practical verdict. Avoid all previously covered episode topics.",
+    "hook": "Think protein only matters for building muscle?",
+    "script_word_count": 54,
+    "scene_count": 4,
+    "uploaded_at": "2026-12-04T06:01:17.736056+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
