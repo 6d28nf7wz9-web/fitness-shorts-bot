@@ -238,7 +238,21 @@ LIFT_PROOF = {
     "workout", "lifting", "weights", "weight", "barbells", "fitness",
     "exercise", "training", "strength",
 }
-_SCENERY = {norm(w) for w in SCENERY_BLOCKLIST}
+# Finance / market / crypto / tech / screen / office footage is never a fitness
+# illustration unless the scene itself names it (e.g. a scene about a fitness app).
+OFFTOPIC_BLOCKLIST = {
+    "bitcoin", "btc", "crypto", "cryptocurrency", "blockchain", "ethereum",
+    "stock", "stocks", "market", "trading", "trader", "broker", "forex",
+    "finance", "financial", "investment", "investing", "investor", "bank",
+    "banking", "money", "currency", "dollar", "economy", "business",
+    "businessman", "businesswoman", "corporate", "office", "meeting",
+    "laptop", "computer", "keyboard", "desktop", "monitor", "screen",
+    "smartphone", "cellphone", "phone", "mobile", "app", "application",
+    "software", "coding", "programming", "code", "website", "internet",
+    "analytics", "analysis", "dashboard", "spreadsheet", "startup",
+    "technology", "tech", "digital", "cyber", "network", "server",
+}
+_SCENERY = {norm(w) for w in SCENERY_BLOCKLIST} | {norm(w) for w in OFFTOPIC_BLOCKLIST}
 _LIFT_PROOF = {norm(w) for w in LIFT_PROOF}
 _LIFT_SCENE = {norm(w) for w in (
     "deadlift", "barbell", "squat", "bench", "powerlifting", "weightlifting",
@@ -279,7 +293,7 @@ def subject_terms(keyword):
 def gate_rejects(hit, keyword, context=""):
     """True when a clip must not be used for this scene.
 
-    1. Scenery/aerial/ocean footage is rejected unless the scene itself is
+    1. Scenery/aerial/ocean and finance/tech/screen/office footage is rejected unless the scene itself is
        about that scenery.
     2. Lifting scenes also need a gym/lifting tag on the clip.
     3. Any scene with its own subject needs the clip metadata to mention at
@@ -294,7 +308,12 @@ def gate_rejects(hit, keyword, context=""):
         if not (hw & _LIFT_PROOF):
             return True
     subject = subject_terms(keyword)
-    if subject and not (subject & {_stem(w) for w in hw}):
+    matched = subject & {_stem(w) for w in hw}
+    if subject and not matched:
+        return True
+    # A scene with 3+ subject words needs 2 of them on the clip, so one
+    # homonym ("chart", "growth", "spike") cannot carry an unrelated clip.
+    if len(subject) >= 3 and len(matched) < 2 and not is_lifting_scene(keyword, context):
         return True
     return False
 
