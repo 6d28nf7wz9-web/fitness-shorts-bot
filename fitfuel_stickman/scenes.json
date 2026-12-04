@@ -1,0 +1,8 @@
+{
+ "s1": {"file": "scenes/s1.png", "desc": "stickman sweating mid push-up, red burst on arm", "keywords": ["workout","train","sweat","push","lift","hard","hook"], "motion": "pop+push"},
+ "s2": {"file": "scenes/s2.png", "desc": "giant flexed arm, muscle fibers with red micro-tears", "keywords": ["tear","tears","fiber","fibers","damage","micro","break"], "motion": "pop+push"},
+ "s3": {"file": "scenes/s3.png", "desc": "stickman asleep in bed, red repaired muscle stitched", "keywords": ["sleep","rest","repair","recover","heal","night","grow","grows"], "motion": "pop+drift"},
+ "s4": {"file": "scenes/s4.png", "desc": "tired stickman, STOP sign, red damaged muscle", "keywords": ["skip","overtrain","tired","stop","injury","burnout","no rest"], "motion": "pop+drift"},
+ "s5": {"file": "scenes/s5.png", "desc": "stickman with shaker, dumbbell, bed, chicken, moon", "keywords": ["eat","protein","food","meal","routine","train eat sleep","shake"], "motion": "pop+push"},
+ "s6": {"file": "scenes/s6.png", "desc": "confident stickman flexing, red accent lines", "keywords": ["result","stronger","bigger","follow","subscribe","done","flex","card"], "motion": "pop+push"}
+}
