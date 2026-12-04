@@ -96,7 +96,9 @@ def _history():
 
 
 def _save_history(used):
-    videos = _history() + [list(dict.fromkeys(used))]
+    if not used:
+        return  # the offline regression fixture and all-footage videos must not push real entries out
+    videos = [v for v in _history() if v] + [list(dict.fromkeys(used))]
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump({"videos": videos[-HISTORY_KEEP:]}, f)
 
