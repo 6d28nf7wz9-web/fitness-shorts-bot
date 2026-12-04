@@ -1,3 +1,4 @@
+from hyperframes_render import hook_text
 import json
 import os
 import random
@@ -70,8 +71,13 @@ def build_captions(script, audio):
     yellow = "{\\c&H00FFFF&}"
     scene_start = 0.0
     k = 0
-    for scene, a in zip(script["scenes"], audio):
+    hook_on_screen = bool(hook_text(script, script["scenes"]))
+    for idx, (scene, a) in enumerate(zip(script["scenes"], audio)):
         duration = a["seconds"]
+        if idx == 0 and hook_on_screen:
+            # Scene 1 shows the hook as large on-screen text; word captions would repeat it.
+            scene_start += duration
+            continue
         chunks = chunk_words(clean(scene["narration"]))
         weights = [len(c) + 2 for c in chunks]
         total_w = sum(weights)

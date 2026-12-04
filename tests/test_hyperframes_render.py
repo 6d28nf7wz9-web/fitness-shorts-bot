@@ -59,12 +59,10 @@ class HyperFramesTextLayoutTests(unittest.TestCase):
         )[0]
         self.assertIn("github.event_name == 'push'", preview_step)
 
-    def test_render_fixture_composites_audio_reactive_presenter(self):
-        with open(".github/workflows/hyperframes-integration.yml", encoding="utf-8") as f:
-            workflow = f.read()
-        self.assertIn("python -m pip install numpy pillow", workflow)
-        self.assertIn("python avatar.py short", workflow)
-        self.assertIn("test -s output/final.mp4.avatar", workflow)
+    def test_shorts_workflows_do_not_add_presenter(self):
+        for path in (".github/workflows/hyperframes-integration.yml", ".github/workflows/daily.yml"):
+            with open(path, encoding="utf-8") as f:
+                self.assertNotIn("avatar.py short", f.read())
 
     def test_scene_visuals_classify_common_fitness_topics(self):
         self.assertEqual(classify_scene({"narration": "Water improves hydration"}), "hydration")

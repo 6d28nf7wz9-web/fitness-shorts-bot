@@ -259,18 +259,44 @@ def concrete_queries(keyword, context=""):
     return found
 
 
+def _stem(word):
+    for suf in ("ing", "ed"):
+        if len(word) > 5 and word.endswith(suf):
+            return word[: -len(suf)]
+    return word
+
+
+def subject_terms(keyword):
+    """The scene's own subject words: its authored keyword minus generic filler.
+
+    "athlete sleeping in bed" -> {sleep, bed}. Words like gym, workout, athlete
+    and fitness describe the channel, not the scene, so they never count.
+    """
+    terms = words_of(keyword) - _FILLER - _GENERIC - _LOW_SIGNAL
+    return {_stem(w) for w in terms if len(w) > 2}
+
+
 def gate_rejects(hit, keyword, context=""):
     """True when a clip must not be used for this scene.
 
-    For lifting scenes: scenery tags reject outright, and the clip must carry
-    at least one gym/lifting tag. Applies on top of the normal score.
+    1. Scenery/aerial/ocean footage is rejected unless the scene itself is
+       about that scenery.
+    2. Lifting scenes also need a gym/lifting tag on the clip.
+    3. Any scene with its own subject needs the clip metadata to mention at
+       least one subject word, so a generic gym or boxing clip cannot stand in
+       for "sleep" or "nighttime drink".
     """
-    if not is_lifting_scene(keyword, context):
-        return False
     hw = hit_words(hit)
-    if hw & _SCENERY:
+    scene_words = words_of(f"{keyword} {context}")
+    if (hw & _SCENERY) - scene_words:
         return True
-    return not (hw & _LIFT_PROOF)
+    if is_lifting_scene(keyword, context):
+        if not (hw & _LIFT_PROOF):
+            return True
+    subject = subject_terms(keyword)
+    if subject and not (subject & {_stem(w) for w in hw}):
+        return True
+    return False
 
 
 def category(text):

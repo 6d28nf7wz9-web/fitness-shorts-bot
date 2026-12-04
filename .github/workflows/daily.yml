@@ -135,7 +135,6 @@ jobs:
       - name: Assemble video
         run: |
           python assemble.py
-          python avatar.py short
 
       # The workflow-level condition is the primary safety barrier; upload.py
       # also checks SKIP_UPLOAD before creating a YouTube client.
