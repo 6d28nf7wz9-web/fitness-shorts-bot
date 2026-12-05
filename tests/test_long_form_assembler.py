@@ -39,6 +39,28 @@ class LongFormAssemblerTests(unittest.TestCase):
             result = assembler.resolve_narration({}, "recorded", source, output)
             self.assertEqual(result.read_bytes(), b"recorded audio")
 
+    def test_kokoro_is_the_default_voice_engine(self):
+        import inspect
+
+        self.assertEqual(inspect.signature(assembler.assemble).parameters["voice_engine"].default, "kokoro")
+
+    @patch("kokoro_voice.synthesize_mp3")
+    def test_kokoro_engine_synthesizes_the_narration(self, synth):
+        script = {"sections": [{"narration": "Section one."}]}
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / "narration.mp3"
+            assembler.resolve_narration(script, "kokoro", None, out)
+        self.assertEqual(synth.call_args.args[0], "Section one.")
+        self.assertIsNone(synth.call_args.kwargs["voice"])
+
+    @patch("kokoro_voice.synthesize_mp3")
+    def test_edge_voice_name_falls_back_to_the_kokoro_default(self, synth):
+        script = {"sections": [{"narration": "Section one."}]}
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / "narration.mp3"
+            assembler.resolve_narration(script, "kokoro", None, out, voice="en-US-AndrewNeural")
+        self.assertIsNone(synth.call_args.kwargs["voice"])
+
     def test_music_requires_existing_file_and_https_license(self):
         with tempfile.TemporaryDirectory() as directory:
             music = Path(directory) / "track.mp3"

@@ -27,18 +27,18 @@ class KokoroChunkingTests(unittest.TestCase):
 
 
 class VoiceEngineSelectionTests(unittest.TestCase):
-    def test_edge_is_the_default_engine(self):
+    def test_kokoro_is_the_default_engine(self):
         os.environ.pop("TTS_ENGINE", None)
         import voice
 
-        self.assertEqual(importlib.reload(voice).ENGINE, "edge")
+        self.assertEqual(importlib.reload(voice).ENGINE, "kokoro")
 
-    def test_kokoro_engine_can_be_selected(self):
-        os.environ["TTS_ENGINE"] = "kokoro"
+    def test_edge_engine_stays_available_as_a_switch(self):
+        os.environ["TTS_ENGINE"] = "edge"
         try:
             import voice
 
-            self.assertEqual(importlib.reload(voice).ENGINE, "kokoro")
+            self.assertEqual(importlib.reload(voice).ENGINE, "edge")
         finally:
             os.environ.pop("TTS_ENGINE", None)
             import voice

@@ -18,19 +18,20 @@ on:
         required: true
         type: choice
         options:
+          - kokoro
           - edge_tts
           - recorded
-        default: edge_tts
+        default: kokoro
       recorded_audio_path:
         description: "Repository-relative recording path (required for recorded mode)"
         required: false
         type: string
         default: ""
       tts_voice:
-        description: "Edge TTS voice name"
-        required: true
+        description: "Optional voice id: Kokoro (am_michael, am_puck, am_adam, bm_george) or an edge-tts voice name. Blank uses the engine default."
+        required: false
         type: string
-        default: "en-US-AndrewNeural"
+        default: ""
       thumbnail_key_word:
         description: "Optional key word from the title to highlight in all three thumbnails"
         required: false
@@ -74,6 +75,8 @@ jobs:
       SCRIPT_PATH: ${{ inputs.script_path }}
       BROLL_THRESHOLD: ${{ inputs.broll_threshold }}
       VOICE_ENGINE: ${{ inputs.voice_engine }}
+      KOKORO_VOICE: ${{ inputs.tts_voice }}
+      KOKORO_MODEL_DIR: ${{ github.workspace }}/.kokoro-model
       RECORDED_AUDIO_PATH: ${{ inputs.recorded_audio_path }}
       TTS_VOICE: ${{ inputs.tts_voice }}
       THUMBNAIL_KEY_WORD: ${{ inputs.thumbnail_key_word }}
@@ -87,6 +90,11 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: Cache Kokoro model
+        uses: actions/cache@v4
+        with:
+          path: .kokoro-model
+          key: kokoro-model-v1.0-fp32
       - name: Install FFmpeg and fonts
         run: |
           sudo apt-get update
@@ -126,8 +134,8 @@ jobs:
           script = repo_file("SCRIPT_PATH")
           music = repo_file("MUSIC_PATH", required=False)
           engine = os.environ["VOICE_ENGINE"]
-          if engine not in {"edge_tts", "recorded"}:
-              raise SystemExit("VOICE_ENGINE must be edge_tts or recorded")
+          if engine not in {"kokoro", "edge_tts", "recorded"}:
+              raise SystemExit("VOICE_ENGINE must be kokoro, edge_tts or recorded")
           recording = repo_file("RECORDED_AUDIO_PATH", required=(engine == "recorded"))
           if engine == "edge_tts" and os.environ.get("RECORDED_AUDIO_PATH"):
               raise SystemExit("RECORDED_AUDIO_PATH must be empty when using edge_tts")
@@ -148,8 +156,6 @@ jobs:
                   raise SystemExit("Manually confirm that you have rights to use this music")
           elif license_url or os.environ["CONFIRM_MUSIC_RIGHTS"].lower() == "true":
               raise SystemExit("Provide a music file or leave both music rights fields unset")
-          if not os.environ.get("TTS_VOICE", "").strip():
-              raise SystemExit("TTS_VOICE must not be empty")
           print(f"Validated script: {script.name}; music: {music.name if music else 'none'}")
           if recording:
               print(f"Validated recorded narration: {recording.name}")
@@ -163,8 +169,10 @@ jobs:
           ARGS=(--script "$SCRIPT_PATH"
             --manifest output/long_form_broll_manifest.json
             --output-dir output/long_video
-            --voice-engine "$VOICE_ENGINE"
-            --voice "$TTS_VOICE")
+            --voice-engine "$VOICE_ENGINE")
+          if [ -n "$TTS_VOICE" ]; then
+            ARGS+=(--voice "$TTS_VOICE")
+          fi
           if [ -n "$MUSIC_PATH" ]; then
             ARGS+=(--music "$MUSIC_PATH" --music-license-url "$MUSIC_LICENSE_URL")
           fi

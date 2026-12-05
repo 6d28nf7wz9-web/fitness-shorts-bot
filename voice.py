@@ -7,9 +7,10 @@ import subprocess
 VOICE = os.getenv("TTS_VOICE", "en-US-AndrewNeural")
 FALLBACK_VOICE = os.getenv("TTS_FALLBACK_VOICE", "en-US-GuyNeural")
 
-# Narration engine: "edge" (default, unchanged daily pipeline) or "kokoro".
+# Narration engine: "kokoro" (default since Dec 5, 2026) or "edge".
 # Kokoro runs locally on the CPU through onnxruntime, see kokoro_voice.py.
-ENGINE = os.getenv("TTS_ENGINE", "edge").strip().lower()
+# Set TTS_ENGINE=edge to go back to edge-tts without touching any other code.
+ENGINE = os.getenv("TTS_ENGINE", "kokoro").strip().lower()
 KOKORO_VOICE = os.getenv("KOKORO_VOICE", "am_michael")
 KOKORO_SPEED = float(os.getenv("KOKORO_SPEED", "1.08"))
 
