@@ -17,6 +17,9 @@ WIDTH, HEIGHT = 1920, 1080
 CUT_SECONDS = 6.0
 MAX_CUT_SECONDS = 8.0
 DEFAULT_VOICE = "en-US-AndrewNeural"
+DEFAULT_KOKORO_VOICE = os.getenv("KOKORO_VOICE") or "am_michael"
+KOKORO_SPEED = float(os.getenv("KOKORO_SPEED") or 1.08)
+EDGE_VOICE_RE = re.compile(r"^[a-z]{2}-[A-Z]{2}-")
 
 
 class AssemblyError(RuntimeError):
@@ -52,6 +55,17 @@ async def synthesize_edge_tts(text: str, destination: Path, voice: str = DEFAULT
     await communicate.save(str(destination))
 
 
+async def synthesize_kokoro(text: str, destination: Path, voice: str | None = None) -> None:
+    try:
+        import kokoro_voice
+    except ImportError as exc:
+        raise AssemblyError("kokoro-onnx is required for the kokoro voice engine.") from exc
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    await asyncio.to_thread(
+        kokoro_voice.synthesize_mp3, text, destination, voice=voice, speed=KOKORO_SPEED
+    )
+
+
 def resolve_narration(
     script: dict[str, Any],
     voice_engine: str,
@@ -71,9 +85,15 @@ def resolve_narration(
     elif voice_engine == "edge_tts":
         if audio_path:
             raise AssemblyError("Do not pass --recorded-audio when voice_engine=edge_tts.")
-        asyncio.run(synthesize_edge_tts(narration_text(script), destination, voice))
+        asyncio.run(synthesize_edge_tts(narration_text(script), destination, voice or DEFAULT_VOICE))
+    elif voice_engine == "kokoro":
+        if audio_path:
+            raise AssemblyError("Do not pass --recorded-audio when voice_engine=kokoro.")
+        # An edge voice name cannot be used here; fall back to the Kokoro default.
+        kokoro_voice = voice if voice and not EDGE_VOICE_RE.match(voice) else None
+        asyncio.run(synthesize_kokoro(narration_text(script), destination, kokoro_voice))
     else:
-        raise AssemblyError("voice_engine must be edge_tts or recorded.")
+        raise AssemblyError("voice_engine must be kokoro, edge_tts or recorded.")
     return destination
 
 
@@ -302,7 +322,7 @@ def assemble(
     script_path: str | Path,
     manifest_path: str | Path,
     output_dir: str | Path,
-    voice_engine: str = "edge_tts",
+    voice_engine: str = "kokoro",
     recorded_audio: str | Path | None = None,
     voice: str = DEFAULT_VOICE,
     music_path: str | Path | None = None,
@@ -329,7 +349,11 @@ def assemble(
         "resolution": "1920x1080",
         "frame_rate": 30,
         "voice_engine": voice_engine,
-        "voice": voice if voice_engine == "edge_tts" else "recorded",
+        "voice": (
+            (voice or DEFAULT_VOICE) if voice_engine == "edge_tts"
+            else (voice if voice_engine == "kokoro" and voice and not EDGE_VOICE_RE.match(voice)
+                  else DEFAULT_KOKORO_VOICE if voice_engine == "kokoro" else "recorded")
+        ),
         "music": str(music_path) if music_path else None,
         "music_license_url": music_license_url if music_path else None,
         "music_volume": 0.08 if music_path else 0,
@@ -348,9 +372,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--script", required=True)
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--output-dir", default="output/long_video")
-    parser.add_argument("--voice-engine", choices=("edge_tts", "recorded"), default="edge_tts")
+    parser.add_argument("--voice-engine", choices=("kokoro", "edge_tts", "recorded"), default="kokoro")
     parser.add_argument("--recorded-audio")
-    parser.add_argument("--voice", default=os.getenv("LONG_FORM_TTS_VOICE", DEFAULT_VOICE))
+    parser.add_argument("--voice", default=os.getenv("LONG_FORM_TTS_VOICE", ""))
     parser.add_argument("--music")
     parser.add_argument("--music-license-url")
     args = parser.parse_args(argv)
