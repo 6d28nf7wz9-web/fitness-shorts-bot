@@ -19,9 +19,12 @@ SCRIPT_SOURCE = Path("pilot/script.json")
 FINAL = Path("output/final.mp4")
 
 
-def pick_unique(text, used, default="s6"):
+def pick_unique(text, used, default="s6", pinned=None):
     """Best keyword match that this Short has not already shown."""
     from fitfuel_stickman.render import _scenes
+
+    if pinned:
+        return pinned
 
     low = (text or "").lower()
     scored = []
@@ -73,7 +76,7 @@ def main():
     used = set()
     for index, item in enumerate(audio, 1):
         narration = script["scenes"][index - 1]["narration"]
-        scene_id = pick_unique(narration, used)
+        scene_id = pick_unique(narration, used, pinned=script["scenes"][index - 1].get("pilot_stickman"))
         used.add(scene_id)
         target = f"output/clips/scene_{index}.mp4"
         render_clip(scene_id, "", item["seconds"], target, top_clear=0.36 if index == 1 else 0.0)

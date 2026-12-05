@@ -3,7 +3,13 @@
   "topic": "twenty push-ups thirty days",
   "title": "What 20 Push-Ups a Day Does to Your Body",
   "description": "A thirty-day look at what twenty daily push-ups actually change, and what they do not.",
-  "hashtags": ["pushups", "homeworkout", "bodyweight", "fitness", "30days"],
+  "hashtags": [
+    "pushups",
+    "homeworkout",
+    "bodyweight",
+    "fitness",
+    "30days"
+  ],
   "sources": [],
   "scenes": [
     {
@@ -13,7 +19,8 @@
       "visual_type": "diagram",
       "visual_instruction": "stickman starting a push-up, red accent on the chest",
       "anatomy_focus": null,
-      "keyword": "push up | home workout | bodyweight training"
+      "keyword": "push up | home workout | bodyweight training",
+      "pilot_stickman": "s1"
     },
     {
       "narration": "Day one. Your chest and triceps burn around rep fifteen. That burn is not damage. It's your muscles running out of quick fuel, and your body clearing the waste while you sleep.",
@@ -22,7 +29,8 @@
       "visual_type": "diagram",
       "visual_instruction": "stickman sweating mid push-up with a red burst on the arm",
       "anatomy_focus": null,
-      "keyword": "push up | muscle burn | exercise effort"
+      "keyword": "push up | muscle burn | exercise effort",
+      "pilot_stickman": "s2"
     },
     {
       "narration": "Day seven. The same twenty reps feel lighter. Not because your muscles grew that fast. Your nervous system learned the movement, and now it recruits more fibers on every rep.",
@@ -31,7 +39,8 @@
       "visual_type": "diagram",
       "visual_instruction": "stickman with a glowing brain sending signals to the arms",
       "anatomy_focus": null,
-      "keyword": "nervous system | muscle signal | strength gain"
+      "keyword": "nervous system | muscle signal | strength gain",
+      "pilot_stickman": "s11"
     },
     {
       "narration": "Day fourteen. Your chest, shoulders and triceps start holding more blood and fuel, so you look fuller in the mirror, even on a rest day.",
@@ -40,7 +49,8 @@
       "visual_type": "diagram",
       "visual_instruction": "giant flexed arm with red accent lines",
       "anatomy_focus": null,
-      "keyword": "muscle pump | arm muscle | upper body"
+      "keyword": "muscle pump | arm muscle | upper body",
+      "pilot_stickman": "s6"
     },
     {
       "narration": "Day thirty. You don't have a bodybuilder's chest. You have a habit. Your upper body is visibly tighter, your push-ups are cleaner, and it all started with twenty reps.",
@@ -49,7 +59,8 @@
       "visual_type": "diagram",
       "visual_instruction": "confident stickman flexing with a calendar behind him",
       "anatomy_focus": null,
-      "keyword": "consistent training | habit | progress"
+      "keyword": "consistent training | habit | progress",
+      "pilot_stickman": "s8"
     }
   ]
 }
