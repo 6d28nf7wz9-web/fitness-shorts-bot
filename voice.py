@@ -4,10 +4,14 @@ import json
 import os
 import subprocess
 
-import edge_tts
-
 VOICE = os.getenv("TTS_VOICE", "en-US-AndrewNeural")
 FALLBACK_VOICE = os.getenv("TTS_FALLBACK_VOICE", "en-US-GuyNeural")
+
+# Narration engine: "edge" (default, unchanged daily pipeline) or "kokoro".
+# Kokoro runs locally on the CPU through onnxruntime, see kokoro_voice.py.
+ENGINE = os.getenv("TTS_ENGINE", "edge").strip().lower()
+KOKORO_VOICE = os.getenv("KOKORO_VOICE", "am_michael")
+KOKORO_SPEED = float(os.getenv("KOKORO_SPEED", "1.08"))
 
 RATE = "+8%"
 OUT_DIR = "output/audio"
@@ -40,6 +44,8 @@ def get_duration(path):
 
 
 async def try_voice(text, path, voice):
+    import edge_tts
+
     temp_path = path + ".tmp.mp3"
 
     try:
@@ -76,7 +82,78 @@ async def try_voice(text, path, voice):
             os.remove(temp_path)
 
 
+async def try_kokoro(text, path, voice):
+    """Narrate one scene with Kokoro and validate the result like the edge path."""
+    import kokoro_voice
+
+    temp_path = path + ".tmp.mp3"
+
+    try:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
+
+        await asyncio.to_thread(
+            kokoro_voice.synthesize_mp3,
+            text,
+            temp_path,
+            voice=voice,
+            speed=KOKORO_SPEED,
+        )
+
+        if not os.path.exists(temp_path):
+            raise RuntimeError("No audio file was created")
+
+        if os.path.getsize(temp_path) < 1000:
+            raise RuntimeError("Audio file is too small")
+
+        get_duration(temp_path)
+
+        os.replace(temp_path, path)
+
+        return True
+
+    finally:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
+
+
+async def make_audio_kokoro(text, path):
+    last_error = None
+
+    for attempt in range(1, MAX_RETRIES + 1):
+        try:
+            print(
+                f"Trying Kokoro voice {KOKORO_VOICE} "
+                f"(attempt {attempt}/{MAX_RETRIES})"
+            )
+
+            await try_kokoro(text, path, KOKORO_VOICE)
+
+            print(f"Audio created successfully using Kokoro {KOKORO_VOICE}")
+            return f"kokoro:{KOKORO_VOICE}"
+
+        except Exception as e:
+            last_error = e
+
+            print(f"[kokoro - attempt {attempt}] Failed: {str(e)[:200]}")
+
+            if attempt < MAX_RETRIES:
+                delay = RETRY_DELAY * attempt
+                print(f"Retrying in {delay} seconds...")
+                await asyncio.sleep(delay)
+
+    # No silent fallback to edge-tts: a Kokoro run that quietly changed voice
+    # would make the preview useless and hide the failure.
+    raise RuntimeError(
+        f"Could not create audio for: {text[:40]}. "
+        f"Last Kokoro error: {last_error}"
+    )
+
+
 async def make_audio(text, path):
+    if ENGINE == "kokoro":
+        return await make_audio_kokoro(text, path)
+
     voices = [VOICE]
 
     if FALLBACK_VOICE != VOICE:
@@ -116,7 +193,8 @@ async def make_audio(text, path):
     )
 
 
-async def main():
+async def build_audio():
+    """Narrate every scene of output/script.json. Returns the audio_info list."""
     with open("output/script.json", encoding="utf-8") as f:
         script = json.load(f)
 
@@ -151,14 +229,22 @@ async def main():
         json.dump(info, f, indent=2)
 
     print("\nVoice generation completed!")
-    print(f"Primary voice: {VOICE}")
-    print(f"Fallback voice: {FALLBACK_VOICE}")
+    if ENGINE == "kokoro":
+        print(f"Engine: kokoro ({KOKORO_VOICE}, speed {KOKORO_SPEED})")
+    else:
+        print(f"Primary voice: {VOICE}")
+        print(f"Fallback voice: {FALLBACK_VOICE}")
     print(f"Total narration: {total}s")
 
     if total > 55:
         print("Warning: over 55 seconds. Shorts work best under 60.")
 
     print("Saved to output/audio_info.json")
+    return info
+
+
+async def main():
+    await build_audio()
 
 
 if __name__ == "__main__":
