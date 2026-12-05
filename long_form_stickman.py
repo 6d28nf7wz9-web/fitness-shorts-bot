@@ -19,6 +19,7 @@ import subprocess
 from pathlib import Path
 
 import long_form_anim as anim
+import long_form_style_b as style_b
 
 W, H = 1920, 1080
 FPS = 30
@@ -83,7 +84,7 @@ def build_track(
     size: tuple[int, int] = (W, H),
     fps: int = FPS,
 ) -> tuple[Path, dict]:
-    grouped = assign_scenes(beats(parse_srt(srt_path)))
+    grouped = style_b.mark_science(assign_scenes(beats(parse_srt(srt_path))))
     if not grouped:
         raise RuntimeError("No caption timings to build stickman beats from.")
 
@@ -107,11 +108,11 @@ def build_track(
             for frame_index in range(frames):
                 if written >= total_frames:
                     break
-                image = anim.frame_for(beat["scene"], frame_index / fps, beat_duration, size=size)
+                image = style_b.frame_for_beat(beat, frame_index / fps, beat_duration, size=size)
                 process.stdin.write(image.tobytes())
                 written += 1
         while written < total_frames:
-            image = anim.frame_for(grouped[-1]["scene"], 0.0, 1.0, size=size)
+            image = style_b.frame_for_beat(grouped[-1], 0.0, 1.0, size=size)
             process.stdin.write(image.tobytes())
             written += 1
     finally:
@@ -120,7 +121,7 @@ def build_track(
             raise RuntimeError("ffmpeg failed while writing the stickman track")
 
     metrics = {
-        "beats": [{"scene": b["scene"], "start": round(b["start"], 2), "text": b["text"][:90]} for b in grouped],
+        "beats": [{"scene": b["scene"], "science": b.get("science", ""), "start": round(b["start"], 2), "text": b["text"][:90]} for b in grouped],
         "beat_count": len(grouped),
         "frames": written,
         "fps": fps,
