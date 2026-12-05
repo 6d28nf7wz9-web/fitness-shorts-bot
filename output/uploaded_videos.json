@@ -952,5 +952,19 @@
     "uploaded_at": "2026-12-04T23:59:11.107920+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "M5UfBjNnaaI",
+    "title": "Does Late Caffeine Sabotage Natural Recovery?",
+    "topic": "Caffeine Cutoff for Natural Recovery",
+    "series": "Natural vs Enhanced",
+    "episode_number": 15,
+    "episode_topic": "Fresh angle: a new evidence-based question about natural progress, training, recovery, genetics, or supplement claims. Avoid all previously covered episode topics.",
+    "hook": "Can late caffeine ruin natural recovery?",
+    "script_word_count": 56,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-05T06:12:56.047740+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
