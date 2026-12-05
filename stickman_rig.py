@@ -1,0 +1,291 @@
+"""Keyframed stickman rig: skeleton, forward kinematics, IK, easing, Pillow render.
+
+Structure borrowed from the MIT-licensed sg9215/stickman-video-skill engine
+(segment tree, absolute world angles, keyframes that own the transition to the
+next key, shortest-arc interpolation), re-implemented small for our pipeline.
+
+A figure is a tree of segments; each segment has a length, thickness and a
+parent. Pose angles are absolute world radians in a y-down space: 0 = +x,
+pi/2 = down, -pi/2 = up. The root sits at the hip.
+
+    fig = Figure.default()
+    pose = fig.pose("pushup_up")
+    pose = fig.solve_arms(pose, hand_left=(...), hand_right=(...))
+    joints = fig.joints(pose, hip=(540, 1180), scale=1.0)
+    fig.draw(draw, joints)
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+from PIL import Image, ImageDraw
+
+INK = (22, 22, 24)
+ACCENT = (200, 22, 22)
+SOFT = (150, 150, 156)
+
+
+@dataclass
+class Segment:
+    name: str
+    length: float
+    thickness: float
+    parent: str | None
+    kind: str = "line"          # line | circle
+
+
+@dataclass
+class Figure:
+    segments: list[Segment]
+
+    @classmethod
+    def default(cls) -> "Figure":
+        """About a dozen joints: torso, head, two arms, two legs, plus feet/hands."""
+        return cls([
+            Segment("torso", 300, 26, None),
+            Segment("neck", 44, 22, "torso"),
+            Segment("head", 108, 108, "neck", kind="circle"),
+            Segment("l_upper_arm", 190, 22, "neck"),
+            Segment("l_forearm", 180, 20, "l_upper_arm"),
+            Segment("r_upper_arm", 190, 22, "neck"),
+            Segment("r_forearm", 180, 20, "r_upper_arm"),
+            Segment("l_thigh", 240, 24, "torso"),
+            Segment("l_shin", 230, 22, "l_thigh"),
+            Segment("r_thigh", 240, 24, "torso"),
+            Segment("r_shin", 230, 22, "r_thigh"),
+        ])
+
+    # ---------------------------------------------------------------- poses
+    def pose(self, name: str) -> dict[str, float]:
+        return dict(POSES[name])
+
+    def joints(self, pose: dict[str, float], hip=(540, 1180), scale=1.0) -> dict[str, tuple[float, float]]:
+        """Forward kinematics from the hip. Returns start and end points per segment."""
+        points: dict[str, tuple[float, float]] = {"hip": (float(hip[0]), float(hip[1]))}
+        out: dict[str, tuple[tuple[float, float], tuple[float, float]]] = {"hip": (points["hip"], points["hip"])}
+        for seg in self._ordered():
+            start = points["hip"] if seg.parent is None else points[seg.parent]
+            angle = pose.get(seg.name, 0.0)
+            length = seg.length * scale
+            end = (start[0] + length * math.cos(angle), start[1] + length * math.sin(angle))
+            out[seg.name] = (start, end)
+            points[seg.name] = end
+        return out
+
+    def _ordered(self) -> list[Segment]:
+        remaining = list(self.segments)
+        ordered: list[Segment] = []
+        have = {"hip"}
+        while remaining:
+            progressed = False
+            for seg in list(remaining):
+                if seg.parent is None or seg.parent in have:
+                    ordered.append(seg)
+                    have.add(seg.name)
+                    remaining.remove(seg)
+                    progressed = True
+            if not progressed:
+                raise ValueError("segment tree has a cycle or unknown parent")
+        return ordered
+
+    # ------------------------------------------------------------------- ik
+    @staticmethod
+    def two_bone_ik(root, target, l1, l2, bend=1.0):
+        """Elbow/knee position for a two-bone chain reaching `target`."""
+        rx, ry = target[0] - root[0], target[1] - root[1]
+        distance = min(max(math.hypot(rx, ry), 1e-3), l1 + l2 - 0.01)
+        base = math.atan2(ry, rx)
+        cos_a = (l1 * l1 + distance * distance - l2 * l2) / (2 * l1 * distance)
+        angle = math.acos(max(-1.0, min(1.0, cos_a)))
+        joint_angle = base + bend * angle
+        return (root[0] + l1 * math.cos(joint_angle), root[1] + l1 * math.sin(joint_angle))
+
+    def solve_arm(self, pose: dict[str, float], side: str, hand, bend=1.0, hip=(540, 1180)) -> dict[str, float]:
+        """Point one arm at a world-space hand target, keeping the shoulder fixed."""
+        joints = self.joints(pose, hip=hip)
+        shoulder = joints["neck"][1]
+        upper = self._seg(f"{side}_upper_arm")
+        fore = self._seg(f"{side}_forearm")
+        elbow = self.two_bone_ik(shoulder, hand, upper.length, fore.length, bend=bend)
+        pose[f"{side}_upper_arm"] = math.atan2(elbow[1] - shoulder[1], elbow[0] - shoulder[0])
+        pose[f"{side}_forearm"] = math.atan2(hand[1] - elbow[1], hand[0] - elbow[0])
+        return pose
+
+    def solve_leg(self, pose: dict[str, float], side: str, foot, bend=1.0, hip=(540, 1180)) -> dict[str, float]:
+        joints = self.joints(pose, hip=hip)
+        hip = joints["hip"][0]
+        thigh = self._seg(f"{side}_thigh")
+        shin = self._seg(f"{side}_shin")
+        knee = self.two_bone_ik(hip, foot, thigh.length, shin.length, bend=bend)
+        pose[f"{side}_thigh"] = math.atan2(knee[1] - hip[1], knee[0] - hip[0])
+        pose[f"{side}_shin"] = math.atan2(foot[1] - knee[1], foot[0] - knee[0])
+        return pose
+
+    def _seg(self, name: str) -> Segment:
+        for seg in self.segments:
+            if seg.name == name:
+                return seg
+        raise KeyError(name)
+
+    # ---------------------------------------------------------------- draw
+    def draw(self, draw: ImageDraw.ImageDraw, joints, color=INK, squash=1.0, accent=None):
+        """Thick rounded strokes. `squash` > 1 stretches, < 1 squashes vertically."""
+        for seg in self._ordered():
+            if seg.kind == "circle":
+                (sx, sy), (ex, ey) = joints[seg.name]
+                sx, sy = (sx + ex) / 2, (sy + ey) / 2      # circle sits on its midpoint
+                radius = seg.length / 2
+                cy = sy * squash + (1 - squash) * joints["hip"][0][1]
+                draw.ellipse((sx - radius, cy - radius * squash, sx + radius, cy + radius * squash),
+                             outline=color, width=int(seg.thickness))
+                for dx in (-radius * 0.34, radius * 0.34):
+                    draw.ellipse((sx + dx - 5, cy - 8, sx + dx + 5, cy + 4), fill=color)
+                continue
+            (sx, sy), (ex, ey) = joints[seg.name]
+            cy0 = sy * squash + (1 - squash) * joints["hip"][0][1]
+            cy1 = ey * squash + (1 - squash) * joints["hip"][0][1]
+            draw.line([(sx, cy0), (ex, cy1)], fill=color, width=int(seg.thickness))
+            r = seg.thickness / 2
+            for x, y in ((sx, cy0), (ex, cy1)):
+                draw.ellipse((x - r, y - r, x + r, y + r), fill=color)
+        if accent:
+            accent(draw, joints)
+
+
+# ---------------------------------------------------------------- easing
+def linear(x: float) -> float:
+    return max(0.0, min(1.0, x))
+
+
+def ease_in_out(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return 3 * x * x - 2 * x * x * x
+
+
+def ease_out(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
+
+
+EASINGS = {"linear": linear, "in_out": ease_in_out, "out": ease_out}
+
+
+# ---------------------------------------------------------------- timeline
+@dataclass
+class Key:
+    time: float
+    pose: dict[str, float]
+    hip: tuple[float, float]
+    easing: str = "in_out"
+    squash: float = 1.0
+
+
+@dataclass
+class Timeline:
+    keys: list[Key] = field(default_factory=list)
+
+    def add(self, time, pose, hip, easing="in_out", squash=1.0):
+        self.keys.append(Key(time, dict(pose), tuple(hip), easing, squash))
+        self.keys.sort(key=lambda k: k.time)
+        return self
+
+    def sample(self, t: float) -> Key:
+        if not self.keys:
+            raise ValueError("empty timeline")
+        if t <= self.keys[0].time:
+            return self.keys[0]
+        for first, second in zip(self.keys, self.keys[1:]):
+            if first.time <= t <= second.time:
+                span = max(1e-6, second.time - first.time)
+                f = EASINGS[first.easing]((t - first.time) / span)
+                pose = {}
+                for name in set(first.pose) | set(second.pose):
+                    a = first.pose.get(name, 0.0)
+                    b = second.pose.get(name, 0.0)
+                    delta = ((b - a + math.pi) % (2 * math.pi)) - math.pi   # shortest arc
+                    pose[name] = a + delta * f
+                hip = (first.hip[0] + (second.hip[0] - first.hip[0]) * f,
+                       first.hip[1] + (second.hip[1] - first.hip[1]) * f)
+                squash = first.squash + (second.squash - first.squash) * f
+                return Key(t, pose, hip, first.easing, squash)
+        return self.keys[-1]
+
+
+@dataclass
+class Targets:
+    """World-space targets for one pose. IK keeps hands and feet planted."""
+    hip: tuple[float, float]
+    shoulder: tuple[float, float]
+    head_dir: float
+    hand_l: tuple[float, float]
+    hand_r: tuple[float, float]
+    foot_l: tuple[float, float]
+    foot_r: tuple[float, float]
+    arm_bend: float = 1.0
+    leg_bend: float = -1.0
+
+    def lerp(self, other: "Targets", f: float) -> "Targets":
+        def mix(a, b):
+            return (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+
+        return Targets(
+            hip=mix(self.hip, other.hip),
+            shoulder=mix(self.shoulder, other.shoulder),
+            head_dir=self.head_dir + (other.head_dir - self.head_dir) * f,
+            hand_l=mix(self.hand_l, other.hand_l),
+            hand_r=mix(self.hand_r, other.hand_r),
+            foot_l=mix(self.foot_l, other.foot_l),
+            foot_r=mix(self.foot_r, other.foot_r),
+            arm_bend=self.arm_bend,
+            leg_bend=self.leg_bend,
+        )
+
+
+def solve_targets(fig: Figure, t: Targets) -> dict[str, float]:
+    """Turn world targets into absolute joint angles."""
+    pose: dict[str, float] = {}
+    pose["torso"] = math.atan2(t.shoulder[1] - t.hip[1], t.shoulder[0] - t.hip[0])
+    pose["neck"] = t.head_dir
+    pose["head"] = t.head_dir
+    pose = fig.solve_arm(pose, "l", t.hand_l, bend=t.arm_bend, hip=t.hip)
+    pose = fig.solve_arm(pose, "r", t.hand_r, bend=t.arm_bend, hip=t.hip)
+    pose = fig.solve_leg(pose, "l", t.foot_l, bend=t.leg_bend, hip=t.hip)
+    pose = fig.solve_leg(pose, "r", t.foot_r, bend=t.leg_bend, hip=t.hip)
+    return pose
+
+
+def pushup_targets(dip: float, floor: float = 1440.0) -> Targets:
+    """dip 0 = arms straight, 1 = chest just above the floor.
+
+    The toes are the pivot: the shoulder is driven down by the arms and the hip
+    rides the straight line from the planted foot to the shoulder, so the legs
+    keep a constant, nearly straight length through the whole rep.
+    """
+    foot = (172.0, floor - 8)
+    shoulder = (820.0, 1080.0 + 172 * dip)
+    dx, dy = shoulder[0] - foot[0], shoulder[1] - foot[1]
+    span = math.hypot(dx, dy)
+    hip = (foot[0] + dx / span * 452.0, foot[1] + dy / span * 452.0)
+    return Targets(
+        hip=hip,
+        shoulder=shoulder,
+        head_dir=-0.20 - 0.12 * dip,
+        hand_l=(846.0, floor),
+        hand_r=(802.0, floor + 10),
+        foot_l=(foot[0] + 18, foot[1]),
+        foot_r=(foot[0] - 18, foot[1] + 6),
+        arm_bend=1.0,
+        leg_bend=-1.0,
+    )
+
+
+def transform(joints, scale: float = 1.0, origin=(540, 1500), offset=(0, 0)):
+    """Scale a joint map about `origin` and shift it, for framing the shot."""
+    ox, oy = origin
+    dx, dy = offset
+
+    def point(p):
+        return ((p[0] - ox) * scale + ox + dx, (p[1] - oy) * scale + oy + dy)
+
+    return {name: (point(a), point(b)) for name, (a, b) in joints.items()}

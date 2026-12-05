@@ -27,6 +27,14 @@ on:
         required: false
         type: string
         default: ""
+      visual_engine:
+        description: "Visual source"
+        required: true
+        type: choice
+        options:
+          - stickman
+          - broll
+        default: stickman
       tts_voice:
         description: "Optional voice id: Kokoro (am_michael, am_puck, am_adam, bm_george) or an edge-tts voice name. Blank uses the engine default."
         required: false
@@ -75,6 +83,7 @@ jobs:
       SCRIPT_PATH: ${{ inputs.script_path }}
       BROLL_THRESHOLD: ${{ inputs.broll_threshold }}
       VOICE_ENGINE: ${{ inputs.voice_engine }}
+      VISUAL_ENGINE: ${{ inputs.visual_engine }}
       KOKORO_VOICE: ${{ inputs.tts_voice }}
       KOKORO_MODEL_DIR: ${{ github.workspace }}/.kokoro-model
       RECORDED_AUDIO_PATH: ${{ inputs.recorded_audio_path }}
@@ -136,6 +145,9 @@ jobs:
           engine = os.environ["VOICE_ENGINE"]
           if engine not in {"kokoro", "edge_tts", "recorded"}:
               raise SystemExit("VOICE_ENGINE must be kokoro, edge_tts or recorded")
+          visual = os.environ["VISUAL_ENGINE"]
+          if visual not in {"stickman", "broll"}:
+              raise SystemExit("VISUAL_ENGINE must be stickman or broll")
           recording = repo_file("RECORDED_AUDIO_PATH", required=(engine == "recorded"))
           if engine == "edge_tts" and os.environ.get("RECORDED_AUDIO_PATH"):
               raise SystemExit("RECORDED_AUDIO_PATH must be empty when using edge_tts")
@@ -161,15 +173,19 @@ jobs:
               print(f"Validated recorded narration: {recording.name}")
           PY
       - name: Build licensed B-roll manifest
+        if: ${{ inputs.visual_engine == 'broll' }}
         run: |
           python long_form_broll.py --script "$SCRIPT_PATH" \
             --output output/long_form_broll_manifest.json --threshold "$BROLL_THRESHOLD"
       - name: Assemble 1080p video with captions
         run: |
           ARGS=(--script "$SCRIPT_PATH"
-            --manifest output/long_form_broll_manifest.json
             --output-dir output/long_video
-            --voice-engine "$VOICE_ENGINE")
+            --voice-engine "$VOICE_ENGINE"
+            --visual-engine "$VISUAL_ENGINE")
+          if [ "$VISUAL_ENGINE" = "broll" ]; then
+            ARGS+=(--manifest output/long_form_broll_manifest.json)
+          fi
           if [ -n "$TTS_VOICE" ]; then
             ARGS+=(--voice "$TTS_VOICE")
           fi
@@ -203,10 +219,16 @@ jobs:
           else
             KEY_WORD="$(python -c 'import json,os,re; d=json.load(open(os.environ["SCRIPT_PATH"])); t=d.get("title") or d.get("topic","FitFuel"); stop={"the","and","for","with","how","what","does","your","you","are","from","into","this","that"}; w=[x for x in re.findall(r"[A-Za-z0-9]+",t) if x.lower() not in stop]; print(max(w,key=len) if w else "FitFuel")')"
           fi
-          python long_form_thumbnail.py \
-            --title "$TITLE" --key-word "$KEY_WORD" \
-            --manifest output/long_form_broll_manifest.json \
-            --output-dir output/long_video/thumbnails
+          if [ "$VISUAL_ENGINE" = "broll" ]; then
+            python long_form_thumbnail.py \
+              --title "$TITLE" --key-word "$KEY_WORD" \
+              --manifest output/long_form_broll_manifest.json \
+              --output-dir output/long_video/thumbnails
+          else
+            python long_form_thumbnail.py \
+              --title "$TITLE" --key-word "$KEY_WORD" \
+              --output-dir output/long_video/thumbnails
+          fi
       - name: Verify thumbnail QA and mark final package complete
         run: |
           test "$(find output/long_video/thumbnails -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 3

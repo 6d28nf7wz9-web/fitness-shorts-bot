@@ -240,11 +240,11 @@ class LongFormThumbnailGenerator:
         self,
         title: str,
         key_word: str,
-        manifest: dict[str, Any],
+        manifest: dict[str, Any] | None,
         output_dir: str | Path,
     ) -> list[Path]:
         words = headline_words(title, key_word)
-        candidates = _manifest_candidates(manifest)
+        candidates = _manifest_candidates(manifest or {})
         background = None
         selected_clip = None
         for clip in candidates:
@@ -259,10 +259,13 @@ class LongFormThumbnailGenerator:
                 selected_clip = clip
                 break
         if background is None:
-            raise ThumbnailError(
-                "No suitable royalty-free B-roll frame without a detected face was found. "
-                "Add relevant Pexels/Pixabay clips to the B-roll bank; no fallback image is used."
-            )
+            if manifest is not None:
+                raise ThumbnailError(
+                    "No suitable royalty-free B-roll frame without a detected face was found. "
+                    "Add relevant Pexels/Pixabay clips to the B-roll bank; no fallback image is used."
+                )
+            # Stickman mode has no B-roll bank: use the brand's dark card instead of failing.
+            background = Image.new("RGB", (WIDTH, HEIGHT), (23, 25, 35))
 
         output = Path(output_dir)
         output.mkdir(parents=True, exist_ok=True)
@@ -275,10 +278,13 @@ class LongFormThumbnailGenerator:
             _draw_headline(canvas, words, key_word, variant)
             destination = output / f"thumbnail_{index}_{variant['name']}.png"
             png_metadata = PngImagePlugin.PngInfo()
-            png_metadata.add_text("B-roll provider", str(selected_clip["provider"]))
-            png_metadata.add_text("B-roll creator", str(selected_clip.get("creator", "Unknown")))
-            png_metadata.add_text("B-roll source", str(selected_clip.get("source_url", "")))
-            png_metadata.add_text("B-roll license", str((selected_clip.get("license") or {}).get("url", "")))
+            if selected_clip:
+                png_metadata.add_text("B-roll provider", str(selected_clip["provider"]))
+                png_metadata.add_text("B-roll creator", str(selected_clip.get("creator", "Unknown")))
+                png_metadata.add_text("B-roll source", str(selected_clip.get("source_url", "")))
+                png_metadata.add_text("B-roll license", str((selected_clip.get("license") or {}).get("url", "")))
+            else:
+                png_metadata.add_text("Background", "stickman brand card (no B-roll)")
             canvas.save(destination, format="PNG", optimize=True, pnginfo=png_metadata)
             paths.append(destination)
         return paths
@@ -288,13 +294,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate three long-form YouTube thumbnail variants.")
     parser.add_argument("--title", required=True)
     parser.add_argument("--key-word", required=True)
-    parser.add_argument("--manifest", required=True, help="JSON manifest produced by long_form_broll.py.")
+    parser.add_argument("--manifest", help="JSON manifest produced by long_form_broll.py (omit for stickman videos).")
     parser.add_argument("--output-dir", default="output/long_form_thumbnails")
     args = parser.parse_args(argv)
     try:
-        manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-        if not isinstance(manifest, dict):
-            raise ThumbnailError("B-roll manifest must be a JSON object.")
+        manifest = None
+        if args.manifest:
+            manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+            if not isinstance(manifest, dict):
+                raise ThumbnailError("B-roll manifest must be a JSON object.")
         paths = LongFormThumbnailGenerator().generate(
             args.title, args.key_word, manifest, args.output_dir
         )

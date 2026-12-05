@@ -1,0 +1,57 @@
+name: Stickman animation pilot
+
+# Renders one 10-second keyframed push-up clip so the motion can be judged
+# before any of it goes near the daily pipeline. Branch/manual only.
+on:
+  push:
+    branches: [longform-stickman]
+    paths:
+      - ".github/workflows/stickman-pilot.yml"
+      - "stickman_rig.py"
+      - "pilot_stickman_clip.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stickman-pilot
+  cancel-in-progress: true
+
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install Pillow
+        run: pip install pillow
+      - name: Compile
+        run: python -m compileall -q stickman_rig.py pilot_stickman_clip.py
+      - name: Render the pilot clip
+        run: |
+          start=$(date +%s)
+          python pilot_stickman_clip.py
+          end=$(date +%s)
+          echo "RENDER_SECONDS=$((end - start))" >> "$GITHUB_ENV"
+          {
+            echo "### Stickman pilot"
+            echo "- Render: $((end - start))s for 10s of 1080x1920 at 30fps"
+            ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 output/stickman_pilot.mp4
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload clip
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-pilot
+          path: output/stickman_pilot.mp4
+          retention-days: 14
+          if-no-files-found: error

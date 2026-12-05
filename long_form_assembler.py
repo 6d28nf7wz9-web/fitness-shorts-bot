@@ -327,11 +327,20 @@ def assemble(
     voice: str = DEFAULT_VOICE,
     music_path: str | Path | None = None,
     music_license_url: str | None = None,
+    visual_engine: str = "stickman",
 ) -> Path:
     script = json.loads(Path(script_path).read_text(encoding="utf-8"))
-    manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
-    if not isinstance(script, dict) or not isinstance(manifest, dict):
-        raise AssemblyError("Script and B-roll manifest must be JSON objects.")
+    if not isinstance(script, dict):
+        raise AssemblyError("Script must be a JSON object.")
+    manifest: dict[str, Any] = {}
+    if visual_engine == "broll":
+        if not manifest_path:
+            raise AssemblyError("visual_engine=broll requires a B-roll manifest.")
+        manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+        if not isinstance(manifest, dict):
+            raise AssemblyError("B-roll manifest must be a JSON object.")
+    elif visual_engine != "stickman":
+        raise AssemblyError("visual_engine must be stickman or broll.")
     validate_music_license(music_path, music_license_url)
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
@@ -340,10 +349,15 @@ def assemble(
     duration = probe_duration(audio)
     # Fail fast on decoder/model errors before rendering the B-roll track.
     captions = transcribe_to_srt(audio, output / "captions.srt")
-    video_track = build_video_track(manifest, duration, output / "segments")
+    if visual_engine == "stickman":
+        from long_form_stickman import build_track_for_script
+
+        video_track = build_track_for_script(script, captions, output / "segments", duration)
+    else:
+        video_track = build_video_track(manifest, duration, output / "segments")
     final = render_final(video_track, audio, captions, output / "final_long.mp4",
                          music_path, music_license_url)
-    (output / "assembly_metadata.json").write_text(json.dumps({
+    metadata = {
         "topic": script.get("topic", ""),
         "duration_seconds": duration,
         "resolution": "1920x1080",
@@ -354,25 +368,37 @@ def assemble(
             else (voice if voice_engine == "kokoro" and voice and not EDGE_VOICE_RE.match(voice)
                   else DEFAULT_KOKORO_VOICE if voice_engine == "kokoro" else "recorded")
         ),
+        "visual_engine": visual_engine,
         "music": str(music_path) if music_path else None,
         "music_license_url": music_license_url if music_path else None,
         "music_volume": 0.08 if music_path else 0,
         "caption_file": str(captions),
-        "cut_target_seconds": CUT_SECONDS,
-        "broll_uncovered_seconds": manifest.get("uncovered_seconds", 0),
-        "broll_covered_seconds_actual": json.loads((output / "segments" / "video_track_metrics.json").read_text(encoding="utf-8"))["covered_seconds"],
-        "broll_slate_seconds_actual": json.loads((output / "segments" / "video_track_metrics.json").read_text(encoding="utf-8"))["slate_seconds"],
-        "video_track_duration_actual": json.loads((output / "segments" / "video_track_metrics.json").read_text(encoding="utf-8"))["assembled_track_duration_seconds"],
-    }, indent=2), encoding="utf-8")
+    }
+    if visual_engine == "stickman":
+        stick = json.loads((output / "segments" / "stickman_track_metrics.json").read_text(encoding="utf-8"))
+        metadata["stickman_beats"] = stick["beat_count"]
+        metadata["stickman_frames"] = stick["frames"]
+        metadata["stickman_scene_usage"] = stick["scene_usage"]
+    else:
+        track_metrics = json.loads((output / "segments" / "video_track_metrics.json").read_text(encoding="utf-8"))
+        metadata.update({
+            "cut_target_seconds": CUT_SECONDS,
+            "broll_uncovered_seconds": manifest.get("uncovered_seconds", 0),
+            "broll_covered_seconds_actual": track_metrics["covered_seconds"],
+            "broll_slate_seconds_actual": track_metrics["slate_seconds"],
+            "video_track_duration_actual": track_metrics["assembled_track_duration_seconds"],
+        })
+    (output / "assembly_metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     return final
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Assemble a 1080p 16:9 long-form video.")
     parser.add_argument("--script", required=True)
-    parser.add_argument("--manifest", required=True)
+    parser.add_argument("--manifest", help="B-roll manifest (required for --visual-engine broll)")
     parser.add_argument("--output-dir", default="output/long_video")
     parser.add_argument("--voice-engine", choices=("kokoro", "edge_tts", "recorded"), default="kokoro")
+    parser.add_argument("--visual-engine", choices=("stickman", "broll"), default="stickman")
     parser.add_argument("--recorded-audio")
     parser.add_argument("--voice", default=os.getenv("LONG_FORM_TTS_VOICE", ""))
     parser.add_argument("--music")
@@ -380,7 +406,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         result = assemble(args.script, args.manifest, args.output_dir, args.voice_engine,
-                          args.recorded_audio, args.voice, args.music, args.music_license_url)
+                          args.recorded_audio, args.voice, args.music, args.music_license_url,
+                          args.visual_engine)
         print(f"Rendered 1080p video: {result}")
         return 0
     except (OSError, ValueError, AssemblyError, subprocess.CalledProcessError) as exc:
