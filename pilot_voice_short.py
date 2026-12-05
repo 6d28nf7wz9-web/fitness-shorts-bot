@@ -9,6 +9,7 @@ assemble.py), so what you hear is what the daily run would produce.
 import asyncio
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -27,13 +28,16 @@ def pick_unique(text, used, default="s6"):
     for scene_id, scene in _scenes().items():
         if scene.get("alt") or not scene.get("keywords"):
             continue
-        score = sum(1 for keyword in scene["keywords"] if keyword in low)
-        scored.append((score, scene_id))
-    scored.sort(key=lambda pair: (-pair[0], pair[1]))
-    for score, scene_id in scored:
+        # Word-boundary match, same rule as clips_fast: plain substring matching
+        # reads "rice" inside "triceps" and shows a chicken dinner over a push-up.
+        score = sum(1 for k in scene["keywords"] if re.search(r"\b" + re.escape(k), low))
+        order = int(scene_id.lstrip("s")) if scene_id.lstrip("s").isdigit() else 99
+        scored.append((score, order, scene_id))
+    scored.sort(key=lambda row: (-row[0], row[1]))
+    for score, _, scene_id in scored:
         if score > 0 and scene_id not in used:
             return scene_id
-    for _, scene_id in scored:
+    for _, _, scene_id in scored:
         if scene_id not in used:
             return scene_id
     return default
