@@ -278,7 +278,14 @@ def _counter(draw, scale, done, style):
 
 
 def render(style: Style, t: float) -> Image.Image:
-    return render_skia(style, t) if style.renderer == "skia" else render_pillow(style, t)
+    if style.renderer == "skia":
+        try:
+            return render_skia(style, t)
+        except ImportError:
+            # skia-python needs libEGL; if the runner lacks it, fall back to the
+            # supersampled Pillow path rather than failing the whole reel.
+            return render_pillow(style, t)
+    return render_pillow(style, t)
 
 
 FIGURE = rig.Figure.default()
