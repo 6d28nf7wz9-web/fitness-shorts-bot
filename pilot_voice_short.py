@@ -71,6 +71,9 @@ def main():
     # 2. One stickman scene per narration line, sized to that line's audio.
     started = time.time()
     from fitfuel_stickman.render import render_clip
+    from hyperframes_render import hook_text
+
+    hook = hook_text(script, script["scenes"])
 
     Path("output/clips").mkdir(parents=True, exist_ok=True)
     used = set()
@@ -79,7 +82,10 @@ def main():
         scene_id = pick_unique(narration, used, pinned=script["scenes"][index - 1].get("pilot_stickman"))
         used.add(scene_id)
         target = f"output/clips/scene_{index}.mp4"
-        render_clip(scene_id, "", item["seconds"], target, top_clear=0.36 if index == 1 else 0.0)
+        # The legacy visual path skips scene-1 captions because HyperFrames draws
+        # the hook; with stickman stills the hook has to be drawn here instead.
+        text = hook if index == 1 else ""
+        render_clip(scene_id, text, item["seconds"], target)
         print(f"  scene {index}: stickman {scene_id}, {item['seconds']}s -> {target}", flush=True)
     log("visuals", started)
 
