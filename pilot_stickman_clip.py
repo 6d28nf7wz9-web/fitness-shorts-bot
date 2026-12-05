@@ -20,7 +20,7 @@ REPS = 5
 FLOOR = 1440.0
 OUT = Path("output/stickman_pilot.mp4")
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-SCALE, ORIGIN, OFFSET = 1.15, (540, 1500), (0, 0)
+SCALE, ORIGIN, OFFSET = 1.15, (540, 1500), (-55, 0)
 
 
 def font(px):
