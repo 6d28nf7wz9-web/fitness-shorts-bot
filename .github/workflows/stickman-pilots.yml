@@ -1,0 +1,73 @@
+name: Stickman pilots
+
+# Renders the two quality pilots: the three-treatment style reel and the
+# science-layer clip (anatomy, mechanics, chart). Branch/manual only, nothing
+# is published and the daily Shorts pipeline is untouched.
+on:
+  push:
+    branches: [longform-stickman]
+    paths:
+      - ".github/workflows/stickman-pilots.yml"
+      - "stickman_rig.py"
+      - "stickman_styles.py"
+      - "science_layer.py"
+      - "pilot_style_reel.py"
+      - "pilot_science_clip.py"
+      - "assets/anatomy/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stickman-pilots
+  cancel-in-progress: true
+
+jobs:
+  pilots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install Pillow and skia-python
+        run: pip install pillow skia-python
+      - name: Compile
+        run: python -m compileall -q stickman_rig.py stickman_styles.py science_layer.py pilot_style_reel.py pilot_science_clip.py
+      - name: Render style comparison reel
+        run: |
+          start=$(date +%s)
+          python pilot_style_reel.py
+          echo "STYLE_SECONDS=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+      - name: Render science layer pilot
+        run: |
+          start=$(date +%s)
+          python pilot_science_clip.py
+          echo "SCIENCE_SECONDS=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+      - name: Summary
+        run: |
+          {
+            echo "### Stickman pilots"
+            echo "- style reel: ${STYLE_SECONDS}s for 12s of 1080x1920"
+            echo "- science clip: ${SCIENCE_SECONDS}s for 15s of 1080x1920"
+            for f in output/style_reel.mp4 output/science_pilot.mp4; do
+              echo "- $(basename "$f"): $(du -h "$f" | cut -f1)"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload pilots
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-pilots-${{ github.run_number }}
+          path: |
+            output/style_reel.mp4
+            output/science_pilot.mp4
+          if-no-files-found: error
+          retention-days: 14

@@ -224,6 +224,8 @@ class Targets:
     foot_r: tuple[float, float]
     arm_bend: float = 1.0
     leg_bend: float = -1.0
+    arm_bend_r: float | None = None
+    leg_bend_r: float | None = None
 
     def lerp(self, other: "Targets", f: float) -> "Targets":
         def mix(a, b):
@@ -239,6 +241,8 @@ class Targets:
             foot_r=mix(self.foot_r, other.foot_r),
             arm_bend=self.arm_bend,
             leg_bend=self.leg_bend,
+            arm_bend_r=self.arm_bend_r,
+            leg_bend_r=self.leg_bend_r,
         )
 
 
@@ -248,10 +252,12 @@ def solve_targets(fig: Figure, t: Targets) -> dict[str, float]:
     pose["torso"] = math.atan2(t.shoulder[1] - t.hip[1], t.shoulder[0] - t.hip[0])
     pose["neck"] = t.head_dir
     pose["head"] = t.head_dir
+    arm_right = t.arm_bend if t.arm_bend_r is None else t.arm_bend_r
+    leg_right = t.leg_bend if t.leg_bend_r is None else t.leg_bend_r
     pose = fig.solve_arm(pose, "l", t.hand_l, bend=t.arm_bend, hip=t.hip)
-    pose = fig.solve_arm(pose, "r", t.hand_r, bend=t.arm_bend, hip=t.hip)
+    pose = fig.solve_arm(pose, "r", t.hand_r, bend=arm_right, hip=t.hip)
     pose = fig.solve_leg(pose, "l", t.foot_l, bend=t.leg_bend, hip=t.hip)
-    pose = fig.solve_leg(pose, "r", t.foot_r, bend=t.leg_bend, hip=t.hip)
+    pose = fig.solve_leg(pose, "r", t.foot_r, bend=leg_right, hip=t.hip)
     return pose
 
 
@@ -289,3 +295,79 @@ def transform(joints, scale: float = 1.0, origin=(540, 1500), offset=(0, 0)):
         return ((p[0] - ox) * scale + ox + dx, (p[1] - oy) * scale + oy + dy)
 
     return {name: (point(a), point(b)) for name, (a, b) in joints.items()}
+
+
+def squat_targets(depth: float, floor: float = 1440.0) -> Targets:
+    """depth 0 = standing tall, 1 = thighs near parallel.
+
+    Feet stay planted, the hip sinks along the leg line, the torso leans
+    forward as the hip drops and the arms swing forward for balance, which is
+    what a real squat looks like from the side.
+    """
+    foot_x = 540.0
+    hip_height = 470.0 * (1.0 - 0.40 * depth)
+    lean = math.radians(-88.0 + 26.0 * depth)
+    hip = (foot_x + 26.0 * depth, floor - hip_height)
+    shoulder = (hip[0] + 300.0 * math.cos(lean), hip[1] + 300.0 * math.sin(lean))
+    hand = (shoulder[0] + 26.0 + 250.0 * depth, shoulder[1] + 330.0 - 150.0 * depth)
+    return Targets(
+        hip=hip,
+        shoulder=shoulder,
+        head_dir=lean - 0.10,
+        hand_l=(hand[0] + 14, hand[1]),
+        hand_r=(hand[0] - 14, hand[1] + 8),
+        foot_l=(foot_x + 52, floor),
+        foot_r=(foot_x - 52, floor),
+        arm_bend=1.0,
+        leg_bend=-1.0,
+    )
+
+
+def squat_front_targets(depth: float, floor: float = 1440.0) -> Targets:
+    """Front view squat: depth 0 stands tall, 1 is a deep squat.
+
+    Knees track outward, arms swing out for balance, both legs stay visible,
+    which is what makes a front view read better than a side view for a stick
+    figure. Feet stay planted.
+    """
+    hip_height = 462.0 * (1.0 - 0.34 * depth)
+    hip = (540.0, floor - hip_height)
+    shoulder = (540.0, hip[1] - 300.0)
+    hand_x = 540.0 + 150.0 + 80.0 * depth
+    hand_y = shoulder[1] + 330.0 - 70.0 * depth
+    return Targets(
+        hip=hip,
+        shoulder=shoulder,
+        head_dir=-math.pi / 2,
+        hand_l=(hand_x, hand_y),
+        hand_r=(1080.0 - hand_x, hand_y + 6),
+        foot_l=(540.0 + 72.0, floor),
+        foot_r=(540.0 - 72.0, floor),
+        arm_bend=1.0,
+        leg_bend=-1.0,
+        arm_bend_r=-1.0,
+        leg_bend_r=1.0,
+    )
+
+
+def curl_targets(curl: float, floor: float = 1440.0) -> Targets:
+    """Standing bicep curl, front view. curl 0 = arms hanging, 1 = fully curled."""
+    hip = (540.0, floor - 462.0)
+    shoulder = (540.0, hip[1] - 300.0)
+    elbow_x = 540.0 + 86.0
+    elbow_y = shoulder[1] + 150.0
+    hand_x = elbow_x + 16.0 + 46.0 * curl
+    hand_y = elbow_y + 190.0 - 330.0 * curl
+    return Targets(
+        hip=hip,
+        shoulder=shoulder,
+        head_dir=-math.pi / 2,
+        hand_l=(hand_x, hand_y),
+        hand_r=(1080.0 - hand_x, hand_y),
+        foot_l=(540.0 + 74.0, floor),
+        foot_r=(540.0 - 74.0, floor),
+        arm_bend=1.0,
+        leg_bend=1.0,
+        arm_bend_r=-1.0,
+        leg_bend_r=-1.0,
+    )
