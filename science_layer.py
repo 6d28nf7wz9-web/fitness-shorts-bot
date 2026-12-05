@@ -91,7 +91,7 @@ class Anatomy:
         # leader line + label for the working muscle
         cx, cy = self.chest
         anchor = (cx + self.chest_radius * 0.62, cy - self.chest_radius * 0.28)
-        end = (1030, cy - 232)
+        end = (1030, cy - 120)
         elbow = (anchor[0] + 60, end[1])
         draw.line([anchor, elbow, end], fill=ACCENT, width=5, joint="curve")
         draw.ellipse((anchor[0] - 9, anchor[1] - 9, anchor[0] + 9, anchor[1] + 9), fill=ACCENT)
@@ -128,7 +128,7 @@ class Mechanics:
         head = joints["head"][1]
         heel = joints["r_shin"][1]
         draw.line([head, heel], fill=(210, 210, 214), width=4)
-        mid = ((head[0] + heel[0]) / 2, (head[1] + heel[1]) / 2 - 96)
+        mid = ((head[0] + heel[0]) / 2, (head[1] + heel[1]) / 2 - 150)
         draw.text((mid[0], mid[1]), "neutral spine", font=font(28, False), fill=(120, 120, 128), anchor="mm")
 
         self.figure.draw(draw, joints)
@@ -152,7 +152,7 @@ class Mechanics:
         hx, hy = joints["r_forearm"][1]
         draw.line([(hx + 34, hy + 10), (hx + 34, hy - 160)], fill=ACCENT, width=8)
         draw.polygon([(hx + 34, hy - 186), (hx + 14, hy - 150), (hx + 54, hy - 150)], fill=ACCENT)
-        draw.text((hx + 62, hy - 158), "ground force", font=font(28, False), fill=(120, 120, 128), anchor="la")
+        draw.text((hx + 92, hy - 40), "ground force", font=font(28, False), fill=(120, 120, 128), anchor="la")
 
         _header(draw, "MECHANICS", "Elbow angle through the rep")
         _footer(draw, "Figure drawn by us")
