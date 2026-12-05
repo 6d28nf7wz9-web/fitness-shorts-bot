@@ -980,5 +980,19 @@
     "uploaded_at": "2026-12-05T14:28:04.905402+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "TfzYH60hAwk",
+    "title": "How Caffeine Late Disrupts Sleep Maintenance",
+    "topic": "Caffeine Disrupts Sleep Maintenance",
+    "series": "Hormone Lab",
+    "episode_number": 15,
+    "episode_topic": "Fresh angle: a new evidence-based hormone question about metabolism, sleep, recovery, fertility, or clinical testing. Avoid all previously covered episode topics.",
+    "hook": "Does caffeine late ruin your actual sleep quality?",
+    "script_word_count": 57,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-05T19:20:18.621479+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
