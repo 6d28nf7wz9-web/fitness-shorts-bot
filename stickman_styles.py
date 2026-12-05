@@ -23,7 +23,7 @@ import stickman_rig as rig
 
 W, H = 1080, 1920
 FLOOR = 1440.0
-SCALE = 1.24
+SCALE = 1.16
 OFFSET = (-60, 60)
 SUPERSAMPLE = 2
 
@@ -82,6 +82,7 @@ def pose_at(t: float):
     pose = rig.solve_targets(FIGURE, targets)
     joints = rig.transform(FIGURE.joints(pose, hip=targets.hip), scale=SCALE,
                            origin=(540, 1500), offset=OFFSET)
+    joints = rig.shift(joints, rig.centre_x(FIGURE, joints, 1080.0, 80.0))
     ground = (FLOOR - 1500) * SCALE + 1500 + OFFSET[1]
     return joints, dip, done, targets, ground
 

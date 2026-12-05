@@ -50,9 +50,9 @@ class Figure:
             Segment("l_forearm", 180, 20, "l_upper_arm"),
             Segment("r_upper_arm", 190, 22, "neck"),
             Segment("r_forearm", 180, 20, "r_upper_arm"),
-            Segment("l_thigh", 240, 24, "torso"),
+            Segment("l_thigh", 240, 24, None),
             Segment("l_shin", 230, 22, "l_thigh"),
-            Segment("r_thigh", 240, 24, "torso"),
+            Segment("r_thigh", 240, 24, None),
             Segment("r_shin", 230, 22, "r_thigh"),
         ])
 
@@ -272,7 +272,7 @@ def pushup_targets(dip: float, floor: float = 1440.0) -> Targets:
     shoulder = (820.0, 1080.0 + 172 * dip)
     dx, dy = shoulder[0] - foot[0], shoulder[1] - foot[1]
     span = math.hypot(dx, dy)
-    hip = (foot[0] + dx / span * 452.0, foot[1] + dy / span * 452.0)
+    hip = (foot[0] + dx / span * 468.0, foot[1] + dy / span * 468.0)
     return Targets(
         hip=hip,
         shoulder=shoulder,
@@ -284,6 +284,35 @@ def pushup_targets(dip: float, floor: float = 1440.0) -> Targets:
         arm_bend=1.0,
         leg_bend=-1.0,
     )
+
+
+def shift(joints, dx: float, dy: float = 0.0):
+    """Translate a joint map, for framing after the pose is solved."""
+    return {name: ((a[0] + dx, a[1] + dy), (b[0] + dx, b[1] + dy))
+            for name, (a, b) in joints.items()}
+
+
+def bounds(fig: "Figure", joints, pad: float = 0.0):
+    """Bounding box of a joint map, including head radius and stroke pad."""
+    xs, ys = [], []
+    for seg in fig._ordered():
+        (sx, sy), (ex, ey) = joints[seg.name]
+        if seg.kind == "circle":
+            r = seg.length / 2 + seg.thickness / 2
+            cx, cy = (sx + ex) / 2, (sy + ey) / 2
+            xs += [cx - r, cx + r]
+            ys += [cy - r, cy + r]
+        else:
+            r = seg.thickness / 2
+            xs += [sx - r, ex + r]
+            ys += [sy - r, ey + r]
+    return min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad
+
+
+def centre_x(fig: "Figure", joints, width: float = 1080.0, margin: float = 70.0):
+    """Shift that centres the figure horizontally inside `width`."""
+    x0, _, x1, _ = bounds(fig, joints)
+    return (width - (x1 - x0)) / 2 - x0
 
 
 def transform(joints, scale: float = 1.0, origin=(540, 1500), offset=(0, 0)):

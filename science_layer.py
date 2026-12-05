@@ -118,9 +118,10 @@ class Mechanics:
         dip = rig.ease_in_out(phase * 2) if phase < 0.5 else 1.0 - rig.ease_in_out((phase - 0.5) * 2)
         targets = rig.pushup_targets(dip, floor=self.floor)
         pose = rig.solve_targets(self.figure, targets)
-        joints = rig.transform(self.figure.joints(pose, hip=targets.hip), scale=1.30,
-                               origin=(540, 1500), offset=(-95, 40))
-        ground = (self.floor - 1500) * 1.30 + 1500 + 40
+        joints = rig.transform(self.figure.joints(pose, hip=targets.hip), scale=1.10,
+                               origin=(540, 1500), offset=(-65, 100))
+        joints = rig.shift(joints, rig.centre_x(self.figure, joints, 1080.0, 90.0))
+        ground = (self.floor - 1500) * 1.10 + 1500 + 100
 
         draw.line([(60, ground), (1020, ground)], fill=HAIRLINE, width=6)
 
@@ -146,7 +147,11 @@ class Mechanics:
         radius = 86
         draw.arc((elbow[0] - radius, elbow[1] - radius, elbow[0] + radius, elbow[1] + radius),
                  min(a1, a2), max(a1, a2), fill=ACCENT, width=7)
-        draw.text((elbow[0] - radius - 18, elbow[1] - 26), f"{angle:.0f}°", font=font(44), fill=ACCENT, anchor="ra")
+        badge = f"{angle:.0f}°"
+        bw = draw.textlength(badge, font=font(44))
+        bx1, by = 1040, elbow[1]
+        draw.rounded_rectangle((bx1 - bw - 34, by - 40, bx1, by + 40), radius=14, fill=ACCENT)
+        draw.text((bx1 - 17, by), badge, font=font(44), fill=(255, 255, 255), anchor="rm")
 
         # ground reaction force at the hands
         hx, hy = joints["r_forearm"][1]
