@@ -295,8 +295,8 @@ def render_final(
     destination.parent.mkdir(parents=True, exist_ok=True)
     subtitle_path = Path(srt_path).resolve().as_posix().replace(":", "\\:").replace("'", "\\'")
     video_filter = (
-        f"subtitles='{subtitle_path}':force_style='FontName=DejaVu Sans,FontSize=24,"
-        "Bold=1,Outline=2,Shadow=1,MarginV=54,Alignment=2'"
+        f"subtitles='{subtitle_path}':force_style='FontName=DejaVu Sans,FontSize=15,"
+        "Bold=0,Outline=1.6,Shadow=0,MarginV=38,Alignment=2'"
     )
     command = ["ffmpeg", "-y", "-i", str(video_track), "-i", str(narration)]
     if music_path:
