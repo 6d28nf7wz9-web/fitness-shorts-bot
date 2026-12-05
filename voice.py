@@ -11,8 +11,8 @@ FALLBACK_VOICE = os.getenv("TTS_FALLBACK_VOICE", "en-US-GuyNeural")
 # Kokoro runs locally on the CPU through onnxruntime, see kokoro_voice.py.
 # Set TTS_ENGINE=edge to go back to edge-tts without touching any other code.
 ENGINE = os.getenv("TTS_ENGINE", "kokoro").strip().lower()
-KOKORO_VOICE = os.getenv("KOKORO_VOICE", "am_michael")
-KOKORO_SPEED = float(os.getenv("KOKORO_SPEED", "1.08"))
+KOKORO_VOICE = os.getenv("KOKORO_VOICE") or "am_michael"
+KOKORO_SPEED = float(os.getenv("KOKORO_SPEED") or 1.08)
 
 RATE = "+8%"
 OUT_DIR = "output/audio"

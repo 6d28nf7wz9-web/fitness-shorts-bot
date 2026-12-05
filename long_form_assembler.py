@@ -17,8 +17,8 @@ WIDTH, HEIGHT = 1920, 1080
 CUT_SECONDS = 6.0
 MAX_CUT_SECONDS = 8.0
 DEFAULT_VOICE = "en-US-AndrewNeural"
-DEFAULT_KOKORO_VOICE = os.getenv("KOKORO_VOICE", "am_michael")
-KOKORO_SPEED = float(os.getenv("KOKORO_SPEED", "1.08"))
+DEFAULT_KOKORO_VOICE = os.getenv("KOKORO_VOICE") or "am_michael"
+KOKORO_SPEED = float(os.getenv("KOKORO_SPEED") or 1.08)
 EDGE_VOICE_RE = re.compile(r"^[a-z]{2}-[A-Z]{2}-")
 
 

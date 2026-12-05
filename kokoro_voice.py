@@ -37,8 +37,10 @@ MODEL_FILES = {
     ),
 }
 
-DEFAULT_VOICE = os.getenv("KOKORO_VOICE", "am_michael")
-DEFAULT_SPEED = float(os.getenv("KOKORO_SPEED", "1.08"))
+# `or` rather than a getenv default: a workflow input that passes an empty
+# string must fall back to the default, not ask Kokoro for a voice named "".
+DEFAULT_VOICE = os.getenv("KOKORO_VOICE") or "am_michael"
+DEFAULT_SPEED = float(os.getenv("KOKORO_SPEED") or 1.08)
 SAMPLE_RATE = 24000
 # kokoro-onnx handles a few hundred characters per call; split long scenes on
 # sentence boundaries so a long narration never gets cut short.
