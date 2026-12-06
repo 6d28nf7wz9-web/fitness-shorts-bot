@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from series_engine import SERIES, next_episode
+from series_engine import (CYCLE_SLOTS, RENEWAL_ANGLES, SERIES, _series_weights,
+                            next_episode, series_cycle)
 
 
 class SeriesEngineTests(unittest.TestCase):
@@ -28,27 +29,29 @@ class SeriesEngineTests(unittest.TestCase):
         self.assertEqual(number, 1)
         self.assertEqual(topic, SERIES[name][0])
 
-    def test_successful_upload_advances_episode(self):
+    def test_first_upload_moves_to_the_next_series_in_the_cycle(self):
         name = list(SERIES)[0]
         self.write_uploads([{"series": name, "episode_number": 1}])
         selected, number, topic = next_episode()
-        self.assertEqual(selected, name)
-        self.assertEqual(number, 2)
-        self.assertEqual(topic, SERIES[name][1])
+        self.assertNotEqual(selected, name)
+        self.assertEqual(number, 1)
+        self.assertEqual(topic, SERIES[selected][0])
 
     def test_preview_does_not_advance_without_upload_record(self):
         first = next_episode()
         second = next_episode()
         self.assertEqual(first, second)
 
-    def test_finished_series_rotates_to_next(self):
+    def test_an_exhausted_catalog_never_repeats_a_used_episode(self):
         name = list(SERIES)[0]
         rows = [{"series": name, "episode_number": i + 1} for i in range(len(SERIES[name]))]
         self.write_uploads(rows)
         selected, number, topic = next_episode()
-        self.assertNotEqual(selected, name)
-        self.assertEqual(number, 1)
-        self.assertEqual(topic, SERIES[selected][0])
+        self.assertIn(selected, SERIES)
+        if selected == name:
+            self.assertIn("fresh angle", topic.lower())
+        else:
+            self.assertEqual(topic, SERIES[selected][0])
 
     def test_all_completed_series_request_a_fresh_angle_instead_of_repeating_episode_one(self):
         rows = []
@@ -60,9 +63,10 @@ class SeriesEngineTests(unittest.TestCase):
         self.write_uploads(rows)
 
         selected, number, topic = next_episode()
+        completed = sum(1 for row in rows if row["series"] == selected)
 
-        self.assertEqual(selected, list(SERIES)[0])
-        self.assertEqual(number, len(SERIES[selected]) + 7)
+        self.assertIn(selected, SERIES)
+        self.assertEqual(number, completed + 1)
         self.assertNotIn(topic, SERIES[selected])
         self.assertIn("fresh angle", topic.lower())
         self.assertIn("avoid all previously covered", topic.lower())
@@ -74,16 +78,41 @@ class SeriesEngineTests(unittest.TestCase):
                 {"series": name, "episode_number": i + 1}
                 for i in range(len(episodes))
             )
-        # Make Steroid Reality Check the most recently used series so rotation
-        # selects Hormone Lab for its first renewal episode.
-        rows.append({"series": "Steroid Reality Check", "episode_number": 7})
         self.write_uploads(rows)
 
         selected, number, topic = next_episode()
 
-        self.assertEqual(selected, "Hormone Lab")
         self.assertEqual(number, len(SERIES[selected]) + 1)
-        self.assertIn("hormone question", topic.lower())
+        self.assertIn(RENEWAL_ANGLES[selected].split(",")[0].lower(), topic.lower())
+
+    def test_neutral_weights_keep_the_catalog_order(self):
+        cycle = series_cycle({name: 1.0 for name in SERIES})
+        self.assertEqual(len(cycle), CYCLE_SLOTS)
+        self.assertEqual(set(cycle), set(SERIES))
+        self.assertEqual(cycle[0], list(SERIES)[0])
+
+    def test_better_performing_series_get_more_slots(self):
+        weights = {"Steroid Reality Check": 44.5, "Gym Myth Court": 40.3,
+                   "Natural vs Enhanced": 22.3, "Hormone Lab": 14.1}
+        cycle = series_cycle(weights)
+        counts = {name: cycle.count(name) for name in SERIES}
+        self.assertEqual(sum(counts.values()), CYCLE_SLOTS)
+        self.assertEqual(counts["Hormone Lab"], 1)
+        self.assertGreaterEqual(counts["Steroid Reality Check"], 3)
+        self.assertGreater(counts["Gym Myth Court"], counts["Natural vs Enhanced"])
+        for first, second in zip(cycle, cycle[1:]):
+            self.assertNotEqual(first, second)
+
+    def test_series_with_too_few_videos_is_not_judged(self):
+        with open("performance_memory.json", "w", encoding="utf-8") as f:
+            json.dump({"series_insights": [
+                {"series": "Hormone Lab", "videos": 2, "avg_views_per_video": 10,
+                 "avg_view_percentage": 40},
+                {"series": "Gym Myth Court", "videos": 12, "avg_views_per_video": 60,
+                 "avg_view_percentage": 70},
+            ]}, f)
+        weights = _series_weights()
+        self.assertEqual(weights["Hormone Lab"], weights["Gym Myth Court"])
 
     def test_catalog_contains_safe_controversial_topics(self):
         topics = " ".join(topic.lower() for episodes in SERIES.values() for topic in episodes)

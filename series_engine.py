@@ -67,39 +67,85 @@ def _uploads():
         return []
 
 
+MIN_SAMPLE = 5
+CYCLE_SLOTS = 10
+
+
+def _series_weights():
+    """Relative share of upcoming Shorts per series, from measured performance.
+
+    Uses views times average percentage viewed: views are what the channel needs
+    (YPP counts Shorts views), retention is what gets a Short distributed. A
+    series with fewer than MIN_SAMPLE measured videos keeps a neutral weight
+    instead of being judged on one or two videos.
+    """
+    weights = {}
+    try:
+        with open("performance_memory.json", encoding="utf-8") as f:
+            memory = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        memory = {}
+    for item in memory.get("series_insights", []):
+        name = item.get("series")
+        if name not in SERIES:
+            continue
+        try:
+            videos = int(item.get("videos") or 0)
+            views = float(item.get("avg_views_per_video") or 0)
+            viewed = float(item.get("avg_view_percentage") or 0)
+        except (TypeError, ValueError):
+            continue
+        if videos < MIN_SAMPLE or views <= 0:
+            continue
+        weights[name] = views * max(viewed, 1.0) / 100.0
+    if not weights:
+        return {name: 1.0 for name in SERIES}
+    neutral = sorted(weights.values())[len(weights) // 2]
+    for name in SERIES:
+        weights.setdefault(name, neutral)
+    return weights
+
+
+def series_cycle(weights=None):
+    """A fixed-length schedule that gives better-performing series more slots.
+
+    The slots are interleaved so the same series never lands twice in a row
+    while another series still has a slot left.
+    """
+    weights = weights or _series_weights()
+    total = sum(weights.values()) or 1.0
+    exact = {name: weights[name] / total * CYCLE_SLOTS for name in SERIES}
+    slots = {name: int(exact[name]) for name in SERIES}
+    leftover = CYCLE_SLOTS - sum(slots.values())
+    for name in sorted(SERIES, key=lambda n: exact[n] - slots[n], reverse=True)[:leftover]:
+        slots[name] += 1
+    cycle, remaining = [], dict(slots)
+    while sum(remaining.values()):
+        open_slots = [n for n in SERIES if remaining[n] > 0]
+        candidates = [n for n in open_slots if not cycle or n != cycle[-1]] or open_slots
+        name = max(candidates, key=lambda n: (remaining[n], weights[n]))
+        cycle.append(name)
+        remaining[name] -= 1
+    return cycle
+
+
 def next_episode():
-    """Continue planned episodes, then request a fresh angle; previews don't advance it."""
+    """Pick the series for the next Short from the weighted cycle, then its next topic.
+
+    Only recorded uploads advance the cycle, so previews never shift it.
+    """
     uploads = _uploads()
-    last_series = next(
-        (str(item.get("series", "")) for item in reversed(uploads)
-         if item.get("series") in SERIES),
-        None,
-    )
-    if last_series:
-        count = sum(1 for item in uploads if item.get("series") == last_series)
-        if count < len(SERIES[last_series]):
-            return last_series, count + 1, SERIES[last_series][count]
-
-    completed = {name: sum(1 for item in uploads if item.get("series") == name)
-                 for name in SERIES}
-    available = [name for name in SERIES if completed[name] < len(SERIES[name])]
-    catalog_exhausted = not available
-    if catalog_exhausted:
-        available = list(SERIES)
-
-    # Rotate to the next series after the most recently completed/used one.
-    prior = last_series or ""
-    prior_index = list(SERIES).index(prior) if prior in SERIES else -1
-    start = (prior_index + 1) % len(SERIES)
-    name = available[start % len(available)]
+    used = sum(1 for item in uploads if item.get("status", "uploaded") == "uploaded")
+    cycle = series_cycle()
+    name = cycle[used % len(cycle)]
+    completed = {series: sum(1 for item in uploads if item.get("series") == series)
+                 for series in SERIES}
     episode_number = completed[name] + 1
-
-    if catalog_exhausted:
+    if completed[name] < len(SERIES[name]):
+        topic = SERIES[name][completed[name]]
+    else:
         topic = (
             f"Fresh angle: {RENEWAL_ANGLES[name]}. "
             "Avoid all previously covered episode topics."
         )
-    else:
-        topic = SERIES[name][completed[name]]
-
     return name, episode_number, topic
