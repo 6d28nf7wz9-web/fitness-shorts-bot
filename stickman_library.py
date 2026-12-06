@@ -30,8 +30,8 @@ class State:
     height: float = LEG          # hip height above the floor
     hip_x: float = 540.0
     torso: float = UP            # screen angle of the torso axis, toward the head
-    hand_l: tuple = (72.0, 0.92)  # (screen angle, reach as a fraction of ARM)
-    hand_r: tuple = (108.0, 0.92)
+    hand_l: tuple = (58.0, 0.86)  # (screen angle, reach as a fraction of ARM)
+    hand_r: tuple = (122.0, 0.86)
     foot_l: tuple = (DOWN, 1.0)   # (screen angle, reach as a fraction of LEG) from the hip
     foot_r: tuple = (DOWN, 1.0)
     head: float = 0.0             # extra head tilt, degrees
@@ -132,7 +132,7 @@ class Entry:
 
 # --- authoring shorthands ---------------------------------------------------
 
-def S(height=LEG, hip_x=540.0, torso=UP, hand_l=(72.0, 0.92), hand_r=(108.0, 0.92),
+def S(height=LEG, hip_x=540.0, torso=UP, hand_l=(58.0, 0.86), hand_r=(122.0, 0.86),
       foot_l=(DOWN, 1.0), foot_r=(DOWN, 1.0), head=0.0, arm_bend=1.0, leg_bend=-1.0) -> State:
     return State(height, hip_x, torso, hand_l, hand_r, foot_l, foot_r, head, arm_bend, leg_bend)
 
@@ -471,9 +471,9 @@ def _eat():
 
 @base("sleep", "daily", props=("bed",), keywords=("sleep", "rest", "bed", "recovery", "night"))
 def _sleep():
-    lie = S(height=70.0, hip_x=470.0, torso=0.0, hand_l=(70.0, 0.9), hand_r=(70.0, 0.9),
+    lie = S(height=88.0, hip_x=470.0, torso=0.0, hand_l=(70.0, 0.9), hand_r=(70.0, 0.9),
             foot_l=(70.0, 0.95), foot_r=(70.0, 0.95), head=-4.0)
-    breathe = S(height=78.0, hip_x=470.0, torso=0.0, hand_l=(70.0, 0.9), hand_r=(70.0, 0.9),
+    breathe = S(height=96.0, hip_x=470.0, torso=0.0, hand_l=(70.0, 0.9), hand_r=(70.0, 0.9),
                 foot_l=(70.0, 0.95), foot_r=(70.0, 0.95), head=-4.0)
     return keys((0.0, lie), (0.5, breathe), (1.0, lie))
 
@@ -821,7 +821,8 @@ def _props(d, props, joints, pt, sc):
             d.ellipse((x - 26 * sc, y - 6 * sc, x + 26 * sc, y + 10 * sc), outline=PROP, width=max(2, int(4 * sc)))
         elif name == "watch":
             x, y = hands["l"]
-            d.ellipse((x - 8 * sc, y - 8 * sc, x + 8 * sc, y + 8 * sc), fill=RED)
+            d.ellipse((x - 9 * sc, y - 9 * sc, x + 9 * sc, y + 9 * sc), fill=PROP)
+            d.ellipse((x - 4 * sc, y - 4 * sc, x + 4 * sc, y + 4 * sc), fill=PAPER)
         elif name == "scale":
             y = pt((0, 1460))[1]
             d.rounded_rectangle((hip[0] - 70 * sc, y - 16 * sc, hip[0] + 70 * sc, y + 6 * sc), radius=3, fill=PROP)
@@ -838,9 +839,17 @@ def _props(d, props, joints, pt, sc):
             y = pt((0, 1460))[1]
             d.rectangle((hip[0] - 90 * sc, hip[1] - 40 * sc, hip[0] + 20 * sc, hip[1] + 30 * sc), fill=PROP)
         elif name == "bed":
-            y = pt((0, 1460))[1]
-            d.rectangle((hip[0] - 180 * sc, hip[1] + 6 * sc, hip[0] + 120 * sc, hip[1] + 26 * sc), fill=PROP)
-            d.rectangle((hip[0] - 180 * sc, hip[1] - 40 * sc, hip[0] - 150 * sc, hip[1] + 26 * sc), fill=PROP)
+            body = [p for seg in joints.values() for p in seg]
+            xmin = min(p[0] for p in body)
+            xmax = max(p[0] for p in body)
+            ymax = max(p[1] for p in body)
+            top = ymax + 5 * sc
+            d.rectangle((xmin - 34 * sc, top, xmax + 34 * sc, top + 22 * sc), fill=PROP)
+            head = joints["head"][0]
+            if head[0] > (xmin + xmax) / 2:
+                d.rectangle((xmax + 18 * sc, top - 64 * sc, xmax + 34 * sc, top + 22 * sc), fill=PROP)
+            else:
+                d.rectangle((xmin - 34 * sc, top - 64 * sc, xmin - 18 * sc, top + 22 * sc), fill=PROP)
         elif name == "bar":
             x, y = hands["r"]
             d.line([(x - 110 * sc, y), (x + 110 * sc, y)], fill=PROP, width=max(2, int(7 * sc)))
