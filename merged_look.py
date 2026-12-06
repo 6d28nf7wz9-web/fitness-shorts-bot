@@ -103,7 +103,9 @@ def build() -> bool:
     shutil.copyfile(HERE / "hyperframes.json", WORK / "hyperframes.json")
     (WORK / "words.json").write_text(json.dumps(words), encoding="utf-8")
 
-    run([sys.executable, str(HERE / "compose_short.py"),
+    presenter = os.getenv("PRESENTER_LOOK", "0").lower() in ("1", "true", "yes", "on")
+    compose = "compose_presenter.py" if presenter else "compose_short.py"
+    run([sys.executable, str(HERE / compose),
          "--words", str(WORK / "words.json"),
          "--script", str(ROOT / "output" / "script.json"),
          "--audio-info", str(ROOT / "output" / "audio_info.json"),
@@ -112,10 +114,16 @@ def build() -> bool:
 
     total = round(sum(float(item["seconds"]) for item in audio), 2)
     env = dict(os.environ, PYTHONPATH=str(ROOT))
-    run([sys.executable, str(HERE / "body.py"),
-         "--out", str(WORK / "assets" / "body_short.mp4"),
-         "--width", "900", "--height", "620", "--seconds", str(total),
-         "--plan", str(WORK / "assets" / "body_plan.json")], env=env)
+    if presenter:
+        run([sys.executable, str(HERE / "presenter.py"),
+             "--out", str(WORK / "assets" / "presenter.mp4"),
+             "--width", "500", "--height", "850",
+             "--plan", str(WORK / "assets" / "presenter_plan.json")], env=env)
+    else:
+        run([sys.executable, str(HERE / "body.py"),
+             "--out", str(WORK / "assets" / "body_short.mp4"),
+             "--width", "900", "--height", "620", "--seconds", str(total),
+             "--plan", str(WORK / "assets" / "body_plan.json")], env=env)
 
     silent = WORK / "silent.mp4"
     rendered = False
