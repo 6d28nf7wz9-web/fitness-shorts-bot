@@ -121,8 +121,11 @@ for i, cap in enumerate(caps):
         tl.append(f'  tl.fromTo("#w{i}_{j}", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }}, {start});')
         # Word-by-word highlight: each word turns red as it is spoken and stays
         # red for the rest of its line, with a short pop while it is the active word.
-        tl.append(f'  tl.to("#w{i}_{j}", {{ color: "{RED}", scale: 1.09, duration: 0.09, ease: "power1.out" }}, {start});')
-        tl.append(f'  tl.to("#w{i}_{j}", {{ scale: 1, duration: 0.13, ease: "power1.in" }}, {round(start + 0.09, 3)});')
+        tl.append(f'  tl.to("#w{i}_{j}", {{ color: "{RED}", scale: 1.09, duration: 0.08, ease: "power1.out" }}, {start});')
+        tl.append(f'  tl.to("#w{i}_{j}", {{ scale: 1, duration: 0.12, ease: "power1.in" }}, {round(start + 0.08, 3)});')
+        # The highlight follows the voice: the word goes back to ink once it has
+        # been spoken, so only the current word is red.
+        tl.append(f'  tl.to("#w{i}_{j}", {{ color: "{INK}", duration: 0.06, ease: "none" }}, {round(start + max(w["d"], 0.08), 3)});')
 
 audio_tag = (
     f'<audio id="narration" src="assets/narration.mp3" data-start="0" data-duration="{total}"'
