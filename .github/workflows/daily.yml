@@ -41,7 +41,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: fitness-video-pipelines
+  # branch-only: the presenter pilot must never queue in front of the scheduled
+  # publish on main, which shares the production group
+  group: presenter-pilot-preview
   cancel-in-progress: false
 
 jobs:
