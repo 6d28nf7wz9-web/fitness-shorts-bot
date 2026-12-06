@@ -102,6 +102,24 @@ for i, cap in enumerate(caps):
 for i, (kind, start, end) in enumerate(SCIENCE):
     tl.append(f'  tl.fromTo("#sci{i}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.35, ease: "power2.out" }}, {start});')
 
+tl.append(f'  tl.fromTo("#pfill", {{ width: 0 }}, {{ width: 1920, duration: {TOTAL}, ease: "none" }}, 0);')
+for i, (title, start, end, scene, reps) in enumerate(SECTIONS):
+    tl.append(f'  tl.fromTo("#ch{i} .ch-bar", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.4, ease: "power2.out" }}, {start});')
+    tl.append(f'  tl.to("#ch{i}", {{ color: "{INK}", duration: 0.25 }}, {start});')
+    tl.append(f'  tl.to("#ch{i}", {{ color: "{MUTED}", duration: 0.25 }}, {round(min(end, TOTAL) - 0.15, 2)});')
+tl.append('  const clock = { v: 0 };')
+tl.append(
+    f'  tl.to(clock, {{ v: {TOTAL}, duration: {TOTAL}, ease: "none", '
+    'onUpdate: () => {{ const s = Math.floor(clock.v); '
+    'document.getElementById("clock").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }} }, 0);')
+
+
+chapter_html = []
+for i, (title, start, end, scene, reps) in enumerate(SECTIONS):
+    chapter_html.append(
+        f'<div class="chapter" id="ch{i}"><div class="ch-bar"></div><div class="ch-name">{title.title()}</div></div>'
+    )
+
 html = f"""<!doctype html>
 <html lang="en" data-resolution="landscape">
   <head>
@@ -121,8 +139,15 @@ html = f"""<!doctype html>
       .kicker {{ font-size: 22px; letter-spacing: 0.22em; font-weight: 700; color: var(--red); }}
       .section {{ position: absolute; top: 96px; left: 110px; width: 900px; }}
       .section-title {{ margin-top: 10px; font-size: 54px; font-weight: 700; letter-spacing: -0.01em; }}
-      .cap {{ position: absolute; left: 620px; right: 200px; bottom: 96px; font-size: 62px; line-height: 1.14;
+      .cap {{ position: absolute; left: 560px; right: 460px; bottom: 96px; font-size: 62px; line-height: 1.14;
               font-weight: 700; text-align: center; }}
+      .progress {{ position: absolute; top: 14px; left: 0; width: 1920px; height: 8px; background: #E7E4DE; }}
+      .progress-fill {{ height: 8px; width: 0; background: var(--red); }}
+      .clock {{ position: absolute; right: 90px; top: 54px; font-size: 26px; font-weight: 700; letter-spacing: 0.12em; color: var(--muted); }}
+      .chapters {{ position: absolute; right: 70px; top: 130px; width: 330px; }}
+      .chapter {{ display: flex; align-items: center; gap: 14px; margin-bottom: 26px; color: var(--muted); font-size: 21px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.25; }}
+      .ch-bar {{ flex: 0 0 auto; width: 26px; height: 4px; background: var(--red); transform-origin: left center; }}
+      .ch-name {{ text-transform: uppercase; }}
       .sci {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: var(--ground); }}
       .sci-video {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }}
     </style>
@@ -130,7 +155,10 @@ html = f"""<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1920" data-height="1080">
       <div class="topbar"></div>
+      <div class="progress"><div class="progress-fill" id="pfill"></div></div>
       <div class="bottombar"></div>
+      <div class="clock" id="clock">00:00</div>
+      <div class="chapters">{"".join(chapter_html)}</div>
 {body_html}
 {"".join(section_html)}
 {"".join(cap_html)}

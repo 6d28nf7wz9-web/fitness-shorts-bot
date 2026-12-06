@@ -57,7 +57,9 @@ def _chrome(draw, tag):
 
 
 class AnatomyLandscape:
-    BODY = ("Protein is the raw material your body rebuilds muscle from. " 
+    """Muscle loss on a crash diet: the same body before and after."""
+
+    BODY = ("Protein is the raw material your body rebuilds muscle from. "
             "In a calorie deficit that raw material is scarce, so the muscle you already have is what gets broken down.")
 
     def __init__(self):
@@ -65,27 +67,42 @@ class AnatomyLandscape:
 
     def frame(self, t: float) -> Image.Image:
         image = Image.new("RGB", (W, H), PAPER)
-        height = 880
+        height = 620
         plate = self.plate_source.plate.resize(
             (int(self.plate_source.plate.width * height / self.plate_source.plate.height), height), Image.LANCZOS)
-        x = W - plate.width - 90
-        y = 110
-        image.paste(plate, (x, y))
-        chest = (x + 0.50 * plate.width, y + 0.245 * plate.height)
-        radius = 0.20 * plate.width
-        pulse = 0.5 + 0.5 * math.sin(2 * math.pi * t / 1.6 - math.pi / 2)
-        layer, mask = sl._glow((W, H), chest, radius * (1.0 + 0.06 * pulse))
-        mask = mask.point(lambda v: int(v * (70 + 110 * pulse) / 255))
-        image.paste(layer, (0, 0), mask)
+        faded = Image.blend(plate, Image.new("RGB", plate.size, PAPER), 0.55)
+
+        gap = 150
+        total = plate.width * 2 + gap
+        left_x = W - 90 - total
+        y = 170
+        image.paste(plate, (left_x, y))
+        image.paste(faded, (left_x + plate.width + gap, y))
+
         draw = ImageDraw.Draw(image)
-        anchor = (chest[0] - radius * 0.55, chest[1] - radius * 0.15)
-        end = (x - 40, chest[1] - 90)
-        draw.line([anchor, (anchor[0] - 60, end[1]), end], fill=ACCENT, width=5, joint="curve")
-        draw.ellipse((anchor[0] - 9, anchor[1] - 9, anchor[0] + 9, anchor[1] + 9), fill=ACCENT)
-        draw.text((end[0], end[1] - 70), "Pectoralis major", font=sl.font(36), fill=INK, anchor="ra")
-        draw.text((end[0], end[1] - 30), "primary mover", font=sl.font(28, False), fill=MUTED, anchor="ra")
+        chest = (left_x + 0.50 * plate.width, y + 0.30 * plate.height)
+        pulse = 0.5 + 0.5 * math.sin(2 * math.pi * t / 1.6 - math.pi / 2)
+        layer, mask = sl._glow((W, H), chest, 0.16 * plate.width * (1.0 + 0.06 * pulse))
+        mask = mask.point(lambda v: int(v * (50 + 90 * pulse) / 255))
+        image.paste(layer, (0, 0), mask)
+
+        label_y = y + height + 26
+        draw.text((left_x, label_y), "TODAY", font=sl.font(30), fill=INK)
+        draw.text((left_x, label_y + 42), "muscle you have", font=sl.font(24, False), fill=MUTED)
+        right_x = left_x + plate.width + gap
+        draw.text((right_x, label_y), "AFTER A CRASH DIET", font=sl.font(30), fill=INK)
+        draw.text((right_x, label_y + 42), "muscle broken down for energy", font=sl.font(24, False), fill=MUTED)
+
+        ax0 = left_x + plate.width + 26
+        ax1 = right_x - 26
+        ay = y + height * 0.45
+        draw.line([(ax0, ay), (ax1, ay)], fill=ACCENT, width=7)
+        draw.polygon([(ax1, ay), (ax1 - 26, ay - 16), (ax1 - 26, ay + 16)], fill=ACCENT)
+        draw.text(((ax0 + ax1) / 2, ay - 56), "lose it", font=sl.font(26), fill=ACCENT, anchor="ma")
+
         _chrome(draw, "ANATOMY")
-        _copy_block(draw, "THE SCIENCE", "Where the work happens", copy_for("anatomy", self.BODY), 90, 300, x - 300)
+        _copy_block(draw, "THE SCIENCE", "Muscle is what a crash diet costs",
+                    copy_for("anatomy", self.BODY), 90, 300, left_x - 200)
         draw.text((90, H - 80), sl.ANATOMY_CREDIT, font=sl.font(22, False), fill=SOFT)
         return image
 
