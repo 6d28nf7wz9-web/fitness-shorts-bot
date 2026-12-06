@@ -1206,11 +1206,25 @@ def generate_script():
     # because no candidate cleared a quality bar.
     candidates = []
     HOOK_CANDIDATES = 2
+    # A second candidate is only worth waiting for briefly: past this, the first
+    # valid script is the day's video.
+    HOOK_CANDIDATE_BUDGET = 120.0
+    first_candidate_at = None
 
     for attempt in range(1, max_attempts + 1):
         print(f"\nGeneration attempt {attempt}/{max_attempts}", flush=True)
 
         for provider_name, provider in providers:
+            if (
+                candidates
+                and first_candidate_at is not None
+                and time.monotonic() - first_candidate_at > HOOK_CANDIDATE_BUDGET
+            ):
+                print(
+                    "Second-candidate budget spent; using the best script so far",
+                    flush=True,
+                )
+                break
             request_started = time.monotonic()
             try:
                 if provider_name == "Gemini":
@@ -1282,6 +1296,8 @@ def generate_script():
                     flush=True,
                 )
                 candidates.append((hook_score, data))
+                if first_candidate_at is None:
+                    first_candidate_at = time.monotonic()
                 if len(candidates) >= HOOK_CANDIDATES:
                     break
 
