@@ -118,11 +118,21 @@ jobs:
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$FIXTURE_DIR/output/clips/scene_1.mp4" | grep -Fx "1080,1920,30/1"
 
       - name: Write script
-        # The generator can make 2 Gemini attempts across 3 models, then try
-        # Groq and OpenRouter with bounded retries. Keep the step timeout above
-        # that worst-case fallback budget so GitHub does not kill a valid retry.
-        timeout-minutes: 20
-        run: python gen_script.py
+        # The generator makes 3 attempts across Gemini models, Groq and
+        # OpenRouter. If every provider is exhausted, the whole generator runs
+        # again after a pause, because free-tier quota recovers in minutes and
+        # a lost slot costs a video. Keep the step timeout above the worst case.
+        timeout-minutes: 45
+        run: |
+          for attempt in 1 2 3; do
+            if python gen_script.py; then
+              exit 0
+            fi
+            echo "Script generation attempt $attempt/3 failed; retrying in $((attempt * 90))s"
+            sleep $((attempt * 90))
+          done
+          echo "Script generation failed after 3 attempts"
+          exit 1
 
       - name: Voiceover
         run: python voice.py

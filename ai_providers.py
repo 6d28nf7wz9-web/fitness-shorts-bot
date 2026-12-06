@@ -14,6 +14,8 @@ DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 DEFAULT_OPENROUTER_MODEL = "openrouter/free"
 REQUEST_TIMEOUT_SECONDS = 45
 MAX_TRANSIENT_RETRIES = 1
+# Free tiers answer 429 in bursts; waiting a little is cheaper than losing the slot.
+QUOTA_RETRY_DELAYS = (10, 30)
 
 
 @dataclass
@@ -61,7 +63,9 @@ class OpenAICompatibleProvider:
             "response_format": {"type": "json_object"},
         }
 
-        for attempt in range(MAX_TRANSIENT_RETRIES + 1):
+        quota_attempt = 0
+        transient_attempt = 0
+        while True:
             try:
                 response = requests.post(
                     self.endpoint,
@@ -70,17 +74,30 @@ class OpenAICompatibleProvider:
                     timeout=self.timeout,
                 )
             except (requests.Timeout, requests.ConnectionError) as exc:
-                if attempt >= MAX_TRANSIENT_RETRIES:
+                if transient_attempt >= MAX_TRANSIENT_RETRIES:
                     raise ProviderError(f"{self.name} network failure: {exc}") from exc
+                transient_attempt += 1
                 time.sleep(2)
                 continue
 
-            if response.status_code in (500, 502, 503, 504) and attempt < MAX_TRANSIENT_RETRIES:
+            if response.status_code in (500, 502, 503, 504) and transient_attempt < MAX_TRANSIENT_RETRIES:
+                transient_attempt += 1
                 time.sleep(2)
+                continue
+
+            if response.status_code == 429 and quota_attempt < len(QUOTA_RETRY_DELAYS):
+                delay = QUOTA_RETRY_DELAYS[quota_attempt]
+                quota_attempt += 1
+                print(
+                    f"{self.name} quota exhausted (429); retry {quota_attempt}/"
+                    f"{len(QUOTA_RETRY_DELAYS)} in {delay}s",
+                    flush=True,
+                )
+                time.sleep(delay)
                 continue
 
             if response.status_code >= 400:
-                # Do not retry 401/403/429: move to the next provider immediately.
+                # 401/403 are not worth waiting for: move to the next provider.
                 detail = (response.text or "")[:350]
                 raise ProviderError(
                     f"{self.name} HTTP {response.status_code}: {detail}"
@@ -102,8 +119,6 @@ class OpenAICompatibleProvider:
                 raise ProviderError(f"{self.name} returned empty content")
 
             return ProviderResponse(text=text.strip(), provider=self.name, model=self.model)
-
-        raise ProviderError(f"{self.name} failed after bounded retries")
 
 
 def build_external_providers(env=None):

@@ -117,7 +117,7 @@ def _positive_int_env(name, default):
 
 GEMINI_REQUEST_TIMEOUT_MS = _positive_int_env("GEMINI_REQUEST_TIMEOUT_MS", 45000)
 GEMINI_MAX_MODELS = _positive_int_env("GEMINI_MAX_MODELS", 3)
-GEMINI_MAX_GENERATION_ATTEMPTS = _positive_int_env("GEMINI_MAX_GENERATION_ATTEMPTS", 2)
+GEMINI_MAX_GENERATION_ATTEMPTS = _positive_int_env("GEMINI_MAX_GENERATION_ATTEMPTS", 3)
 
 from series_engine import next_episode, SERIES as SERIES_PLAN
 from topic_intelligence import recommend_topics, hook_learning
@@ -1127,8 +1127,13 @@ def generate_script():
                 )
 
         if attempt < max_attempts:
-            delay = min(5 * (2 ** (attempt - 1)), 10)
-            print(f"All providers exhausted this attempt; retrying once in {delay}s", flush=True)
+            # Free-tier quota recovers in minutes, not seconds: wait longer each round.
+            delay = min(10 * (3 ** (attempt - 1)), 90)
+            print(
+                f"All providers exhausted this attempt; retrying in {delay}s "
+                f"(attempt {attempt + 1}/{max_attempts})",
+                flush=True,
+            )
             time.sleep(delay)
 
     raise RuntimeError(

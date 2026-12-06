@@ -69,15 +69,15 @@ class MultiProviderTests(unittest.TestCase):
 
     @patch("ai_providers.time.sleep")
     @patch("ai_providers.requests.post")
-    def test_quota_error_does_not_retry(self, post, sleep):
+    def test_quota_error_is_retried_then_surfaces(self, post, sleep):
         post.return_value = Mock(status_code=429, text="rate limit")
         provider = build_external_providers({"GROQ_API_KEY": "secret"})[0]
 
         with self.assertRaisesRegex(ProviderError, "HTTP 429"):
             provider.generate("prompt")
 
-        post.assert_called_once()
-        sleep.assert_not_called()
+        self.assertEqual(post.call_count, 3)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [10, 30])
 
     @patch("ai_providers.requests.post")
     def test_openrouter_sends_free_router_model(self, post):
@@ -92,6 +92,32 @@ class MultiProviderTests(unittest.TestCase):
 
         self.assertEqual(post.call_args.kwargs["json"]["model"], "openrouter/free")
         self.assertIn("HTTP-Referer", post.call_args.kwargs["headers"])
+
+
+    @patch("ai_providers.time.sleep")
+    @patch("ai_providers.requests.post")
+    def test_quota_429_is_waited_out_before_moving_on(self, post, sleep):
+        quota = Mock(status_code=429, text="quota")
+        ok = Mock(status_code=200)
+        ok.json.return_value = {"choices": [{"message": {"content": '{"ok": 1}'}}]}
+        post.side_effect = [quota, quota, ok]
+
+        provider = OpenAICompatibleProvider("Groq", "key", "https://example.test", "model")
+        response = provider.generate("prompt")
+
+        self.assertEqual(response.text, '{"ok": 1}')
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [10, 30])
+
+    @patch("ai_providers.time.sleep")
+    @patch("ai_providers.requests.post")
+    def test_quota_exhausted_after_retries_moves_to_the_next_provider(self, post, sleep):
+        post.return_value = Mock(status_code=429, text="quota")
+
+        provider = OpenAICompatibleProvider("Groq", "key", "https://example.test", "model")
+        with self.assertRaises(ProviderError):
+            provider.generate("prompt")
+
+        self.assertEqual(post.call_count, 3)
 
 
 if __name__ == "__main__":
