@@ -105,11 +105,11 @@ class MechanicsLandscape:
         pose = rig.solve_targets(self.figure, targets)
         joints = self.figure.joints(pose, hip=targets.hip)
         x0, y0, x1, y1 = rig.bounds(self.figure, joints)
-        scale = min(1000.0 / (x1 - x0), 620.0 / (y1 - y0))
-        joints = {k: (((a[0] - x0) * scale + 90, (a[1] - y0) * scale + 330),
-                      ((b[0] - x0) * scale + 90, (b[1] - y0) * scale + 330)) for k, (a, b) in joints.items()}
-        ground = 330 + (1460.0 - y0) * scale
-        draw.line([(70, ground), (1130, ground)], fill=(226, 226, 230), width=5)
+        scale = min(780.0 / (x1 - x0), 430.0 / (y1 - y0))
+        joints = {k: (((a[0] - x0) * scale + 120, (a[1] - y0) * scale + 470),
+                      ((b[0] - x0) * scale + 120, (b[1] - y0) * scale + 470)) for k, (a, b) in joints.items()}
+        ground = 470 + (1460.0 - y0) * scale
+        draw.line([(90, ground), (960, ground)], fill=(226, 226, 230), width=5)
         for seg in self.figure._ordered():
             (sx, sy), (ex, ey) = joints[seg.name]
             if seg.kind == "circle":
@@ -143,7 +143,7 @@ class MechanicsLandscape:
         draw.text((bx + 15, by), badge, font=sl.font(40), fill=(255, 255, 255), anchor="lm")
 
         _chrome(draw, "MECHANICS")
-        _copy_block(draw, "THE SCIENCE", "Form: elbow angle through the rep", self.BODY, 1240, 300, 590)
+        _copy_block(draw, "THE SCIENCE", "Form: elbow angle through the rep", self.BODY, 1020, 260, 800)
         draw.text((90, H - 80), "Figure drawn by us", font=sl.font(22, False), fill=SOFT)
         return image
 
