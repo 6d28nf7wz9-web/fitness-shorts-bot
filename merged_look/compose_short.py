@@ -7,6 +7,7 @@ cumulative-volume chart. Nothing here is random or time-dependent.
 """
 import argparse
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -26,6 +27,13 @@ shutil.copyfile(ROOT / "gsap.min.js", OUT / "assets" / "gsap.min.js")
 words = json.load(open(args.words))
 script = json.load(open(args.script))
 scenes = script["scenes"]
+# The counter under the figure is a rep counter only when the script is about reps.
+# On a Short about sleep or hormones, "00 REPS" reads as a bug, so the same counter
+# counts days of the 30-day program instead (the rail already says D30).
+NARRATION = " ".join(str(s.get("narration", "")) for s in scenes).lower()
+HAS_REPS = bool(re.search(r"\b(reps?|sets?)\b", NARRATION))
+UNIT_LABEL = "REPS" if HAS_REPS else "DAYS"
+CHART_TITLE = "TOTAL REPS, CUMULATIVE" if HAS_REPS else "TOTAL, CUMULATIVE"
 audio = json.load(open(args.audio_info))
 durations = [round(float(item["seconds"]), 2) for item in audio]
 if len(durations) != len(scenes):
@@ -91,7 +99,7 @@ for i, (scene, start, dur) in enumerate(zip(scenes, starts, durations)):
                 f'<div class="bar" style="height:{h:.0f}px"></div><div class="bar-name">{name}</div></div>'
             )
         extra += (
-            '\n      <div class="chart"><div class="chart-title">TOTAL REPS, CUMULATIVE</div>'
+            f'\n      <div class="chart"><div class="chart-title">{CHART_TITLE}</div>'
             '<div class="bars">' + "".join(rows) + "</div></div>"
         )
     scene_html.append(
@@ -196,7 +204,7 @@ html = f"""<!doctype html>
       <div class="kicker">FITFUEL</div>
       <div class="series">30-DAY BODY</div>
       <div class="rail"><div class="rail-fill" id="railfill"></div><div class="rail-cap">D30</div></div>
-      <div class="reps"><span class="reps-num" id="counter">00</span><span class="reps-label">REPS</span></div>
+      <div class="reps"><span class="reps-num" id="counter">00</span><span class="reps-label">{UNIT_LABEL}</span></div>
       <video id="body" class="clip" src="assets/body_short.mp4" data-start="0" data-duration="{total}" data-track-index="1" muted playsinline></video>
 {"".join(scene_html)}
 {"".join(cap_html)}

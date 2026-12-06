@@ -106,13 +106,25 @@ class SeriesEngineTests(unittest.TestCase):
     def test_series_with_too_few_videos_is_not_judged(self):
         with open("performance_memory.json", "w", encoding="utf-8") as f:
             json.dump({"series_insights": [
-                {"series": "Hormone Lab", "videos": 2, "avg_views_per_video": 10,
+                {"series": "Natural vs Enhanced", "videos": 2, "avg_views_per_video": 10,
                  "avg_view_percentage": 40},
                 {"series": "Gym Myth Court", "videos": 12, "avg_views_per_video": 60,
                  "avg_view_percentage": 70},
             ]}, f)
         weights = _series_weights()
-        self.assertEqual(weights["Hormone Lab"], weights["Gym Myth Court"])
+        self.assertEqual(weights["Natural vs Enhanced"], weights["Gym Myth Court"])
+
+    def test_paused_series_takes_no_slot(self):
+        with open("performance_memory.json", "w", encoding="utf-8") as f:
+            json.dump({"series_insights": [
+                {"series": "Hormone Lab", "videos": 12, "avg_views_per_video": 60,
+                 "avg_view_percentage": 70},
+                {"series": "Gym Myth Court", "videos": 12, "avg_views_per_video": 60,
+                 "avg_view_percentage": 70},
+            ]}, f)
+        weights = _series_weights()
+        self.assertEqual(weights["Hormone Lab"], 0.0)
+        self.assertNotIn("Hormone Lab", series_cycle(weights))
 
     def test_catalog_contains_safe_controversial_topics(self):
         topics = " ".join(topic.lower() for episodes in SERIES.values() for topic in episodes)
