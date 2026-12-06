@@ -22,6 +22,9 @@ on:
       - "fitfuel_stickman/**"
       - "card.py"
       - "clips.py"
+      - "merged_look.py"
+      - "merged_look/**"
+      - "stickman_rig.py"
   schedule:
     - cron: "17 5 * * *"
     - cron: "17 11 * * *"
@@ -152,6 +155,12 @@ jobs:
 
       # The workflow-level condition is the primary safety barrier; upload.py
       # also checks SKIP_UPLOAD before creating a YouTube client.
+      # The merged look replaces output/final.mp4 only when the whole rebuild
+      # succeeds; on any failure the assembled video above is what gets uploaded.
+      - name: Rebuild in the merged look
+        continue-on-error: true
+        run: python merged_look.py
+
       - name: Upload to YouTube
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.preview_only) }}
         run: python upload.py
