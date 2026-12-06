@@ -134,12 +134,14 @@ class MechanicsLandscape:
         angle = math.degrees(math.acos(max(-1.0, min(1.0, (v1[0] * v2[0] + v1[1] * v2[1]) / norm))))
         a1 = math.degrees(math.atan2(v1[1], v1[0]))
         a2 = math.degrees(math.atan2(v2[1], v2[0]))
-        radius = 92
+        radius = 70
         draw.arc((elbow[0] - radius, elbow[1] - radius, elbow[0] + radius, elbow[1] + radius),
                  min(a1, a2), max(a1, a2), fill=ACCENT, width=7)
         badge = f"{angle:.0f}deg"
         bw = draw.textlength(badge, font=sl.font(40))
-        bx, by = elbow[0] + radius + 40, elbow[1] - radius - 40
+        bx, by = elbow[0] - bw - 150, elbow[1] - 120
+        draw.line([(bx + bw + 20, by + 6), (elbow[0] - radius * 0.72, elbow[1] - radius * 0.72)],
+                  fill=ACCENT, width=5)
         draw.rounded_rectangle((bx, by - 34, bx + bw + 30, by + 34), radius=12, fill=ACCENT)
         draw.text((bx + 15, by), badge, font=sl.font(40), fill=(255, 255, 255), anchor="lm")
 

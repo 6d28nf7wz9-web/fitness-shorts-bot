@@ -52,8 +52,15 @@ plan = [{"scene": scene, "reps": reps, "start": start, "end": round(min(end, TOT
 
 # each science panel carries the words being spoken while it is on screen
 def narration_at(start, end):
-    chunk = [c["text"] for c in caps if c["start"] < end and c["end"] > start]
-    return " ".join(chunk)[:220].strip()
+    """The narration spoken over a panel, cut at a sentence end so it never stops mid-clause."""
+    chunk = " ".join(c["text"] for c in caps if c["start"] < end and c["end"] > start).strip()
+    if len(chunk) <= 220:
+        return chunk
+    window = chunk[:220]
+    cut = max(window.rfind(". "), window.rfind("? "), window.rfind("! "))
+    if cut >= 120:
+        return window[:cut + 1].strip()
+    return window.rsplit(" ", 1)[0].strip().rstrip(",;:") + "\u2026"
 
 
 science_copy = {kind: narration_at(start, end) for kind, start, end in SCIENCE}
