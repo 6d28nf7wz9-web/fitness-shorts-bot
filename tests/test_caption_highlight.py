@@ -50,6 +50,17 @@ class CaptionHighlightTests(unittest.TestCase):
     def test_words_still_fade_in_on_their_own_timing(self):
         self.assertEqual(self.html.count("opacity: 0, y: 16"), 6)
 
+    def test_subtitle_follows_the_heading_instead_of_sitting_at_a_fixed_offset(self):
+        self.assertIn('<div class="head">', self.html)
+        self.assertNotIn(".sub { position: absolute", self.html)
+        for index in range(5):
+            self.assertIn(f'id="sub{index}"', self.html)
+
+    def test_title_size_shrinks_as_the_heading_grows(self):
+        source = COMPOSE.read_text(encoding="utf-8")
+        self.assertIn("def title_size(title):", source)
+        self.assertIn('style="font-size:{title_size(scene[\'visual_title\'])}px"', source)
+
 
 if __name__ == "__main__":
     unittest.main()

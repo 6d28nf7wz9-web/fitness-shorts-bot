@@ -66,6 +66,18 @@ plan = [
 ]
 (OUT / "assets" / "body_plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
 
+def title_size(title):
+    """Heading size from the heading itself, so a long one cannot wrap into the subtitle."""
+    length = len(title or "")
+    if length <= 24:
+        return 104
+    if length <= 34:
+        return 88
+    if length <= 48:
+        return 72
+    return 60
+
+
 scene_html = []
 for i, (scene, start, dur) in enumerate(zip(scenes, starts, durations)):
     extra = ""
@@ -85,8 +97,10 @@ for i, (scene, start, dur) in enumerate(zip(scenes, starts, durations)):
     scene_html.append(
         f"""
     <div class="clip scene" id="scene{i}" data-start="{start}" data-duration="{dur}" data-track-index="0">
-      <div class="day{' long' if i == 0 else ''}" id="day{i}">{scene['visual_title']}</div>
-      <div class="sub" id="sub{i}">{scene['visual_subtitle'].upper()}</div>{extra}
+      <div class="head">
+        <div class="day" id="day{i}" style="font-size:{title_size(scene['visual_title'])}px">{scene['visual_title']}</div>
+        <div class="sub" id="sub{i}">{scene['visual_subtitle'].upper()}</div>
+      </div>{extra}
     </div>"""
     )
 
@@ -151,9 +165,9 @@ html = f"""<!doctype html>
       .kicker {{ position: absolute; top: 200px; left: 70px; font-size: 26px; letter-spacing: 0.22em; font-weight: 700; color: var(--red); }}
       .series {{ position: absolute; top: 246px; left: 70px; font-size: 22px; letter-spacing: 0.16em; color: var(--muted); }}
       .scene {{ position: absolute; inset: 0; }}
-      .day {{ position: absolute; top: 330px; left: 70px; right: 70px; font-size: 104px; line-height: 1.02; font-weight: 700; letter-spacing: -0.02em; }}
-      .day.long {{ font-size: 88px; }}
-      .sub {{ position: absolute; top: 520px; left: 70px; right: 70px; font-size: 32px; font-weight: 700; color: var(--red); letter-spacing: 0.04em; }}
+      .head {{ position: absolute; top: 330px; left: 70px; right: 70px; }}
+      .day {{ font-size: 104px; line-height: 1.02; font-weight: 700; letter-spacing: -0.02em; }}
+      .sub {{ margin-top: 26px; font-size: 32px; font-weight: 700; color: var(--red); letter-spacing: 0.04em; }}
       #body {{ position: absolute; left: 90px; top: 690px; width: 900px; height: 620px; mix-blend-mode: multiply; }}
       .progress {{ position: absolute; top: 14px; left: 0; width: 1080px; height: 8px; background: #E7E4DE; }}
       .progress-fill {{ height: 8px; width: 0; background: var(--red); }}
