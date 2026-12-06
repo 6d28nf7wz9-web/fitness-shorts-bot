@@ -1,0 +1,99 @@
+name: HyperFrames merged sample
+
+# Merged look: our stickman rig as the body layer, HyperFrames for type,
+# captions, numbers, charts and science panels. Pilot only - daily.yml is not
+# touched and nothing is uploaded to YouTube.
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Render quality preset"
+        required: true
+        type: choice
+        options: [draft, looks, delivery]
+        default: looks
+  push:
+    paths:
+      - "hyperframes-merged/**"
+      - ".github/workflows/hyperframes-merged.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  short:
+    name: Short (1080x1920)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install HyperFrames CLI
+        run: npm install --no-save hyperframes@0.10.15
+      - name: Install headless Chrome shell
+        run: |
+          npx --yes @puppeteer/browsers install chrome-headless-shell@158.0.8127.88 --path "$HOME/.cache/hf-chrome"
+          BIN="$(find "$HOME/.cache/hf-chrome" -type f -name chrome-headless-shell | head -1)"
+          echo "HYPERFRAMES_BROWSER_PATH=$BIN" >> "$GITHUB_ENV"
+      - name: Render short
+        run: |
+          mkdir -p out
+          START=$(date +%s)
+          npx hyperframes render hyperframes-merged -c index.html -o out/merged_short.mp4 -q "${{ inputs.quality || 'looks' }}"
+          END=$(date +%s)
+          echo "render_seconds=$((END-START))" > out/short_probe.txt
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate -of default=nw=1 out/merged_short.mp4 >> out/short_probe.txt
+          cat out/short_probe.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: merged-short-${{ github.run_number }}
+          path: |
+            out/merged_short.mp4
+            out/short_probe.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  long:
+    name: Long-form (1920x1080)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install HyperFrames CLI
+        run: npm install --no-save hyperframes@0.10.15
+      - name: Install headless Chrome shell
+        run: |
+          npx --yes @puppeteer/browsers install chrome-headless-shell@158.0.8127.88 --path "$HOME/.cache/hf-chrome"
+          BIN="$(find "$HOME/.cache/hf-chrome" -type f -name chrome-headless-shell | head -1)"
+          echo "HYPERFRAMES_BROWSER_PATH=$BIN" >> "$GITHUB_ENV"
+      - name: Render long-form
+        run: |
+          mkdir -p out
+          START=$(date +%s)
+          npx hyperframes render hyperframes-merged -c long.html -o out/merged_long.mp4 -q "${{ inputs.quality || 'looks' }}"
+          END=$(date +%s)
+          echo "render_seconds=$((END-START))" > out/long_probe.txt
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate -of default=nw=1 out/merged_long.mp4 >> out/long_probe.txt
+          cat out/long_probe.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: merged-long-${{ github.run_number }}
+          path: |
+            out/merged_long.mp4
+            out/long_probe.txt
+          if-no-files-found: error
+          retention-days: 14
