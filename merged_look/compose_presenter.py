@@ -139,8 +139,14 @@ for index, scene in enumerate(scenes):
             break
     if len(found) == 3:
         break
-while len(found) < 3:
-    found.append({"value": 0, "label": "", "scene": -1})
+numbers_html = "".join(
+    f'<div class="num" id="num{i}"><span class="num-v">{item["value"]}</span>'
+    f'<span class="num-l">{item["label"]}</span></div>' for i, item in enumerate(found)
+)
+numbers_block = ""
+if found:
+    numbers_block = ('<div class="block rise"><div class="label">KEY NUMBERS</div>'
+                     f'<div class="nums">{numbers_html}</div></div>')
 
 # ---------------------------------------------------------------- captions
 lines, cur, cur_len = [], [], 0
@@ -177,14 +183,7 @@ for index, scene in enumerate(scenes):
     notes.append(
         f'<div class="note" id="note{index}">'
         f'<span class="note-n">NOTE {index + 1}</span>'
-        f'<span class="note-t">{scene["visual_title"]} — {scene["visual_subtitle"]}</span></div>'
-    )
-
-numbers_html = []
-for index, item in enumerate(found):
-    numbers_html.append(
-        f'<div class="num" id="num{index}"><span class="num-v">{item["value"] or "—"}</span>'
-        f'<span class="num-l">{item["label"] or "&nbsp;"}</span></div>'
+        f'<span class="note-t">{scene["visual_title"]}</span></div>'
     )
 
 axis_ticks = []
@@ -224,6 +223,12 @@ ANATOMY = """
 </svg>
 """
 
+ledger = "".join(
+    f'<div class="lrow" id="lrow{i}"><span class="lnum">{i + 1:02d}</span>'
+    f'<span class="ltext">{scene["visual_title"]}</span></div>'
+    for i, scene in enumerate(scenes)
+)
+
 scene_blocks = "".join(notes)
 
 cap_html = []
@@ -246,6 +251,9 @@ for index, item in enumerate(plan):
         tl.append(f'  tl.to("#note{index - 1}", {{ opacity: 0, duration: 0.25 }}, {at});')
     x = 20 + index * (300 / max(1, len(scenes) - 1))
     tl.append(f'  tl.to("#marker", {{ x: {x:.1f}, duration: 0.6, ease: "power2.inOut" }}, {at});')
+    tl.append(f'  tl.to("#lrow{index}", {{ color: "{RED}", duration: 0.3 }}, {at});')
+    if index:
+        tl.append(f'  tl.to("#lrow{index - 1}", {{ color: "{MUTED}", duration: 0.3 }}, {at});')
     cx, cy, r = REGIONS.get(item["region"], REGIONS["chest"])
     tl.append(f'  tl.to("#ring", {{ attr: {{ cx: {cx}, cy: {cy}, r: {r} }}, duration: 0.6, '
               f'ease: "power2.inOut" }}, {at});')
@@ -318,6 +326,9 @@ html = f"""<!doctype html>
       .num {{ flex: 1; }}
       .num-v {{ display: block; font-size: 58px; font-weight: 700; letter-spacing: -0.03em; }}
       .num-l {{ display: block; font-size: 12px; letter-spacing: 0.12em; color: {MUTED}; margin-top: 2px; }}
+      .lrow {{ display: flex; gap: 14px; align-items: baseline; padding: 8px 0;
+               border-bottom: 1px solid #E4E0D8; font-family: {SERIF}; font-size: 19px; color: {MUTED}; }}
+      .lnum {{ font-family: {SANS}; font-size: 12px; letter-spacing: 0.16em; }}
       .cap {{ position: absolute; left: 56px; right: 56px; bottom: 210px; font-size: 60px;
               line-height: 1.16; font-weight: 700; }}
       .cap .w {{ display: inline-block; }}
@@ -346,7 +357,8 @@ html = f"""<!doctype html>
           <div class="axis"><div class="axis-line"></div>{"".join(axis_ticks)}<div id="marker"></div></div>
         </div>
         <div class="block rise"><div class="label">FIG. 2 &mdash; REGIONS UNDER LOAD</div>{ANATOMY}</div>
-        <div class="block rise"><div class="label">KEY NUMBERS</div><div class="nums">{"".join(numbers_html)}</div></div>
+        {numbers_block}
+        <div class="block rise"><div class="label">TABLE 1 &mdash; CLAIMS, IN ORDER</div>{ledger}</div>
       </div>
 {"".join(cap_html)}
       <div class="foot"><span>FITFUEL &middot; SCIENTIFIC BRIEF</span><span>ILLUSTRATIVE SCHEMATIC</span></div>
