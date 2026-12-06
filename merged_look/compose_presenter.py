@@ -144,9 +144,6 @@ def anatomy_panel() -> str:
           <ellipse class="hot" cx="190" cy="250" rx="96" ry="84" fill="url(#lit)" opacity="0.55"/>
           <ellipse class="litring" cx="205" cy="262" rx="150" ry="132" fill="none"
                    stroke="#D62027" stroke-width="3" stroke-dasharray="9 7"/>
-          <line class="leader" x1="330" y1="205" x2="452" y2="150"
-                stroke="#D62027" stroke-width="3.2"/>
-          <circle cx="330" cy="205" r="4" fill="#D62027"/>
         </svg>
       </div>
       <div class="callout">
@@ -175,17 +172,17 @@ def mechanics_panel() -> str:
           <circle cx="400" cy="300" r="19" fill="#16181C"/>
         </g>
         <circle cx="200" cy="300" r="9" fill="#D62027"/>
-        <path id="arc" d="M 200 220 A 80 80 0 0 1 280 300" fill="none" stroke="#D62027"
+        <path id="arc" d="M 200 220 A 80 80 0 0 1 216.6 221.8" fill="none" stroke="#D62027"
               stroke-width="4"/>
-        <text id="angleVal" x="296" y="242" font-size="62" font-weight="700" fill="#D62027">102&#176;</text>
-        <text x="298" y="274" font-size="12" letter-spacing="2.4" fill="#6E6E76">ELBOW ANGLE</text>
+        <text id="angleVal" x="300" y="96" font-size="62" font-weight="700" fill="#D62027">102&#176;</text>
+        <text x="302" y="128" font-size="12" letter-spacing="2.4" fill="#6E6E76">ELBOW ANGLE</text>
       </svg>
       <div class="credit">Schematic arm, not a photograph &middot; angle measured at the elbow joint</div>
 """
 
 
 def progression_panel(reps: int) -> str:
-    weeks = [reps * 7 for _ in range(4)]
+    weeks = [reps * 7 * (i + 1) for i in range(4)]
     peak = max(weeks) or 1
     bars = []
     for index, value in enumerate(weeks):
@@ -196,7 +193,7 @@ def progression_panel(reps: int) -> str:
             f'<div class="bname">W{index + 1}</div></div>'
         )
     return (
-        '<div class="chart"><div class="charthead">REPS PER WEEK AT ' + str(reps) + ' A DAY</div>'
+        '<div class="chart"><div class="charthead">CUMULATIVE REPS BY WEEK AT ' + str(reps) + ' A DAY</div>'
         '<div class="bars">' + "".join(bars) + "</div></div>"
         '<div class="credit">Arithmetic from the script\'s own daily number &middot; not study data</div>'
     )
@@ -276,8 +273,6 @@ tl.append('  tl.to(".hot", { opacity: 0.85, duration: 0.9, repeat: -1, yoyo: tru
 tl.append('  tl.fromTo(".litring", { scale: 0.94, opacity: 0.5 }, '
           '{ scale: 1, opacity: 1, duration: 1.4, repeat: -1, yoyo: true, ease: "sine.inOut", '
           'transformOrigin: "50% 50%" }, 0);')
-tl.append('  tl.fromTo(".leader", { opacity: 0 }, { opacity: 1, duration: 0.6, repeat: -1, '
-          'yoyo: true, ease: "sine.inOut" }, 0.4);')
 
 for index, item in enumerate(plan):
     at = item["start"]
@@ -293,10 +288,17 @@ for index, item in enumerate(plan):
         tl.append(f'  const arm{index} = {{ a: 12 }};')
         tl.append(f'  tl.fromTo("#panel{index} #forearm", {{ rotation: 12 }}, '
                   f'{{ rotation: 89, duration: {dur:.2f}, ease: "sine.inOut", yoyo: true, repeat: 1, '
-                  f'transformOrigin: "200px 300px" }}, {round(at + 0.3, 2)});')
-        tl.append(f'  tl.to(arm{index}, {{ a: 89, duration: {dur:.2f}, ease: "sine.inOut", yoyo: true, '
-                  f'repeat: 1, onUpdate: () => {{ document.querySelector("#panel{index} #angleVal")'
-                  f'.textContent = Math.round(arm{index}.a + 90) + "\\u00b0"; }} }}, {round(at + 0.3, 2)});')
+                  f'svgOrigin: "200px 300px" }}, {round(at + 0.3, 2)});')
+        tl.append(
+            f'  tl.to(arm{index}, {{ a: 89, duration: {dur:.2f}, ease: "sine.inOut", yoyo: true, '
+            f'repeat: 1, onUpdate: () => {{ const p = "#panel{index} "; '
+            f'const el = document.querySelector(p + "#angleVal"); '
+            f'el.textContent = Math.round(arm{index}.a + 90) + "\\u00b0"; '
+            f'const th = (90 + arm{index}.a) * Math.PI / 180; '
+            f'const ex = (200 + 80 * Math.sin(th)).toFixed(1); '
+            f'const ey = (300 - 80 * Math.cos(th)).toFixed(1); '
+            f'document.querySelector(p + "#arc").setAttribute("d", '
+            f'"M 200 220 A 80 80 0 0 1 " + ex + " " + ey); }} }}, {round(at + 0.3, 2)});')
         tl.append(f'  tl.fromTo("#panel{index} #arc", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, '
                   f'{round(at + 0.3, 2)});')
     if item["figure"] == "progression":
