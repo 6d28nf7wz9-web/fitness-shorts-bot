@@ -75,7 +75,7 @@ def pose_for(scene: str, t: float, reps: int, seconds: float):
     return rig.pushup_targets(ease, floor=1460.0)
 
 
-def body_frame(t: float, seconds: float, reps: int, accent: bool = True, scene: str = "pushup", box=None) -> Image.Image:
+def body_frame(t: float, seconds: float, reps: int, accent: bool = False, scene: str = "pushup", box=None) -> Image.Image:
     targets = pose_for(scene, t, reps, seconds)
     pose = rig.solve_targets(FIGURE, targets)
     joints = FIGURE.joints(pose, hip=targets.hip)
@@ -97,15 +97,7 @@ def body_frame(t: float, seconds: float, reps: int, accent: bool = True, scene: 
             _head(draw, cx, cy, seg.length / 2)
         else:
             _tapered(draw, [a, b], width=seg.thickness)
-    if accent:
-        # brand red on the working muscle: a soft chest marker that pulses
-        shoulder = pt(joints["neck"][1])
-        hip = pt(joints["hip"][0])
-        cx = shoulder[0] + (hip[0] - shoulder[0]) * 0.22
-        cy = shoulder[1] + (hip[1] - shoulder[1]) * 0.22
-        pulse = 0.55 + 0.45 * math.sin(t * 3.2)
-        r = 26 + 6 * pulse
-        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(214, 32, 39))
+    # plain figure only: no accent marker, by the owner's call
     return canvas
 
 
