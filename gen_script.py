@@ -615,30 +615,35 @@ Return ONLY valid JSON with exactly these keys:
 
 RETENTION STRUCTURE - follow this order:
 
-1) HOOK (first 1-2 seconds) - an everyday fact, never a fitness line:
+1) HOOK (first 1-2 seconds) - name the wrong assumption, then overturn it:
 5-11 spoken words.
-Open on one striking, true fact from ordinary life, the human body, or physics
-that CORRECTS what the viewer already assumes. The shape to aim for is "your
-finger on a hot pan, and the pain is not from the heat itself": the viewer must
-think "wait, how?" and need a beat to resolve it. A fact the viewer would just
-nod at, a feeling ("your sleep feels lighter"), or a restatement of the video's
-own subject is not a hook and will be rejected.
-It must be interesting on its own, with no fitness context at all.
+The hook is not new information, it is a correction. State what the viewer already
+believes, in their words, and knock it down in the same breath. The shape to copy
+is "your finger on a hot pan, and the pain is not from the heat itself": they
+think the heat hurts them, and it does not, and they need a beat to resolve it.
+Every candidate hook must name a specific wrong assumption like that one. A true
+fact that only adds information ("your brain never powers down") is not a hook
+and scores badly.
+It must come from ordinary life, the human body, or physics, with no fitness
+context at all, and must not name the video's own subject.
 The hook MUST NOT mention exercise, training, the gym, muscles, reps, sets,
-food, diet, calories, protein or fat loss, and it must not name the video's
-subject: the viewer should not yet know this is a fitness video.
+food, diet, calories, protein or fat loss.
 Choose ONE mechanism and rotate it across uploads: a surprising body fact, a
 small everyday physics question, or a contrast the viewer has noticed.
 Do not reuse the same opening structure in consecutive Shorts.
 Use the strongest measured hooks as inspiration for specificity, never copy wording.
 No greeting, channel name, setup, or generic openings.
 
-2) PIVOT (scene 2) - turn that fact onto training:
-One spoken sentence that lands the everyday fact on the body under training
-("the same thing happens inside a muscle after a hard session"). This is the
-sudden turn: the viewer came for the everyday fact and is now inside the
-fitness information. Do not announce the turn with "speaking of fitness" or
-"that brings me to".
+2) PIVOT (scene 2) - the SAME mechanism, now inside the trained body:
+One spoken sentence. The cause in the hook must be the cause in the training
+point: if the fact is that X does Y, the pivot is Y happening in a muscle under
+load. Reuse the hook's own words for the mechanism so the viewer hears "oh, so
+that is why", not "and now something else".
+Wrong: a fact about brain activity, a pivot about muscle repair, then a topic
+about concussion. That is three subjects and the chain does not hold.
+Right: a fact about how heat leaves skin fast, a pivot about the same heat loss
+in a muscle that has no insulation.
+Do not announce the turn with "speaking of fitness" or "that brings me to".
 
 3) PAYOFF PROMISE:
 Tell viewers exactly what they will learn or fix.
@@ -676,6 +681,9 @@ STRICT SCRIPT RULES:
 - No long intro, greeting, recap, generic like-and-subscribe,
   or spoken disclaimer. The final scene MUST include a natural topic-specific
   question mark and the exact word "follow" with a brief FitFuel invitation.
+- Final scene heading: a short imperative takeaway of 2-4 words naming the one
+  action ("Skip the nightcap", "Add the second set"). Never a compound of two
+  ideas joined by "and", and never a label made from the narration's keywords.
 - Before returning, verify: 4-5 scenes, 45-72 total narration words,
   first scene 5-11 words with no fitness or food words in it, that first scene
   correcting an assumption rather than restating the topic, scene 2 pivots
@@ -872,7 +880,7 @@ def hook_quality_problem(hook, later_scenes=()):
 
 
 def everyday_hook_problem(scenes):
-    """Reject hooks that open on the fitness subject instead of an everyday fact."""
+    """Structural gate: an everyday fact first, then a pivot onto training."""
     if not scenes:
         return "no scenes"
     hook = str(scenes[0].get("narration", "")).strip().lower()
@@ -895,28 +903,52 @@ def everyday_hook_problem(scenes):
     return None
 
 
+# A correction, not just a negation: "your brain never powers down" is not one.
+HOOK_CORRECTION_PATTERNS = (
+    r"\bisn'?t\b", r"\baren'?t\b", r"\bdoesn'?t\b", r"\bdon'?t\b", r"\bnot\b",
+    r"\bwrong\b", r"\bmyth\b", r"\bopposite\b", r"\binstead\b", r"\bexcept\b",
+    r"\byou (think|assume|were told)\b", r"\bactually\b",
+)
+
+
+def _mechanism_overlap(hook, pivot):
+    """How much of the hook's mechanism the pivot carries: 0 to 1."""
+    hook_words = set(_content_words(hook))
+    pivot_words = set(_content_words(pivot))
+    if not hook_words or not pivot_words:
+        return 0.0
+    return len(hook_words & pivot_words) / len(hook_words)
+
+
 def hook_quality_score(scenes):
-    """How strong the hook is, 0-100. Used to rank candidates, never to fail one."""
+    """How strong a script's hook is, 0-100. Used to rank, never to gate."""
     if not scenes:
         return 0
     hook = str(scenes[0].get("narration", "")).strip().lower()
+    pivot = str(scenes[1].get("narration", "")).strip().lower() if len(scenes) > 1 else ""
     words = hook.split()
-    score = 40
-    if any(re.search(rf"\b{re.escape(p)}\b", hook) for p in HOOK_SOFT_WORDS):
-        score -= 25
+    score = 30
+    # The one thing that makes a hook a hook: it overturns what the viewer assumes.
+    if any(re.search(pattern, hook) for pattern in HOOK_CORRECTION_PATTERNS):
+        score += 30
     if re.search(r"\d", hook) or any(
         re.search(rf"\b{w}\b", hook) for w in ("twice", "double", "half", "percent")
     ):
-        score += 15
-    elif any(re.search(pattern, hook) for pattern in HOOK_REVERSAL_PATTERNS):
-        score += 20
-    subject = _subject_words(scenes[1:])
-    if any(word in subject for word in _content_words(hook)):
+        score += 8
+    if any(re.search(rf"\b{re.escape(p)}\b", hook) for p in HOOK_SOFT_WORDS):
+        score -= 25
+    if any(word in _subject_words(scenes[1:]) for word in _content_words(hook)):
         score -= 20
-    if 6 <= len(words) <= 9:
-        score += 10
+    if 6 <= len(words) <= 10:
+        score += 6
     elif len(words) > 11:
         score -= 10
+    # The pivot has to carry the same mechanism, or the chain breaks.
+    score += int(round(25 * _mechanism_overlap(hook, pivot)))
+    if len(scenes) > 2:
+        title = str(scenes[-1].get("visual_title", "")).strip()
+        if 0 < len(title.split()) <= 4 and " and " not in title.lower():
+            score += 5
     return max(0, min(100, score))
 
 

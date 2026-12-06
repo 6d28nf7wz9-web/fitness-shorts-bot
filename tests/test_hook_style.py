@@ -49,6 +49,19 @@ class EverydayHookTests(unittest.TestCase):
         self.assertIsNone(everyday_hook_problem(weak))
         self.assertLess(hook_quality_score(weak), hook_quality_score(strong))
 
+    def test_an_assumption_correction_outranks_added_information(self):
+        mild = scenes("Your brain never powers down, even during sleep.",
+                      "The same repair work continues inside your body after a hard session.")
+        correction = scenes("Your finger on a hot pan, and the pain is not from the heat itself.",
+                            "That same heat loss happens inside a muscle with no insulation.")
+        self.assertGreater(hook_quality_score(correction), hook_quality_score(mild))
+
+    def test_a_pivot_that_carries_the_mechanism_scores_higher(self):
+        hook = "Your finger on a hot pan, and the pain is not from the heat itself."
+        same = scenes(hook, "That same heat loss happens inside a muscle with no insulation.")
+        loose = scenes(hook, "The same repair work continues after a hard session.")
+        self.assertGreater(hook_quality_score(same), hook_quality_score(loose))
+
     def test_a_number_counts_as_a_surprise(self):
         self.assertIsNone(hook_quality_problem(
             "Your body loses 2 cups of water just breathing overnight.",
