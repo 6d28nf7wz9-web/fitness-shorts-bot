@@ -117,7 +117,12 @@ tl.append(
 tl.append(f'  tl.fromTo(".bar-value", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, stagger: 0.16 }}, {round(starts[4] + 1.35, 2)});')
 for i, cap in enumerate(caps):
     for j, w in enumerate(cap["words"]):
-        tl.append(f'  tl.fromTo("#w{i}_{j}", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }}, {round(w["t"], 3)});')
+        start = round(w["t"], 3)
+        tl.append(f'  tl.fromTo("#w{i}_{j}", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }}, {start});')
+        # Word-by-word highlight: each word turns red as it is spoken and stays
+        # red for the rest of its line, with a short pop while it is the active word.
+        tl.append(f'  tl.to("#w{i}_{j}", {{ color: "{RED}", scale: 1.09, duration: 0.09, ease: "power1.out" }}, {start});')
+        tl.append(f'  tl.to("#w{i}_{j}", {{ scale: 1, duration: 0.13, ease: "power1.in" }}, {round(start + 0.09, 3)});')
 
 audio_tag = (
     f'<audio id="narration" src="assets/narration.mp3" data-start="0" data-duration="{total}"'
@@ -164,8 +169,7 @@ html = f"""<!doctype html>
       .bar-value {{ font-size: 26px; font-weight: 700; margin-bottom: 8px; }}
       .bar-name {{ margin-top: 12px; font-size: 22px; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }}
       .cap {{ position: absolute; left: 70px; right: 70px; bottom: 250px; font-size: 62px; line-height: 1.16; font-weight: 700; }}
-      .cap .w {{ display: inline-block; }}
-      .cap .w:nth-child(3n) {{ color: var(--red); }}
+      .cap .w {{ display: inline-block; transform-origin: center bottom; }}
     </style>
   </head>
   <body>
