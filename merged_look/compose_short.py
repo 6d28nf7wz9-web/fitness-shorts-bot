@@ -23,6 +23,15 @@ OUT = Path(args.out_dir)
 (OUT / "assets").mkdir(parents=True, exist_ok=True)
 shutil.copyfile(ROOT / "gsap.min.js", OUT / "assets" / "gsap.min.js")
 
+# Fruit-head character poses, when this build uses them instead of the stickman.
+CHAR_DIR = ROOT / "character"
+POSE_ORDER = ("stand", "point", "present", "stand", "thumbs")
+poses = {p.stem: p for p in sorted(CHAR_DIR.glob("*.png"))} if CHAR_DIR.is_dir() else {}
+use_character = bool(poses)
+if use_character:
+    for pose in poses.values():
+        shutil.copyfile(pose, OUT / "assets" / pose.name)
+
 words = json.load(open(args.words))
 script = json.load(open(args.script))
 scenes = script["scenes"]
@@ -94,13 +103,20 @@ for i, (scene, start, dur) in enumerate(zip(scenes, starts, durations)):
             '\n      <div class="chart"><div class="chart-title">TOTAL REPS, CUMULATIVE</div>'
             '<div class="bars">' + "".join(rows) + "</div></div>"
         )
+    pose = POSE_ORDER[i % len(POSE_ORDER)] if use_character else ""
+    figure = (
+        f'\n      <div class="contact" id="shadow{i}"></div>'
+        f'\n      <img class="figure" id="fig{i}" src="assets/{pose}.png" alt="" />'
+        if pose in poses
+        else ""
+    )
     scene_html.append(
         f"""
     <div class="clip scene" id="scene{i}" data-start="{start}" data-duration="{dur}" data-track-index="0">
       <div class="head">
         <div class="day" id="day{i}" style="font-size:{title_size(scene['visual_title'])}px">{scene['visual_title']}</div>
         <div class="sub" id="sub{i}">{scene['visual_subtitle'].upper()}</div>
-      </div>{extra}
+      </div>{figure}{extra}
     </div>"""
     )
 
@@ -129,6 +145,10 @@ tl.append(
     f'transformOrigin: "bottom center" }}, {round(starts[4] + 1.0, 2)});'
 )
 tl.append(f'  tl.fromTo(".bar-value", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, stagger: 0.16 }}, {round(starts[4] + 1.35, 2)});')
+if use_character:
+    for i in range(len(scenes)):
+        tl.append(f'  tl.fromTo("#fig{i}", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {round(starts[i] + 0.12, 2)});')
+
 for i, cap in enumerate(caps):
     for j, w in enumerate(cap["words"]):
         start = round(w["t"], 3)
@@ -155,15 +175,23 @@ html = f"""<!doctype html>
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="assets/gsap.min.js"></script>
     <style>
-      :root {{ --ground: {PAPER}; --ink: {INK}; --red: {RED}; --muted: {MUTED};
+      :root {{ --ground: {PAPER}; --ink: {INK}; --red: {RED}; --muted: {MUTED}; --desk: #E2D9C6;
               --font-display: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; }}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-      html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }}
-      #root {{ position: relative; width: 1080px; height: 1920px; background: var(--ground);
+      html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: var(--desk); }}
+      #root {{ position: relative; width: 1080px; height: 1920px; background: var(--desk);
                font-family: var(--font-display); color: var(--ink); }}
       .topbar {{ position: absolute; top: 0; left: 0; width: 1080px; height: 14px; background: var(--red); }}
       .kicker {{ position: absolute; top: 200px; left: 70px; font-size: 26px; letter-spacing: 0.22em; font-weight: 700; color: var(--red); }}
       .series {{ position: absolute; top: 246px; left: 70px; font-size: 22px; letter-spacing: 0.16em; color: var(--muted); }}
+      .sheet {{ position: absolute; left: 26px; right: 26px; top: 26px; bottom: 26px; background: var(--ground);
+               box-shadow: 0 34px 70px rgba(24,20,14,.34), 0 2px 0 rgba(255,255,255,.9) inset; overflow: hidden; }}
+      .sheet::after {{ content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+                      background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.16)); }}
+      .figure {{ position: absolute; left: 648px; bottom: 498px; height: 720px; transform: translateX(-50%);
+                filter: drop-shadow(0 0 1.5px rgba(22,24,28,.30)) drop-shadow(0 16px 24px rgba(24,20,14,.26)); }}
+      .contact {{ position: absolute; left: 648px; bottom: 486px; width: 360px; height: 40px; transform: translateX(-50%);
+                 background: radial-gradient(ellipse at center, rgba(24,20,14,.30), rgba(24,20,14,0) 70%); }}
       .scene {{ position: absolute; inset: 0; }}
       .head {{ position: absolute; top: 330px; left: 70px; right: 70px; }}
       .day {{ font-size: 104px; line-height: 1.02; font-weight: 700; letter-spacing: -0.02em; }}
@@ -191,15 +219,17 @@ html = f"""<!doctype html>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="1080" data-height="1920">
+      <div class="sheet">
       <div class="topbar"></div>
       <div class="progress"><div class="progress-fill" id="pfill"></div></div>
       <div class="kicker">FITFUEL</div>
       <div class="series">30-DAY BODY</div>
       <div class="rail"><div class="rail-fill" id="railfill"></div><div class="rail-cap">D30</div></div>
       <div class="reps"><span class="reps-num" id="counter">00</span><span class="reps-label">REPS</span></div>
-      <video id="body" class="clip" src="assets/body_short.mp4" data-start="0" data-duration="{total}" data-track-index="1" muted playsinline></video>
+      {"" if use_character else f'<video id="body" class="clip" src="assets/body_short.mp4" data-start="0" data-duration="{total}" data-track-index="1" muted playsinline></video>'}
 {"".join(scene_html)}
 {"".join(cap_html)}
+      </div>
       {audio_tag}
     </div>
     <script>
