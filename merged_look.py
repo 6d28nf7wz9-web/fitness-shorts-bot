@@ -88,7 +88,8 @@ def build() -> bool:
          "--words", str(WORK / "words.json"),
          "--script", str(ROOT / "output" / "script.json"),
          "--audio-info", str(ROOT / "output" / "audio_info.json"),
-         "--out-dir", str(WORK), "--here", str(HERE)])
+         "--out-dir", str(WORK), "--here", str(HERE)],
+        env=dict(os.environ, PYTHONPATH=str(ROOT)))
 
     total = round(sum(float(item["seconds"]) for item in audio), 2)
     env = dict(os.environ, PYTHONPATH=str(ROOT))

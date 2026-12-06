@@ -968,33 +968,42 @@ def rank(text: str, entries: Iterable[Entry] = None) -> list[tuple[float, Entry]
 def pick_for_scenes(texts: Iterable[str], avoid: Iterable[str] = ()) -> list[Entry]:
     """One drawing per line: best keyword fit, never the same drawing twice.
 
-    When nothing matches, cycle through the groups so consecutive scenes still
-    change movement instead of repeating one figure.
+    On a line about training, an exercise drawing wins over a daily-life one, so
+    "chest and triceps burn" cannot land on someone asleep. When nothing matches,
+    cycle through the movement groups so consecutive scenes still change.
     """
     used = set(avoid)
     chosen: list[Entry] = []
+    bases = [e for e in ENTRIES if "__" not in e.id]
+    movement = [e for e in bases if e.group in MOVEMENT_GROUPS]
     groups = sorted({e.group for e in ENTRIES})
-    base_entries = [e for e in ENTRIES if "__" not in e.id]
     gi = 0
     for text in texts:
+        low = text.lower()
+        training = any(w in low for w in TRAINING_WORDS)
+        pools = [movement, bases] if training else [bases]
         best = None
-        for s, entry in rank(text, base_entries):
-            if s <= 0:
+        for pool in pools:
+            for s, entry in rank(text, pool):
+                if s <= 0:
+                    break
+                if entry.id in used:
+                    continue
+                best = entry
                 break
-            if entry.id in used:
-                continue
-            best = entry
-            break
+            if best is not None:
+                break
         if best is None:
-            for _ in range(len(groups)):
-                group = groups[gi % len(groups)]
+            order = [g for g in groups if g in MOVEMENT_GROUPS] + [g for g in groups if g not in MOVEMENT_GROUPS]
+            for _ in range(len(order)):
+                group = order[gi % len(order)]
                 gi += 1
-                pool = [e for e in ENTRIES if e.group == group and e.id not in used and "__" not in e.id]
+                pool = [e for e in bases if e.group == group and e.id not in used]
                 if pool:
                     best = pool[0]
                     break
         if best is None:
-            best = ENTRIES[0]
+            best = bases[0]
         used.add(best.id)
         chosen.append(best)
     return chosen
