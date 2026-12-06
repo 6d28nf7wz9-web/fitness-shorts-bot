@@ -897,7 +897,8 @@ def everyday_hook_problem(scenes):
     pivot = str(scenes[1].get("narration", "")).strip().lower()
     if not any(re.search(rf"\b{re.escape(w)}\b", pivot) for w in PIVOT_BODY_WORDS):
         return "scene 2 must pivot the everyday fact onto the body under training"
-    if not any(re.search(rf"\b{re.escape(w)}\b", pivot) for w in PIVOT_LINK_WORDS):
+    linked = any(re.search(rf"\b{re.escape(w)}\b", pivot) for w in PIVOT_LINK_WORDS)
+    if not linked and not _mechanism_overlap(hook, pivot):
         return "scene 2 must connect the everyday fact to the training idea"
     # Quality is a ranking, not a gate: see hook_quality_score.
     return None
