@@ -29,8 +29,11 @@ def main():
         errors.append(f"Narration word count {total} outside 45-65")
     if scenes:
         hook = len(str(scenes[0].get("narration", "")).split())
-        if not 4 <= hook <= 9:
-            errors.append(f"Hook has {hook} words; expected 4-9")
+        # The generator allows up to 11 words, and a hook that overturns an
+        # assumption needs the extra clause: the gate must not reject what the
+        # generator accepts.
+        if not 4 <= hook <= 12:
+            errors.append(f"Hook has {hook} words; expected 4-12")
     if len(str(script.get("title", ""))) > 60:
         errors.append("Title exceeds 60 characters")
 
