@@ -104,8 +104,8 @@ def body_frame(t: float, seconds: float, reps: int, accent: bool = True, scene: 
         # brand red on the working muscle: a soft chest marker that pulses
         shoulder = pt(joints["neck"][1])
         hip = pt(joints["hip"][0])
-        cx = shoulder[0] + (hip[0] - shoulder[0]) * 0.22
-        cy = shoulder[1] + (hip[1] - shoulder[1]) * 0.22
+        cx = shoulder[0] + (hip[0] - shoulder[0]) * 0.42
+        cy = shoulder[1] + (hip[1] - shoulder[1]) * 0.42
         pulse = 0.55 + 0.45 * math.sin(t * 3.2)
         r = 26 + 6 * pulse
         draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(214, 32, 39))

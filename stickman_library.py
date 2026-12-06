@@ -30,8 +30,8 @@ class State:
     height: float = LEG          # hip height above the floor
     hip_x: float = 540.0
     torso: float = UP            # screen angle of the torso axis, toward the head
-    hand_l: tuple = (78.0, 0.95)  # (screen angle, reach as a fraction of ARM)
-    hand_r: tuple = (102.0, 0.95)
+    hand_l: tuple = (72.0, 0.92)  # (screen angle, reach as a fraction of ARM)
+    hand_r: tuple = (108.0, 0.92)
     foot_l: tuple = (DOWN, 1.0)   # (screen angle, reach as a fraction of LEG) from the hip
     foot_r: tuple = (DOWN, 1.0)
     head: float = 0.0             # extra head tilt, degrees
@@ -132,7 +132,7 @@ class Entry:
 
 # --- authoring shorthands ---------------------------------------------------
 
-def S(height=LEG, hip_x=540.0, torso=UP, hand_l=(78.0, 0.95), hand_r=(102.0, 0.95),
+def S(height=LEG, hip_x=540.0, torso=UP, hand_l=(72.0, 0.92), hand_r=(108.0, 0.92),
       foot_l=(DOWN, 1.0), foot_r=(DOWN, 1.0), head=0.0, arm_bend=1.0, leg_bend=-1.0) -> State:
     return State(height, hip_x, torso, hand_l, hand_r, foot_l, foot_r, head, arm_bend, leg_bend)
 
