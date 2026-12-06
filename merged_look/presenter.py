@@ -176,38 +176,25 @@ def _head(draw, cx, cy, r=54):
         draw.ellipse((cx + dx - 8, cy - 9, cx + dx + 8, cy + 6), fill=WHITE)
 
 
-def _fingers(draw, hand, forearm_angle, kind, progress, scale=1.0):
-    """Short strokes off the hand so a raised hand reads as a hand."""
-    count = FINGERS.get(kind, 0)
-    if not count or progress <= 0.02:
-        return
+def _fingers(draw, wrist, forearm_angle, kind, progress, scale=1.0):
+    """A mitt, not a fork: one filled palm at the wrist and no fingers.
+
+    At phone size on a 1080x1920 Short, fingers on a stick figure read as a
+    fork or an arrowhead. The arm position carries the gesture; the hand is a
+    solid rounded palm so the limb ends in a hand-shaped stop.
+    """
+    palm_r = 17.0 * scale
+    palm = (wrist[0] + palm_r * 0.3 * math.cos(forearm_angle),
+            wrist[1] + palm_r * 0.3 * math.sin(forearm_angle))
+    # slightly longer across the palm than along the forearm
+    across = palm_r * 1.08
+    draw.ellipse((palm[0] - across, palm[1] - palm_r, palm[0] + across, palm[1] + palm_r), fill=INK)
     if kind == "thumbs":
-        length = 30 * scale
-        angle = forearm_angle - math.pi / 2
-        tip = (hand[0] + length * math.cos(angle), hand[1] + length * math.sin(angle))
-        draw.line([hand, tip], fill=INK, width=max(3, int(9 * scale)))
-        r = 5 * scale
-        draw.ellipse((tip[0] - r, tip[1] - r, tip[0] + r, tip[1] + r), fill=INK)
-        return
-    shown = count if count == 1 else max(1, int(round(count * min(1.0, progress * 1.25))))
-    if kind == "count":
-        # a counting hand holds its fingers up, whatever the forearm does
-        span = math.radians(40)
-        spread = [(-span / 2 + span * i / max(1, count - 1)) for i in range(count)]
-        length, base = 28 * scale, -math.pi / 2
-    elif count == 1:
-        spread, length, base = [0.0], 34 * scale, forearm_angle
-    else:
-        span = math.radians(34)
-        spread = [(-span / 2 + span * i / max(1, count - 1)) for i in range(count)]
-        length, base = 26 * scale, forearm_angle
-    for index, offset in enumerate(spread):
-        if index >= shown:
-            continue
-        angle = base + offset
-        tip = (hand[0] + length * math.cos(angle), hand[1] + length * math.sin(angle))
-        draw.line([hand, tip], fill=INK, width=max(3, int(8 * scale)))
-        r = 4.5 * scale
+        # the thumb is the only finger kept: a short stub off the top of the palm
+        tip = (palm[0] + 26 * scale * math.cos(forearm_angle - math.pi / 2),
+               palm[1] + 26 * scale * math.sin(forearm_angle - math.pi / 2))
+        draw.line([palm, tip], fill=INK, width=max(6, int(12 * scale)))
+        r = 6 * scale
         draw.ellipse((tip[0] - r, tip[1] - r, tip[0] + r, tip[1] + r), fill=INK)
 
 
@@ -241,7 +228,9 @@ def frame(pose: Pose, fingers: float, kind: str, box, scale: float = 1.0) -> Ima
         else:
             _tapered(draw, [a, b], width=seg.thickness * scale)
     (fx0, fy0), (fx1, fy1) = joints["r_forearm"]
-    _fingers(draw, pt((fx1, fy1)), math.atan2(fy1 - fy0, fx1 - fx0), kind, fingers, scale)
+    angle = math.atan2(fy1 - fy0, fx1 - fx0)
+    wrist = (fx0 + (fx1 - fx0) * 0.93, fy0 + (fy1 - fy0) * 0.93)
+    _fingers(draw, pt(wrist), angle, kind, fingers, scale)
     return canvas
 
 
