@@ -94,7 +94,9 @@ for i, (scene, start, dur) in enumerate(zip(scenes, starts, durations)):
         bars = [("D1", 20), ("D7", 140), ("D14", 280), ("D30", 600)]
         rows = []
         for name, value in bars:
-            h = 30 + (value / 600.0) * 285
+            # The tallest column (value label + bar + day label) has to fit inside
+            # .bars, or it overflows upward into the subtitle.
+            h = 20 + (value / 600.0) * 210
             rows.append(
                 f'<div class="bar-col"><div class="bar-value">{value}</div>'
                 f'<div class="bar" style="height:{h:.0f}px"></div><div class="bar-name">{name}</div></div>'
@@ -130,8 +132,13 @@ for i, cap in enumerate(caps):
 
 tl = []
 for i in range(5):
-    tl.append(f'  tl.fromTo("#day{i}", {{ y: 60, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {starts[i]});')
-    tl.append(f'  tl.fromTo("#sub{i}", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }}, {round(starts[i] + 0.18, 2)});')
+    if i == 0:
+        # Frame one carries the heading already: nothing on this scene animates in.
+        tl.append(f'  tl.set("#day{i}", {{ y: 0, opacity: 1 }}, 0);')
+        tl.append(f'  tl.set("#sub{i}", {{ y: 0, opacity: 1 }}, 0);')
+    else:
+        tl.append(f'  tl.fromTo("#day{i}", {{ y: 60, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {starts[i]});')
+        tl.append(f'  tl.fromTo("#sub{i}", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }}, {round(starts[i] + 0.18, 2)});')
 tl.append(f'  tl.to("#body", {{ scale: 0.55, transformOrigin: "100% 100%", duration: 0.55, ease: "power2.inOut" }}, {round(starts[4] - 0.15, 2)});')
 tl.append('  tl.fromTo("#pfill", { width: 0 }, { width: 1080, duration: %s, ease: "none" }, 0);' % total)
 tl.append('  tl.fromTo("#railfill", { height: 0 }, { height: 1100, duration: %s, ease: "none" }, 0);' % total)
@@ -145,9 +152,8 @@ tl.append(
     f'transformOrigin: "bottom center" }}, {round(starts[4] + 1.0, 2)});'
 )
 tl.append(f'  tl.fromTo(".bar-value", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, stagger: 0.16 }}, {round(starts[4] + 1.35, 2)});')
-if use_character:
-    for i in range(len(scenes)):
-        tl.append(f'  tl.fromTo("#fig{i}", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {round(starts[i] + 0.12, 2)});')
+# The figure is on screen from frame one: a fade-in leaves an empty first frame,
+# and the first second is where most viewers leave.
 
 for i, cap in enumerate(caps):
     for j, w in enumerate(cap["words"]):
@@ -205,7 +211,7 @@ html = f"""<!doctype html>
       .reps {{ position: absolute; top: 1236px; left: 70px; }}
       .reps-num {{ display: block; font-size: 122px; line-height: 1; font-weight: 700; color: var(--red); letter-spacing: -0.03em; }}
       .reps-label {{ display: block; font-size: 24px; letter-spacing: 0.18em; color: var(--muted); font-weight: 700; margin-top: 4px; }}
-      .chart {{ position: absolute; top: 620px; left: 70px; width: 420px; }}
+      .chart {{ position: absolute; top: 660px; left: 70px; width: 340px; }}
       .chart-title {{ font-size: 22px; letter-spacing: 0.14em; color: var(--muted); font-weight: 700; margin-bottom: 24px; }}
       .bars {{ display: flex; align-items: flex-end; gap: 18px; height: 300px; border-bottom: 4px solid var(--ink); }}
       .bar-col {{ flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }}
