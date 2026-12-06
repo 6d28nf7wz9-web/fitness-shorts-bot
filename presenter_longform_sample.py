@@ -82,8 +82,8 @@ def main() -> int:
         raise SystemExit("no HyperFrames CLI found: " + repr(candidates))
     print(f"hyperframes: {binary}", flush=True)
     silent = work / "silent.mp4"
-    run([binary, "render", str(work), "-c", "index.html", "-o", str(silent), "-q", "looks"],
-        cwd=str(work))
+    run([binary, "render", str(work.resolve()), "-c", "index.html", "-o", str(silent.resolve()),
+         "-q", "looks"], cwd=str(work))
 
     total = round(sum(item["seconds"] for item in spoken), 2)
     final = work / "presenter_longform_sample.mp4"
