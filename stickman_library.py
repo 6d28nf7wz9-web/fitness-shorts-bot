@@ -37,6 +37,11 @@ class State:
     head: float = 0.0             # extra head tilt, degrees
     arm_bend: float = 1.0
     leg_bend: float = -1.0
+    # planting: a planted limb is measured from a fixed anchor instead of the
+    # moving hip, so it stays put while the body travels over it. -1 = follow.
+    feet_ref: float = -1.0        # hip height the feet are anchored at
+    hands_ref: float = -1.0       # hip height the hands are anchored at
+    ref_x: float = -1.0           # hip x the anchors use
 
 
 def to_targets(s: State) -> rig.Targets:
@@ -44,15 +49,23 @@ def to_targets(s: State) -> rig.Targets:
     t = math.radians(s.torso)
     shoulder = (hip[0] + TORSO * math.cos(t), hip[1] + TORSO * math.sin(t))
 
+    ax = s.hip_x if s.ref_x < 0 else s.ref_x
+    feet_anchor = (ax, FLOOR - (s.height if s.feet_ref < 0 else s.feet_ref))
+    hand_anchor = (ax, FLOOR - (s.height if s.hands_ref < 0 else s.hands_ref))
+    hand_shoulder = (hand_anchor[0] + TORSO * math.cos(t), hand_anchor[1] + TORSO * math.sin(t))
+
     def hand(spec):
         a, r = spec
-        return (shoulder[0] + ARM * r * math.cos(math.radians(a)),
-                shoulder[1] + ARM * r * math.sin(math.radians(a)))
+        base = hand_shoulder if s.hands_ref >= 0 else shoulder
+        return (base[0] + ARM * r * math.cos(math.radians(a)),
+                base[1] + ARM * r * math.sin(math.radians(a)))
 
     def foot(spec):
         a, r = spec
-        return (hip[0] + LEG * r * math.cos(math.radians(a)),
-                hip[1] + LEG * r * math.sin(math.radians(a)))
+        base = feet_anchor if s.feet_ref >= 0 else hip
+        x = base[0] + LEG * r * math.cos(math.radians(a))
+        y = base[1] + LEG * r * math.sin(math.radians(a))
+        return (x, min(y, FLOOR) if s.feet_ref >= 0 else y)   # planted feet never sink
 
     return rig.Targets(
         hip=hip,
@@ -86,6 +99,9 @@ def lerp_state(a: State, b: State, u: float) -> State:
         head=_mix(a.head, b.head, u),
         arm_bend=_mix(a.arm_bend, b.arm_bend, u),
         leg_bend=_mix(a.leg_bend, b.leg_bend, u),
+        feet_ref=a.feet_ref if a.feet_ref >= 0 else b.feet_ref,
+        hands_ref=a.hands_ref if a.hands_ref >= 0 else b.hands_ref,
+        ref_x=a.ref_x if a.ref_x >= 0 else b.ref_x,
     )
 
 
@@ -164,7 +180,7 @@ def base(name, group, props=(), keywords=(), tempo=2.4):
 def _pushup():
     top = S(height=170.0, hip_x=470.0, torso=-24.0, hand_l=(88.0, 1.0), hand_r=(88.0, 1.0),
             foot_l=(156.0, 0.99), foot_r=(156.0, 0.99), head=-6.0)
-    bottom = S(height=95.0, hip_x=470.0, torso=-18.0, hand_l=(74.0, 0.62), hand_r=(74.0, 0.62),
+    bottom = S(height=95.0, hip_x=470.0, torso=-18.0, hand_l=(88.0, 1.0), hand_r=(88.0, 1.0),
                foot_l=(162.0, 0.99), foot_r=(162.0, 0.99), head=-8.0)
     return keys((0.0, top), (0.5, bottom), (1.0, top))
 
@@ -173,7 +189,7 @@ def _pushup():
 def _incline():
     top = S(height=250.0, hip_x=470.0, torso=-32.0, hand_l=(88.0, 1.0), hand_r=(88.0, 1.0),
             foot_l=(148.0, 0.99), foot_r=(148.0, 0.99), head=-6.0)
-    low = S(height=205.0, hip_x=470.0, torso=-26.0, hand_l=(76.0, 0.7), hand_r=(76.0, 0.7),
+    low = S(height=205.0, hip_x=470.0, torso=-26.0, hand_l=(88.0, 1.0), hand_r=(88.0, 1.0),
             foot_l=(154.0, 0.99), foot_r=(154.0, 0.99), head=-8.0)
     return keys((0.0, top), (0.5, low), (1.0, top))
 
@@ -182,7 +198,7 @@ def _incline():
 def _pike():
     top = S(height=330.0, hip_x=560.0, torso=-52.0, hand_l=(96.0, 0.95), hand_r=(96.0, 0.95),
             foot_l=(128.0, 0.99), foot_r=(128.0, 0.99), head=6.0)
-    low = S(height=300.0, hip_x=560.0, torso=-40.0, hand_l=(80.0, 0.7), hand_r=(80.0, 0.7),
+    low = S(height=300.0, hip_x=560.0, torso=-40.0, hand_l=(96.0, 0.95), hand_r=(96.0, 0.95),
             foot_l=(140.0, 0.99), foot_r=(140.0, 0.99), head=4.0)
     return keys((0.0, top), (0.5, low), (1.0, top))
 
@@ -730,6 +746,43 @@ def _stretch_arms():
     return keys((0.0, down), (0.5, up), (1.0, down))
 
 
+PLANT_FEET = {
+    "squat", "goblet_squat", "deadlift", "romanian_deadlift", "kettlebell_swing",
+    "push_press", "calf_raise", "quad_stretch", "downward_dog", "side_plank",
+    "glute_bridge", "carry_box", "farmer_carry", "open_door", "push_cart",
+    "cat_cow", "sit_chair", "eat", "typing", "read_book", "tie_shoe",
+}
+
+
+def _plant_feet(name, frames):
+    """Feet stay where they started; the legs bend instead of the feet sliding."""
+    if name not in PLANT_FEET:
+        return frames
+    first = frames[0][1]
+    return tuple((phase, replace(state, foot_l=first.foot_l, foot_r=first.foot_r))
+                 for phase, state in frames)
+
+
+def _plant(frames):
+    """A limb whose polar spec never changes across the keys is planted.
+
+    Anchor it at the first key's hip so it cannot slide while the body travels.
+    """
+    def same(attr):
+        first = getattr(frames[0][1], attr)
+        return all(getattr(state, attr) == first for _, state in frames)
+
+    first = frames[0][1]
+    out = []
+    for phase, state in frames:
+        state = replace(state,
+                        feet_ref=first.height if same("foot_l") and same("foot_r") else state.feet_ref,
+                        hands_ref=first.height if same("hand_l") and same("hand_r") else state.hands_ref,
+                        ref_x=first.hip_x)
+        out.append((phase, state))
+    return tuple(out)
+
+
 # --- variants ---------------------------------------------------------------
 
 VARIANT_TEMPOS = (("steady", 1.0), ("slow", 1.5), ("fast", 0.65))
@@ -738,6 +791,7 @@ VARIANT_TEMPOS = (("steady", 1.0), ("slow", 1.5), ("fast", 0.65))
 def build_entries() -> list[Entry]:
     entries: list[Entry] = []
     for name, (group, props, keywords, frames, tempo) in BASE.items():
+        frames = _plant(_plant_feet(name, frames))
         entries.append(Entry(
             id=name, name=name.replace("_", " "), group=group, angle="side",
             tempo=tempo, props=props, keys=frames, keywords=keywords,
