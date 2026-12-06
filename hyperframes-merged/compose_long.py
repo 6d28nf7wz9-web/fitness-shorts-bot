@@ -42,7 +42,7 @@ SECTIONS = [
     ("THE BOTTOM LINE", 152.0, TOTAL, "pushup", 8),
 ]
 SCIENCE = [
-    ("anatomy", 61.0, 74.0),
+    ("anatomy", 15.5, 23.5),
     ("mechanics", 97.0, 110.0),
     ("chart", 152.0, 165.0),
 ]
