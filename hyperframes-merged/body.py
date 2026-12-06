@@ -25,7 +25,16 @@ CLEAR = (0, 0, 0, 0)
 WHITE = (255, 255, 255)
 
 # fixed crop box in rig coordinates, taken once so the figure never jitters
-BOX = (140.0, 420.0, 1060.0, 1490.0)
+BOX = (140.0, 620.0, 1060.0, 1490.0)
+FLOOR_Y = 1490.0
+BOX_H = 870.0
+
+
+def box_for(width: int, height: int):
+    """Crop the world at the clip aspect so the figure is never stretched."""
+    w = BOX_H * width / height
+    x0 = 540.0 - w / 2.0
+    return (x0, FLOOR_Y - BOX_H, x0 + w, FLOOR_Y)
 
 FIGURE = rig.Figure.default()
 
@@ -65,12 +74,12 @@ def pose_for(scene: str, t: float, reps: int, seconds: float):
     return rig.pushup_targets(ease, floor=1460.0)
 
 
-def body_frame(t: float, seconds: float, reps: int, accent: bool = True, scene: str = "pushup") -> Image.Image:
+def body_frame(t: float, seconds: float, reps: int, accent: bool = True, scene: str = "pushup", box=None) -> Image.Image:
     targets = pose_for(scene, t, reps, seconds)
     pose = rig.solve_targets(FIGURE, targets)
     joints = FIGURE.joints(pose, hip=targets.hip)
 
-    x0, y0, x1, y1 = BOX
+    x0, y0, x1, y1 = box or BOX
     canvas = Image.new("RGB", (int(x1 - x0), int(y1 - y0)), WHITE)
     draw = ImageDraw.Draw(canvas)
 
@@ -119,7 +128,7 @@ def render(out: Path, width: int, height: int, seconds: float, reps: int, fps: i
                         scene_seconds = max(1.0, seg["end"] - seg["start"])
                         scene_reps = seg.get("reps", max(1, int(scene_seconds / 2.2)))
                         break
-            image = body_frame(t, scene_seconds, scene_reps, scene=scene)
+            image = body_frame(t, scene_seconds, scene_reps, scene=scene, box=box_for(width, height))
             image = image.resize((width, height), Image.LANCZOS).convert("RGB")
             process.stdin.write(image.tobytes())
     finally:

@@ -43,17 +43,17 @@ class Figure:
     def default(cls) -> "Figure":
         """About a dozen joints: torso, head, two arms, two legs, plus feet/hands."""
         return cls([
-            Segment("torso", 300, 26, None),
-            Segment("neck", 44, 22, "torso"),
-            Segment("head", 108, 108, "neck", kind="circle"),
-            Segment("l_upper_arm", 190, 22, "neck"),
-            Segment("l_forearm", 180, 20, "l_upper_arm"),
-            Segment("r_upper_arm", 190, 22, "neck"),
-            Segment("r_forearm", 180, 20, "r_upper_arm"),
-            Segment("l_thigh", 240, 24, None),
-            Segment("l_shin", 230, 22, "l_thigh"),
-            Segment("r_thigh", 240, 24, None),
-            Segment("r_shin", 230, 22, "r_thigh"),
+            Segment("torso", 280, 26, None),
+            Segment("neck", 40, 22, "torso"),
+            Segment("head", 104, 104, "neck", kind="circle"),
+            Segment("l_upper_arm", 135, 22, "neck"),
+            Segment("l_forearm", 125, 20, "l_upper_arm"),
+            Segment("r_upper_arm", 135, 22, "neck"),
+            Segment("r_forearm", 125, 20, "r_upper_arm"),
+            Segment("l_thigh", 175, 24, None),
+            Segment("l_shin", 165, 22, "l_thigh"),
+            Segment("r_thigh", 175, 24, None),
+            Segment("r_shin", 165, 22, "r_thigh"),
         ])
 
     # ---------------------------------------------------------------- poses
@@ -261,24 +261,27 @@ def solve_targets(fig: Figure, t: Targets) -> dict[str, float]:
     return pose
 
 
-def pushup_targets(dip: float, floor: float = 1440.0) -> Targets:
-    """dip 0 = arms straight, 1 = chest just above the floor.
+ARM = 135.0 + 125.0
+LEG = 175.0 + 165.0
+TORSO = 280.0
 
-    The toes are the pivot: the shoulder is driven down by the arms and the hip
-    rides the straight line from the planted foot to the shoulder, so the legs
-    keep a constant, nearly straight length through the whole rep.
-    """
+
+def pushup_targets(dip: float, floor: float = 1440.0) -> Targets:
+    """dip 0 = arms straight, 1 = chest just above the floor."""
     foot = (172.0, floor - 8)
-    shoulder = (820.0, 1080.0 + 172 * dip)
-    dx, dy = shoulder[0] - foot[0], shoulder[1] - foot[1]
-    span = math.hypot(dx, dy)
-    hip = (foot[0] + dx / span * 468.0, foot[1] + dy / span * 468.0)
+    lean = math.radians(-24.0)
+    reach = LEG + TORSO
+    neck_top = (foot[0] + reach * math.cos(lean), foot[1] + reach * math.sin(lean))
+    neck = (neck_top[0], neck_top[1] + dip * 0.40 * ARM)
+    dx, dy = neck[0] - foot[0], neck[1] - foot[1]
+    span = math.hypot(dx, dy) or 1.0
+    hip = (foot[0] + dx / span * LEG, foot[1] + dy / span * LEG)
     return Targets(
         hip=hip,
-        shoulder=shoulder,
-        head_dir=-0.20 - 0.12 * dip,
-        hand_l=(846.0, floor),
-        hand_r=(802.0, floor + 10),
+        shoulder=neck,
+        head_dir=math.atan2(dy, dx) - 0.16 - 0.10 * dip,
+        hand_l=(neck_top[0] - 6.0, floor),
+        hand_r=(neck_top[0] - 46.0, floor + 10),
         foot_l=(foot[0] + 18, foot[1]),
         foot_r=(foot[0] - 18, foot[1] + 6),
         arm_bend=1.0,
@@ -286,59 +289,15 @@ def pushup_targets(dip: float, floor: float = 1440.0) -> Targets:
     )
 
 
-def shift(joints, dx: float, dy: float = 0.0):
-    """Translate a joint map, for framing after the pose is solved."""
-    return {name: ((a[0] + dx, a[1] + dy), (b[0] + dx, b[1] + dy))
-            for name, (a, b) in joints.items()}
-
-
-def bounds(fig: "Figure", joints, pad: float = 0.0):
-    """Bounding box of a joint map, including head radius and stroke pad."""
-    xs, ys = [], []
-    for seg in fig._ordered():
-        (sx, sy), (ex, ey) = joints[seg.name]
-        if seg.kind == "circle":
-            r = seg.length / 2 + seg.thickness / 2
-            cx, cy = (sx + ex) / 2, (sy + ey) / 2
-            xs += [cx - r, cx + r]
-            ys += [cy - r, cy + r]
-        else:
-            r = seg.thickness / 2
-            xs += [sx - r, ex + r]
-            ys += [sy - r, ey + r]
-    return min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad
-
-
-def centre_x(fig: "Figure", joints, width: float = 1080.0, margin: float = 70.0):
-    """Shift that centres the figure horizontally inside `width`."""
-    x0, _, x1, _ = bounds(fig, joints)
-    return (width - (x1 - x0)) / 2 - x0
-
-
-def transform(joints, scale: float = 1.0, origin=(540, 1500), offset=(0, 0)):
-    """Scale a joint map about `origin` and shift it, for framing the shot."""
-    ox, oy = origin
-    dx, dy = offset
-
-    def point(p):
-        return ((p[0] - ox) * scale + ox + dx, (p[1] - oy) * scale + oy + dy)
-
-    return {name: (point(a), point(b)) for name, (a, b) in joints.items()}
-
-
 def squat_targets(depth: float, floor: float = 1440.0) -> Targets:
-    """depth 0 = standing tall, 1 = thighs near parallel.
-
-    Feet stay planted, the hip sinks along the leg line, the torso leans
-    forward as the hip drops and the arms swing forward for balance, which is
-    what a real squat looks like from the side.
-    """
+    """depth 0 = standing tall, 1 = thighs near parallel."""
     foot_x = 540.0
-    hip_height = 470.0 * (1.0 - 0.40 * depth)
-    lean = math.radians(-88.0 + 26.0 * depth)
-    hip = (foot_x + 26.0 * depth, floor - hip_height)
-    shoulder = (hip[0] + 300.0 * math.cos(lean), hip[1] + 300.0 * math.sin(lean))
-    hand = (shoulder[0] + 26.0 + 250.0 * depth, shoulder[1] + 330.0 - 150.0 * depth)
+    hip_height = LEG * (1.0 - 0.40 * depth)
+    lean = math.radians(-88.0 + 17.0 * depth)
+    hip = (foot_x + 22.0 * depth, floor - hip_height)
+    shoulder = (hip[0] + TORSO * math.cos(lean), hip[1] + TORSO * math.sin(lean))
+    hand = (shoulder[0] + 0.10 * ARM + 0.62 * ARM * depth,
+            shoulder[1] + 0.92 * ARM * (1.0 - 0.30 * depth))
     return Targets(
         hip=hip,
         shoulder=shoulder,
@@ -359,11 +318,11 @@ def squat_front_targets(depth: float, floor: float = 1440.0) -> Targets:
     which is what makes a front view read better than a side view for a stick
     figure. Feet stay planted.
     """
-    hip_height = 462.0 * (1.0 - 0.34 * depth)
+    hip_height = LEG * (1.0 - 0.34 * depth)
     hip = (540.0, floor - hip_height)
-    shoulder = (540.0, hip[1] - 300.0)
-    hand_x = 540.0 + 150.0 + 80.0 * depth
-    hand_y = shoulder[1] + 330.0 - 70.0 * depth
+    shoulder = (540.0, hip[1] - TORSO)
+    hand_x = 540.0 + 0.58 * ARM + 0.30 * ARM * depth
+    hand_y = shoulder[1] + 0.92 * ARM - 0.20 * ARM * depth
     return Targets(
         hip=hip,
         shoulder=shoulder,
@@ -382,7 +341,7 @@ def squat_front_targets(depth: float, floor: float = 1440.0) -> Targets:
 def curl_targets(curl: float, floor: float = 1440.0) -> Targets:
     """Standing bicep curl, front view. curl 0 = arms hanging, 1 = fully curled."""
     hip = (540.0, floor - 462.0)
-    shoulder = (540.0, hip[1] - 300.0)
+    shoulder = (540.0, hip[1] - TORSO)
     elbow_x = 540.0 + 86.0
     elbow_y = shoulder[1] + 150.0
     hand_x = elbow_x + 16.0 + 46.0 * curl

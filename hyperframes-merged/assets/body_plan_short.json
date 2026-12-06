@@ -1,0 +1,32 @@
+[
+  {
+    "scene": "pushup",
+    "reps": 2,
+    "start": 0.0,
+    "end": 4.99
+  },
+  {
+    "scene": "pushup",
+    "reps": 5,
+    "start": 4.99,
+    "end": 15.81
+  },
+  {
+    "scene": "squat",
+    "reps": 5,
+    "start": 15.81,
+    "end": 26.54
+  },
+  {
+    "scene": "curl",
+    "reps": 4,
+    "start": 26.54,
+    "end": 35.14
+  },
+  {
+    "scene": "squat",
+    "reps": 4,
+    "start": 35.14,
+    "end": 44.87
+  }
+]

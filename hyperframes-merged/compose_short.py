@@ -41,11 +41,19 @@ for index, line in enumerate(lines):
     end = max(spoken_end, min(nxt - 0.04, spoken_end + 0.9))
     caps.append({"start": round(start, 3), "end": round(end, 3), "words": line})
 
+BODY_SCENES = ["pushup", "pushup", "squat", "curl", "squat"]
+BODY_REPS = [2, 5, 5, 4, 4]
+plan = [
+    {"scene": BODY_SCENES[i], "reps": BODY_REPS[i], "start": starts[i],
+     "end": round(starts[i] + durations[i], 2)}
+    for i in range(len(scenes))
+]
+(ROOT / "assets").mkdir(exist_ok=True)
+(ROOT / "assets" / "body_plan_short.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
+
 scene_html = []
 for i, (scene, start, dur) in enumerate(zip(scenes, starts, durations)):
     extra = ""
-    if i == 1:
-        extra += '\n      <div class="counter-wrap"><div class="counter" id="counter">0</div><div class="counter-label">REPS BEFORE THE BURN</div></div>'
     if i == 4:
         bars = [("D1", 20), ("D7", 140), ("D14", 280), ("D30", 600)]
         rows = []
@@ -79,10 +87,13 @@ tl = []
 for i in range(5):
     tl.append(f'  tl.fromTo("#day{i}", {{ y: 60, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {starts[i]});')
     tl.append(f'  tl.fromTo("#sub{i}", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }}, {round(starts[i] + 0.18, 2)});')
+tl.append(f'  tl.to("#body", {{ scale: 0.55, transformOrigin: "100% 100%", duration: 0.55, ease: "power2.inOut" }}, {round(starts[4] - 0.15, 2)});')
+tl.append('  tl.fromTo("#pfill", { width: 0 }, { width: 1080, duration: %s, ease: "none" }, 0);' % total)
+tl.append('  tl.fromTo("#railfill", { height: 0 }, { height: 1100, duration: %s, ease: "none" }, 0);' % total)
 tl.append('  const counterObj = { v: 0 };')
 tl.append(
-    f'  tl.to(counterObj, {{ v: 15, duration: {durations[1] - 1.2}, ease: "none", '
-    f'onUpdate: () => {{ document.getElementById("counter").textContent = Math.round(counterObj.v); }} }}, {round(starts[1] + 0.9, 2)});'
+    f'  tl.to(counterObj, {{ v: 15, duration: {round(starts[4] - starts[0] - 1.0, 2)}, ease: "none", '
+    f'onUpdate: () => {{ document.getElementById("counter").textContent = String(Math.round(counterObj.v)).padStart(2, "0"); }} }}, {round(starts[0] + 0.4, 2)});'
 )
 tl.append(
     f'  tl.fromTo(".bar", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.55, ease: "power3.out", stagger: 0.16, '
@@ -114,17 +125,22 @@ html = f"""<!doctype html>
       .day.long {{ font-size: 88px; }}
       .sub {{ position: absolute; top: 520px; left: 70px; right: 70px; font-size: 32px; font-weight: 700; color: var(--red); letter-spacing: 0.04em; }}
       #body {{ position: absolute; left: 90px; top: 690px; width: 900px; height: 620px; mix-blend-mode: multiply; }}
-      .counter-wrap {{ position: absolute; top: 1320px; left: 70px; }}
-      .counter {{ font-size: 150px; line-height: 1; font-weight: 700; color: var(--red); letter-spacing: -0.03em; }}
-      .counter-label {{ font-size: 24px; letter-spacing: 0.18em; color: var(--muted); font-weight: 700; margin-top: 6px; }}
-      .chart {{ position: absolute; top: 760px; left: 70px; right: 70px; }}
-      .chart-title {{ font-size: 26px; letter-spacing: 0.16em; color: var(--muted); font-weight: 700; margin-bottom: 28px; }}
-      .bars {{ display: flex; align-items: flex-end; gap: 34px; height: 430px; border-bottom: 4px solid var(--ink); }}
+      .progress {{ position: absolute; top: 14px; left: 0; width: 1080px; height: 8px; background: #E7E4DE; }}
+      .progress-fill {{ height: 8px; width: 0; background: var(--red); }}
+      .rail {{ position: absolute; top: 300px; right: 26px; width: 8px; height: 1100px; background: #E7E4DE; }}
+      .rail-fill {{ width: 8px; height: 0; background: var(--ink); }}
+      .rail-cap {{ position: absolute; top: -38px; right: -14px; font-size: 20px; font-weight: 700; letter-spacing: 0.12em; color: var(--muted); }}
+      .reps {{ position: absolute; top: 1236px; left: 70px; }}
+      .reps-num {{ display: block; font-size: 122px; line-height: 1; font-weight: 700; color: var(--red); letter-spacing: -0.03em; }}
+      .reps-label {{ display: block; font-size: 24px; letter-spacing: 0.18em; color: var(--muted); font-weight: 700; margin-top: 4px; }}
+      .chart {{ position: absolute; top: 620px; left: 70px; width: 420px; }}
+      .chart-title {{ font-size: 22px; letter-spacing: 0.14em; color: var(--muted); font-weight: 700; margin-bottom: 24px; }}
+      .bars {{ display: flex; align-items: flex-end; gap: 18px; height: 300px; border-bottom: 4px solid var(--ink); }}
       .bar-col {{ flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }}
       .bar {{ width: 100%; background: var(--ink); border-radius: 6px 6px 0 0; }}
       .bar-col:last-child .bar {{ background: var(--red); }}
-      .bar-value {{ font-size: 32px; font-weight: 700; margin-bottom: 10px; }}
-      .bar-name {{ margin-top: 14px; font-size: 26px; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }}
+      .bar-value {{ font-size: 26px; font-weight: 700; margin-bottom: 8px; }}
+      .bar-name {{ margin-top: 12px; font-size: 22px; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }}
       .cap {{ position: absolute; left: 70px; right: 70px; bottom: 250px; font-size: 62px; line-height: 1.16; font-weight: 700; }}
       .cap .w {{ display: inline-block; }}
       .cap .w:nth-child(3n) {{ color: var(--red); }}
@@ -133,9 +149,12 @@ html = f"""<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="1080" data-height="1920">
       <div class="topbar"></div>
+      <div class="progress"><div class="progress-fill" id="pfill"></div></div>
       <div class="kicker">FITFUEL</div>
       <div class="series">30-DAY BODY</div>
-      <video id="body" class="clip" src="assets/body_short.mp4" data-start="{starts[1]}" data-duration="{round(starts[4] - starts[1], 2)}" data-track-index="1" muted playsinline></video>
+      <div class="rail"><div class="rail-fill" id="railfill"></div><div class="rail-cap">D30</div></div>
+      <div class="reps"><span class="reps-num" id="counter">00</span><span class="reps-label">REPS</span></div>
+      <video id="body" class="clip" src="assets/body_short.mp4" data-start="0" data-duration="{total}" data-track-index="1" muted playsinline></video>
 {"".join(scene_html)}
 {"".join(cap_html)}
       <audio id="narration" src="assets/narration.mp3" data-start="0" data-duration="{total}" data-track-index="3"></audio>
@@ -151,4 +170,4 @@ html = f"""<!doctype html>
 </html>
 """
 (ROOT / "index.html").write_text(html, encoding="utf-8")
-print(f"wrote index.html, {len(caps)} caption lines, body {starts[1]}s to {starts[4]}s, total {total}s")
+print(f"wrote index.html, {len(caps)} caption lines, body 0s to {total}s, total {total}s")
