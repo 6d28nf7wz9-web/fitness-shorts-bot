@@ -105,9 +105,53 @@ for index, item in enumerate(sections):
     axis_ticks.append(f'<div class="tick" style="left:{x:.0f}px"></div>'
                       f'<div class="tick-l" style="left:{x:.0f}px">{index + 1:02d}</div>')
 
+STOP = {"a", "an", "the", "that", "this", "it", "is", "are", "and", "or", "of", "to",
+        "in", "on", "at", "for", "your", "you", "with", "as", "but", "not", "so", "by"}
+UNITS = {"rep", "reps", "set", "sets", "day", "days", "week", "weeks", "month",
+         "months", "minute", "minutes", "percent"}
+
+
+def number_label(text: str, start: int, end: int) -> str:
+    after = re.findall(r"[a-z][a-z'-]+", text[end:].lower())
+    before = re.findall(r"[a-z][a-z'-]+", text[:start].lower())
+    if before and before[-1] in UNITS:
+        unit = before[-1]
+        return (unit if unit.endswith("s") else unit + "s").upper()
+    for word in after[:2]:
+        if word not in STOP:
+            return word.upper()
+    for word in reversed(before):
+        if word not in STOP:
+            return word.upper()
+    return "TIMES"
+
+
+found, seen = [], set()
+for index, item in enumerate(sections):
+    for match in re.finditer(r"\b(" + "|".join(NUMBERS) + r"|\d+)\b", item["narration"].lower()):
+        value = NUMBERS.get(match.group(1)) or int(match.group(1))
+        if value < 2 or value in seen:
+            continue
+        seen.add(value)
+        found.append({"value": value, "label": number_label(item["narration"], match.start(), match.end()),
+                      "scene": index})
+        if len(found) == 3:
+            break
+    if len(found) == 3:
+        break
+numbers_html = "".join(
+    f'<div class="num"><span class="num-v">{item["value"] or "&mdash;"}</span>'
+    f'<span class="num-l">{item["label"] or "&nbsp;"}</span></div>' for item in found
+)
+
 abstract = sections[0]["narration"].strip()
 if len(abstract) > 260:
     abstract = abstract[:257].rsplit(" ", 1)[0] + "..."
+
+ledger = "".join(
+    f'<div class="lrow" id="lrow{i}"><span class="lnum">{i + 1:02d}</span>'
+    f'<span class="ltext">{item["heading"]}</span></div>' for i, item in enumerate(sections)
+)
 
 notes = "".join(
     f'<div class="note" id="note{i}"><span class="note-n">{i + 1:02d}</span>'
@@ -163,6 +207,9 @@ for index, item in enumerate(plan):
         tl.append(f'  tl.to("#note{index - 1}", {{ opacity: 0, duration: 0.25 }}, {at});')
     x = 18 + index * (320 / max(1, len(sections) - 1))
     tl.append(f'  tl.to("#marker", {{ x: {x:.1f}, duration: 0.6, ease: "power2.inOut" }}, {at});')
+    tl.append(f'  tl.to("#lrow{index}", {{ color: "{RED}", duration: 0.3 }}, {at});')
+    if index:
+        tl.append(f'  tl.to("#lrow{index - 1}", {{ color: "{MUTED}", duration: 0.3 }}, {at});')
     cx, cy, r = REGIONS.get(item["region"], REGIONS["chest"])
     tl.append(f'  tl.to("#ring", {{ attr: {{ cx: {cx}, cy: {cy}, r: {r} }}, duration: 0.6, '
               f'ease: "power2.inOut" }}, {at});')
@@ -189,15 +236,16 @@ html = f"""<!doctype html>
                justify-content: space-between; font-size: 17px; letter-spacing: 0.2em; color: {MUTED}; }}
       .head b {{ color: {RED}; }}
       .split {{ position: absolute; top: 92px; bottom: 210px; left: 632px; width: 1px; background: {RULE}; }}
-      #presenter {{ position: absolute; left: 8px; top: 58px; width: 600px; height: 1020px;
+      #presenter {{ position: absolute; left: 60px; top: 116px; width: 486px; height: 826px;
                     mix-blend-mode: multiply; }}
-      .figA-top {{ position: absolute; top: 96px; left: 44px; font-size: 14px; letter-spacing: 0.2em;
+      .figA-top {{ position: absolute; top: 138px; left: 74px; font-size: 14px; letter-spacing: 0.2em;
                    color: {RED}; font-weight: 700; }}
       .sheet {{ position: absolute; left: 672px; top: 96px; width: 1208px; }}
       .title {{ font-family: {SERIF}; font-size: {title_size}px; line-height: 1.12; }}
       .byline {{ font-size: 16px; line-height: 1.5; color: {MUTED}; margin-top: 14px; max-width: 1000px; }}
-      .cols {{ display: flex; gap: 44px; margin-top: 34px; }}
-      .col {{ flex: 1; }}
+      .cols {{ display: flex; gap: 54px; margin-top: 34px; }}
+      .colA {{ width: 512px; }}
+      .colB {{ flex: 1; }}
       .label {{ font-size: 13px; letter-spacing: 0.2em; color: {RED}; font-weight: 700; }}
       .abstract {{ font-family: {SERIF}; font-size: 18px; line-height: 1.55; margin-top: 10px; }}
       .axis {{ position: relative; height: 84px; margin-top: 14px; }}
@@ -208,7 +256,15 @@ html = f"""<!doctype html>
       #marker {{ position: absolute; top: 20px; left: 10px; width: 0; height: 0;
                  border-left: 7px solid transparent; border-right: 7px solid transparent;
                  border-top: 12px solid {RED}; }}
-      .notes {{ position: relative; height: 96px; margin-top: 8px; }}
+      .notes {{ position: relative; height: 96px; margin-top: 26px; }}
+      .nums {{ display: flex; gap: 30px; margin-top: 30px; }}
+      .num {{ flex: 1; }}
+      .num-v {{ display: block; font-size: 52px; font-weight: 700; letter-spacing: -0.03em; }}
+      .num-l {{ display: block; font-size: 12px; letter-spacing: 0.12em; color: {MUTED}; margin-top: 2px; }}
+      .ledger {{ margin-top: 34px; }}
+      .lrow {{ display: flex; gap: 14px; align-items: baseline; padding: 7px 0;
+               border-bottom: 1px solid #E4E0D8; font-family: {SERIF}; font-size: 17px; color: {MUTED}; }}
+      .lnum {{ font-family: {SANS}; font-size: 12px; letter-spacing: 0.16em; }}
       .note {{ position: absolute; top: 0; left: 0; width: 100%; opacity: 0; }}
       .note-n {{ font-size: 12px; letter-spacing: 0.2em; color: {MUTED}; margin-right: 10px; }}
       .note-t {{ font-family: {SERIF}; font-size: 19px; font-style: italic; }}
@@ -231,13 +287,14 @@ html = f"""<!doctype html>
         <div class="title rise">{title}</div>
         <div class="byline rise">Illustration only. No study data is claimed: every number and claim on this sheet comes from the narration.</div>
         <div class="cols">
-          <div class="col rise"><div class="label">ABSTRACT</div><div class="abstract">{abstract}</div>
+          <div class="colA rise"><div class="label">ABSTRACT</div><div class="abstract">{abstract}</div>
+            <div class="nums">{numbers_html}</div>
             <div class="notes">{notes}</div>
+            <div class="ledger"><div class="label">TABLE 1 &mdash; CLAIMS, IN ORDER</div>{ledger}</div>
           </div>
-          <div class="col rise"><div class="label">FIG. 1 &mdash; MARKERS NAMED IN THE SCRIPT</div>
+          <div class="colB rise"><div class="label">FIG. 1 &mdash; MARKERS NAMED IN THE SCRIPT</div>
             <div class="axis"><div class="axis-line"></div>{"".join(axis_ticks)}<div id="marker"></div></div>
-          </div>
-          <div class="col rise"><div class="label">FIG. 2 &mdash; REGIONS UNDER LOAD</div>{ANATOMY}</div>
+            <div class="label" style="margin-top:26px">FIG. 2 &mdash; REGIONS UNDER LOAD</div>{ANATOMY}</div>
         </div>
       </div>
 {cap_html}
