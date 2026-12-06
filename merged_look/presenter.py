@@ -106,8 +106,7 @@ POSES: dict[str, Pose] = {
     "point": Pose(torso=-86.0, head=4.0, hand_r=(-22.0, 1.0), bend_r=1.0, hand_l=(70.0, 0.8)),
     "point_high": Pose(torso=-85.0, head=7.0, hand_r=(-48.0, 0.99), bend_r=1.0, hand_l=(70.0, 0.8)),
     # open palm, explaining: both hands up and out toward the sheet
-    "open": Pose(torso=-87.0, head=3.0, hand_r=(-12.0, 0.95), hand_l=(18.0, 0.92),
-                 bend_r=1.0, bend_l=-1.0),
+    "open": Pose(torso=-87.0, head=3.0, hand_r=(-6.0, 0.9), bend_r=-1.0),
     # counting on fingers: forearm up in front of the chest, elbow down
     "count": Pose(torso=-88.0, head=-2.0, hand_r=(36.0, 0.52), bend_r=-1.0, hand_l=(74.0, 0.8)),
     # thumbs up: hand up beside the shoulder, thumb stroke drawn on top
