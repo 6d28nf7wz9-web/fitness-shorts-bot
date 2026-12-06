@@ -9,6 +9,7 @@ Same palette and same assets as the portrait pilots.
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import subprocess
 from pathlib import Path
@@ -84,7 +85,7 @@ class AnatomyLandscape:
         draw.text((end[0], end[1] - 70), "Pectoralis major", font=sl.font(36), fill=INK, anchor="ra")
         draw.text((end[0], end[1] - 30), "primary mover", font=sl.font(28, False), fill=MUTED, anchor="ra")
         _chrome(draw, "ANATOMY")
-        _copy_block(draw, "THE SCIENCE", "Where the work happens", self.BODY, 90, 300, x - 240)
+        _copy_block(draw, "THE SCIENCE", "Where the work happens", copy_for("anatomy", self.BODY), 90, 300, x - 300)
         draw.text((90, H - 80), sl.ANATOMY_CREDIT, font=sl.font(22, False), fill=SOFT)
         return image
 
@@ -143,7 +144,7 @@ class MechanicsLandscape:
         draw.text((bx + 15, by), badge, font=sl.font(40), fill=(255, 255, 255), anchor="lm")
 
         _chrome(draw, "MECHANICS")
-        _copy_block(draw, "THE SCIENCE", "Form: elbow angle through the rep", self.BODY, 1020, 260, 800)
+        _copy_block(draw, "THE SCIENCE", "Form: elbow angle through the rep", copy_for("mechanics", self.BODY), 1020, 260, 800)
         draw.text((90, H - 80), "Figure drawn by us", font=sl.font(22, False), fill=SOFT)
         return image
 
@@ -182,13 +183,18 @@ class ChartLandscape:
             draw.line(points, fill=ACCENT, width=5, joint="curve")
         _chrome(draw, "PROGRESSION")
         _copy_block(draw, "THE SCIENCE", "Weekly volume climbs",
-                    "Small increases, week after week, are what move the line.",
+                    copy_for("chart", "Small increases, week after week, are what move the line."),
                     90, 170, 1500)
         draw.text((90, H - 80), "Chart drawn by us", font=sl.font(22, False), fill=SOFT)
         return image
 
 
 PANELS = {"anatomy": AnatomyLandscape, "mechanics": MechanicsLandscape, "chart": ChartLandscape}
+COPY: dict[str, str] = {}
+
+
+def copy_for(kind: str, fallback: str) -> str:
+    return COPY.get(kind) or fallback
 
 
 def render(kind: str, out: Path, seconds: float = 8.0, fps: int = 30) -> None:
@@ -212,7 +218,10 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="assets")
     parser.add_argument("--seconds", type=float, default=8.0)
+    parser.add_argument("--copy", default="")
     args = parser.parse_args()
+    if args.copy:
+        COPY.update(json.load(open(args.copy)))
     base = Path(args.out)
     for kind in PANELS:
         render(kind, base / f"sci_{kind}_l.mp4", args.seconds)

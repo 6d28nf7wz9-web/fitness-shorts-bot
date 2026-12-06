@@ -87,7 +87,7 @@ jobs:
           python hyperframes-merged/compose_long.py
           PYTHONPATH=. python hyperframes-merged/body.py             --out hyperframes-merged/assets/body_long.mp4             --width 470 --height 546 --seconds 162.83 --reps 6             --plan hyperframes-merged/assets/body_plan.json
       - name: Build native landscape science panels
-        run: PYTHONPATH=.:hyperframes-merged python hyperframes-merged/science_landscape.py --out hyperframes-merged/assets --seconds 8
+        run: PYTHONPATH=.:hyperframes-merged python hyperframes-merged/science_landscape.py --out hyperframes-merged/assets --seconds 8 --copy hyperframes-merged/assets/science_copy.json
       - name: Render long-form
         run: |
           mkdir -p out

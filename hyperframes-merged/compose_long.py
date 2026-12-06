@@ -34,12 +34,12 @@ for raw in (ASSETS / "long_captions.srt").read_text(encoding="utf-8").replace("\
 
 # section -> the body scene that matches what the voice is saying
 SECTIONS = [
-    ("THE RECOMPOSITION MYTH", 0.0, 22.0, "idle"),
-    ("KEEP DEFICITS SMALL", 22.0, 60.0, "squat"),
-    ("PRIORITIZE DAILY PROTEIN", 60.0, 96.0, "curl"),
-    ("APPLY PROGRESSIVE OVERLOAD", 96.0, 128.0, "pushup"),
-    ("PROTECT YOUR SLEEP", 128.0, 152.0, "idle"),
-    ("THE BOTTOM LINE", 152.0, TOTAL, "pushup"),
+    ("THE RECOMPOSITION MYTH", 0.0, 22.0, "pushup", 4),
+    ("KEEP DEFICITS SMALL", 22.0, 60.0, "squat", 14),
+    ("PRIORITIZE DAILY PROTEIN", 60.0, 96.0, "curl", 12),
+    ("APPLY PROGRESSIVE OVERLOAD", 96.0, 128.0, "pushup", 11),
+    ("PROTECT YOUR SLEEP", 128.0, 152.0, "idle", 6),
+    ("THE BOTTOM LINE", 152.0, TOTAL, "pushup", 8),
 ]
 SCIENCE = [
     ("anatomy", 61.0, 74.0),
@@ -47,11 +47,21 @@ SCIENCE = [
     ("chart", 152.0, 165.0),
 ]
 
-plan = [{"scene": scene, "start": start, "end": round(min(end, TOTAL), 2)} for _, start, end, scene in SECTIONS]
+plan = [{"scene": scene, "reps": reps, "start": start, "end": round(min(end, TOTAL), 2)}
+        for _, start, end, scene, reps in SECTIONS]
+
+# each science panel carries the words being spoken while it is on screen
+def narration_at(start, end):
+    chunk = [c["text"] for c in caps if c["start"] < end and c["end"] > start]
+    return " ".join(chunk)[:220].strip()
+
+
+science_copy = {kind: narration_at(start, end) for kind, start, end in SCIENCE}
+(ASSETS / "science_copy.json").write_text(json.dumps(science_copy, indent=2), encoding="utf-8")
 (ASSETS / "body_plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
 
 section_html = []
-for i, (title, start, end, scene) in enumerate(SECTIONS):
+for i, (title, start, end, scene, reps) in enumerate(SECTIONS):
     section_html.append(
         f'    <div class="clip section" id="section{i}" data-start="{start}" data-duration="{round(end - start, 2)}"'
         f' data-track-index="0"><div class="kicker">THE SCIENCE</div><div class="section-title">{title}</div></div>'
@@ -77,7 +87,7 @@ body_html = (
 )
 
 tl = []
-for i, (title, start, end, scene) in enumerate(SECTIONS):
+for i, (title, start, end, scene, reps) in enumerate(SECTIONS):
     tl.append(f'  tl.fromTo("#section{i} .section-title", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {start});')
 for i, cap in enumerate(caps):
     tl.append(f'  tl.fromTo("#cap{i}", {{ y: 16, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.18, ease: "power2.out" }}, {cap["start"]});')

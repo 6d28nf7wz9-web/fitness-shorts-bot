@@ -1,31 +1,37 @@
 [
   {
-    "scene": "idle",
+    "scene": "pushup",
+    "reps": 4,
     "start": 0.0,
     "end": 22.0
   },
   {
     "scene": "squat",
+    "reps": 14,
     "start": 22.0,
     "end": 60.0
   },
   {
     "scene": "curl",
+    "reps": 12,
     "start": 60.0,
     "end": 96.0
   },
   {
     "scene": "pushup",
+    "reps": 11,
     "start": 96.0,
     "end": 128.0
   },
   {
     "scene": "idle",
+    "reps": 6,
     "start": 128.0,
     "end": 152.0
   },
   {
     "scene": "pushup",
+    "reps": 8,
     "start": 152.0,
     "end": 162.83
   }
