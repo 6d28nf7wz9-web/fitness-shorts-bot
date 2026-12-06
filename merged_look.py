@@ -55,15 +55,34 @@ def run(cmd, **kwargs):
     subprocess.run(cmd, check=True, **kwargs)
 
 
-def hyperframes_bin() -> str:
-    """A pinned HyperFrames CLI just for this step, so the rest of the run is untouched."""
-    local = WORK / "hf"
-    binary = local / "node_modules" / ".bin" / "hyperframes"
-    if not binary.exists():
-        local.mkdir(parents=True, exist_ok=True)
-        run(["npm", "install", "--no-save", "--prefix", str(local), f"hyperframes@{HF_VERSION}"],
-            cwd=str(local))
-    return str(binary)
+def hyperframes_candidates() -> list[str]:
+    """Every HyperFrames CLI this run can use, best first.
+
+    The workflow already installs one globally; using it avoids a second
+    network install that can fail mid-run. A pinned copy is installed only when
+    no global CLI exists, and a failed install is not fatal.
+    """
+    found = []
+    global_bin = shutil.which("hyperframes")
+    if global_bin:
+        found.append(global_bin)
+    local = WORK / "hf" / "node_modules" / ".bin" / "hyperframes"
+    if local.exists():
+        found.append(str(local))
+    else:
+        for attempt in (1, 2):
+            try:
+                (WORK / "hf").mkdir(parents=True, exist_ok=True)
+                run(["npm", "install", "--no-save", "--prefix", str(WORK / "hf"),
+                     f"hyperframes@{HF_VERSION}"], cwd=str(WORK / "hf"))
+                if local.exists():
+                    found.append(str(local))
+                break
+            except Exception:
+                print(f"MERGED_LOOK: npm install attempt {attempt} failed")
+        else:
+            print("MERGED_LOOK: no pinned HyperFrames CLI available")
+    return found
 
 
 def build() -> bool:
@@ -99,9 +118,19 @@ def build() -> bool:
          "--plan", str(WORK / "assets" / "body_plan.json")], env=env)
 
     silent = WORK / "silent.mp4"
-    run([hyperframes_bin(), "render", str(WORK), "-c", "index.html", "-o", str(silent), "-q", "looks"],
-        cwd=str(WORK))
-    if not silent.exists() or silent.stat().st_size < 200_000:
+    rendered = False
+    for binary in hyperframes_candidates():
+        try:
+            print(f"MERGED_LOOK: rendering with {binary}")
+            run([binary, "render", str(WORK), "-c", "index.html", "-o", str(silent), "-q", "looks"],
+                cwd=str(WORK))
+        except Exception:
+            print(f"MERGED_LOOK: render failed with {binary}")
+            continue
+        if silent.exists() and silent.stat().st_size >= 200_000:
+            rendered = True
+            break
+    if not rendered:
         print("MERGED_LOOK: skipped - HyperFrames produced no usable video")
         return False
 
