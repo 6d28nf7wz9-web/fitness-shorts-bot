@@ -1,9 +1,14 @@
 """The hook opens on an everyday fact and scene 2 pivots it onto training."""
 import unittest
 
-from gen_script import HOOK_FITNESS_WORDS, everyday_hook_problem
+from gen_script import (
+    HOOK_FITNESS_WORDS,
+    everyday_hook_problem,
+    hook_quality_problem,
+)
 
-EVERYDAY = "When you touch a hot pan, the metal burns before the food does."
+# The reel that set the pattern: an ordinary fact that corrects what you assume.
+EVERYDAY = "Your finger on a hot pan, and the pain is not from the heat itself."
 PIVOT = "The same thing happens inside a muscle after a hard session."
 
 
@@ -14,6 +19,43 @@ def scenes(*lines):
 class EverydayHookTests(unittest.TestCase):
     def test_everyday_fact_then_pivot_is_accepted(self):
         self.assertIsNone(everyday_hook_problem(scenes(EVERYDAY, PIVOT)))
+
+    def test_the_reel_hook_shape_is_accepted(self):
+        self.assertIsNone(hook_quality_problem(
+            "Your finger on a hot pan, and the pain is not from the heat itself.",
+            [{"narration": PIVOT}]))
+
+    def test_a_feeling_is_rejected(self):
+        problem = hook_quality_problem(
+            "Your sleep feels lighter after a few drinks.",
+            [{"narration": PIVOT}])
+        self.assertIn("feeling", problem)
+
+    def test_a_restatement_without_a_reversal_is_rejected(self):
+        problem = hook_quality_problem(
+            "Your sleep gets lighter after a few drinks.",
+            [{"narration": PIVOT}])
+        self.assertIn("restates the obvious", problem)
+
+    def test_the_alcohol_hook_from_the_last_sample_is_rejected(self):
+        problem = everyday_hook_problem(scenes(
+            "Your sleep feels lighter after a few drinks.",
+            "That same disruption hits your recovery hormones after a hard workout.",
+            "You'll learn how alcohol before bed blunts growth hormone release.",
+            "Skip the nightcap; instead sip herbal tea to protect hormone spikes."))
+        self.assertIsNotNone(problem)
+
+    def test_a_number_counts_as_a_surprise(self):
+        self.assertIsNone(hook_quality_problem(
+            "Your body loses 2 cups of water just breathing overnight.",
+            [{"narration": PIVOT}]))
+
+    def test_a_hook_about_the_videos_own_subject_is_rejected(self):
+        problem = hook_quality_problem(
+            "Alcohol is not why you wake up at three in the morning.",
+            [{"narration": "Alcohol before bed blunts growth hormone release."},
+             {"narration": "Skip the alcohol; sip herbal tea instead."}])
+        self.assertIn("video's own subject", problem)
 
     def test_fitness_subject_in_the_hook_is_rejected(self):
         problem = everyday_hook_problem(scenes(

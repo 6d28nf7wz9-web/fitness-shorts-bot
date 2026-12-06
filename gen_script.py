@@ -617,14 +617,16 @@ RETENTION STRUCTURE - follow this order:
 
 1) HOOK (first 1-2 seconds) - an everyday fact, never a fitness line:
 5-11 spoken words.
-Open on one striking, true fact from ordinary life, the human body, or physics:
-something the viewer has felt themselves and never had explained (why a hot pan
-burns less than the metal, why wet skin feels colder, why your hand shakes after
-carrying something heavy, why a cold drink sweats). It must be interesting on
-its own, with no fitness context at all.
+Open on one striking, true fact from ordinary life, the human body, or physics
+that CORRECTS what the viewer already assumes. The shape to aim for is "your
+finger on a hot pan, and the pain is not from the heat itself": the viewer must
+think "wait, how?" and need a beat to resolve it. A fact the viewer would just
+nod at, a feeling ("your sleep feels lighter"), or a restatement of the video's
+own subject is not a hook and will be rejected.
+It must be interesting on its own, with no fitness context at all.
 The hook MUST NOT mention exercise, training, the gym, muscles, reps, sets,
-food, diet, calories, protein or fat loss. The viewer should be thinking "how?"
-or "why?", and should not yet know this is a fitness video.
+food, diet, calories, protein or fat loss, and it must not name the video's
+subject: the viewer should not yet know this is a fitness video.
 Choose ONE mechanism and rotate it across uploads: a surprising body fact, a
 small everyday physics question, or a contrast the viewer has noticed.
 Do not reuse the same opening structure in consecutive Shorts.
@@ -675,7 +677,8 @@ STRICT SCRIPT RULES:
   or spoken disclaimer. The final scene MUST include a natural topic-specific
   question mark and the exact word "follow" with a brief FitFuel invitation.
 - Before returning, verify: 4-5 scenes, 45-72 total narration words,
-  first scene 5-11 words with no fitness or food words in it, scene 2 pivots
+  first scene 5-11 words with no fitness or food words in it, that first scene
+  correcting an assumption rather than restating the topic, scene 2 pivots
   that fact onto training, final scene has "?" and "follow", and sources are
   selected only from the supplied PMID list.
 - Title must accurately match the video, include the main topic naturally, and stay within 60 characters.
@@ -800,6 +803,74 @@ PIVOT_LINK_WORDS = (
 )
 
 
+# A feeling or a maybe is not a fact: "your sleep feels lighter" is an observation,
+# not the "wait, how?" claim the hook has to be.
+HOOK_SOFT_WORDS = (
+    "feels", "feel", "seems", "seem", "may", "might", "probably", "sometimes",
+    "often", "usually", "kind of", "sort of", "a bit", "tends to",
+)
+
+# The hook has to correct something the viewer already assumes. The reel that set
+# the pattern: your finger on a hot pan, and the pain is not from the heat itself.
+HOOK_REVERSAL_PATTERNS = (
+    r"\bnot\b", r"\bisn'?t\b", r"\baren'?t\b", r"\bdoesn'?t\b", r"\bdon'?t\b",
+    r"\bnever\b", r"\bnothing\b", r"\bno\b", r"\bnone\b", r"\bwrong\b",
+    r"\bmyth\b", r"\bopposite\b", r"\binstead\b", r"\bexcept\b",
+)
+
+HOOK_STOPWORDS = frozenset(
+    """a an and are as at be been before because but by can could did do does for
+    from get gets got had has have how i if in into is it its just like make makes
+    more most my of on one only or other our out over same she so some than that
+    the their them then there these they this those to too up very was we were
+    what when where which while who why will with would you your yours""".split()
+)
+
+
+def _content_words(text):
+    return [
+        w for w in re.findall(r"[a-z']+", str(text).lower())
+        if w not in HOOK_STOPWORDS and len(w) > 3
+    ]
+
+
+def _subject_words(later_scenes):
+    """Words the rest of the script keeps coming back to: the video's own subject."""
+    seen = {}
+    for scene in later_scenes:
+        for word in set(_content_words(scene.get("narration", ""))):
+            seen[word] = seen.get(word, 0) + 1
+    return {word for word, count in seen.items() if count >= 2}
+
+
+def hook_quality_problem(hook, later_scenes=()):
+    """Reject a hook that restates the topic instead of surprising the viewer."""
+    text = str(hook).strip().lower()
+    for phrase in HOOK_SOFT_WORDS:
+        if re.search(rf"\b{re.escape(phrase)}\b", text):
+            return (
+                f"hook states a feeling or a maybe ({phrase!r}); it must state a "
+                "fact that corrects what the viewer already assumes"
+            )
+    has_number = bool(re.search(r"\d", text)) or any(
+        re.search(rf"\b{word}\b", text)
+        for word in ("twice", "double", "half", "percent")
+    )
+    if not has_number and not any(re.search(p, text) for p in HOOK_REVERSAL_PATTERNS):
+        return (
+            "hook restates the obvious; it needs a reversal like 'the pain is not "
+            "from the heat' or a number the viewer did not know"
+        )
+    subject = _subject_words(later_scenes)
+    for word in _content_words(text):
+        if word in subject:
+            return (
+                f"hook is about the video's own subject ({word!r}); open on "
+                "something outside it and pivot in scene 2"
+            )
+    return None
+
+
 def everyday_hook_problem(scenes):
     """Reject hooks that open on the fitness subject instead of an everyday fact."""
     if not scenes:
@@ -820,7 +891,7 @@ def everyday_hook_problem(scenes):
         return "scene 2 must pivot the everyday fact onto the body under training"
     if not any(re.search(rf"\b{re.escape(w)}\b", pivot) for w in PIVOT_LINK_WORDS):
         return "scene 2 must connect the everyday fact to the training idea"
-    return None
+    return hook_quality_problem(hook, scenes[1:])
 
 
 def validate(data):
