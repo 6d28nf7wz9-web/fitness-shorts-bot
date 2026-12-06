@@ -289,6 +289,46 @@ def pushup_targets(dip: float, floor: float = 1440.0) -> Targets:
     )
 
 
+def shift(joints, dx: float, dy: float = 0.0):
+    """Translate a joint map, for framing after the pose is solved."""
+    return {name: ((a[0] + dx, a[1] + dy), (b[0] + dx, b[1] + dy))
+            for name, (a, b) in joints.items()}
+
+
+def bounds(fig: "Figure", joints, pad: float = 0.0):
+    """Bounding box of a joint map, including head radius and stroke pad."""
+    xs, ys = [], []
+    for seg in fig._ordered():
+        (sx, sy), (ex, ey) = joints[seg.name]
+        if seg.kind == "circle":
+            r = seg.length / 2 + seg.thickness / 2
+            cx, cy = (sx + ex) / 2, (sy + ey) / 2
+            xs += [cx - r, cx + r]
+            ys += [cy - r, cy + r]
+        else:
+            r = seg.thickness / 2
+            xs += [sx - r, ex + r]
+            ys += [sy - r, ey + r]
+    return min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad
+
+
+def centre_x(fig: "Figure", joints, width: float = 1080.0, margin: float = 70.0):
+    """Shift that centres the figure horizontally inside `width`."""
+    x0, _, x1, _ = bounds(fig, joints)
+    return (width - (x1 - x0)) / 2 - x0
+
+
+def transform(joints, scale: float = 1.0, origin=(540, 1500), offset=(0, 0)):
+    """Scale a joint map about `origin` and shift it, for framing the shot."""
+    ox, oy = origin
+    dx, dy = offset
+
+    def point(p):
+        return ((p[0] - ox) * scale + ox + dx, (p[1] - oy) * scale + oy + dy)
+
+    return {name: (point(a), point(b)) for name, (a, b) in joints.items()}
+
+
 def squat_targets(depth: float, floor: float = 1440.0) -> Targets:
     """depth 0 = standing tall, 1 = thighs near parallel."""
     foot_x = 540.0
