@@ -1,0 +1,78 @@
+name: Presenter look - long-form sample
+
+# Landscape sample of the presenter look: paper sheet + narrating stickman.
+# Pilot only. Nothing is uploaded and daily.yml is not touched.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sections:
+        description: "How many script sections to build"
+        required: true
+        type: string
+        default: "6"
+      quality:
+        description: "Render quality preset"
+        required: true
+        type: choice
+        options: [draft, looks, delivery]
+        default: looks
+
+permissions:
+  contents: read
+
+concurrency:
+  group: presenter-longform-preview
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1"
+      KOKORO_VOICE: am_michael
+      KOKORO_MODEL_DIR: ${{ github.workspace }}/.kokoro-model
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Cache Kokoro model
+        uses: actions/cache@v4
+        with:
+          path: .kokoro-model
+          key: kokoro-model-v1.0-fp32
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Install HyperFrames CLI
+        run: npm install --no-save hyperframes@0.10.15
+      - name: Install headless Chrome shell
+        run: |
+          npx --yes @puppeteer/browsers install chrome-headless-shell@158.0.8127.88 --path "$HOME/.cache/hf-chrome"
+          BIN="$(find "$HOME/.cache/hf-chrome" -type f -name chrome-headless-shell | head -1)"
+          echo "HYPERFRAMES_BROWSER_PATH=$BIN" >> "$GITHUB_ENV"
+      - name: Build the sample
+        run: |
+          python presenter_longform_sample.py --script queue/L001.json \
+            --out-dir output/presenter_long --sections "${{ inputs.sections }}"
+      - name: Probe
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate \
+            -of default=nw=1 output/presenter_long/presenter_longform_sample.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: presenter-longform-${{ github.run_number }}
+          path: |
+            output/presenter_long/presenter_longform_sample.mp4
+            output/presenter_long/index.html
+            output/presenter_long/sections.json
+          if-no-files-found: error
