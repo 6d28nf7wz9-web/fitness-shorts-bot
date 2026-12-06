@@ -18,6 +18,13 @@ on:
         options: [draft, looks, delivery]
         default: looks
 
+  push:
+    paths:
+      - "presenter_longform_sample.py"
+      - "merged_look/compose_presenter_landscape.py"
+      - "merged_look/presenter.py"
+      - ".github/workflows/presenter-longform-preview.yml"
+
 permissions:
   contents: read
 
@@ -31,6 +38,7 @@ jobs:
     timeout-minutes: 60
     env:
       PYTHONUNBUFFERED: "1"
+      SECTIONS: ${{ inputs.sections || '6' }}
       KOKORO_VOICE: am_michael
       KOKORO_MODEL_DIR: ${{ github.workspace }}/.kokoro-model
     steps:
@@ -63,7 +71,7 @@ jobs:
       - name: Build the sample
         run: |
           python presenter_longform_sample.py --script queue/L001.json \
-            --out-dir output/presenter_long --sections "${{ inputs.sections }}"
+            --out-dir output/presenter_long --sections "$SECTIONS"
       - name: Probe
         run: |
           ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate \
