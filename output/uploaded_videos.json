@@ -1036,5 +1036,19 @@
     "uploaded_at": "2026-12-06T14:32:16.482162+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "v2Jz-BWBth0",
+    "title": "Natural Recovery: Gadgets vs Basics?",
+    "topic": "Natural Recovery Gadget Check",
+    "series": "Natural vs Enhanced",
+    "episode_number": 17,
+    "episode_topic": "Fresh angle: a new evidence-based question about natural progress, training, recovery, genetics, or supplement claims. Avoid all previously covered episode topics.",
+    "hook": "Recovery gadgets may not have a clear winner.",
+    "script_word_count": 54,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-06T19:23:19.671093+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
