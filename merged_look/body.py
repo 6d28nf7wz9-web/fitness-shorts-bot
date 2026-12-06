@@ -18,6 +18,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 import stickman_rig as rig
+import stickman_library as library
 
 INK = (24, 24, 28, 255)
 ACCENT = (214, 32, 39, 255)
@@ -75,8 +76,8 @@ def pose_for(scene: str, t: float, reps: int, seconds: float):
     return rig.pushup_targets(ease, floor=1460.0)
 
 
-def body_frame(t: float, seconds: float, reps: int, accent: bool = True, scene: str = "pushup", box=None) -> Image.Image:
-    targets = pose_for(scene, t, reps, seconds)
+def body_frame(t: float, seconds: float, reps: int, accent: bool = True, scene: str = "pushup", box=None, targets=None, props=()) -> Image.Image:
+    targets = targets if targets is not None else pose_for(scene, t, reps, seconds)
     pose = rig.solve_targets(FIGURE, targets)
     joints = FIGURE.joints(pose, hip=targets.hip)
 
@@ -97,6 +98,8 @@ def body_frame(t: float, seconds: float, reps: int, accent: bool = True, scene: 
             _head(draw, cx, cy, seg.length / 2)
         else:
             _tapered(draw, [a, b], width=seg.thickness)
+    if props:
+        library._props(draw, props, joints, pt, 1.0)
     if accent:
         # brand red on the working muscle: a soft chest marker that pulses
         shoulder = pt(joints["neck"][1])
@@ -122,14 +125,22 @@ def render(out: Path, width: int, height: int, seconds: float, reps: int, fps: i
         for index in range(total):
             t = index / fps
             scene, scene_seconds, scene_reps = "pushup", seconds, reps
+            pose_targets = None
+            seg_props = ()
             if plan:
                 for seg in plan:
                     if seg["start"] <= t < seg["end"]:
                         scene = seg.get("scene", "pushup")
                         scene_seconds = max(1.0, seg["end"] - seg["start"])
                         scene_reps = seg.get("reps", max(1, int(scene_seconds / 2.2)))
+                        if seg.get("id"):
+                            entry = library.BY_ID[seg["id"]]
+                            pose_targets = entry.targets(t - seg["start"])
+                            seg_props = entry.props
                         break
-            image = body_frame(t, scene_seconds, scene_reps, scene=scene, box=box_for(width, height, zoom))
+            image = body_frame(t, scene_seconds, scene_reps, scene=scene,
+                               box=box_for(width, height, zoom), targets=pose_targets,
+                               props=seg_props)
             image = image.resize((width, height), Image.LANCZOS).convert("RGB")
             process.stdin.write(image.tobytes())
     finally:

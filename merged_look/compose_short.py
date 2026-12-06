@@ -58,12 +58,15 @@ for index, line in enumerate(lines):
     end = max(spoken_end, min(nxt - 0.04, spoken_end + 0.9))
     caps.append({"start": round(start, 3), "end": round(end, 3), "words": line})
 
-CYCLE = ["pushup", "squat", "curl"]
+import stickman_library as library
+
+picked = library.pick_for_scenes([s["narration"] for s in scenes])
 plan = [
-    {"scene": CYCLE[i % len(CYCLE)], "reps": max(1, int(round(durations[i] / 2.4))),
+    {"id": entry.id, "scene": entry.group, "reps": max(1, int(round(durations[i] / entry.tempo))),
      "start": starts[i], "end": round(starts[i] + durations[i], 2)}
-    for i in range(len(scenes))
+    for i, entry in enumerate(picked)
 ]
+print("drawings:", ", ".join(e.id for e in picked))
 (OUT / "assets" / "body_plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
 
 scene_html = []
