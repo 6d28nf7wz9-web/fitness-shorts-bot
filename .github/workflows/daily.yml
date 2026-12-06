@@ -186,8 +186,15 @@ jobs:
 
           git diff --staged --quiet || git commit -m "Save video history and performance memory"
 
-          git pull --rebase
-          git push
+          # The history commit must not be lost to a concurrent push.
+          pushed=0
+          for attempt in 1 2 3 4; do
+            if git pull --rebase && git push; then pushed=1; break; fi
+            echo "push attempt $attempt failed, retrying"
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          [ "$pushed" = "1" ]
 
       - name: Keep video if something failed
         if: failure()

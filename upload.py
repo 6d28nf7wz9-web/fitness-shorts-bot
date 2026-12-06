@@ -1,6 +1,7 @@
 
 import json
 import os
+import socket
 import time
 from datetime import datetime, timezone
 
@@ -19,6 +20,11 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.readonly",
     "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
+
+# Network-level failures that are safe to retry on a resumable upload.
+TRANSIENT_ERRORS = (ConnectionError, TimeoutError, socket.timeout, socket.gaierror)
+RETRYABLE_STATUS = (429, 500, 502, 503, 504)
+MAX_UPLOAD_RETRIES = 6
 
 PRIVACY = os.getenv("UPLOAD_PRIVACY", "private")
 UPLOAD_LOG = "output/uploaded_videos.json"
@@ -152,6 +158,8 @@ def main():
             "description": script["description"],
             "tags": tags,
             "categoryId": "17",
+            "defaultLanguage": "en",
+            "defaultAudioLanguage": "en",
         },
         "status": {
             "privacyStatus": PRIVACY,
@@ -180,10 +188,18 @@ def main():
         try:
             _, response = request.next_chunk()
         except HttpError as e:
-            if e.resp.status in (500, 502, 503, 504) and retries < 5:
+            if e.resp.status in RETRYABLE_STATUS and retries < MAX_UPLOAD_RETRIES:
                 retries += 1
-                print(f"Server error {e.resp.status}, retry {retries}/5")
-                time.sleep(2 ** retries)
+                print(f"Server error {e.resp.status}, retry {retries}/{MAX_UPLOAD_RETRIES}")
+                time.sleep(min(2 ** retries, 60))
+                continue
+            raise
+        except TRANSIENT_ERRORS as e:
+            # A dropped connection must not cost the whole 20-minute render.
+            if retries < MAX_UPLOAD_RETRIES:
+                retries += 1
+                print(f"Network error {type(e).__name__}, retry {retries}/{MAX_UPLOAD_RETRIES}")
+                time.sleep(min(2 ** retries, 60))
                 continue
             raise
 
