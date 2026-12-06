@@ -63,10 +63,10 @@ for i, (scene, start, dur) in enumerate(zip(scenes, starts, durations)):
         bars = [("D1", 20), ("D7", 140), ("D14", 280), ("D30", 600)]
         rows = []
         for name, value in bars:
-            h = 40 + (value / 600.0) * 420
+            h = 30 + (value / 600.0) * 285
             rows.append(
                 f'<div class="bar-col"><div class="bar-value">{value}</div>'
-                f'<div class="bar" data-h="{h:.0f}"></div><div class="bar-name">{name}</div></div>'
+                f'<div class="bar" style="height:{h:.0f}px"></div><div class="bar-name">{name}</div></div>'
             )
         extra = (
             '\n      <div class="chart"><div class="chart-title">TOTAL REPS, CUMULATIVE</div>'
