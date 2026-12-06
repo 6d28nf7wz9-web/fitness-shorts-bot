@@ -74,7 +74,13 @@ def main() -> int:
          "--plan", str(assets / "presenter_plan.json")], env={"PYTHONPATH": str(ROOT)})
     shutil.copyfile(HERE / "hyperframes.json", work / "hyperframes.json")
 
-    binary = shutil.which("hyperframes") or str(work / "hf" / "node_modules" / ".bin" / "hyperframes")
+    candidates = [shutil.which("hyperframes"),
+                  str(ROOT / "node_modules" / ".bin" / "hyperframes"),
+                  str(work / "node_modules" / ".bin" / "hyperframes")]
+    binary = next((c for c in candidates if c and Path(c).exists()), "")
+    if not binary:
+        raise SystemExit("no HyperFrames CLI found: " + repr(candidates))
+    print(f"hyperframes: {binary}", flush=True)
     silent = work / "silent.mp4"
     run([binary, "render", str(work), "-c", "index.html", "-o", str(silent), "-q", "looks"],
         cwd=str(work))
