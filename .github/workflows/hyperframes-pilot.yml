@@ -1,0 +1,70 @@
+name: HyperFrames pilot
+
+# Pilot only: renders the HyperFrames composition in hyperframes-pilot/.
+# It never touches daily.yml or the publishing pipeline.
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Render quality preset"
+        required: true
+        type: choice
+        options: [draft, looks, delivery]
+        default: looks
+  push:
+    paths:
+      - "hyperframes-pilot/**"
+      - ".github/workflows/hyperframes-pilot.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install HyperFrames CLI
+        run: npm install --no-save hyperframes@0.10.15
+
+      - name: Install headless Chrome shell
+        run: |
+          npx --yes @puppeteer/browsers install chrome-headless-shell@158.0.8127.88 --path "$HOME/.cache/hf-chrome"
+          BIN="$(find "$HOME/.cache/hf-chrome" -type f -name chrome-headless-shell | head -1)"
+          echo "HYPERFRAMES_BROWSER_PATH=$BIN" >> "$GITHUB_ENV"
+          "$BIN" --version
+
+      - name: Lint and check the composition
+        run: npx hyperframes check hyperframes-pilot
+
+      - name: Render 1080x1920 MP4
+        run: |
+          mkdir -p out
+          START=$(date +%s)
+          npx hyperframes render hyperframes-pilot -o out/hyperframes-pilot.mp4 -q "${{ inputs.quality || 'looks' }}"
+          END=$(date +%s)
+          echo "RENDER_SECONDS=$((END-START))" >> "$GITHUB_ENV"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate -of default=nw=1 out/hyperframes-pilot.mp4 | tee out/probe.txt
+          echo "render_seconds=$((END-START))" >> out/probe.txt
+
+      - name: Upload pilot render
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperframes-pilot-${{ github.run_number }}
+          path: |
+            out/hyperframes-pilot.mp4
+            out/probe.txt
+          if-no-files-found: error
+          retention-days: 14
