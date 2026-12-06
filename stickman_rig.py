@@ -380,12 +380,12 @@ def squat_front_targets(depth: float, floor: float = 1440.0) -> Targets:
 
 def curl_targets(curl: float, floor: float = 1440.0) -> Targets:
     """Standing bicep curl, front view. curl 0 = arms hanging, 1 = fully curled."""
-    hip = (540.0, floor - 462.0)
+    hip = (540.0, floor - LEG)
     shoulder = (540.0, hip[1] - TORSO)
-    elbow_x = 540.0 + 86.0
-    elbow_y = shoulder[1] + 150.0
-    hand_x = elbow_x + 16.0 + 46.0 * curl
-    hand_y = elbow_y + 190.0 - 330.0 * curl
+    elbow_x = 540.0 + 0.20 * ARM
+    elbow_y = shoulder[1] + 0.55 * ARM
+    hand_x = elbow_x + 0.06 * ARM + 0.14 * ARM * curl
+    hand_y = elbow_y + 0.73 * ARM - 1.34 * ARM * curl
     return Targets(
         hip=hip,
         shoulder=shoulder,
