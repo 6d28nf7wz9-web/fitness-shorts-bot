@@ -44,6 +44,9 @@ for d in durations:
     acc += d
 total = round(acc, 2)
 
+# The script generator allows four or five scenes, so nothing here may assume five.
+LAST = len(scenes) - 1
+
 PAPER, INK, RED, MUTED = "#FCFBF9", "#16181C", "#D62027", "#73737a"
 
 lines, cur, cur_len = [], [], 0
@@ -89,7 +92,7 @@ def title_size(title):
 scene_html = []
 for i, (scene, start, dur) in enumerate(zip(scenes, starts, durations)):
     extra = ""
-    if i == 4:
+    if i == LAST:
         bars = [("D1", 20), ("D7", 140), ("D14", 280), ("D30", 600)]
         rows = []
         for name, value in bars:
@@ -121,22 +124,22 @@ for i, cap in enumerate(caps):
     )
 
 tl = []
-for i in range(5):
+for i in range(len(scenes)):
     tl.append(f'  tl.fromTo("#day{i}", {{ y: 60, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {starts[i]});')
     tl.append(f'  tl.fromTo("#sub{i}", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }}, {round(starts[i] + 0.18, 2)});')
-tl.append(f'  tl.to("#body", {{ scale: 0.55, transformOrigin: "100% 100%", duration: 0.55, ease: "power2.inOut" }}, {round(starts[4] - 0.15, 2)});')
+tl.append(f'  tl.to("#body", {{ scale: 0.55, transformOrigin: "100% 100%", duration: 0.55, ease: "power2.inOut" }}, {round(starts[LAST] - 0.15, 2)});')
 tl.append('  tl.fromTo("#pfill", { width: 0 }, { width: 1080, duration: %s, ease: "none" }, 0);' % total)
 tl.append('  tl.fromTo("#railfill", { height: 0 }, { height: 1100, duration: %s, ease: "none" }, 0);' % total)
 tl.append('  const counterObj = { v: 0 };')
 tl.append(
-    f'  tl.to(counterObj, {{ v: 15, duration: {round(starts[4] - starts[0] - 1.0, 2)}, ease: "none", '
+    f'  tl.to(counterObj, {{ v: 15, duration: {round(starts[LAST] - starts[0] - 1.0, 2)}, ease: "none", '
     f'onUpdate: () => {{ document.getElementById("counter").textContent = String(Math.round(counterObj.v)).padStart(2, "0"); }} }}, {round(starts[0] + 0.4, 2)});'
 )
 tl.append(
     f'  tl.fromTo(".bar", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.55, ease: "power3.out", stagger: 0.16, '
-    f'transformOrigin: "bottom center" }}, {round(starts[4] + 1.0, 2)});'
+    f'transformOrigin: "bottom center" }}, {round(starts[LAST] + 1.0, 2)});'
 )
-tl.append(f'  tl.fromTo(".bar-value", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, stagger: 0.16 }}, {round(starts[4] + 1.35, 2)});')
+tl.append(f'  tl.fromTo(".bar-value", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, stagger: 0.16 }}, {round(starts[LAST] + 1.35, 2)});')
 for i, cap in enumerate(caps):
     for j, w in enumerate(cap["words"]):
         start = round(w["t"], 3)
