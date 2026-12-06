@@ -87,7 +87,9 @@ jobs:
               capture_output=True, text=True,
           )
           try:
-              runs = [r for r in json.loads(raw.stdout or "[]") if r.get("event") != "push"]
+              # Only real scheduled slots count: a failed preview or manual run
+              # must never turn into an extra published video.
+              runs = [r for r in json.loads(raw.stdout or "[]") if r.get("event") == "schedule"]
           except ValueError:
               raise SystemExit(0)
           if not runs:
