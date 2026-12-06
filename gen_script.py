@@ -615,24 +615,39 @@ Return ONLY valid JSON with exactly these keys:
 
 RETENTION STRUCTURE - follow this order:
 
-1) HOOK (first 1-2 seconds):
-4-9 spoken words.
-Choose ONE hook mechanism and rotate it across uploads: a specific problem,
-a surprising contrast, a direct challenge, or a concrete result.
+1) HOOK (first 1-2 seconds) - an everyday fact, never a fitness line:
+5-11 spoken words.
+Open on one striking, true fact from ordinary life, the human body, or physics:
+something the viewer has felt themselves and never had explained (why a hot pan
+burns less than the metal, why wet skin feels colder, why your hand shakes after
+carrying something heavy, why a cold drink sweats). It must be interesting on
+its own, with no fitness context at all.
+The hook MUST NOT mention exercise, training, the gym, muscles, reps, sets,
+food, diet, calories, protein or fat loss. The viewer should be thinking "how?"
+or "why?", and should not yet know this is a fitness video.
+Choose ONE mechanism and rotate it across uploads: a surprising body fact, a
+small everyday physics question, or a contrast the viewer has noticed.
 Do not reuse the same opening structure in consecutive Shorts.
 Use the strongest measured hooks as inspiration for specificity, never copy wording.
 No greeting, channel name, setup, or generic openings.
 
-2) PAYOFF PROMISE:
+2) PIVOT (scene 2) - turn that fact onto training:
+One spoken sentence that lands the everyday fact on the body under training
+("the same thing happens inside a muscle after a hard session"). This is the
+sudden turn: the viewer came for the everyday fact and is now inside the
+fitness information. Do not announce the turn with "speaking of fitness" or
+"that brings me to".
+
+3) PAYOFF PROMISE:
 Tell viewers exactly what they will learn or fix.
 Do not say "watch until the end".
 
-3) VALUE:
+4) VALUE:
 Explain one main idea with a concrete example
 and a simple action.
 Keep each scene focused on one thought.
 
-4) PAYOFF / LOOP:
+5) PAYOFF / LOOP:
 Deliver the promised answer.
 End with a short phrase that naturally echoes the opening idea.
 
@@ -643,10 +658,10 @@ STRICT SCRIPT RULES:
 - visual_instruction must describe the actual subject anatomy/process, what moves, where it moves, and the key visual labels; do not describe a generic title card.
 - Optional anatomy_focus vocabulary: lungs, breathing, oxygen, airway, trachea, bronchi, heart, circulation, blood_flow, biceps, arm_muscle, quadriceps, knee_extension, muscle_fiber, sarcomere, contraction, spine, posture, muscle_map, muscles, anatomy. Use one exact value or null; omit it when uncertain.
 - Match the illustration to the exact spoken sentence. If explaining dietary fiber, show food fiber travelling through the digestive tract and its relevant effect; if explaining an exercise, show the body position, joints, and muscles involved; if explaining a muscle, show that muscle anatomically; if explaining metabolism, show the actual energy pathway.
-- Total narration: aim for 50-55 spoken words (hard limit 45-68),
-  designed for roughly 18-27 seconds at a natural speaking pace.
+- Total narration: aim for 52-58 spoken words (hard limit 45-72),
+  designed for roughly 20-28 seconds at a natural speaking pace.
 - Count spoken words before returning JSON; stay comfortably inside the limit.
-- Hook scene: 4-9 words.
+- Hook scene: 5-11 words, and about an everyday fact, not a fitness one.
 - Each later scene: usually 8-17 words.
 - One video = one idea. Do not cram multiple tips into one Short.
 - Use "you" and everyday language.
@@ -659,9 +674,10 @@ STRICT SCRIPT RULES:
 - No long intro, greeting, recap, generic like-and-subscribe,
   or spoken disclaimer. The final scene MUST include a natural topic-specific
   question mark and the exact word "follow" with a brief FitFuel invitation.
-- Before returning, verify: 4-5 scenes, 50-55 total narration words,
-  first scene 4-9 words, final scene has "?" and "follow", and sources
-  are selected only from the supplied PMID list.
+- Before returning, verify: 4-5 scenes, 45-72 total narration words,
+  first scene 5-11 words with no fitness or food words in it, scene 2 pivots
+  that fact onto training, final scene has "?" and "follow", and sources are
+  selected only from the supplied PMID list.
 - Title must accurately match the video, include the main topic naturally, and stay within 60 characters.
 - Front-load the clearest topic phrase; create curiosity through a specific viewer problem or useful payoff, never misleading clickbait.
 - Make each title distinct from recent uploads; avoid generic titles such as "Build Muscle Faster" without a specific angle.
@@ -764,6 +780,49 @@ def validate_packaging(title, topic, description):
     return None
 
 
+# The hook opens on ordinary life, so it must not give the fitness subject away.
+HOOK_FITNESS_WORDS = (
+    "workout", "workouts", "training", "train", "trained", "exercise", "exercises",
+    "gym", "muscle", "muscles", "protein", "rep", "reps", "sets", "diet", "diets",
+    "calorie", "calories", "cardio", "lifting", "lift", "squat", "squats",
+    "pushup", "pushups", "push-up", "push-ups", "dumbbell", "dumbbells",
+    "barbell", "treadmill", "stretching", "fat loss", "bodybuilder",
+)
+
+# Scene 2 has to land the everyday fact on the body under training.
+PIVOT_BODY_WORDS = (
+    "muscle", "muscles", "body", "tissue", "cells", "fibers", "fibres", "training",
+    "train", "workout", "exercise", "recovery", "strength", "energy", "fatigue",
+)
+PIVOT_LINK_WORDS = (
+    "same", "this", "that", "here", "which", "because", "so", "exactly",
+    "similar", "happens", "means",
+)
+
+
+def everyday_hook_problem(scenes):
+    """Reject hooks that open on the fitness subject instead of an everyday fact."""
+    if not scenes:
+        return "no scenes"
+    hook = str(scenes[0].get("narration", "")).strip().lower()
+    if not hook:
+        return "hook is empty"
+    for word in HOOK_FITNESS_WORDS:
+        if re.search(rf"\b{re.escape(word)}\b", hook):
+            return (
+                f"hook opens on the fitness subject ({word!r}); "
+                "open on an everyday fact instead"
+            )
+    if len(scenes) < 2:
+        return "no pivot scene"
+    pivot = str(scenes[1].get("narration", "")).strip().lower()
+    if not any(re.search(rf"\b{re.escape(w)}\b", pivot) for w in PIVOT_BODY_WORDS):
+        return "scene 2 must pivot the everyday fact onto the body under training"
+    if not any(re.search(rf"\b{re.escape(w)}\b", pivot) for w in PIVOT_LINK_WORDS):
+        return "scene 2 must connect the everyday fact to the training idea"
+    return None
+
+
 def validate(data):
     required = (
         "series",
@@ -847,17 +906,21 @@ def validate(data):
     if "?" not in final_line or not any(word in final_line for word in ("follow", "next episode", "next part")):
         return "final scene needs a comment question and a short follow invitation"
 
-    if not 45 <= total_words <= 68:
+    if not 45 <= total_words <= 72:
         return (
             f"narration is {total_words} words "
-            "(target 45-68)"
+            "(target 45-72)"
         )
 
-    if not 4 <= word_counts[0] <= 9:
+    if not 5 <= word_counts[0] <= 11:
         return (
             f"hook is {word_counts[0]} words "
-            "(target 4-9)"
+            "(target 5-11)"
         )
+
+    hook_problem_text = everyday_hook_problem(data["scenes"])
+    if hook_problem_text:
+        return hook_problem_text
 
     hook = str(data["scenes"][0].get("narration", "")).strip().lower()
     weak_openers = (
