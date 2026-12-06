@@ -70,6 +70,11 @@ def _uploads():
 MIN_SAMPLE = 5
 CYCLE_SLOTS = 10
 
+# Series the channel is steering away from: measured weakest on views, so it takes
+# no slot in the cycle until a measured video earns one back. It stays a valid
+# series name, so an approved script can still name it.
+PAUSED_SERIES = {"Hormone Lab"}
+
 
 def _series_weights():
     """Relative share of upcoming Shorts per series, from measured performance.
@@ -103,6 +108,8 @@ def _series_weights():
     neutral = sorted(weights.values())[len(weights) // 2]
     for name in SERIES:
         weights.setdefault(name, neutral)
+    for name in PAUSED_SERIES:
+        weights[name] = 0.0
     return weights
 
 
@@ -113,15 +120,16 @@ def series_cycle(weights=None):
     while another series still has a slot left.
     """
     weights = weights or _series_weights()
-    total = sum(weights.values()) or 1.0
-    exact = {name: weights[name] / total * CYCLE_SLOTS for name in SERIES}
-    slots = {name: int(exact[name]) for name in SERIES}
+    names = [name for name in SERIES if weights.get(name, 0) > 0] or list(SERIES)
+    total = sum(weights.get(name, 0) for name in names) or 1.0
+    exact = {name: weights.get(name, 0) / total * CYCLE_SLOTS for name in names}
+    slots = {name: int(exact[name]) for name in names}
     leftover = CYCLE_SLOTS - sum(slots.values())
-    for name in sorted(SERIES, key=lambda n: exact[n] - slots[n], reverse=True)[:leftover]:
+    for name in sorted(names, key=lambda n: exact[n] - slots[n], reverse=True)[:leftover]:
         slots[name] += 1
     cycle, remaining = [], dict(slots)
     while sum(remaining.values()):
-        open_slots = [n for n in SERIES if remaining[n] > 0]
+        open_slots = [n for n in names if remaining[n] > 0]
         candidates = [n for n in open_slots if not cycle or n != cycle[-1]] or open_slots
         name = max(candidates, key=lambda n: (remaining[n], weights[n]))
         cycle.append(name)
