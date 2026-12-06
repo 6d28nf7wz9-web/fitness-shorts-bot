@@ -30,11 +30,12 @@ FLOOR_Y = 1490.0
 BOX_H = 870.0
 
 
-def box_for(width: int, height: int):
+def box_for(width: int, height: int, zoom: float = 1.0):
     """Crop the world at the clip aspect so the figure is never stretched."""
-    w = BOX_H * width / height
+    w = (BOX_H / zoom) * width / height
     x0 = 540.0 - w / 2.0
-    return (x0, FLOOR_Y - BOX_H, x0 + w, FLOOR_Y)
+    h = BOX_H / zoom
+    return (x0, FLOOR_Y - h, x0 + w, FLOOR_Y)
 
 FIGURE = rig.Figure.default()
 
@@ -108,7 +109,7 @@ def body_frame(t: float, seconds: float, reps: int, accent: bool = True, scene: 
     return canvas
 
 
-def render(out: Path, width: int, height: int, seconds: float, reps: int, fps: int = 30, plan=None) -> None:
+def render(out: Path, width: int, height: int, seconds: float, reps: int, fps: int = 30, plan=None, zoom: float = 1.0) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     command = [
         "ffmpeg", "-y", "-loglevel", "error",
@@ -128,7 +129,7 @@ def render(out: Path, width: int, height: int, seconds: float, reps: int, fps: i
                         scene_seconds = max(1.0, seg["end"] - seg["start"])
                         scene_reps = seg.get("reps", max(1, int(scene_seconds / 2.2)))
                         break
-            image = body_frame(t, scene_seconds, scene_reps, scene=scene, box=box_for(width, height))
+            image = body_frame(t, scene_seconds, scene_reps, scene=scene, box=box_for(width, height, zoom))
             image = image.resize((width, height), Image.LANCZOS).convert("RGB")
             process.stdin.write(image.tobytes())
     finally:
@@ -146,9 +147,10 @@ def main() -> int:
     parser.add_argument("--seconds", type=float, default=44.9)
     parser.add_argument("--reps", type=int, default=20)
     parser.add_argument("--plan", default="")
+    parser.add_argument("--zoom", type=float, default=1.0)
     args = parser.parse_args()
     plan = json.load(open(args.plan)) if args.plan else None
-    render(Path(args.out), args.width, args.height, args.seconds, args.reps, plan=plan)
+    render(Path(args.out), args.width, args.height, args.seconds, args.reps, plan=plan, zoom=args.zoom)
     return 0
 
 
