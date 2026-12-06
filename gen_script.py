@@ -909,6 +909,9 @@ HOOK_CORRECTION_PATTERNS = (
     r"\bisn'?t\b", r"\baren'?t\b", r"\bdoesn'?t\b", r"\bdon'?t\b", r"\bnot\b",
     r"\bwrong\b", r"\bmyth\b", r"\bopposite\b", r"\binstead\b", r"\bexcept\b",
     r"\byou (think|assume|were told)\b", r"\bactually\b",
+    # A counter-intuitive comparison is the same move: "a parked engine cools
+    # faster than one idling" overturns what the viewer assumes.
+    r"\bfaster than\b", r"\bslower than\b", r"\bsooner than\b", r"\bless than\b",
 )
 
 
