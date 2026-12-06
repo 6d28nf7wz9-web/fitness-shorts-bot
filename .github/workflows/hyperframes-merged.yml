@@ -80,6 +80,14 @@ jobs:
           npx --yes @puppeteer/browsers install chrome-headless-shell@158.0.8127.88 --path "$HOME/.cache/hf-chrome"
           BIN="$(find "$HOME/.cache/hf-chrome" -type f -name chrome-headless-shell | head -1)"
           echo "HYPERFRAMES_BROWSER_PATH=$BIN" >> "$GITHUB_ENV"
+      - name: Install Pillow
+        run: python -m pip install --quiet pillow
+      - name: Build body layer from the script scene plan
+        run: |
+          python hyperframes-merged/compose_long.py
+          PYTHONPATH=. python hyperframes-merged/body.py             --out hyperframes-merged/assets/body_long.mp4             --width 470 --height 546 --seconds 162.83 --reps 6             --plan hyperframes-merged/assets/body_plan.json
+      - name: Build native landscape science panels
+        run: PYTHONPATH=.:hyperframes-merged python hyperframes-merged/science_landscape.py --out hyperframes-merged/assets --seconds 8
       - name: Render long-form
         run: |
           mkdir -p out

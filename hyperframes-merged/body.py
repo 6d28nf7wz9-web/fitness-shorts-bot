@@ -9,6 +9,7 @@ composition can lay its typography, captions, numbers and charts over it.
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import subprocess
 import sys
@@ -24,7 +25,7 @@ CLEAR = (0, 0, 0, 0)
 WHITE = (255, 255, 255)
 
 # fixed crop box in rig coordinates, taken once so the figure never jitters
-BOX = (140.0, 890.0, 1060.0, 1480.0)
+BOX = (140.0, 420.0, 1060.0, 1490.0)
 
 FIGURE = rig.Figure.default()
 
@@ -49,14 +50,23 @@ def _head(draw, cx, cy, r=54):
         draw.ellipse((cx + dx - 8, cy - 9, cx + dx + 8, cy + 6), fill=WHITE)
 
 
-def body_frame(t: float, seconds: float, reps: int, accent: bool = True) -> Image.Image:
-    cycle = max(0.8, seconds / max(reps, 1))
+def pose_for(scene: str, t: float, reps: int, seconds: float):
+    """One pose per scene: the body follows the script, not one endless loop."""
+    cycle = max(0.9, seconds / max(reps, 1))
     phase = (t % cycle) / cycle
-    if phase < 0.5:
-        dip = rig.ease_in_out(phase * 2)
-    else:
-        dip = 1.0 - rig.ease_in_out((phase - 0.5) * 2)
-    targets = rig.pushup_targets(dip, floor=1460.0)
+    ease = rig.ease_in_out(phase * 2) if phase < 0.5 else 1.0 - rig.ease_in_out((phase - 0.5) * 2)
+    if scene == "squat":
+        return rig.squat_targets(0.06 + 0.9 * ease, floor=1460.0)
+    if scene == "curl":
+        return rig.curl_targets(0.08 + 0.86 * ease, floor=1460.0)
+    if scene == "idle":
+        breath = 0.03 + 0.03 * math.sin(t * 1.6)
+        return rig.squat_targets(breath, floor=1460.0)
+    return rig.pushup_targets(ease, floor=1460.0)
+
+
+def body_frame(t: float, seconds: float, reps: int, accent: bool = True, scene: str = "pushup") -> Image.Image:
+    targets = pose_for(scene, t, reps, seconds)
     pose = rig.solve_targets(FIGURE, targets)
     joints = FIGURE.joints(pose, hip=targets.hip)
 
@@ -89,7 +99,7 @@ def body_frame(t: float, seconds: float, reps: int, accent: bool = True) -> Imag
     return canvas
 
 
-def render(out: Path, width: int, height: int, seconds: float, reps: int, fps: int = 30) -> None:
+def render(out: Path, width: int, height: int, seconds: float, reps: int, fps: int = 30, plan=None) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     command = [
         "ffmpeg", "-y", "-loglevel", "error",
@@ -100,7 +110,17 @@ def render(out: Path, width: int, height: int, seconds: float, reps: int, fps: i
     total = int(round(seconds * fps))
     try:
         for index in range(total):
-            image = body_frame(index / fps, seconds, reps).resize((width, height), Image.LANCZOS).convert("RGB")
+            t = index / fps
+            scene, scene_seconds, scene_reps = "pushup", seconds, reps
+            if plan:
+                for seg in plan:
+                    if seg["start"] <= t < seg["end"]:
+                        scene = seg.get("scene", "pushup")
+                        scene_seconds = max(1.0, seg["end"] - seg["start"])
+                        scene_reps = seg.get("reps", max(1, int(scene_seconds / 2.2)))
+                        break
+            image = body_frame(t, scene_seconds, scene_reps, scene=scene)
+            image = image.resize((width, height), Image.LANCZOS).convert("RGB")
             process.stdin.write(image.tobytes())
     finally:
         process.stdin.close()
@@ -116,8 +136,10 @@ def main() -> int:
     parser.add_argument("--height", type=int, default=620)
     parser.add_argument("--seconds", type=float, default=44.9)
     parser.add_argument("--reps", type=int, default=20)
+    parser.add_argument("--plan", default="")
     args = parser.parse_args()
-    render(Path(args.out), args.width, args.height, args.seconds, args.reps)
+    plan = json.load(open(args.plan)) if args.plan else None
+    render(Path(args.out), args.width, args.height, args.seconds, args.reps, plan=plan)
     return 0
 
 

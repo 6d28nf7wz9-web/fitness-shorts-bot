@@ -1,0 +1,32 @@
+[
+  {
+    "scene": "idle",
+    "start": 0.0,
+    "end": 22.0
+  },
+  {
+    "scene": "squat",
+    "start": 22.0,
+    "end": 60.0
+  },
+  {
+    "scene": "curl",
+    "start": 60.0,
+    "end": 96.0
+  },
+  {
+    "scene": "pushup",
+    "start": 96.0,
+    "end": 128.0
+  },
+  {
+    "scene": "idle",
+    "start": 128.0,
+    "end": 152.0
+  },
+  {
+    "scene": "pushup",
+    "start": 152.0,
+    "end": 162.83
+  }
+]
