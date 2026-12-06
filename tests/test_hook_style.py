@@ -5,6 +5,7 @@ from gen_script import (
     HOOK_FITNESS_WORDS,
     everyday_hook_problem,
     hook_quality_problem,
+    hook_quality_score,
 )
 
 # The reel that set the pattern: an ordinary fact that corrects what you assume.
@@ -37,13 +38,16 @@ class EverydayHookTests(unittest.TestCase):
             [{"narration": PIVOT}])
         self.assertIn("restates the obvious", problem)
 
-    def test_the_alcohol_hook_from_the_last_sample_is_rejected(self):
-        problem = everyday_hook_problem(scenes(
+    def test_a_weak_hook_passes_structure_but_scores_below_a_strong_one(self):
+        weak = scenes(
             "Your sleep feels lighter after a few drinks.",
             "That same disruption hits your recovery hormones after a hard workout.",
             "You'll learn how alcohol before bed blunts growth hormone release.",
-            "Skip the nightcap; instead sip herbal tea to protect hormone spikes."))
-        self.assertIsNotNone(problem)
+            "Skip the nightcap; instead sip herbal tea to protect hormone spikes.")
+        strong = scenes(EVERYDAY, PIVOT)
+        # Structure is the gate; quality only ranks.
+        self.assertIsNone(everyday_hook_problem(weak))
+        self.assertLess(hook_quality_score(weak), hook_quality_score(strong))
 
     def test_a_number_counts_as_a_surprise(self):
         self.assertIsNone(hook_quality_problem(

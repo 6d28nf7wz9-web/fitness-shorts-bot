@@ -891,7 +891,33 @@ def everyday_hook_problem(scenes):
         return "scene 2 must pivot the everyday fact onto the body under training"
     if not any(re.search(rf"\b{re.escape(w)}\b", pivot) for w in PIVOT_LINK_WORDS):
         return "scene 2 must connect the everyday fact to the training idea"
-    return hook_quality_problem(hook, scenes[1:])
+    # Quality is a ranking, not a gate: see hook_quality_score.
+    return None
+
+
+def hook_quality_score(scenes):
+    """How strong the hook is, 0-100. Used to rank candidates, never to fail one."""
+    if not scenes:
+        return 0
+    hook = str(scenes[0].get("narration", "")).strip().lower()
+    words = hook.split()
+    score = 40
+    if any(re.search(rf"\b{re.escape(p)}\b", hook) for p in HOOK_SOFT_WORDS):
+        score -= 25
+    if re.search(r"\d", hook) or any(
+        re.search(rf"\b{w}\b", hook) for w in ("twice", "double", "half", "percent")
+    ):
+        score += 15
+    elif any(re.search(pattern, hook) for pattern in HOOK_REVERSAL_PATTERNS):
+        score += 20
+    subject = _subject_words(scenes[1:])
+    if any(word in subject for word in _content_words(hook)):
+        score -= 20
+    if 6 <= len(words) <= 9:
+        score += 10
+    elif len(words) > 11:
+        score -= 10
+    return max(0, min(100, score))
 
 
 def validate(data):
@@ -1176,6 +1202,10 @@ def generate_script():
 
     last_problem = "Unknown error"
     max_attempts = GEMINI_MAX_GENERATION_ATTEMPTS
+    # Several structurally valid hooks, then the best of them. A day is never lost
+    # because no candidate cleared a quality bar.
+    candidates = []
+    HOOK_CANDIDATES = 2
 
     for attempt in range(1, max_attempts + 1):
         print(f"\nGeneration attempt {attempt}/{max_attempts}", flush=True)
@@ -1244,12 +1274,16 @@ def generate_script():
                 data["episode_topic"] = episode_topic
                 data["ai_provider"] = provider_name
                 data["ai_model"] = selected_model
+                hook_score = hook_quality_score(data["scenes"])
                 print(
                     f"Successfully generated and validated script using "
-                    f"{provider_name}/{selected_model}; narration={total_words} words",
+                    f"{provider_name}/{selected_model}; narration={total_words} words; "
+                    f"hook score={hook_score}",
                     flush=True,
                 )
-                return data
+                candidates.append((hook_score, data))
+                if len(candidates) >= HOOK_CANDIDATES:
+                    break
 
             except Exception as exc:
                 last_problem = str(exc)
@@ -1260,6 +1294,9 @@ def generate_script():
                     flush=True,
                 )
 
+        if len(candidates) >= HOOK_CANDIDATES:
+            break
+
         if attempt < max_attempts:
             # Free-tier quota recovers in minutes, not seconds: wait longer each round.
             delay = min(10 * (3 ** (attempt - 1)), 90)
@@ -1269,6 +1306,14 @@ def generate_script():
                 flush=True,
             )
             time.sleep(delay)
+
+    if candidates:
+        best_score, best = max(candidates, key=lambda item: item[0])
+        print(
+            f"Chose the best of {len(candidates)} candidates (hook score {best_score})",
+            flush=True,
+        )
+        return best
 
     raise RuntimeError(
         f"No provider produced a valid FitFuel script after {max_attempts} attempts. "
