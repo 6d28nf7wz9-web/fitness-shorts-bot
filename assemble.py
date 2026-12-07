@@ -144,6 +144,7 @@ def build_captions(script, audio):
     yellow = "{\\c&H00FFFF&}"
     scene_start = 0.0
     k = 0
+    total = round(sum(float(a["seconds"]) for a in audio), 3)
     hook_on_screen = bool(hook_text(script, script["scenes"]))
     for idx, (scene, a) in enumerate(zip(script["scenes"], audio)):
         duration = a["seconds"]
@@ -164,7 +165,7 @@ def build_captions(script, audio):
             word_total = sum(word_weights) or 1
             for word, word_weight in zip(c.split(), word_weights):
                 karaoke += "{\\k%d}%s " % (max(1, int(round(d * 100 * word_weight / word_total))), word)
-            lines.append(f"Dialogue: 0,{ass_time(t)},{ass_time(t + d)},Cap,,0,0,0,,{pop}{color}{fs}{karaoke.strip()}")
+            lines.append(f"Dialogue: 0,{ass_time(t)},{ass_time(min(t + d, total))},Cap,,0,0,0,,{pop}{color}{fs}{karaoke.strip()}")
             t += d
             k += 1
         scene_start += duration
@@ -235,9 +236,16 @@ def main():
     parts = []
     video_count = 1 if visual else n
     if card:
-        streams = "".join(f"[{i}:v]" for i in range(video_count)) + f"[{video_count}:v]"
-        parts.append(streams + f"concat=n={video_count + 1}:v=1:a=0[vbase]")
-        parts.append(f"[vbase]ass={ASS_FILE}[v]")
+        # Captions belong to the scenes only. Burning them after the card is
+        # concatenated let the last caption run over the card whenever its
+        # timing overshot the visual track, so caption the scenes first and
+        # append the card afterwards.
+        if visual:
+            parts.append(f"[0:v]ass={ASS_FILE}[vscenes]")
+        else:
+            parts.append("".join(f"[{i}:v]" for i in range(n)) + f"concat=n={n}:v=1:a=0[vsraw]")
+            parts.append(f"[vsraw]ass={ASS_FILE}[vscenes]")
+        parts.append(f"[vscenes][{video_count}:v]concat=n=2:v=1:a=0[v]")
         voice_offset = video_count + 1
     elif visual:
         parts.append(f"[0:v]ass={ASS_FILE}[v]")
