@@ -16,6 +16,7 @@ hundred milliseconds per video, so it does not slow the daily run.
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 
@@ -291,10 +292,12 @@ PRIMITIVES = (
 
 
 def primitive_for(phrase):
+    """Whole words only: "street" must not match the tree primitive."""
     low = str(phrase or "").lower()
     for words, fn in PRIMITIVES:
-        if any(word in low for word in words):
-            return fn
+        for word in words:
+            if re.search(r"\b%s\b" % re.escape(word), low):
+                return fn
     return _generic
 
 
