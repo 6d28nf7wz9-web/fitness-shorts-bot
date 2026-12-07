@@ -1,0 +1,45 @@
+name: YouTube maintenance
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_ids:
+        description: "Comma separated video ids"
+        required: true
+        type: string
+      action:
+        description: "describe (read only) or delete"
+        required: true
+        type: string
+        default: "describe"
+
+permissions:
+  contents: read
+
+jobs:
+  maintenance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install google-api-python-client google-auth
+      - name: Run
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IDS: ${{ inputs.video_ids }}
+          ACTION: ${{ inputs.action }}
+        run: python maintenance.py
+      - name: Save metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yt-metadata
+          path: output/yt_metadata.json
+          retention-days: 7
+          if-no-files-found: ignore
