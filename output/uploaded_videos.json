@@ -1078,5 +1078,19 @@
     "uploaded_at": "2026-12-07T08:01:22.278680+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "BdCdood1kdE",
+    "title": "Natural Recovery: Gadgets vs Basics?",
+    "topic": "Natural Recovery: Gadgets vs Basics?",
+    "series": null,
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Recovery gadgets may not have a clear winner.",
+    "script_word_count": 54,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-07T08:08:52.992429+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
