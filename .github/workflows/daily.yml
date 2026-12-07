@@ -175,8 +175,14 @@ jobs:
         continue-on-error: true
         run: python merged_look.py
 
+      # Quota guard: on a day with a cap in publish_guard.py, a scheduled run
+      # stops here instead of starting an upload it cannot finish.
+      - name: Daily publish cap check
+        id: publish_cap
+        run: python publish_guard.py
+
       - name: Upload to YouTube
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.preview_only) }}
+        if: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.preview_only)) && steps.publish_cap.outputs.blocked != 'true' }}
         run: python upload.py
 
       - name: Save preview video artifact
@@ -197,6 +203,7 @@ jobs:
           git add used_topics.json performance_memory.json
           git add fitfuel_stickman/history.json || true
           git add -f output/uploaded_videos.json
+          git add -f output/publish_log.json || true
 
           git diff --staged --quiet || git commit -m "Save video history and performance memory"
 

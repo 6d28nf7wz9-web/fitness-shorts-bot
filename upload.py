@@ -28,6 +28,7 @@ MAX_UPLOAD_RETRIES = 6
 
 PRIVACY = os.getenv("UPLOAD_PRIVACY", "private")
 UPLOAD_LOG = "output/uploaded_videos.json"
+PUBLISH_LOG = "output/publish_log.json"
 
 
 def get_credentials():
@@ -93,6 +94,28 @@ def save_upload(video_id, script):
         json.dump(records, f, ensure_ascii=False, indent=2)
 
     print(f"Saved upload record: {video_id}")
+
+
+def log_publish(video_id):
+    """Record the upload in the per-day log that publish_guard.py counts."""
+    try:
+        with open(PUBLISH_LOG, encoding="utf-8") as f:
+            entries = json.load(f)
+        if not isinstance(entries, list):
+            entries = []
+    except (FileNotFoundError, json.JSONDecodeError):
+        entries = []
+
+    entries.append({
+        "date": datetime.now(timezone.utc).date().isoformat(),
+        "video_id": video_id,
+        "at": datetime.now(timezone.utc).isoformat(),
+    })
+
+    with open(PUBLISH_LOG, "w", encoding="utf-8") as f:
+        json.dump(entries, f, ensure_ascii=False, indent=2)
+
+    print(f"Recorded publish in {PUBLISH_LOG}")
 
 
 def main():
@@ -206,6 +229,7 @@ def main():
     video_id = response["id"]
 
     save_upload(video_id, script)
+    log_publish(video_id)
     mark_used(script["topic"])
 
     print("\nUploaded successfully!")
