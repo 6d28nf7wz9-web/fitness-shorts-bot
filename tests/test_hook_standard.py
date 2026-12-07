@@ -41,3 +41,19 @@ class HookStandardTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TintOnlyTest(unittest.TestCase):
+    def test_colour_only_pair_is_flagged(self):
+        scene = {
+            "narration": "A blue phone glows all night beside an amber one.",
+            "hook_contrast": ["a blue phone", "an amber phone"],
+        }
+        problems = check_hook(scene)
+        self.assertTrue(any("colour" in p for p in problems), problems)
+
+    def test_state_pair_passes(self):
+        scene = {
+            "narration": "A charged phone lasts the day beside a dead one.",
+            "hook_contrast": ["a charged phone", "a dead phone"],
+        }
+        self.assertEqual([p for p in check_hook(scene) if "colour" in p], [])
