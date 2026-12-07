@@ -165,6 +165,7 @@ def main():
 
     # Preview mode must never initialize YouTube credentials or upload anything.
     script["description"] = endcard.with_description(script.get("description", ""))
+    print("Description as it will be uploaded:\n" + script["description"])
 
     if os.getenv("SKIP_UPLOAD", "").strip().lower() in {"1", "true", "yes"}:
         if not os.path.isfile(FINAL) or os.path.getsize(FINAL) < 10000:
