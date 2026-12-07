@@ -5,6 +5,8 @@ import random
 import re
 import subprocess
 
+import endcard
+
 W, H = 1080, 1920
 ASS_FILE = "output/captions.ass"
 FINAL = "output/final.mp4"
@@ -190,6 +192,11 @@ def main():
     n = len(audio)
     secs = [float(a["seconds"]) for a in audio]
     total = round(sum(secs), 3)
+    card = endcard.build()
+    extra = endcard.SECONDS if card else 0.0
+    final_total = round(total + extra, 3)
+    if card:
+        print(f"End card: {endcard.ASSET} for {extra:.1f}s ({endcard.LINK})")
     if os.getenv("HYPERFRAMES_RENDER", "1").lower() not in ("0", "false", "no", "off"):
         print("Visual engine: HyperFrames (scene-matched Coverr/Pixabay stock footage + safe typography)")
         subprocess.run(["python", "hyperframes_render.py"], check=True)
@@ -219,32 +226,39 @@ def main():
     else:
         for clip in video_clips:
             cmd += ["-i", clip]
+    if card:
+        cmd += ["-i", card]
     for item in audio:
         cmd += ["-i", item["file"]]
     cmd += ["-stream_loop", "-1", "-i", music]
 
     parts = []
-    if visual:
+    video_count = 1 if visual else n
+    if card:
+        streams = "".join(f"[{i}:v]" for i in range(video_count)) + f"[{video_count}:v]"
+        parts.append(streams + f"concat=n={video_count + 1}:v=1:a=0[vbase]")
+        parts.append(f"[vbase]ass={ASS_FILE}[v]")
+        voice_offset = video_count + 1
+    elif visual:
         parts.append(f"[0:v]ass={ASS_FILE}[v]")
         voice_offset = 1
-        music_index = 1 + n
     else:
         parts.append("".join(f"[{i}:v]" for i in range(n)) + f"concat=n={n}:v=1:a=0[vc]")
         parts.append(f"[vc]ass={ASS_FILE}[v]")
         voice_offset = n
-        music_index = 2 * n
+    music_index = voice_offset + n
     for i in range(n):
         parts.append(f"[{voice_offset+i}:a]aresample=44100,aformat=channel_layouts=stereo,apad=whole_dur={secs[i]},atrim=0:{secs[i]},asetpts=PTS-STARTPTS[a{i}]")
-    parts.append("".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[voice]")
-    fade_start = max(total - 1.2, 0)
-    parts.append(f"[{music_index}:a]atrim=0:{total},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=stereo,volume={MUSIC_VOLUME},afade=t=in:d=0.5,afade=t=out:st={fade_start}:d=1.2[mus]")
+    parts.append("".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1,apad=whole_dur={final_total}[voice]")
+    fade_start = max(final_total - 1.2, 0)
+    parts.append(f"[{music_index}:a]atrim=0:{final_total},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=stereo,volume={MUSIC_VOLUME},afade=t=in:d=0.5,afade=t=out:st={fade_start}:d=1.2[mus]")
     parts.append("[voice][mus]amix=inputs=2:duration=first:dropout_transition=0,volume=2,alimiter=limit=0.95[aout]")
-    cmd += ["-filter_complex", ";".join(parts), "-map", "[v]", "-map", "[aout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(total), FINAL]
+    cmd += ["-filter_complex", ";".join(parts), "-map", "[v]", "-map", "[aout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(final_total), FINAL]
     print("Final mux: HyperFrames visuals + scene-timed voice + safe word captions + music")
     subprocess.run(cmd, check=True)
     size_mb = os.path.getsize(FINAL) / 1e6
-    print(f"Done: {FINAL} ({total:.2f}s, {size_mb:.1f} MB)")
-    if total > 58:
+    print(f"Done: {FINAL} ({final_total:.2f}s, {size_mb:.1f} MB)")
+    if final_total > 58:
         print("Warning: longer than 58 seconds. Shorts must be under 60.")
 
 

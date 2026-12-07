@@ -13,6 +13,8 @@ from googleapiclient.http import MediaFileUpload
 
 from gen_script import mark_used
 
+import endcard
+
 FINAL = "output/final.mp4"
 
 SCOPES = [
@@ -162,6 +164,8 @@ def main():
         pass
 
     # Preview mode must never initialize YouTube credentials or upload anything.
+    script["description"] = endcard.with_description(script.get("description", ""))
+
     if os.getenv("SKIP_UPLOAD", "").strip().lower() in {"1", "true", "yes"}:
         if not os.path.isfile(FINAL) or os.path.getsize(FINAL) < 10000:
             raise SystemExit(f"Preview video is missing or invalid: {FINAL}")
