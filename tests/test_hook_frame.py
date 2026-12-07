@@ -39,5 +39,55 @@ class HookFrameTests(unittest.TestCase):
             self.assertIn(hook_frame.INK, colours)
 
 
+
+
+class CaptionTest(unittest.TestCase):
+    """A caption must never lose a word to make it fit."""
+
+    def test_long_caption_keeps_every_word(self):
+        from PIL import Image, ImageDraw
+
+        import hook_frame as h
+
+        draw = ImageDraw.Draw(Image.new("RGB", h.SIZE, h.PAPER))
+        phrase = "overheated broken thermostat"
+        lines = h._panel(draw, h.LEFT_X, phrase, False, h._font(46))
+        self.assertEqual(" ".join(lines).split(), phrase.split())
+
+    def test_short_caption_stays_on_two_lines(self):
+        from PIL import Image, ImageDraw
+
+        import hook_frame as h
+
+        draw = ImageDraw.Draw(Image.new("RGB", h.SIZE, h.PAPER))
+        font, lines = h.caption(draw, "a clogged pipe")
+        self.assertLessEqual(len(lines), 2)
+        self.assertEqual(font.size, 46)
+
+
 if __name__ == "__main__":
     unittest.main()
+
+class CaptionTest(unittest.TestCase):
+    """A caption must never lose a word to make it fit."""
+
+    def test_long_caption_keeps_every_word(self):
+        from PIL import Image, ImageDraw
+
+        import hook_frame as h
+
+        draw = ImageDraw.Draw(Image.new("RGB", h.SIZE, h.PAPER))
+        phrase = "overheated broken thermostat"
+        lines = h._panel(draw, h.LEFT_X, phrase, False, h._font(46))
+        self.assertEqual(" ".join(lines).split(), phrase.split())
+
+    def test_short_caption_stays_on_two_lines(self):
+        from PIL import Image, ImageDraw
+
+        import hook_frame as h
+
+        draw = ImageDraw.Draw(Image.new("RGB", h.SIZE, h.PAPER))
+        font, lines = h.caption(draw, "a clogged pipe")
+        self.assertLessEqual(len(lines), 2)
+        self.assertEqual(font.size, 46)
+

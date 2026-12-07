@@ -437,15 +437,31 @@ def primitive_for(phrase):
     return _generic
 
 
+def caption(d, phrase, base=46):
+    """Wrap the caption, shrinking the type until it fits two lines.
+
+    Every word must appear: a caption that silently drops "thermostat" names
+    something the viewer never sees. Type size gives way instead.
+    """
+    font, lines = _font(base), None
+    for size in (base, base - 4, base - 8, base - 12, base - 16, base - 20):
+        font = _font(size)
+        lines = _wrap(d, phrase, font, PANEL)
+        if len(lines) <= 2:
+            break
+    return font, lines
+
+
 def _panel(d, cx, phrase, ok, font):
     fn = primitive_for(phrase)
     fn(d, cx, MID_Y - 30, ok)
-    lines = _wrap(d, phrase, font, PANEL)
+    font, lines = caption(d, phrase, font.size)
     y = BOTTOM + 34
-    for line in lines[:2]:
+    for line in lines:
         w = d.textlength(line, font=font)
         d.text((cx - w / 2, y), line, font=font, fill=INK)
-        y += 52
+        y += int(font.size * 1.13)
+    return lines
 
 
 def render_hook_png(first, second, out_path, size=SIZE):
