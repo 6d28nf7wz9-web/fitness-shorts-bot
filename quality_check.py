@@ -45,7 +45,9 @@ def main():
         if len(clips) != len(scenes):
             errors.append(f"Clip scenes {len(clips)} != script scenes {len(scenes)}")
         for i, (scene, info) in enumerate(zip(scenes, clips), 1):
-            if info.get("source") in {"i2v", "anatomy", "card", "stickman"}:
+            # hook_frame is drawn in the repo, like the stickman visuals, so there
+            # is no stock footage to check for relevance.
+            if info.get("source") in {"i2v", "anatomy", "card", "stickman", "hook_frame"}:
                 if not os.path.isfile(info.get("file", "")):
                     errors.append(f"Scene {i}: {info.get('source')} video file is missing")
                 else:
