@@ -28,6 +28,12 @@ SLOT_MINUTE = 17
 # close enough that publishing now would double up.
 MAX_LATE_HOURS = 3.5
 
+# Nothing publishes outside these UTC hours, which is 06:00 to 22:00 in Cairo.
+# A slot missed so badly that its catch-up would land after this is dropped
+# rather than published in the middle of the night.
+WINDOW_START_HOUR = 4
+WINDOW_END_HOUR = 20
+
 
 def latest_upload():
     try:
@@ -66,6 +72,11 @@ def decide(now=None):
     slot = latest_slot(now)
     if slot is None:
         return False, "no slot found"
+    if not WINDOW_START_HOUR <= now.hour < WINDOW_END_HOUR:
+        return False, (
+            f"slot {slot.isoformat(timespec='minutes')} is due, but it is "
+            f"{now:%H:%M} UTC, outside the {WINDOW_START_HOUR:02d}:00-{WINDOW_END_HOUR:02d}:00 UTC window"
+        )
     late = (now - slot).total_seconds() / 3600
     if late > MAX_LATE_HOURS:
         return False, (

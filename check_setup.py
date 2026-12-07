@@ -172,9 +172,12 @@ def check_workflows():
             say("FAIL", f"{fname} is missing")
             continue
         crons = CRON_RE.findall(text)
-        expected_crons = {"daily.yml": 3, "long_ai.yml": 1, "analytics.yml": 1}.get(fname, 1)
+        expected_crons = {"daily.yml": 0, "long_ai.yml": 1, "analytics.yml": 1}.get(fname, 1)
         if len(crons) == expected_crons:
-            say("OK", f"{fname}: {len(crons)} schedule(s) ({'; '.join(crons)} UTC)")
+            if crons:
+                say("OK", f"{fname}: {len(crons)} schedule(s) ({'; '.join(crons)} UTC)")
+            else:
+                say("OK", f"{fname}: no GitHub cron; the external scheduler dispatches it on the minute")
         else:
             say("FAIL", f"{fname}: expected {expected_crons} schedule(s), found {len(crons)}")
         if "workflow_dispatch" not in text:
@@ -202,7 +205,12 @@ def check_workflows():
         if fname in EXPECTED:
             continue
         text = read(path) or ""
-        if CRON_RE.search(text):
+        if fname == "catchup.yml":
+            if CRON_RE.findall(text) == ["*/15 * * * *"]:
+                say("OK", "catchup.yml: every 15 minutes, publishes a slot that is due and was missed")
+            else:
+                say("FAIL", "catchup.yml: the fallback must run every 15 minutes ('*/15 * * * *')")
+        elif CRON_RE.search(text):
             say("WARN", f"{fname} also has a schedule and will run by itself. Remove it if you don't want extra scripts or Issues.")
         else:
             say("INFO", f"{fname}: no schedule (manual or event-triggered only)")
@@ -212,6 +220,20 @@ def check_workflows():
     if m:
         per_long = int(m.group(1))
     return schedules, per_long
+
+
+def external_slots(now, days=7):
+    """daily.yml has no cron. The external scheduler fires its slots on the minute."""
+    import publish_due
+
+    slots = []
+    for offset in range(days):
+        day = (now + dt.timedelta(days=offset)).date()
+        for hour in publish_due.SLOT_HOURS:
+            t = dt.datetime(day.year, day.month, day.day, hour, publish_due.SLOT_MINUTE, tzinfo=dt.timezone.utc)
+            if t > now:
+                slots.append(t)
+    return slots
 
 
 def upload_plan(schedules, per_long):
@@ -225,15 +247,18 @@ def upload_plan(schedules, per_long):
         # must not consume the YouTube video-upload quota in this estimate.
         if fname not in ("daily.yml", "long_ai.yml"):
             continue
-        for c in crons:
-            for t in cron_times(c, now, 7):
-                day = (t.astimezone(pac) if pac else t).date()
-                if fname == "daily.yml":
-                    per_day[day]["short"] += 1
-                elif fname == "long_ai.yml":
-                    per_day[day]["long"] += 1
-                    per_day[day]["cut"] += per_long
-                runs.append((t, fname))
+        if fname == "daily.yml":
+            times = external_slots(now, 7)
+        else:
+            times = [t for c in crons for t in cron_times(c, now, 7)]
+        for t in times:
+            day = (t.astimezone(pac) if pac else t).date()
+            if fname == "daily.yml":
+                per_day[day]["short"] += 1
+            elif fname == "long_ai.yml":
+                per_day[day]["long"] += 1
+                per_day[day]["cut"] += per_long
+            runs.append((t, fname))
     if not runs:
         say("FAIL", "no scheduled runs found for the next 7 days")
         return
@@ -241,6 +266,7 @@ def upload_plan(schedules, per_long):
     for t, fname in sorted(runs)[:6]:
         local = f" = {t.astimezone(cairo):%H:%M} Cairo" if cairo else ""
         print(f"  {fname:12} {t:%a %d %b %H:%M} UTC{local}")
+    print("  (daily.yml times are fired by the external scheduler; catchup.yml publishes one up to 3.5h late if it is missed)")
     print("Uploads per quota day (the YouTube quota resets at midnight Pacific time):")
     worst = 0
     for day in sorted(per_day):

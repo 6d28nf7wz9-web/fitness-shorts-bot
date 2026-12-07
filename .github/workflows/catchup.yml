@@ -9,17 +9,8 @@ on:
     - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
-      max_hours:
-        description: "Start a run if the last upload is older than this many hours"
-        required: false
-        default: "6"
       preview:
         description: "Dispatch the Daily Short run as a preview (no upload), for testing"
-        required: false
-        type: boolean
-        default: false
-      ignore_window:
-        description: "Ignore the allowed hours window (testing)"
         required: false
         type: boolean
         default: false
@@ -37,12 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      MAX_HOURS: ${{ inputs.max_hours || '6' }}
       PREVIEW: ${{ inputs.preview && 'true' || 'false' }}
-      IGNORE_WINDOW: ${{ inputs.ignore_window && 'true' || 'false' }}
-      # Only start catch-up runs between 04:00 and 19:59 UTC (06:00 to 21:59 Cairo).
-      WINDOW_START: "4"
-      WINDOW_END: "19"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,6 +38,8 @@ jobs:
         id: decide
         run: python3 publish_due.py
 
+      # The external trigger's own run must not be repeated, so anything that is
+      # not a push and started in the last 45 minutes counts as already handled.
       - name: Skip if a Daily Short run is already active or started recently
         id: busy
         if: steps.decide.outputs.start == 'true'
