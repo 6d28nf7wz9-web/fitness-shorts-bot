@@ -18,11 +18,8 @@ LINK = "https://tinyurl.com/coach-mohannad"
 # Long enough to read the two lines, short enough not to cost watch time.
 SECONDS = 1.6
 
-# Arabic first, then the same offer in English for viewers who do not read it.
-DESCRIPTION_LINES = (
-    f"برنامجك مجانًا: {LINK}\n"
-    f"Free training program and weekly check-ins: {LINK}"
-)
+# English only: the channel and the app are English.
+DESCRIPTION_LINES = f"Free training program and weekly check-ins: {LINK}"
 
 
 def enabled():

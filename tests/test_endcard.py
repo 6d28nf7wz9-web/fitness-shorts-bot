@@ -11,7 +11,7 @@ class EndCardTest(unittest.TestCase):
         body = endcard.with_description("Original body.")
         self.assertIn(endcard.LINK, body)
         self.assertIn("Original body.", body)
-        self.assertEqual(body.count(endcard.LINK), 2)  # Arabic line and English line
+        self.assertEqual(body.count(endcard.LINK), 1)  # one English line only
         again = endcard.with_description(body)
         self.assertEqual(again, body, "a second pass must not duplicate the call to action")
 
