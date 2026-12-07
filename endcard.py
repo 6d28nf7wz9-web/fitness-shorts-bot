@@ -1,7 +1,8 @@
 """The closing call to action: one card, appended to every Short.
 
-The card is a checked-in PNG (assets/endcard.png) drawn by make_endcard.py, so
-the daily run needs no Arabic shaping library - it only loops the image into a
+The card is a checked-in PNG (assets/endcard.png) drawn by make_endcard_en.py
+(the Arabic original is kept in make_endcard.py, output assets/endcard_ar.png),
+so the daily run needs no font on the runner - it only loops the image into a
 short clip. If the asset is missing the run carries on without a card rather
 than failing the video.
 """

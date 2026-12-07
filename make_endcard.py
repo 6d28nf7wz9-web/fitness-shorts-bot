@@ -5,7 +5,8 @@ in the same hand as everything else: paper white, thick black line, one red
 accent. Arabic is shaped through Pillow's Raqm path (direction="rtl"), which
 needs an Arabic font - Noto Kufi Arabic, kept in assets/fonts.
 
-This script produces assets/endcard.png once; the daily run only composites the
+This script produces assets/endcard_ar.png once; the live card is the English
+one drawn by make_endcard_en.py into assets/endcard.png. the daily run only composites the
 PNG, so a missing Arabic library on the runner can never ship a broken card.
 
     python make_endcard.py
@@ -26,7 +27,7 @@ LATIN = [
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
 ]
 ARABIC = "assets/fonts/NotoKufiArabic.ttf"
-OUT = "assets/endcard.png"
+OUT = "assets/endcard_ar.png"
 
 LINK = "tinyurl.com/coach-mohannad"
 LINE_ONE = "تابع مجانًا"
