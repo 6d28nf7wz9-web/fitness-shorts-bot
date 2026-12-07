@@ -1,24 +1,64 @@
-"""Stop a scheduled upload before it starts when the day's publish cap is reached.
+"""Stop a scheduled upload before it starts when the current quota window is full.
 
-Why this exists: the four manual re-uploads on 2026-12-07 spent 6,400 of the
-10,000 daily YouTube quota units (1,600 per upload). Two scheduled publishes fit
-after that. A third would run out of quota part-way through the upload, after a
-full render, so it is blocked here instead - before a YouTube client is created.
+Why this exists: on 2026-12-07 four manual re-uploads spent 6,400 of the 10,000
+daily YouTube quota units (1,600 per upload). Two scheduled publishes fit after
+that. A third would run out of quota part-way through the upload, after a full
+render, so it is blocked here instead - before a YouTube client is created.
 
-A cap is a property of one UTC day. Days that are not listed have no cap, so the
-normal publishing rate is untouched everywhere else.
+The window is YouTube's quota day, which resets at midnight Pacific. In December
+that is 08:00 UTC, so a window is not the same thing as a calendar date: a run
+that fires at 01:00 UTC still draws on the window that opened the previous
+morning. Windows not listed below have no cap, so the normal publishing rate is
+untouched everywhere else.
 """
 
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 PUBLISH_LOG = "output/publish_log.json"
 
-# UTC date -> maximum scheduled uploads allowed that day.
-CAPS = {
-    "2026-12-07": 2,
+WINDOW_HOURS = 24
+
+# Window start (UTC, ISO) -> maximum scheduled uploads allowed inside it.
+WINDOW_CAPS = {
+    "2026-12-07T08:00:00+00:00": 2,
 }
+
+
+def parse_time(value):
+    if not value:
+        return None
+    try:
+        stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp
+
+
+def active_cap(now):
+    """Return (window_start, window_end, cap) for the capped window holding now."""
+    for start_text, cap in WINDOW_CAPS.items():
+        start = parse_time(start_text)
+        if start is None:
+            continue
+        end = start + timedelta(hours=WINDOW_HOURS)
+        if start <= now < end:
+            return start, end, cap
+    return None
+
+
+def count_in_window(entries, start, end):
+    count = 0
+    for entry in entries:
+        stamp = parse_time(entry.get("at"))
+        if stamp is None:
+            continue
+        if start <= stamp < end:
+            count += 1
+    return count
 
 
 def load_entries():
@@ -31,23 +71,29 @@ def load_entries():
 
 
 def main():
-    today = datetime.now(timezone.utc).date().isoformat()
+    now = datetime.now(timezone.utc)
     entries = load_entries()
-    count = sum(1 for entry in entries if str(entry.get("date", "")) == today)
-    cap = CAPS.get(today)
+    active = active_cap(now)
 
-    if cap is None:
+    if active is None:
         allowed = True
-        reason = f"No publish cap for {today}; {count} scheduled upload(s) recorded today."
-    elif count < cap:
-        allowed = True
-        reason = f"Upload allowed: {count} of {cap} scheduled uploads already published on {today}."
+        reason = f"No publish cap for the window holding {now.isoformat(timespec='minutes')}."
     else:
-        allowed = False
-        reason = (
-            f"DAILY UPLOAD CAP REACHED: {count} of {cap} scheduled uploads already published on {today}. "
-            "Blocking the upload rather than failing part-way on YouTube quota."
-        )
+        start, end, cap = active
+        count = count_in_window(entries, start, end)
+        if count < cap:
+            allowed = True
+            reason = (
+                f"Upload allowed: {count} of {cap} scheduled uploads already published "
+                f"in the quota window that opened {start.isoformat(timespec='minutes')}."
+            )
+        else:
+            allowed = False
+            reason = (
+                f"DAILY UPLOAD CAP REACHED: {count} of {cap} scheduled uploads already published "
+                f"in the quota window that opened {start.isoformat(timespec='minutes')}. "
+                "Blocking the upload rather than failing part-way on YouTube quota."
+            )
 
     print(reason)
 
