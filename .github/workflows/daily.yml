@@ -25,10 +25,10 @@ on:
       - "merged_look.py"
       - "merged_look/**"
       - "stickman_rig.py"
-  schedule:
-    - cron: "17 5 * * *"
-    - cron: "17 11 * * *"
-    - cron: "17 17 * * *"
+  # No GitHub cron: scheduled events here arrive hours late and are sometimes
+  # dropped entirely. The exact trigger is an external scheduler calling the
+  # dispatch API on the minute, and catchup.yml is the fallback that publishes a
+  # missed slot late instead of losing it.
   workflow_dispatch:
     inputs:
       preview_only:

@@ -1,13 +1,12 @@
 name: Daily Short catch-up
 
-# GitHub's cron is best effort and silently drops slots. It also delays scheduled events badly
-# when a repository emits a lot of them: at 48 fires a day this repo's whole schedule slipped six
-# to nine hours behind, and the 05:17 UTC slot stopped producing a run at all. Checking every two
-# hours instead keeps the event volume low enough for the scheduler while still catching a missing
-# slot well inside MAX_HOURS.
+# The fallback publisher. GitHub's cron delays scheduled runs by hours and drops
+# some outright, so the exact times are handled by an external scheduler calling
+# the dispatch API. This check runs every fifteen minutes and publishes a slot
+# that is due and was missed, so a failed trigger costs lateness, not a video.
 on:
   schedule:
-    - cron: "7 */2 * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       max_hours:
@@ -49,69 +48,9 @@ jobs:
         with:
           ref: main
 
-      - name: Decide
+      - name: Is a publish due?
         id: decide
-        run: |
-          python3 - <<'PY'
-          import json, os, datetime as dt
-          now = dt.datetime.now(dt.timezone.utc)
-          out = open(os.environ["GITHUB_OUTPUT"], "a")
-          try:
-              vids = json.load(open("output/uploaded_videos.json"))
-              last = max(dt.datetime.fromisoformat(v["uploaded_at"]) for v in vids if v.get("status") == "uploaded")
-          except Exception as exc:
-              print("Cannot read upload history, not starting anything:", exc)
-              out.write("start=false\n"); raise SystemExit(0)
-          age = (now - last).total_seconds() / 3600
-          limit = float(os.environ["MAX_HOURS"])
-          in_window = int(os.environ["WINDOW_START"]) <= now.hour <= int(os.environ["WINDOW_END"]) or os.environ["IGNORE_WINDOW"] == "true"
-          print(f"Last upload {last.isoformat()} ({age:.2f} h ago), limit {limit} h, in window: {in_window}")
-          out.write("start=" + ("true" if age >= limit and in_window else "false") + "\n")
-          PY
-
-          # A slot whose run failed is worth re-attempting even when a video went
-          # out recently: the usual cause is provider quota, not content. Capped
-          # so a provider outage cannot burn Actions minutes all day.
-          python3 - <<'PY'
-          import datetime as dt
-          import json
-          import os
-          import subprocess
-
-          path = os.environ["GITHUB_OUTPUT"]
-          if "start=true" in open(path, encoding="utf-8").read():
-              raise SystemExit(0)
-          now = dt.datetime.now(dt.timezone.utc)
-          if not (4 <= now.hour <= 19):
-              raise SystemExit(0)
-          raw = subprocess.run(
-              ["gh", "run", "list", "--workflow", "daily.yml", "--limit", "30",
-               "--json", "conclusion,event,createdAt"],
-              capture_output=True, text=True,
-          )
-          try:
-              # Only real scheduled slots count: a failed preview or manual run
-              # must never turn into an extra published video.
-              runs = [r for r in json.loads(raw.stdout or "[]") if r.get("event") == "schedule"]
-          except ValueError:
-              raise SystemExit(0)
-          if not runs:
-              raise SystemExit(0)
-
-          def hours_ago(run):
-              stamp = dt.datetime.fromisoformat(run["createdAt"].replace("Z", "+00:00"))
-              return (now - stamp).total_seconds() / 3600
-
-          last = runs[0]
-          failures_2h = [r for r in runs if r.get("conclusion") == "failure" and hours_ago(r) < 2]
-          if last.get("conclusion") == "failure" and hours_ago(last) < 3 and len(failures_2h) < 4:
-              print(
-                  f"Last slot failed {hours_ago(last):.2f}h ago "
-                  f"({len(failures_2h)} failures in 2h); re-attempting it"
-              )
-              with open(path, "a", encoding="utf-8") as out:
-                  out.write("start=true\n")
-          PY
+        run: python3 publish_due.py
 
       - name: Skip if a Daily Short run is already active or started recently
         id: busy
@@ -120,8 +59,8 @@ jobs:
           active=$(gh run list --workflow daily.yml --json status,createdAt,event \
             -q '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")] | length')
           recent=$(gh run list --workflow daily.yml --limit 20 --json createdAt,event \
-            -q "[.[] | select(.event!=\"push\") | select((now - (.createdAt|fromdateiso8601)) < 900)] | length")
-          echo "active=$active recent_non_push_runs_15min=$recent"
+            -q "[.[] | select(.event!=\"push\") | select((now - (.createdAt|fromdateiso8601)) < 2700)] | length")
+          echo "active=$active recent_non_push_runs_45min=$recent"
           if [ "$active" != "0" ] || [ "$recent" != "0" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: Start Daily Short
