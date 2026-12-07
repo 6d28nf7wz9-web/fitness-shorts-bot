@@ -1,10 +1,13 @@
 name: Daily Short catch-up
 
-# GitHub's cron is best effort and silently drops slots. This checks often and starts a real
-# Daily Short run when no video has been uploaded for MAX_HOURS, so a missed slot cannot cost a video.
+# GitHub's cron is best effort and silently drops slots. It also delays scheduled events badly
+# when a repository emits a lot of them: at 48 fires a day this repo's whole schedule slipped six
+# to nine hours behind, and the 05:17 UTC slot stopped producing a run at all. Checking every two
+# hours instead keeps the event volume low enough for the scheduler while still catching a missing
+# slot well inside MAX_HOURS.
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "7 */2 * * *"
   workflow_dispatch:
     inputs:
       max_hours:
