@@ -7,6 +7,7 @@ from relevance import is_literal_scene
 import stock_sources
 import re
 from fitfuel_stickman import render_clip as stickman_clip
+from hook_frame import render_hook_clip as hook_clip
 from fitfuel_stickman.render import _scenes as _stickman_scenes
 from wan_stock_assist import try_animate_stock
 
@@ -212,6 +213,41 @@ def main():
         part_files = []
         scene_clips = []
         card_reason = None
+
+        # The approved hook rule: the opening contrast is drawn side by side from
+        # this video's own two phrases, never filmed. If the frame cannot be
+        # built, the scene falls through to the normal visual rather than fail.
+        contrast = [
+            str(item).strip()
+            for item in (scene.get("hook_contrast") or [])
+            if str(item).strip()
+        ]
+
+        if scene_index == 1 and len(contrast) == 2:
+            try:
+                hook_clip(contrast[0], contrast[1], seconds, output_file)
+                print(
+                    f"  hook frame: '{contrast[0]}' beside '{contrast[1]}' "
+                    f"for scene {scene_index}"
+                )
+                info.append({
+                    "scene": scene_index,
+                    "source": "hook_frame",
+                    "stickman_scene": "hook",
+                    "narration": narration,
+                    "keywords": keywords,
+                    "file": output_file,
+                    "seconds": seconds,
+                    "card_reason": "hook contrast",
+                    "clips": [],
+                    "pixabay_ids": [],
+                })
+                continue
+            except Exception as exc:  # noqa: BLE001
+                print(
+                    f"  hook frame failed ({str(exc)[:120]}); "
+                    f"using the normal visual for scene {scene_index}"
+                )
 
         try:
             if not is_literal_scene(keywords, narration):
