@@ -17,12 +17,46 @@ hormones or anything else from the topic.
 The scene's visual_instruction must describe TWO things side by side: one that
 worked and one that did not, so the contrast is visible in the drawing itself.
 Put those two things in the scene's "hook_contrast" field as exactly two short
-noun phrases. If you cannot name two, the opening is wrong - pick another fact.
+noun phrases. The difference between them must be a difference in STATE: one
+working and one broken, one full and one empty, one charged and one dead, one
+clean and one clogged. A difference in colour or tint is not a contrast - two
+phones that differ only as "blue" and "amber" are the same drawing twice, so
+name the state instead (a screen that glows at night beside a screen that is
+dark). If you cannot name two things that differ in state, the opening is wrong
+- pick another fact.
 The second scene is the pivot: one line that states the fitness point directly,
 with no second metaphor and no explaining the comparison.
 """
 
 SECOND_METAPHOR = re.compile(r"\b(like|as if|just as|similar to|kind of like)\b", re.I)
+
+# Words that name a tint rather than a state. Two phrases that only differ by
+# one of these describe the same object twice, which reads as one drawing.
+TINT_WORDS = {
+    "blue", "amber", "red", "green", "yellow", "white", "black", "orange",
+    "purple", "pink", "grey", "gray", "brown", "silver", "golden", "gold",
+    "bright", "dark", "dim", "warm", "cool", "light", "pale", "neon",
+}
+
+
+STOP_WORDS = {"a", "an", "the", "of", "with", "and", "in", "on", "its", "it", "one", "other"}
+
+
+def _words(phrase):
+    return {
+        w for w in re.findall(r"[a-z']+", str(phrase).lower())
+        if len(w) > 1 and w not in STOP_WORDS
+    }
+
+
+def tint_only(contrast):
+    """True when the two phrases differ only by a colour word."""
+    if not isinstance(contrast, (list, tuple)) or len(contrast) != 2:
+        return False
+    first, second = _words(contrast[0]), _words(contrast[1])
+    if not first or not second or first == second:
+        return False
+    return (first - TINT_WORDS) == (second - TINT_WORDS)
 
 
 def check_hook(scene: dict) -> list[str]:
@@ -39,6 +73,11 @@ def check_hook(scene: dict) -> list[str]:
         problems.append("hook_contrast must name exactly two things side by side")
     elif any(not str(item).strip() for item in contrast):
         problems.append("hook_contrast entries must not be empty")
+    elif tint_only(contrast):
+        problems.append(
+            "hook_contrast differs only in colour; name a difference in state "
+            "(working/broken, full/empty, charged/dead)"
+        )
     if SECOND_METAPHOR.search(line):
         problems.append("opening carries a second metaphor; state the fact plainly")
     return problems
