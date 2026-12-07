@@ -64,6 +64,10 @@ jobs:
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       UPLOAD_PRIVACY: public
       SKIP_UPLOAD: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.preview_only)) && '1' || '' }}
+      # Owner's standing instruction, 2026-12-07: production publishes the
+      # assembled paper look, with the stickman as still images. The merged-look
+      # rebuild stays off until he approves a different look.
+      MERGED_LOOK: "0"
       HYPERFRAMES_RENDER: "1"
       # Narration voice. Kokoro runs on the CPU from the cached model; set
       # TTS_ENGINE=edge to fall back to edge-tts without any other change.
