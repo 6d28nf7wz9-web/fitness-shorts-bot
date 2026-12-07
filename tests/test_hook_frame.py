@@ -91,3 +91,25 @@ class CaptionTest(unittest.TestCase):
         self.assertLessEqual(len(lines), 2)
         self.assertEqual(font.size, 46)
 
+class PairDistinctTest(unittest.TestCase):
+    """Two panels the viewer cannot tell apart are a broken hook."""
+
+    def test_generic_fallback_pair_is_distinguishable(self):
+        import os
+        import tempfile
+
+        from PIL import Image
+
+        import hook_frame as h
+
+        with tempfile.TemporaryDirectory() as tmp:
+            png = os.path.join(tmp, "pair.png")
+            h.render_hook_png("slow metabolism", "fast metabolism", png)
+            self.assertGreaterEqual(h.pair_distance(Image.open(png)), h.MIN_DISTINCT)
+
+    def test_thermostat_pair_uses_the_dial(self):
+        import hook_frame as h
+
+        self.assertIs(h.primitive_for("overheated broken thermostat"), h._thermostat)
+        self.assertIs(h.primitive_for("auto tuning thermostat"), h._thermostat)
+

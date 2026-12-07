@@ -37,6 +37,10 @@ FONTS = [
 LINE = 16
 DETAIL = 11
 
+# Below this, the two drawings are too alike to tell apart at a glance and the
+# failed side is redrawn broken. Measured as the share of differing pixels.
+MIN_DISTINCT = 0.045
+
 # Drawing band. The hook line is burned in above it and word captions below it.
 TOP = 780
 BOTTOM = 1240
@@ -134,6 +138,31 @@ def _drip(d, cx, cy, n=3, color=ACCENT):
         x = cx - 26 + i * 26
         _stroke(d, [(x, cy), (x, cy + 34)], 10, color)
         d.ellipse([x - 8, cy + 36, x + 8, cy + 52], fill=color)
+
+
+def _check(d, cx, cy, r=44, width=15, color=ACCENT):
+    _stroke(d, [(cx - r, cy + r * 0.1), (cx - r * 0.25, cy + r * 0.75), (cx + r, cy - r * 0.8)], width, color)
+
+
+def _crack(d, cx, cy, r=96, width=13, color=ACCENT):
+    """A jagged break running across an object."""
+    _stroke(
+        d,
+        [(cx - r, cy - r * 0.8), (cx - r * 0.25, cy - r * 0.2),
+         (cx - r * 0.45, cy + r * 0.2), (cx + r * 0.15, cy + r * 0.45),
+         (cx - r * 0.05, cy + r * 0.9)],
+        width, color,
+    )
+
+
+def _bite(d, cx, cy, r=74):
+    """Cut a chunk out of the right edge, so the shape itself is broken."""
+    d.polygon(
+        [(cx + r, cy - r * 1.1), (cx + r + 120, cy - r * 0.6),
+         (cx + r + 40, cy + r * 0.1), (cx + r - 6, cy + r * 0.9)],
+        fill=PAPER,
+    )
+    _stroke(d, [(cx + r + 120, cy - r * 0.6), (cx + r + 40, cy + r * 0.1)], DETAIL, INK)
 
 
 def _leaf(d, x, y, length, width, angle_deg=90.0, color=INK):
@@ -303,12 +332,11 @@ def _tire(d, cx, cy, ok):
             )
         _arrow(d, cx + 160, cy + 96, cx + 236, cy + 60)
     else:
-        _arc(d, cx, cy - 6, 128, 180, 360)
-        _stroke(d, [(cx - 128, cy - 6), (cx - 118, cy + 34)], LINE)
-        _stroke(d, [(cx - 118, cy + 34), (cx + 118, cy + 34)], LINE)
-        _stroke(d, [(cx + 118, cy + 34), (cx + 128, cy - 6)], LINE)
-        _stroke(d, [(cx - 46, cy + 34), (cx - 46, cy + 4)], DETAIL)
-        _stroke(d, [(cx + 46, cy + 34), (cx + 46, cy + 4)], DETAIL)
+        # flat at the bottom and worn through: a squashed body with a bald band
+        d.ellipse([cx - 142, cy - 78, cx + 142, cy + 126], outline=INK, width=LINE)
+        _circle(d, cx, cy + 26, 40, DETAIL)
+        _stroke(d, [(cx - 92, cy + 96), (cx + 92, cy + 96)], 13, ACCENT)
+        _cross(d, cx, cy + 26, 32, 10)
 
 
 def _candle(d, cx, cy, ok):
@@ -396,21 +424,49 @@ def _shoe(d, cx, cy, ok):
 
 
 def _generic(d, cx, cy, ok):
-    """Fallback only: a plain vessel, still two panels, still no stock."""
-    _stroke(d, [(cx - 100, cy - 120), (cx - 100, cy + 120)], LINE)
-    _stroke(d, [(cx + 100, cy - 120), (cx + 100, cy + 120)], LINE)
-    _stroke(d, [(cx - 100, cy + 120), (cx + 100, cy + 120)], LINE)
-    _stroke(d, [(cx - 100, cy - 120), (cx - 40, cy - 120)], LINE)
-    _stroke(d, [(cx + 100, cy - 120), (cx + 40, cy - 120)], LINE)
+    """Fallback only: a plain vessel, intact or broken open.
+
+    The two states must differ in shape, not only in a mark, or a pair that both
+    fall back here reads as the same picture twice.
+    """
     if ok:
+        _stroke(d, [(cx - 100, cy - 120), (cx - 100, cy + 120)], LINE)
+        _stroke(d, [(cx + 100, cy - 120), (cx + 100, cy + 120)], LINE)
+        _stroke(d, [(cx - 100, cy + 120), (cx + 100, cy + 120)], LINE)
+        _stroke(d, [(cx - 100, cy - 120), (cx - 40, cy - 120)], LINE)
+        _stroke(d, [(cx + 100, cy - 120), (cx + 40, cy - 120)], LINE)
         d.rectangle([cx - 88, cy + 10, cx + 88, cy + 108], fill=ACCENT)
+        _check(d, cx, cy - 46, 40)
     else:
-        _stroke(d, [(cx - 88, cy + 108), (cx + 88, cy + 108)], 10, ACCENT)
-        _cross(d, cx, cy - 10, 40)
+        # the right wall is split and pushed outward, the base is cracked
+        _stroke(d, [(cx - 100, cy - 120), (cx - 100, cy + 120)], LINE)
+        _stroke(d, [(cx - 100, cy + 120), (cx + 20, cy + 120)], LINE)
+        _stroke(d, [(cx + 46, cy + 132), (cx + 100, cy + 150)], LINE)
+        _stroke(d, [(cx + 100, cy - 40), (cx + 100, cy - 10)], LINE)
+        _stroke(d, [(cx + 118, cy + 10), (cx + 118, cy + 70)], LINE)
+        _stroke(d, [(cx - 100, cy - 120), (cx - 40, cy - 120)], LINE)
+        _stroke(d, [(cx + 100, cy - 120), (cx + 40, cy - 120)], LINE)
+        _crack(d, cx - 10, cy + 10, 90)
+        _cross(d, cx + 6, cy + 150, 40)
+
+
+def _thermostat(d, cx, cy, ok):
+    """A round dial with a needle: in range, or pegged past the red line."""
+    _circle(d, cx, cy, 118, LINE)
+    _stroke(d, [(cx, cy - 118), (cx, cy - 96)], DETAIL)
+    _stroke(d, [(cx, cy + 118), (cx, cy + 96)], DETAIL)
+    _arc(d, cx, cy, 78, 285, 355, 14, ACCENT)
+    if ok:
+        _stroke(d, [(cx, cy), (cx - 46, cy - 52)], 15, INK)
+        _check(d, cx, cy + 168, 40)
+    else:
+        _stroke(d, [(cx, cy), (cx + 78, cy - 34)], 15, ACCENT)
+        _burst(d, cx + 96, cy - 66, 30, ACCENT, 9)
 
 
 PRIMITIVES = (
     (("pipe", "pipes", "tube", "hose", "drain", "plumbing", "faucet", "tap"), _pipe),
+    (("thermostat", "dial", "gauge", "thermometer", "radiator", "boiler", "valve"), _thermostat),
     (("cup", "mug", "glass", "kettle", "teapot", "pot"), _cup),
     (("car", "engine", "motor", "truck", "van", "vehicle", "taxi"), _car),
     (("plant", "tree", "flower", "grass", "garden", "leaf", "leaves", "seed", "sprout"), _plant),
@@ -452,9 +508,15 @@ def caption(d, phrase, base=46):
     return font, lines
 
 
-def _panel(d, cx, phrase, ok, font):
+def _panel(d, cx, phrase, ok, font, stage=0):
+    """stage 0 is the plain pair, 1 adds a crack and a bigger cross, 2 also
+    takes a chunk out of the shape."""
     fn = primitive_for(phrase)
     fn(d, cx, MID_Y - 30, ok)
+    if stage and not ok:
+        _crack(d, cx - 20, MID_Y - 20, 92)
+        if stage >= 2:
+            _bite(d, cx, MID_Y - 30)
     font, lines = caption(d, phrase, font.size)
     y = BOTTOM + 34
     for line in lines:
@@ -464,16 +526,60 @@ def _panel(d, cx, phrase, ok, font):
     return lines
 
 
-def render_hook_png(first, second, out_path, size=SIZE):
-    """Draw the two named things side by side on the paper background."""
+def pair_distance(img):
+    """How much the two drawings differ, 0.0 (identical) to 1.0.
+
+    Only the drawing band is compared, so the captions cannot make two identical
+    shapes look different.
+    """
+    half = PANEL // 2
+    left = img.crop((LEFT_X - half, TOP, LEFT_X + half, BOTTOM)).convert("L")
+    right = img.crop((RIGHT_X - half, TOP, RIGHT_X + half, BOTTOM)).convert("L")
+    pa, pb = left.load(), right.load()
+    w, h = left.size
+    differing = total = 0
+    for y in range(0, h, 3):
+        for x in range(0, w, 3):
+            total += 1
+            if abs(pa[x, y] - pb[x, y]) > 40:
+                differing += 1
+    return differing / total if total else 1.0
+
+
+def _compose(first, second, size, stage=0):
     img = Image.new("RGB", size, PAPER)
     d = ImageDraw.Draw(img)
     font = _font(46)
-
     _stroke(d, [(size[0] // 2, TOP - 10), (size[0] // 2, BOTTOM + 130)], 7)
     _panel(d, LEFT_X, first, True, font)
-    _panel(d, RIGHT_X, second, False, font)
+    _panel(d, RIGHT_X, second, False, font, stage=stage)
+    return img, pair_distance(img)
 
+
+def render_hook_png(first, second, out_path, size=SIZE):
+    """Draw the two named things side by side on the paper background.
+
+    If both sides come out as nearly the same shape the failed one is redrawn
+    broken - a chunk missing and a crack through it - because a pair the viewer
+    cannot tell apart at a glance is not doing its job. A pair that is still too
+    alike after that is reported in the run log rather than failing the video.
+    """
+    img, distance = _compose(first, second, size)
+    if distance < MIN_DISTINCT:
+        # Step the contrast up until the panels are tellable apart, and say so in
+        # the run log when even the strongest version is still too close.
+        for stage in (1, 2):
+            trial, trial_distance = _compose(first, second, size, stage=stage)
+            if trial_distance > distance:
+                img, distance = trial, trial_distance
+            if distance >= MIN_DISTINCT:
+                print(
+                    f"  hook frame: '{first}' and '{second}' drew alike; "
+                    f"stepped contrast up to stage {stage} ({distance:.2f})"
+                )
+                break
+        else:
+            print(f"  hook frame: WEAK contrast between '{first}' and '{second}' ({distance:.2f})")
     img.save(out_path)
     return out_path
 
