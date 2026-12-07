@@ -10,6 +10,15 @@ from google import genai
 from google.genai import types
 
 try:
+    from hook_standard import HOOK_RULE, check_hook
+except ImportError:  # keep the generator importable on its own
+    HOOK_RULE = ""
+
+    def check_hook(scene):
+        return []
+
+
+try:
     from topics import all_used, too_similar
 except ImportError:
     def all_used():
@@ -609,17 +618,14 @@ Return ONLY valid JSON with exactly these keys:
   "description": "one or two concise sentences",
   "hashtags": ["4 to 6 relevant hashtags without #"],\n  "sources": ["PubMed PMID from supplied list"],
   "scenes": [
-    {{"narration": "one complete spoken sentence", "visual_title": "short slide headline", "visual_subtitle": "3-6 word takeaway", "visual_type": "one supported science visual type", "visual_instruction": "specific anatomical or physiological scene with objects, movement, and labels", "anatomy_focus": "optional anatomy focus from the vocabulary below, or null", "keyword": "filmable search 1 | filmable search 2 | filmable search 3"}}
+    {{"narration": "one complete spoken sentence", "visual_title": "short slide headline", "visual_subtitle": "3-6 word takeaway", "visual_type": "one supported science visual type", "visual_instruction": "specific anatomical or physiological scene with objects, movement, and labels", "anatomy_focus": "optional anatomy focus from the vocabulary below, or null", "keyword": "filmable search 1 | filmable search 2 | filmable search 3", "hook_contrast": ["first thing", "second thing"] (first scene only; omit on later scenes)}}
   ]
 }}
 
 RETENTION STRUCTURE - follow this order:
 
 1) HOOK (first 1-2 seconds):
-4-9 spoken words.
-Choose ONE hook mechanism and rotate it across uploads: a specific problem,
-a surprising contrast, a direct challenge, or a concrete result.
-Do not reuse the same opening structure in consecutive Shorts.
+{HOOK_RULE}Do not reuse the same opening structure in consecutive Shorts.
 Use the strongest measured hooks as inspiration for specificity, never copy wording.
 No greeting, channel name, setup, or generic openings.
 
@@ -1115,6 +1121,18 @@ def generate_script():
                     f"{provider_name}/{selected_model}; narration={total_words} words",
                     flush=True,
                 )
+                hook_problems = check_hook(data["scenes"][0])
+                if hook_problems:
+                    print(
+                        "HOOK STANDARD (advisory, not blocking): "
+                        + "; ".join(hook_problems),
+                        flush=True,
+                    )
+                else:
+                    print(
+                        "HOOK STANDARD: opening passes the shape check.",
+                        flush=True,
+                    )
                 return data
 
             except Exception as exc:

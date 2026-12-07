@@ -1078,5 +1078,61 @@
     "uploaded_at": "2026-12-07T06:17:08.247671+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "iv4bfhqUIHc",
+    "title": "Protein Changes Appetite Signals",
+    "topic": "Protein Changes Appetite Signals",
+    "series": "Gym Myth Court",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Protein can change hunger signals",
+    "script_word_count": 53,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-07T08:01:22.278680+00:00",
+    "privacy": "public",
+    "status": "uploaded"
+  },
+  {
+    "video_id": "y8un1sWTdIc",
+    "title": "Do Steroids Replace Your Need for Sleep?",
+    "topic": "Steroids and Sleep Recovery Demands",
+    "series": "Steroid Reality Check",
+    "episode_number": 16,
+    "episode_topic": "Fresh angle: a new evidence-based question about steroid health risks, fertility, recovery, or medical supervision. Avoid all previously covered episode topics.",
+    "hook": "Do steroids eliminate your need for sleep?",
+    "script_word_count": 56,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-07T08:04:49+00:00",
+    "privacy": "public",
+    "status": "uploaded"
+  },
+  {
+    "video_id": "BdCdood1kdE",
+    "title": "Natural Recovery: Gadgets vs Basics?",
+    "topic": "Natural Recovery: Gadgets vs Basics?",
+    "series": null,
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Recovery gadgets may not have a clear winner.",
+    "script_word_count": 54,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-07T08:08:52.992429+00:00",
+    "privacy": "public",
+    "status": "uploaded"
+  },
+  {
+    "video_id": "r-oseit1OZ4",
+    "title": "Does post‑workout coffee sabotage your recovery sleep?",
+    "topic": "Does post‑workout coffee sabotage your recovery sleep?",
+    "series": null,
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Caffeine after training wrecks your recovery sleep?",
+    "script_word_count": 52,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-07T10:50:16.636498+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]

@@ -37,6 +37,22 @@ on:
         type: boolean
         default: true
 
+      script_json:
+        description: "Optional script.json body to pin instead of generating a new script, for re-rendering a published video"
+        required: false
+        type: string
+        default: ""
+      video_ids:
+        description: "Maintenance only: comma separated video ids, leave empty to build a video"
+        required: false
+        type: string
+        default: ""
+      maintenance_action:
+        description: "Maintenance only: describe or delete"
+        required: false
+        type: string
+        default: "describe"
+
 permissions:
   contents: write
 
@@ -45,7 +61,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  maintenance:
+    # A dispatch that names video ids only reads or deletes them; it never
+    # builds or publishes anything.
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.video_ids != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install google-api-python-client google-auth
+      - name: Run maintenance
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IDS: ${{ inputs.video_ids }}
+          ACTION: ${{ inputs.maintenance_action }}
+        run: python maintenance.py
+      - name: Save metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yt-metadata
+          path: output/yt_metadata.json
+          retention-days: 7
+          if-no-files-found: ignore
+
   make-and-upload:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.video_ids == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -121,7 +168,17 @@ jobs:
           (cd "$FIXTURE_DIR" && ANATOMY_FIXTURE=1 python "$GITHUB_WORKSPACE/anatomy_render.py")
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$FIXTURE_DIR/output/clips/scene_1.mp4" | grep -Fx "1080,1920,30/1"
 
+      - name: Use the pinned script
+        if: ${{ inputs.script_json != '' }}
+        env:
+          SCRIPT_JSON: ${{ inputs.script_json }}
+        run: |
+          mkdir -p output
+          printf '%s' "$SCRIPT_JSON" > output/script.json
+          python -c "import json;d=json.load(open('output/script.json'));print('pinned script:',len(d.get('scenes',[])),'scenes')"
+
       - name: Write script
+        if: ${{ inputs.script_json == '' }}
         # The generator makes 3 attempts across Gemini models, Groq and
         # OpenRouter. If every provider is exhausted, the whole generator runs
         # again after a pause, because free-tier quota recovers in minutes and
