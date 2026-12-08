@@ -69,8 +69,10 @@ jobs:
           command -v ffmpeg >/dev/null || need=1
           test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf || need=1
           if [ "$need" = 1 ]; then
-            timeout 600 sudo apt-get update
-            timeout 600 sudo apt-get install -y ffmpeg fonts-dejavu-core
+            # A runner once pulled these packages at 20-100s each from a slow
+            # mirror, so retry each fetch and give the whole install real room.
+            timeout 1500 sudo apt-get -o Acquire::Retries=3 update
+            timeout 1500 sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-dejavu-core
           else
             echo "ffmpeg and DejaVu fonts already on the runner"
           fi
