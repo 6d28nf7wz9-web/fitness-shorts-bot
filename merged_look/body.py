@@ -20,9 +20,37 @@ from PIL import Image, ImageDraw
 import stickman_rig as rig
 
 INK = (24, 24, 28, 255)
-ACCENT = (214, 32, 39, 255)
 CLEAR = (0, 0, 0, 0)
 WHITE = (255, 255, 255)
+
+# One pose per scene, held still. The owner rejected the moving rig on
+# 2026-12-08 ("مش متحركة") and asked for the plain static drawings back, the way
+# the stickman library draws them, so a scene shows one pose instead of a
+# looping rep. The red chest marker went with it in the same change.
+STATIC_PHASE = 0.5  # mid-movement: the pose that reads as the exercise
+
+# Every pose the paper look can draw. More than one video a day uses this, so
+# the plan rotates through it instead of the same three poses in the same order.
+POSE_BUILDERS = {
+    "pushup": lambda p: rig.pushup_targets(0.92 * p, floor=1460.0),
+    "squat": lambda p: rig.squat_targets(0.06 + 0.90 * p, floor=1460.0),
+    "squat_front": lambda p: rig.squat_front_targets(0.06 + 0.90 * p, floor=1460.0),
+    "curl": lambda p: rig.curl_targets(0.08 + 0.86 * p, floor=1460.0),
+    "press": lambda p: rig.press_targets(p, floor=1460.0),
+    "stretch": lambda p: rig.stretch_targets(p, floor=1460.0),
+    "row": lambda p: rig.row_targets(p, floor=1460.0),
+    "hinge": lambda p: rig.hinge_targets(p, floor=1460.0),
+    "lunge": lambda p: rig.lunge_targets(p, floor=1460.0),
+    "run": lambda p: rig.run_targets(p, floor=1460.0),
+    "idle": lambda p: rig.squat_targets(0.04, floor=1460.0),
+}
+SCENES = tuple(POSE_BUILDERS)
+
+
+def pose_at_phase(scene: str, phase: float):
+    """The targets for one pose at a fraction of its movement."""
+    builder = POSE_BUILDERS.get(scene) or POSE_BUILDERS["pushup"]
+    return builder(phase)
 
 # fixed crop box in rig coordinates, taken once so the figure never jitters
 BOX = (140.0, 620.0, 1060.0, 1490.0)
@@ -61,22 +89,17 @@ def _head(draw, cx, cy, r=54):
 
 
 def pose_for(scene: str, t: float, reps: int, seconds: float):
-    """One pose per scene: the body follows the script, not one endless loop."""
+    """The moving version of a pose, kept for anything that still animates."""
     cycle = max(0.9, seconds / max(reps, 1))
     phase = (t % cycle) / cycle
     ease = rig.ease_in_out(phase * 2) if phase < 0.5 else 1.0 - rig.ease_in_out((phase - 0.5) * 2)
-    if scene == "squat":
-        return rig.squat_targets(0.06 + 0.9 * ease, floor=1460.0)
-    if scene == "curl":
-        return rig.curl_targets(0.08 + 0.86 * ease, floor=1460.0)
-    if scene == "idle":
-        breath = 0.03 + 0.03 * math.sin(t * 1.6)
-        return rig.squat_targets(breath, floor=1460.0)
-    return rig.pushup_targets(ease, floor=1460.0)
+    return pose_at_phase(scene, ease)
 
 
-def body_frame(t: float, seconds: float, reps: int, accent: bool = True, scene: str = "pushup", box=None) -> Image.Image:
-    targets = pose_for(scene, t, reps, seconds)
+def body_frame(t: float, seconds: float, reps: int, scene: str = "pushup", box=None,
+               phase: float | None = None, targets=None) -> Image.Image:
+    if targets is None:
+        targets = pose_at_phase(scene, phase) if phase is not None else pose_for(scene, t, reps, seconds)
     pose = rig.solve_targets(FIGURE, targets)
     joints = FIGURE.joints(pose, hip=targets.hip)
 
@@ -97,15 +120,6 @@ def body_frame(t: float, seconds: float, reps: int, accent: bool = True, scene: 
             _head(draw, cx, cy, seg.length / 2)
         else:
             _tapered(draw, [a, b], width=seg.thickness)
-    if accent:
-        # brand red on the working muscle: a soft chest marker that pulses
-        shoulder = pt(joints["neck"][1])
-        hip = pt(joints["hip"][0])
-        cx = shoulder[0] + (hip[0] - shoulder[0]) * 0.22
-        cy = shoulder[1] + (hip[1] - shoulder[1]) * 0.22
-        pulse = 0.55 + 0.45 * math.sin(t * 3.2)
-        r = 26 + 6 * pulse
-        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(214, 32, 39))
     return canvas
 
 
@@ -129,7 +143,7 @@ def render(out: Path, width: int, height: int, seconds: float, reps: int, fps: i
                         scene_seconds = max(1.0, seg["end"] - seg["start"])
                         scene_reps = seg.get("reps", max(1, int(scene_seconds / 2.2)))
                         break
-            image = body_frame(t, scene_seconds, scene_reps, scene=scene, box=box_for(width, height, zoom))
+            image = body_frame(0.0, scene_seconds, scene_reps, scene=scene, box=box_for(width, height, zoom), phase=STATIC_PHASE)
             image = image.resize((width, height), Image.LANCZOS).convert("RGB")
             process.stdin.write(image.tobytes())
     finally:
