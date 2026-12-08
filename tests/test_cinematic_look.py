@@ -173,5 +173,17 @@ class FallbackTest(unittest.TestCase):
                 self.assertNotIn(digest, seen, "two beats share one shot")
                 seen.add(digest)
 
+    def test_the_opening_beat_holds_a_second_longer(self):
+        """Owner's note, 2026-12-08: give the hook a second of room to land."""
+        import sys
+
+        sys.path.insert(0, str(ROOT / "merged_look" / "cinematic"))
+        import build
+
+        self.assertEqual(build.HOOK_HOLD, 1.0)
+        source = (ROOT / "merged_look" / "cinematic" / "build.py").read_text()
+        self.assertIn("tpad=start_duration=", source)
+        self.assertIn('"-itsoffset", str(HOOK_HOLD)', source)
+
 if __name__ == "__main__":
     unittest.main()

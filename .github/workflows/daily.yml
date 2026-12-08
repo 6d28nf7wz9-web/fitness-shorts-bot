@@ -41,7 +41,7 @@ on:
         description: "Build the approved cinematic look (dark gym, camera motion, hook inside the scene)"
         required: false
         type: boolean
-        default: false
+        default: true
 
       script_json:
         description: "Optional script.json body to pin instead of generating a new script, for re-rendering a published video"
@@ -119,9 +119,10 @@ jobs:
       SKIP_UPLOAD: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.preview_only)) && '1' || '' }}
       # Owner's standing instruction, 2026-12-07: production publishes the
       # assembled paper look until he approves a different look. The cinematic
-      # look (dark gym, camera motion, the hook inside the scene) is switched on
-      # by cinematic_look=true; the first Short in it goes to him for approval
-      # before any slot publishes it.
+      # look (dark gym, camera motion, the hook inside the scene) was approved
+      # on 2026-12-08, so every scheduled slot builds it. A build that cannot be
+      # trusted falls back to the paper look for that video rather than costing
+      # the slot.
       MERGED_LOOK: ${{ inputs.cinematic_look && '1' || '0' }}
       CINEMATIC_LOOK: ${{ inputs.cinematic_look && '1' || '0' }}
       HYPERFRAMES_RENDER: "1"

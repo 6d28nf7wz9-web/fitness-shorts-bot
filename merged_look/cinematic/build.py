@@ -28,6 +28,11 @@ import motion  # noqa: E402
 import set as scene_set  # noqa: E402
 
 
+# Owner's note, 2026-12-08: the opening beat gets one more second of room, so
+# the hook has time to land before the narration starts.
+HOOK_HOLD = 1.0
+
+
 def _run(cmd, **kwargs):
     print("+", " ".join(str(c) for c in cmd), flush=True)
     subprocess.run(cmd, check=True, **kwargs)
@@ -117,18 +122,35 @@ def build(root: Path, work: Path, final: Path, temp: Path, hf_bin: str) -> bool:
         else:
             print(f"CINEMATIC: no end card found for {target:.2f}s (narration {narration:.2f}s)")
 
-        _run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent_full), "-i", str(final),
+        held = silent_full
+        if HOOK_HOLD > 0:
+            held = work / "silent_hold.mp4"
+
+        _run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent_full), "-vf",
+              f"tpad=start_duration={HOOK_HOLD}:start_mode=clone",
+              "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+              "-pix_fmt", "yuv420p", "-r", "30", str(held)])
+        if not held.exists() or held.stat().st_size < 200_000:
+            print("CINEMATIC: skipped - could not hold the opening beat")
+            return False
+        print(f"CINEMATIC: opening beat held {HOOK_HOLD:.2f}s longer", flush=True)
+
+        # The voice is delayed by the same second, so every word stays on the
+        # picture it belongs to and only the opening beat gets longer.
+        expected = target + HOOK_HOLD
+        _run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(held),
+              "-itsoffset", str(HOOK_HOLD), "-i", str(final),
               "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "veryfast",
               "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k",
-              "-movflags", "+faststart", "-t", str(target), str(temp)])
+              "-movflags", "+faststart", "-t", str(expected), str(temp)])
 
         if not temp.exists() or temp.stat().st_size < 300_000:
             print("CINEMATIC: skipped - the mux produced no usable video")
             return False
 
         duration = _probe(temp)
-        if abs(duration - target) > 1.5:
-            print(f"CINEMATIC: skipped - duration {duration:.2f}s vs expected {target:.2f}s")
+        if abs(duration - expected) > 1.5:
+            print(f"CINEMATIC: skipped - duration {duration:.2f}s vs expected {expected:.2f}s")
             return False
 
         temp.replace(final)
