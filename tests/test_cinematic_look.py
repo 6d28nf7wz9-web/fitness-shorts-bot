@@ -90,6 +90,7 @@ class ComposeTest(unittest.TestCase):
                                              plates, tmp)
             html = index.read_text(encoding="utf-8")
         self.assertNotIn('id="panel0"', html)
+        self.assertNotIn('id="fg0"', html)
         self.assertIn('id="panel1"', html)
         self.assertIn('id="img0"', html)
 

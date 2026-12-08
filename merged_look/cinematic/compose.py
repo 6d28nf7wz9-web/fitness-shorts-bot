@@ -64,7 +64,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#05060a}
 .cap{position:absolute;left:60px;right:250px;bottom:400px;font-size:54px;line-height:1.16;
   font-weight:700;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.85)}
 .cap .w{display:inline-block}
-.count{position:absolute;left:70px;bottom:500px;font-size:40px;font-weight:700;color:var(--red);
+.count{position:absolute;left:70px;bottom:585px;font-size:40px;font-weight:700;color:var(--red);
   letter-spacing:.04em;text-shadow:0 2px 12px rgba(0,0,0,.9)}
 .vig{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 88% at 46% 42%,rgba(0,0,0,0) 40%,rgba(0,0,0,.62) 80%,rgba(0,0,0,.9) 100%)}
@@ -129,7 +129,8 @@ def chunks(words, size=3):
     return [words[i:i + size] for i in range(0, len(words), size)]
 
 
-def foreground_layer(plate: Path, out_path: Path, width: int = 430) -> Path:
+def foreground_layer(plate: Path, out_path: Path, width: int = 250,
+                     blur: int = 14, brightness: float = 0.45) -> Path:
     """Cut the near edge of the frame into a soft foreground layer.
 
     The left column of the frame is what the camera would pass closest to: the
@@ -142,13 +143,14 @@ def foreground_layer(plate: Path, out_path: Path, width: int = 430) -> Path:
 
     image = Image.open(plate).convert("RGB").resize((1080, 1920), Image.LANCZOS)
     band = image.crop((0, 760, width, 1920)).convert("RGBA")
-    band = band.filter(ImageFilter.GaussianBlur(6))
-    band = ImageEnhance.Brightness(band).enhance(0.62)
+    band = band.filter(ImageFilter.GaussianBlur(blur))
+    band = ImageEnhance.Brightness(band).enhance(brightness)
     mask = Image.new("L", band.size, 0)
     draw = ImageDraw.Draw(mask)
-    for i in range(140):
+    feather = max(60, int(band.size[0] * 0.85))
+    for i in range(feather):
         draw.line([(band.size[0] - i, 0), (band.size[0] - i, band.size[1])],
-                  fill=int(255 * (i / 140)))
+                  fill=int(255 * (i / feather)))
     for i in range(90):
         draw.line([(0, i), (band.size[0], i)], fill=int(255 * (i / 90)))
     band.putalpha(mask)
@@ -175,7 +177,10 @@ def build_composition(script: dict, audio: list, words: list, plates: list[Path]
     _write_grain(assets / "grain.png")
     for i, plate_path in enumerate(plates):
         shutil.copyfile(plate_path, assets / f"scene{i + 1}.png")
-        foreground_layer(plate_path, assets / f"fg{i + 1}.png", width=170 if i == 0 else 430)
+        if i:
+            # The hook beat keeps the frame clean: its two boards are already the
+            # foreground, and a second plane over them would double the room.
+            foreground_layer(plate_path, assets / f"fg{i + 1}.png")
 
     scene_html, cap_html, panel_html, tl = [], [], [], []
     tl.append(f'tl.fromTo("#lamp", {{opacity:.72}}, {{opacity:1, duration:{LAMP_CYCLE}, '
@@ -185,9 +190,12 @@ def build_composition(script: dict, audio: list, words: list, plates: list[Path]
         scene_html.append(
             f'<img class="clip scene-img" id="img{i}" src="assets/scene{i + 1}.png" '
             f'data-start="{start}" data-duration="{dur}" data-track-index="0">'
-            f'<img class="clip fg" id="fg{i}" src="assets/fg{i + 1}.png" '
-            f'data-start="{start}" data-duration="{dur}" data-track-index="3">'
         )
+        if i:
+            scene_html.append(
+                f'<img class="clip fg" id="fg{i}" src="assets/fg{i + 1}.png" '
+                f'data-start="{start}" data-duration="{dur}" data-track-index="3">'
+            )
         if i:
             # Beat 1 carries the hook inside the scene and takes no panel, so the
             # two states are the first thing the viewer sees.
@@ -208,10 +216,11 @@ def build_composition(script: dict, audio: list, words: list, plates: list[Path]
             f'tl.fromTo("#img{i}", {{scale:{from_scale}, x:0, y:0}}, '
             f'{{scale:{to_scale}, x:{DOLLY_X}, y:{DOLLY_Y}, duration:{dur}, ease:"none"}}, {start});'
         )
-        tl.append(
-            f'tl.fromTo("#fg{i}", {{scale:1.0, x:0, y:0}}, '
-            f'{{scale:{FG_SCALE}, x:{FG_X}, y:{FG_Y}, duration:{dur}, ease:"none"}}, {start});'
-        )
+        if i:
+            tl.append(
+                f'tl.fromTo("#fg{i}", {{scale:1.0, x:0, y:0}}, '
+                f'{{scale:{FG_SCALE}, x:{FG_X}, y:{FG_Y}, duration:{dur}, ease:"none"}}, {start});'
+            )
 
     for ci, chunk in enumerate(chunks(words)):
         first = chunk[0]["t"]
@@ -255,6 +264,8 @@ def build_composition(script: dict, audio: list, words: list, plates: list[Path]
 window.__timelines = window.__timelines || {{}};
 const tl = gsap.timeline({{paused: true}});
 {chr(10).join(tl)}
+tl.set("#count", {{opacity: 0}}, 0);
+tl.to("#count", {{opacity: 1, duration: 0.4, ease: "none"}}, {starts[1] if len(starts) > 1 else 0});
 const dayObj = {{v: 1}};
 tl.to(dayObj, {{v: 30, duration: {total}, ease: "none", onUpdate: () => {{
   document.getElementById("count").textContent =
