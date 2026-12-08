@@ -26,6 +26,17 @@ def build_youtube_service():
     return build("youtube", "v3", credentials=credentials, cache_discovery=False)
 
 
+def _reported_privacy(response: Any) -> str:
+    """The privacy the API says the video has, or an empty string.
+
+    Never invent a value here. A live upload requested private, the insert
+    response carried no status block, and this helper's old default of
+    "private" reported success while the video was actually public.
+    """
+    status = (response or {}).get("status") or {}
+    return str(status.get("privacyStatus") or "")
+
+
 def upload_private(video_path: str | Path, title: str, description: str = "") -> Any:
     from googleapiclient.http import MediaFileUpload
 
@@ -45,7 +56,24 @@ def upload_private(video_path: str | Path, title: str, description: str = "") ->
     video_id = response.get("id")
     if not video_id:
         raise RuntimeError("YouTube upload returned no video ID.")
-    return {"id": video_id, "privacyStatus": response.get("status", {}).get("privacyStatus", "private")}
+
+    # The insert alone was not enough in practice: say it a second time through
+    # the status endpoint and believe only what the API reports back.
+    updated = service.videos().update(
+        part="status",
+        body={
+            "id": video_id,
+            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False},
+        },
+    ).execute()
+    reported = _reported_privacy(updated) or _reported_privacy(response)
+    if reported != "private":
+        raise RuntimeError(
+            f"Uploaded {video_id} but YouTube reports privacy "
+            f"{reported or 'unknown'}; it is NOT confirmed private. "
+            "Set it to private in Studio before doing anything else."
+        )
+    return {"id": video_id, "privacyStatus": reported}
 
 
 def main() -> int:
