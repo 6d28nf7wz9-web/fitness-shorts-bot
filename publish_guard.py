@@ -1,29 +1,42 @@
-"""Stop a scheduled upload before it starts when the current quota window is full.
+"""Stop a scheduled upload before it starts when the day's upload bucket is full.
 
-Why this exists: on 2026-12-07 four manual re-uploads spent 6,400 of the 10,000
-daily YouTube quota units (1,600 per upload). Two scheduled publishes fit after
-that. A third would run out of quota part-way through the upload, after a full
-render, so it is blocked here instead - before a YouTube client is created.
+Why this exists: an upload that runs out of quota fails after the whole render
+has already been paid for, so it is blocked here instead - before a YouTube
+client is created.
 
-The window is YouTube's quota day, which resets at midnight Pacific. In December
-that is 08:00 UTC, so a window is not the same thing as a calendar date: a run
-that fires at 01:00 UTC still draws on the window that opened the previous
-morning. Windows not listed below have no cap, so the normal publishing rate is
-untouched everywhere else.
+What it protects: videos.insert has its own dedicated quota bucket, separate
+from the 10,000 units shared by every other endpoint. A call costs 1 unit and
+the default project limit is 100 uploads per day and 100 per minute.
+https://developers.google.com/youtube/v3/determine_quota_cost
+https://developers.google.com/youtube/v3/docs/videos/insert
+
+The bucket resets at midnight Pacific time, which is 08:00 UTC in December
+(PST) and 07:00 UTC in summer (PDT), so a quota day is not a calendar date: a
+run at 05:17 UTC on the 8th still draws on the bucket that opened at 08:00 UTC
+on the 7th. The three daily Shorts slots (05:17, 11:17 and 17:17 UTC) can
+therefore land three uploads in one bucket, which is far inside the limit.
+
+History: until 2026-12-08 this file hard-coded a cap of 2 for the single window
+that opened 2026-12-07T08:00Z, on the older assumption that an upload cost
+1,600 of the 10,000 shared units. That assumption no longer matches the API, and
+a hard-coded window stops guarding anything once it has passed. The guard is now
+a live count of the uploads in the bucket that holds now, so it keeps working
+without anyone remembering to edit it.
 """
+
+from __future__ import annotations
 
 import json
 import os
 from datetime import datetime, timedelta, timezone
 
+UPLOAD_LOG = "output/uploaded_videos.json"
 PUBLISH_LOG = "output/publish_log.json"
 
-WINDOW_HOURS = 24
-
-# Window start (UTC, ISO) -> maximum scheduled uploads allowed inside it.
-WINDOW_CAPS = {
-    "2026-12-07T08:00:00+00:00": 2,
-}
+# videos.insert bucket: 1 unit per call, 100 uploads per day per project by
+# default. Only uploads count against it; every other API call draws on the
+# separate 10,000-unit pool.
+UPLOADS_PER_QUOTA_DAY = 100
 
 
 def parse_time(value):
@@ -38,62 +51,78 @@ def parse_time(value):
     return stamp
 
 
-def active_cap(now):
-    """Return (window_start, window_end, cap) for the capped window holding now."""
-    for start_text, cap in WINDOW_CAPS.items():
-        start = parse_time(start_text)
-        if start is None:
-            continue
-        end = start + timedelta(hours=WINDOW_HOURS)
-        if start <= now < end:
-            return start, end, cap
-    return None
-
-
-def count_in_window(entries, start, end):
-    count = 0
-    for entry in entries:
-        stamp = parse_time(entry.get("at"))
-        if stamp is None:
-            continue
-        if start <= stamp < end:
-            count += 1
-    return count
-
-
-def load_entries():
+def quota_day(now):
+    """Return (start, end) in UTC of the YouTube quota day that holds `now`."""
     try:
-        with open(PUBLISH_LOG, encoding="utf-8") as f:
+        from zoneinfo import ZoneInfo
+
+        local = now.astimezone(ZoneInfo("America/Los_Angeles"))
+        start = local.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+    except Exception:
+        # No tz database: fall back to PST. A wrong hour only moves the boundary
+        # by one, and YouTube still enforces the real bucket on its side.
+        start = now.replace(hour=8, minute=0, second=0, microsecond=0)
+        if now < start:
+            start -= timedelta(days=1)
+    return start, start + timedelta(days=1)
+
+
+def load_entries(path):
+    try:
+        with open(path, encoding="utf-8") as f:
             entries = json.load(f)
         return entries if isinstance(entries, list) else []
     except (FileNotFoundError, json.JSONDecodeError):
         return []
 
 
+def upload_times():
+    """Every recorded upload, deduplicated across the two logs.
+
+    uploaded_videos.json holds every upload the pipeline has made;
+    publish_log.json holds the same uploads again since it was added, so the two
+    are merged by video id instead of being counted twice.
+    """
+    times = {}
+    for path, key in ((UPLOAD_LOG, "uploaded_at"), (PUBLISH_LOG, "at")):
+        for entry in load_entries(path):
+            if not isinstance(entry, dict):
+                continue
+            if entry.get("status") not in (None, "uploaded"):
+                continue
+            stamp = parse_time(entry.get(key))
+            if stamp is None:
+                continue
+            ident = entry.get("video_id") or f"{path}:{stamp.isoformat()}"
+            times.setdefault(ident, stamp)
+    return sorted(times.values())
+
+
+def count_in_window(times, start, end):
+    return sum(1 for stamp in times if start <= stamp < end)
+
+
+def decide(now, times):
+    """Return (allowed, reason) for an upload starting at `now`."""
+    start, end = quota_day(now)
+    count = count_in_window(times, start, end)
+    remaining = UPLOADS_PER_QUOTA_DAY - count
+    opened = start.isoformat(timespec="minutes")
+    if remaining > 0:
+        return True, (
+            f"Upload allowed: {count} of {UPLOADS_PER_QUOTA_DAY} uploads already used in the "
+            f"quota day that opened {opened} ({remaining} left)."
+        )
+    return False, (
+        f"DAILY UPLOAD BUCKET FULL: {count} of {UPLOADS_PER_QUOTA_DAY} uploads already used in "
+        f"the quota day that opened {opened}. Blocking the upload rather than failing part-way "
+        "on YouTube quota."
+    )
+
+
 def main():
     now = datetime.now(timezone.utc)
-    entries = load_entries()
-    active = active_cap(now)
-
-    if active is None:
-        allowed = True
-        reason = f"No publish cap for the window holding {now.isoformat(timespec='minutes')}."
-    else:
-        start, end, cap = active
-        count = count_in_window(entries, start, end)
-        if count < cap:
-            allowed = True
-            reason = (
-                f"Upload allowed: {count} of {cap} scheduled uploads already published "
-                f"in the quota window that opened {start.isoformat(timespec='minutes')}."
-            )
-        else:
-            allowed = False
-            reason = (
-                f"DAILY UPLOAD CAP REACHED: {count} of {cap} scheduled uploads already published "
-                f"in the quota window that opened {start.isoformat(timespec='minutes')}. "
-                "Blocking the upload rather than failing part-way on YouTube quota."
-            )
+    allowed, reason = decide(now, upload_times())
 
     print(reason)
 

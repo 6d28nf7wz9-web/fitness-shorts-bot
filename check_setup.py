@@ -9,11 +9,14 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 
+import publish_guard
 from topics import THRESHOLD, all_used, similarity, too_similar
 
 WF_DIR = ".github/workflows"
-UNITS_PER_UPLOAD = 1600
-DAILY_QUOTA = 10000
+# videos.insert has its own quota bucket (1 unit per call, 100 uploads per day
+# by default), separate from the 10,000-unit pool every other call draws on.
+# publish_guard.py owns the limit; this file only estimates against it.
+UPLOADS_PER_QUOTA_DAY = publish_guard.UPLOADS_PER_QUOTA_DAY
 
 SCRIPTS = [
     "gen_script.py", "voice.py", "clips_fast.py", "assemble.py", "upload.py",
@@ -267,20 +270,19 @@ def upload_plan(schedules, per_long):
         local = f" = {t.astimezone(cairo):%H:%M} Cairo" if cairo else ""
         print(f"  {fname:12} {t:%a %d %b %H:%M} UTC{local}")
     print("  (daily.yml times are fired by the external scheduler; catchup.yml publishes one up to 3.5h late if it is missed)")
-    print("Uploads per quota day (the YouTube quota resets at midnight Pacific time):")
+    print("Uploads per quota day (the YouTube upload bucket resets at midnight Pacific time):")
     worst = 0
     for day in sorted(per_day):
         c = per_day[day]
         total = c["short"] + c["long"] + c["cut"]
-        units = total * UNITS_PER_UPLOAD
-        worst = max(worst, units)
-        print(f"  {day}: {c['short']} Short + {c['long']} long + {c['cut']} cut Shorts = {total} uploads ({units:,} units)")
-    if worst > DAILY_QUOTA:
-        say("FAIL", f"a day needs {worst:,} units, above the {DAILY_QUOTA:,} limit")
-    elif worst > 8000:
-        say("WARN", f"busiest day uses {worst:,} of {DAILY_QUOTA:,} units, with little room for test uploads")
+        worst = max(worst, total)
+        print(f"  {day}: {c['short']} Short + {c['long']} long + {c['cut']} cut Shorts = {total} uploads")
+    if worst > UPLOADS_PER_QUOTA_DAY:
+        say("FAIL", f"a day needs {worst} uploads, above the {UPLOADS_PER_QUOTA_DAY}-upload daily bucket")
+    elif worst > UPLOADS_PER_QUOTA_DAY * 0.8:
+        say("WARN", f"busiest day uses {worst} of {UPLOADS_PER_QUOTA_DAY} uploads, close to the bucket limit")
     else:
-        say("OK", f"busiest day uses {worst:,} of {DAILY_QUOTA:,} units")
+        say("OK", f"busiest day uses {worst} of {UPLOADS_PER_QUOTA_DAY} uploads in the videos.insert bucket")
     full_days = [d for d in per_day if per_day[d]["short"] and per_day[d]["long"]]
     say("INFO", f"{len(full_days)} of {len(per_day)} days include both the Short and the long video")
 

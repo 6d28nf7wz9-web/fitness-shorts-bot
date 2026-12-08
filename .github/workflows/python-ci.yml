@@ -26,6 +26,10 @@ jobs:
           python -m unittest discover -s tests -p "test_anatomy_render.py" -v
       - name: Validate schedules and YouTube upload quota
         run: python check_setup.py
+      - name: Test the publish guard and the catch-up publisher
+        run: |
+          python -m unittest discover -s tests -p "test_publish_guard.py" -v
+          python -m unittest discover -s tests -p "test_publish_due.py" -v
       - name: Test scene-specific visual engine and presentation director
         run: |
           python -m unittest discover -s tests -p "test_visual_variety.py" -v
