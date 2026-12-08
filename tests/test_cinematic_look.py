@@ -183,7 +183,7 @@ class FallbackTest(unittest.TestCase):
         self.assertEqual(build.HOOK_HOLD, 1.0)
         source = (ROOT / "merged_look" / "cinematic" / "build.py").read_text()
         self.assertIn("tpad=start_duration=", source)
-        self.assertIn('"-itsoffset", str(HOOK_HOLD)', source)
+        self.assertIn("adelay={int(HOOK_HOLD * 1000)}:all=1", source)
 
 if __name__ == "__main__":
     unittest.main()

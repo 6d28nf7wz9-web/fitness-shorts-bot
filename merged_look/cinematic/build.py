@@ -135,12 +135,16 @@ def build(root: Path, work: Path, final: Path, temp: Path, hf_bin: str) -> bool:
             return False
         print(f"CINEMATIC: opening beat held {HOOK_HOLD:.2f}s longer", flush=True)
 
-        # The voice is delayed by the same second, so every word stays on the
-        # picture it belongs to and only the opening beat gets longer.
+        # The voice is delayed by the same second, with real silence in the
+        # samples rather than a container offset, so every player keeps the
+        # words on the picture they belong to and only the opening beat gets
+        # longer.
         expected = target + HOOK_HOLD
         _run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(held),
-              "-itsoffset", str(HOOK_HOLD), "-i", str(final),
-              "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "veryfast",
+              "-i", str(final),
+              "-map", "0:v:0", "-map", "1:a:0",
+              "-af", f"adelay={int(HOOK_HOLD * 1000)}:all=1",
+              "-c:v", "libx264", "-preset", "veryfast",
               "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k",
               "-movflags", "+faststart", "-t", str(expected), str(temp)])
 
