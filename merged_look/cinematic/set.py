@@ -1,18 +1,24 @@
 """Build the cinematic plates from the approved frame, with no network call.
 
 The owner approved this look on 2026-12-07 from one filmed frame of the
-character in the dark gym: `reference.png`. Generating a new frame per beat
-needs a paid image API, and he ruled paid APIs out ("image-to-video is out
-unless it is free"), so every plate is cut from that one approved frame: a
-different framing per beat, and for the opening beat a split screen that puts
-the two hook states side by side in the same gym, with the same character and
-the same light.
+character in the dark gym: `reference.png`. On 2026-12-08 he asked for a set of
+shots rather than one frame, so the beats stop reading as the same picture
+cropped differently.
 
-Nothing here talks to a model. It is Pillow, a few hundred milliseconds per
-video.
+`library/` holds those shots: twenty distinct poses of the same character, in
+the same gym, under the same amber and teal light, generated once from
+`reference.png` with the platform image tool and committed as assets. Each
+video takes a different handful, rotating so no shot repeats inside one video
+and the same shot does not open two videos in a row. The opening beat keeps its
+two hook boards, drawn on a pose with clear floor on both sides.
+
+If the library is missing or too small for the script, the beats fall back to
+framings cut from `reference.png`, exactly as before. Nothing here talks to a
+model at render time: it is Pillow, a few hundred milliseconds per video.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -135,6 +141,41 @@ def _hook_plate(reference: Image.Image, hook_png: Path | None) -> Image.Image:
     return plate
 
 
+LIBRARY = HERE / "library"
+
+# Poses with clear floor on both sides, so the two hook boards can stand beside
+# him without covering a raised arm.
+HOOK_SAFE = ("pose01", "pose06", "pose13", "pose18")
+
+
+def library_files() -> list[Path]:
+    """The shot library: distinct poses of one character in one gym."""
+    if not LIBRARY.is_dir():
+        return []
+    return sorted(LIBRARY.glob("pose*.jpg")) + sorted(LIBRARY.glob("pose*.png"))
+
+
+def _cover(path: Path) -> Image.Image:
+    """Fill 1080x1920 with the shot, cropping the overflow instead of squashing it."""
+    image = Image.open(path).convert("RGB")
+    width, height = image.size
+    scale = max(SIZE[0] / width, SIZE[1] / height)
+    image = image.resize((int(round(width * scale)), int(round(height * scale))), Image.LANCZOS)
+    left = (image.size[0] - SIZE[0]) // 2
+    top = (image.size[1] - SIZE[1]) // 2
+    return image.crop((left, top, left + SIZE[0], top + SIZE[1]))
+
+
+def _offset(span: int) -> int:
+    """Which shot the next video starts on, so two videos do not open alike."""
+    raw = os.environ.get("CINEMATIC_SHOT_OFFSET", "").strip()
+    if raw.lstrip("-").isdigit():
+        return int(raw) % span
+    import datetime as _dt
+
+    return (_dt.date.today().toordinal() * 7) % span
+
+
 def plate(index: int, out_path: Path, hook_png: Path | None = None,
           reference: Path = REFERENCE) -> Path:
     """Write one beat's plate and return its path."""
@@ -149,6 +190,26 @@ def plate(index: int, out_path: Path, hook_png: Path | None = None,
     return out_path
 
 
-def build_all(count: int, out_dir: Path, hook_png: Path | None = None) -> list[Path]:
+def build_all(count: int, out_dir: Path, hook_png: Path | None = None,
+              reference: Path = REFERENCE) -> list[Path]:
+    """One plate per beat, each a different shot from the library when it fits."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    return [plate(i, out_dir / f"scene{i + 1}.png", hook_png) for i in range(count)]
+    shots = library_files()
+    if len(shots) >= count:
+        offset = _offset(len(shots))
+        picks = [shots[(offset + i) % len(shots)] for i in range(count)]
+        safe = [p for p in shots if p.stem in HOOK_SAFE]
+        if safe:
+            picks[0] = safe[offset % len(safe)]
+        plates = []
+        for index, source in enumerate(picks):
+            image = _cover(source)
+            if index == 0:
+                image = _hook_plate(image, hook_png)
+            out_path = out_dir / f"scene{index + 1}.png"
+            image.save(out_path)
+            plates.append(out_path)
+        print("CINEMATIC: shots " + ", ".join(p.stem for p in picks), flush=True)
+        return plates
+    print(f"CINEMATIC: {len(shots)} shots in the library, cutting framings from the frame")
+    return [plate(i, out_dir / f"scene{i + 1}.png", hook_png, reference) for i in range(count)]

@@ -152,5 +152,26 @@ class FallbackTest(unittest.TestCase):
         self.assertIn('os.getenv("CINEMATIC_LOOK", "0")', source)
 
 
+    def test_the_library_gives_every_beat_a_different_shot(self):
+        """A beat set that repeats one shot is what made the first cut a slideshow."""
+        import hashlib
+        import sys
+        import tempfile
+        from pathlib import Path
+
+        sys.path.insert(0, str(ROOT / "merged_look" / "cinematic"))
+        import set as scene_set
+
+        shots = scene_set.library_files()
+        self.assertGreaterEqual(len(shots), 5, "the shot library is missing")
+        with tempfile.TemporaryDirectory() as tmp:
+            plates = scene_set.build_all(5, Path(tmp))
+            self.assertEqual(len(plates), 5)
+            seen = set()
+            for path in plates:
+                digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                self.assertNotIn(digest, seen, "two beats share one shot")
+                seen.add(digest)
+
 if __name__ == "__main__":
     unittest.main()
