@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -20,6 +21,48 @@ MIN_WORD_COUNT = 1400
 MAX_WORD_COUNT = 1800
 MIN_SECTION_COUNT = 5
 MAX_SECTION_COUNT = 7
+
+# Text models this account can still call, in the order we try them. The first
+# two are the ones the Shorts pipeline uses today; the API closes older models
+# to new users without notice (gemini-2.5-flash started returning 404), and a
+# busy model returns 503 UNAVAILABLE, so the generator walks the list instead of
+# failing the whole build on one model.
+DEFAULT_MODELS = (
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+)
+TRANSIENT_MARKERS = (
+    "503", "unavailable", "high demand", "429", "resource_exhausted",
+    "rate limit", "500", "502", "504", "internal error", "deadline exceeded",
+    "temporarily",
+)
+
+
+def long_form_model_candidates() -> list[str]:
+    """Primary model first (LONG_FORM_MODEL), then the rest of the list."""
+    primary = os.getenv("LONG_FORM_MODEL", "").strip()
+    configured = os.getenv("LONG_FORM_MODELS", "").strip()
+    fallbacks = (
+        [item.strip() for item in configured.split(",") if item.strip()]
+        if configured else list(DEFAULT_MODELS)
+    )
+    candidates: list[str] = []
+    for model in ([primary] if primary else []) + fallbacks:
+        if model and model not in candidates:
+            candidates.append(model)
+    return candidates
+
+
+def _is_temporary(exc: Exception) -> bool:
+    """Rate limits and provider overload are worth one retry; a 404 is not."""
+    status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+    message = str(exc).lower()
+    return (
+        status in (429, 500, 502, 503, 504)
+        or any(marker in message for marker in TRANSIENT_MARKERS)
+    )
 
 
 class TextGenerator(Protocol):
@@ -37,23 +80,60 @@ class GeminiTextGenerator:
         if not key:
             raise RuntimeError("Set GEMINI_API_KEY to generate a long-form script.")
         self.client = genai.Client(api_key=key)
-        self.model = model or os.getenv("LONG_FORM_MODEL", "gemini-3.5-flash-lite")
+        self.models = ([model] if model else []) + [
+            candidate for candidate in long_form_model_candidates()
+            if candidate != model
+        ]
+        self.model = self.models[0]
 
     def generate(self, prompt: str) -> str:
         from google.genai import types
 
-        response = self.client.models.generate_content(
-            model=self.model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                temperature=0.75,
-                response_mime_type="application/json",
-            ),
+        config = types.GenerateContentConfig(
+            temperature=0.75,
+            response_mime_type="application/json",
         )
-        text = getattr(response, "text", None)
-        if not isinstance(text, str) or not text.strip():
-            raise RuntimeError("The language model returned an empty response.")
-        return text.strip()
+        errors: list[str] = []
+
+        for model in self.models:
+            for attempt in range(2):
+                try:
+                    print(
+                        f"Requesting {model} (attempt {attempt + 1}/{2})...",
+                        flush=True,
+                    )
+                    response = self.client.models.generate_content(
+                        model=model,
+                        contents=prompt,
+                        config=config,
+                    )
+                    text = getattr(response, "text", None)
+                    if not isinstance(text, str) or not text.strip():
+                        raise RuntimeError(
+                            "The language model returned an empty response."
+                        )
+                    print(f"{model} responded with {len(text)} characters.", flush=True)
+                    self.model = model
+                    return text.strip()
+                except Exception as exc:  # noqa: BLE001 - reported below
+                    errors.append(f"{model}: {str(exc)[:180]}")
+                    if attempt == 0 and _is_temporary(exc):
+                        print(
+                            f"Temporary error from {model}: {str(exc)[:160]}. "
+                            "Retrying this model in 4s...",
+                            flush=True,
+                        )
+                        time.sleep(4)
+                        continue
+                    print(
+                        f"{model} failed; moving to the next model: {str(exc)[:160]}",
+                        flush=True,
+                    )
+                    break
+
+        raise RuntimeError(
+            "No Gemini model produced the script: " + "; ".join(errors)
+        )
 
 
 def build_prompt(topic: str, word_count: int, section_count: int) -> str:

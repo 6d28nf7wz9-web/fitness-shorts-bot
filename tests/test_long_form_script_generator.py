@@ -111,3 +111,130 @@ class LongFormScriptGeneratorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class _FakeTypes:
+    """Stand-in for google.genai.types so the adapter can be tested offline."""
+
+    class GenerateContentConfig:
+        def __init__(self, **kwargs):
+            self.kwargs = kwargs
+
+
+class _FakeModels:
+    def __init__(self, failures):
+        self.failures = failures
+        self.calls = []
+
+    def generate_content(self, model, contents, config):
+        self.calls.append(model)
+        failure = self.failures.get(model)
+        if failure is not None:
+            raise failure
+
+        class _Response:
+            text = '{"ok": true}'
+
+        return _Response()
+
+
+class _FakeClient:
+    def __init__(self, failures):
+        self.models = _FakeModels(failures)
+
+
+class _ProviderError(Exception):
+    def __init__(self, message, code):
+        super().__init__(message)
+        self.code = code
+
+
+class ModelFallbackTest(unittest.TestCase):
+    """A retired or busy text model must not fail the whole build."""
+
+    def setUp(self):
+        import sys
+        import types as pytypes
+
+        self._saved = {
+            name: sys.modules.get(name)
+            for name in ("google", "google.genai", "google.genai.types")
+        }
+        fake_genai = pytypes.ModuleType("google.genai")
+        fake_genai.types = _FakeTypes
+        sys.modules["google"] = pytypes.ModuleType("google")
+        sys.modules["google.genai"] = fake_genai
+        sys.modules["google.genai.types"] = _FakeTypes
+        self._sleep = generator.time.sleep
+        generator.time.sleep = lambda seconds: None
+
+    def tearDown(self):
+        import sys
+
+        generator.time.sleep = self._sleep
+        for name, module in self._saved.items():
+            if module is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = module
+
+    def _generator(self, failures):
+        instance = generator.GeminiTextGenerator.__new__(
+            generator.GeminiTextGenerator
+        )
+        instance.client = _FakeClient(failures)
+        instance.models = generator.long_form_model_candidates()
+        instance.model = instance.models[0]
+        return instance
+
+    def test_candidates_put_the_configured_model_first(self):
+        import os
+
+        saved = os.environ.get("LONG_FORM_MODEL")
+        os.environ["LONG_FORM_MODEL"] = "gemini-3.5-flash-lite"
+        try:
+            candidates = generator.long_form_model_candidates()
+        finally:
+            if saved is None:
+                os.environ.pop("LONG_FORM_MODEL", None)
+            else:
+                os.environ["LONG_FORM_MODEL"] = saved
+
+        self.assertEqual(candidates[0], "gemini-3.5-flash-lite")
+        self.assertEqual(len(candidates), len(set(candidates)))
+        self.assertGreater(len(candidates), 1)
+
+    def test_a_busy_model_is_retried_once_then_the_next_one_is_used(self):
+        candidates = generator.long_form_model_candidates()
+        first = candidates[0]
+        instance = self._generator(
+            {first: _ProviderError("503 UNAVAILABLE high demand", 503)}
+        )
+
+        self.assertEqual(instance.generate("prompt"), '{"ok": true}')
+        self.assertEqual(instance.client.models.calls[0], first)
+        self.assertEqual(instance.client.models.calls[1], first)
+        self.assertEqual(instance.client.models.calls[2], candidates[1])
+        self.assertEqual(instance.model, candidates[1])
+
+    def test_a_retired_model_is_skipped_without_a_retry(self):
+        candidates = generator.long_form_model_candidates()
+        first = candidates[0]
+        instance = self._generator(
+            {first: _ProviderError("404 NOT_FOUND no longer available", 404)}
+        )
+
+        self.assertEqual(instance.generate("prompt"), '{"ok": true}')
+        self.assertEqual(instance.client.models.calls, [first, candidates[1]])
+
+    def test_every_model_failing_names_them_all(self):
+        failures = {
+            model: _ProviderError("404 NOT_FOUND", 404)
+            for model in generator.long_form_model_candidates()
+        }
+        instance = self._generator(failures)
+
+        with self.assertRaises(RuntimeError) as caught:
+            instance.generate("prompt")
+        for model in failures:
+            self.assertIn(model, str(caught.exception))
