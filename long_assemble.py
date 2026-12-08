@@ -11,6 +11,11 @@ W, H = 1920, 1080
 FONT = "DejaVu Sans"
 MUSIC_VOLUME = 0.07
 
+# The approved card, the same one every Short closes on. The long form had no
+# call to action at all until it was added here.
+ENDCARD_ASSET = "assets/endcard.png"
+ENDCARD_SECONDS = 5.0
+
 HEADER = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -134,6 +139,26 @@ def stock_attribution(chunks):
     return "\n".join(lines)
 
 
+def build_endcard(path, seconds=ENDCARD_SECONDS):
+    """Loop the approved card into a wide clip that closes the video."""
+    if not os.path.isfile(ENDCARD_ASSET):
+        print("No end card asset found; the video closes on the last chapter.")
+        return None
+    cmd = [
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-loop", "1", "-i", ENDCARD_ASSET,
+        "-t", str(seconds),
+        "-vf", f"scale=-2:{H}:flags=lanczos,pad={W}:{H}:(ow-iw)/2:0:color=white",
+        "-r", "30", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        path,
+    ]
+    subprocess.run(cmd, check=True)
+    if not os.path.isfile(path) or os.path.getsize(path) < 10000:
+        return None
+    return path
+
+
 def main():
     with open(f"{OUT_DIR}/timeline.json", encoding="utf-8") as f:
         tl = json.load(f)
@@ -156,20 +181,28 @@ def main():
     with open(ASS_FILE, "w", encoding="utf-8") as f:
         f.write(build_ass(tl))
 
+    card = build_endcard(f"{OUT_DIR}/endcard_wide.mp4")
+    card_seconds = ENDCARD_SECONDS if card else 0.0
+    if card:
+        print(f"End card: {ENDCARD_ASSET} for {card_seconds:.1f}s")
+
     list_path = f"{OUT_DIR}/concat.txt"
     with open(list_path, "w", encoding="utf-8") as f:
         for c in chunks:
             f.write(f"file '{os.path.abspath(c['file'])}'\n")
+        if card:
+            f.write(f"file '{os.path.abspath(card)}'\n")
 
     dur = tl["duration"]
+    total = round(dur + card_seconds, 3)
     t0 = tl["audio_start"]
-    fade_start = max(dur - 2.0, 0)
+    fade_start = max(total - 2.0, 0)
     fc = ";".join([
         f"[0:v]tpad=stop_mode=clone:stop_duration=3,ass={ASS_FILE}[v]",
         f"[1:a]atrim=start={t0},asetpts=PTS-STARTPTS,aresample=44100,"
         f"aformat=channel_layouts=stereo,highpass=f=80,"
-        f"loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,apad=whole_dur={dur}[voice]",
-        f"[2:a]atrim=0:{dur},asetpts=PTS-STARTPTS,aresample=44100,"
+        f"loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,apad=whole_dur={total}[voice]",
+        f"[2:a]atrim=0:{total},asetpts=PTS-STARTPTS,aresample=44100,"
         f"aformat=channel_layouts=stereo,volume={MUSIC_VOLUME},"
         f"afade=t=in:d=1,afade=t=out:st={fade_start}:d=2[mus]",
         "[voice][mus]amix=inputs=2:duration=first:dropout_transition=0,"
@@ -186,10 +219,10 @@ def main():
         "-pix_fmt", "yuv420p", "-r", "30",
         "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart",
-        "-t", f"{dur}",
+        "-t", f"{total}",
         FINAL,
     ]
-    print(f"Rendering {mmss(dur)} of 1080p video (a few minutes)...")
+    print(f"Rendering {mmss(total)} of 1080p video (a few minutes)...")
     subprocess.run(cmd, check=True)
 
     chapters = build_chapters(tl)

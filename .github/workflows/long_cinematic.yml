@@ -11,10 +11,10 @@ on:
         required: true
         type: string
       word_count:
-        description: "Spoken word target for the narration"
+        description: "Spoken word target for the narration (1650 lands near nine minutes at this voice)"
         required: false
         type: string
-        default: "1450"
+        default: "1650"
       sections:
         description: "Number of chapters"
         required: false
