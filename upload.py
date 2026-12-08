@@ -12,6 +12,7 @@ from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 from gen_script import mark_used
+from upload_guards import duplicate_upload, look_fallback_reason
 
 import endcard
 
@@ -174,6 +175,21 @@ def main():
         return
 
     youtube = build("youtube", "v3", credentials=get_credentials())
+
+    # A cinematic slot that fell back is a paper render of a cinematic script.
+    # Those held 13-20% of viewers on 2026-12-07 against 42% the day before, so
+    # the slot is skipped instead of publishing something the test cannot use.
+    fallback = look_fallback_reason()
+    if fallback:
+        print(f"SKIP UPLOAD: {fallback}.")
+        print("Nothing was published for this slot.")
+        return
+
+    duplicate = duplicate_upload(youtube, script.get("title", ""))
+    if duplicate:
+        print(f"SKIP UPLOAD: '{script.get('title')}' is already on the channel as {duplicate}.")
+        print("The same topic is never published twice; the slot is skipped instead.")
+        return
 
     tags = [
         str(t).lstrip("#")

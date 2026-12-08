@@ -27,6 +27,25 @@ TEMP = ROOT / "output" / "final_merged.mp4"
 HF_VERSION = "0.10.15"
 # Stable string: another agent watches the run log for this line.
 CINEMATIC_FALLBACK_MARKER = "CINEMATIC: fell back to the current look for this video"
+STATUS = ROOT / "output" / "look_status.json"
+LOOK_STATE = {"cinematic_applied": False}
+
+
+def write_status(requested: str, applied: str | None, fallback: bool) -> None:
+    """Record which look this video actually got, for upload.py to read.
+
+    A cinematic slot that falls back must not be published as if it were the
+    test: the 2026-12-07 videos were paper renders of cinematic scripts and
+    they held 13-20% of viewers against 42% the day before.
+    """
+    try:
+        STATUS.parent.mkdir(parents=True, exist_ok=True)
+        STATUS.write_text(
+            json.dumps({"requested": requested, "applied": applied, "fallback": fallback}),
+            encoding="utf-8",
+        )
+    except OSError as error:
+        print(f"LOOK STATUS: could not write {STATUS}: {error}")
 
 
 def ass_seconds(value: str) -> float:
@@ -102,6 +121,7 @@ def build() -> bool:
             traceback.print_exc()
             built = False
         if built:
+            LOOK_STATE["cinematic_applied"] = True
             return True
         # One stable marker, on every failure path, so a watcher can alert on it.
         print(CINEMATIC_FALLBACK_MARKER, flush=True)
@@ -153,18 +173,30 @@ def build() -> bool:
 
 
 def main() -> int:
+    cinematic = os.getenv("CINEMATIC_LOOK", "0").lower() in ("1", "true", "yes", "on")
+    requested = "cinematic" if cinematic else "paper"
     if os.getenv("MERGED_LOOK", "1").lower() in ("0", "false", "no", "off"):
         print("MERGED_LOOK: disabled by env")
+        write_status(requested, None, False)
         return 0
     if not FINAL.exists():
         print("MERGED_LOOK: skipped - output/final.mp4 missing")
+        write_status(requested, None, False)
         return 0
+    applied = False
     try:
-        build()
+        applied = build()
     except Exception:
         # the assembled video stays in place; the scheduled publish still happens
         print("MERGED_LOOK: failed, keeping the assembled video")
         traceback.print_exc()
+    cinematic_applied = LOOK_STATE["cinematic_applied"]
+    applied_look = "cinematic" if cinematic_applied else ("paper" if applied else None)
+    fallback = bool(cinematic and not cinematic_applied)
+    write_status(requested, applied_look, fallback)
+    if fallback:
+        print("LOOK STATUS: the cinematic look was requested and did not build; "
+              "this video is not the cinematic test", flush=True)
     return 0
 
 
