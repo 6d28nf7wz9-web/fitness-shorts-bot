@@ -49,25 +49,9 @@ LAST = len(scenes) - 1
 
 PAPER, INK, RED, MUTED = "#FCFBF9", "#16181C", "#D62027", "#73737a"
 
-lines, cur, cur_len = [], [], 0
-for w in words:
-    add = len(w["w"]) + (1 if cur else 0)
-    if cur and (cur_len + add > 26 or len(cur) >= 5):
-        lines.append(cur)
-        cur, cur_len = [], 0
-        add = len(w["w"])
-    cur.append(w)
-    cur_len += add
-if cur:
-    lines.append(cur)
+from captions import caption_plan  # noqa: E402  (merged_look is on the path)
 
-caps = []
-for index, line in enumerate(lines):
-    start = line[0]["t"]
-    spoken_end = line[-1]["t"] + line[-1]["d"]
-    nxt = lines[index + 1][0]["t"] if index + 1 < len(lines) else total
-    end = max(spoken_end, min(nxt - 0.04, spoken_end + 0.9))
-    caps.append({"start": round(start, 3), "end": round(end, 3), "words": line})
+caps = caption_plan(scenes, words, starts, total)
 
 # Pose rotation. Every video starts at a different point in the cycle and walks
 # the same order, so two Shorts never draw the same figures in the same order.
@@ -153,9 +137,12 @@ tl.append(
 )
 tl.append(f'  tl.fromTo(".bar-value", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, stagger: 0.16 }}, {round(starts[LAST] + 1.35, 2)});')
 for i, cap in enumerate(caps):
+    # The whole line lands together: a viewer reads the phrase, and the red
+    # highlight alone follows the voice. A word-by-word reveal left stills
+    # showing fragments like a lone "SKIP".
+    tl.append(f'  tl.fromTo("#cap{i}", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }}, {cap["start"]});')
     for j, w in enumerate(cap["words"]):
         start = round(w["t"], 3)
-        tl.append(f'  tl.fromTo("#w{i}_{j}", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }}, {start});')
         # Word-by-word highlight: each word turns red as it is spoken and stays
         # red for the rest of its line, with a short pop while it is the active word.
         tl.append(f'  tl.to("#w{i}_{j}", {{ color: "{RED}", scale: 1.09, duration: 0.08, ease: "power1.out" }}, {start});')
