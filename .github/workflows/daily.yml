@@ -38,10 +38,16 @@ on:
         default: true
 
       cinematic_look:
-        description: "Build the approved cinematic look (dark gym, camera motion, hook inside the scene)"
+        description: "Kept for the external scheduler's dispatch body. The slot decides the look now; see choose_look.py"
         required: false
         type: boolean
-        default: true
+        default: false
+
+      force_look:
+        description: "Manual previews only: paper or cinematic, empty to let the slot decide"
+        required: false
+        type: string
+        default: ""
 
       script_json:
         description: "Optional script.json body to pin instead of generating a new script, for re-rendering a published video"
@@ -117,14 +123,10 @@ jobs:
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       UPLOAD_PRIVACY: public
       SKIP_UPLOAD: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.preview_only)) && '1' || '' }}
-      # Owner's standing instruction, 2026-12-07: production publishes the
-      # assembled paper look until he approves a different look. The cinematic
-      # look (dark gym, camera motion, the hook inside the scene) was approved
-      # on 2026-12-08, so every scheduled slot builds it. A build that cannot be
-      # trusted falls back to the paper look for that video rather than costing
-      # the slot.
-      MERGED_LOOK: ${{ inputs.cinematic_look && '1' || '0' }}
-      CINEMATIC_LOOK: ${{ inputs.cinematic_look && '1' || '0' }}
+      # Owner's instruction, 2026-12-08: the paper look is the default again and
+      # the cinematic look gets exactly one slot a day. MERGED_LOOK and
+      # CINEMATIC_LOOK are set by the "Choose the look for this slot" step below.
+      FORCE_LOOK: ${{ inputs.force_look }}
       HYPERFRAMES_RENDER: "1"
       # Narration voice. Kokoro runs on the CPU from the cached model; set
       # TTS_ENGINE=edge to fall back to edge-tts without any other change.
@@ -133,6 +135,11 @@ jobs:
       KOKORO_MODEL_DIR: ${{ github.workspace }}/.kokoro-model
     steps:
       - uses: actions/checkout@v4
+
+      - name: Choose the look for this slot
+        # One cinematic slot a day, the paper look everywhere else. See
+        # choose_look.py for the evidence behind the split.
+        run: python3 choose_look.py >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@v4
         with:
