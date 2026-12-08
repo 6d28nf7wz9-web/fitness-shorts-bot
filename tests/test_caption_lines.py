@@ -108,6 +108,23 @@ class CaptionPlanTest(unittest.TestCase):
             self.assertFalse("too." in text and "Train" in text, text)
         self.assertTrue(any("charge" in " ".join(str(w["w"]) for w in c["words"]) for c in caps))
 
+    def test_a_scene_missing_from_the_captions_file_still_gets_a_line(self):
+        """assemble.py leaves the hook scene out; the paper look must not go blank."""
+        words = fake_words(SCENES)[10:]  # the captions file skips the hook scene
+        durations = [2.9, 2.2, 3.1, 3.3, 3.0]
+        starts, acc = [], 0.0
+        for d in durations:
+            starts.append(round(acc, 2))
+            acc += d
+        caps = caption_plan(SCENES, words, starts, round(acc, 2))
+        opening = [c for c in caps if c["scene"] == 0]
+        self.assertTrue(opening, "the opening scene has no caption")
+        self.assertEqual(opening[0]["start"], 0.0)
+        text = " ".join(str(w["w"]) for w in opening[0]["words"])
+        self.assertIn("phones", text.lower())
+        for cap in caps:
+            self.assertGreaterEqual(len(cap["words"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

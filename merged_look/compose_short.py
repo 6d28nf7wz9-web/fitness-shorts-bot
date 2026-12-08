@@ -52,6 +52,9 @@ PAPER, INK, RED, MUTED = "#FCFBF9", "#16181C", "#D62027", "#73737a"
 from captions import caption_plan  # noqa: E402  (merged_look is on the path)
 
 caps = caption_plan(scenes, words, starts, total)
+for cap in caps:
+    print("CAPTION %5.2f-%5.2f scene %d: %s" % (
+        cap["start"], cap["end"], cap["scene"], " ".join(str(w["w"]) for w in cap["words"])))
 
 # Pose rotation. Every video starts at a different point in the cycle and walks
 # the same order, so two Shorts never draw the same figures in the same order.

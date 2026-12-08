@@ -44,10 +44,20 @@ def caption_plan(scenes, words, starts, total):
     caps = []
     for index in range(len(scenes)):
         picked = [dict(w) for w, scene in zip(words, owner) if scene == index]
-        if not picked:
-            continue
         scene_start = starts[index]
         scene_end = starts[index + 1] if index + 1 < len(starts) else total
+        if not picked:
+            # assemble.py leaves the hook scene out of the captions file because
+            # the assembled video prints it as a big title. The paper look does
+            # not, so give the opening its own line from the script instead of
+            # leaving the first seconds blank.
+            spoken = [t for t in re.findall(r"[A-Za-z0-9']+[.,;:!?]?", scenes[index].get("narration", ""))]
+            if not spoken:
+                continue
+            span = max(scene_end - scene_start - 0.2, 0.6)
+            step = span / len(spoken)
+            picked = [{"w": t, "t": round(scene_start + i * step, 3),
+                       "d": round(step * 0.9, 3)} for i, t in enumerate(spoken)]
         # 2. Fit the scene's words inside its own card. The caption timings and
         #    the card timings come from different sources and can drift apart,
         #    and a caption that drifts shows over the next scene's heading. The
@@ -81,6 +91,10 @@ def caption_plan(scenes, words, starts, total):
                     continue
                 line = [fixed[-1].pop()] + line
             fixed.append(line)
+        # a lone word at the start of a scene merges forward instead
+        while len(fixed) > 1 and len(fixed[0]) == 1:
+            fixed[1] = fixed[0] + fixed[1]
+            fixed.pop(0)
         lines = [line for line in fixed if line]
 
         for k, line in enumerate(lines):
