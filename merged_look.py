@@ -9,6 +9,7 @@ can never kill the scheduled publish.
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import re
@@ -24,6 +25,8 @@ WORK = ROOT / "output" / "merged"
 FINAL = ROOT / "output" / "final.mp4"
 TEMP = ROOT / "output" / "final_merged.mp4"
 HF_VERSION = "0.10.15"
+# Stable string: another agent watches the run log for this line.
+CINEMATIC_FALLBACK_MARKER = "CINEMATIC: fell back to the current look for this video"
 
 
 def ass_seconds(value: str) -> float:
@@ -83,6 +86,25 @@ def build() -> bool:
     (WORK / "assets").mkdir(exist_ok=True)
     shutil.copyfile(HERE / "hyperframes.json", WORK / "hyperframes.json")
     (WORK / "words.json").write_text(json.dumps(words), encoding="utf-8")
+
+    if os.getenv("CINEMATIC_LOOK", "0").lower() in ("1", "true", "yes", "on"):
+        # The approved cinematic look: generated filmed scenes instead of the
+        # flat page. Any failure here falls through to the current look below,
+        # so a bad generation can never cost the day's video.
+        print("CINEMATIC: enabled, building the cinematic look", flush=True)
+        try:
+            spec = importlib.util.spec_from_file_location(
+                "cinematic_build", HERE / "cinematic" / "build.py")
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            built = module.build(ROOT, WORK, FINAL, TEMP, hyperframes_bin())
+        except Exception:
+            traceback.print_exc()
+            built = False
+        if built:
+            return True
+        # One stable marker, on every failure path, so a watcher can alert on it.
+        print(CINEMATIC_FALLBACK_MARKER, flush=True)
 
     run([sys.executable, str(HERE / "compose_short.py"),
          "--words", str(WORK / "words.json"),
