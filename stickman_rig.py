@@ -475,3 +475,210 @@ def run_targets(stride: float, floor: float = 1440.0) -> Targets:
                    foot_l=(540.0 + 0.50 * LEG, floor),
                    foot_r=(540.0 - 0.44 * LEG, floor - 40.0 - 60.0 * s),
                    arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
+
+
+def _clamp(x: float) -> float:
+    return max(0.0, min(1.0, x))
+
+
+def lateral_raise_targets(lift: float, floor: float = 1440.0) -> Targets:
+    """Front view: arms straight out to the sides, hands at shoulder height."""
+    hip, shoulder = _standing(floor)
+    y = shoulder[1] + 0.30 * ARM - 0.34 * ARM * _clamp(lift)
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(540.0 - 0.94 * ARM, y), hand_r=(540.0 + 0.94 * ARM, y),
+                   foot_l=(540.0 + 70.0, floor), foot_r=(540.0 - 70.0, floor),
+                   arm_bend=1.0, leg_bend=1.0, arm_bend_r=-1.0, leg_bend_r=-1.0)
+
+
+def front_raise_targets(lift: float, floor: float = 1440.0) -> Targets:
+    """Side view: both arms straight forward at shoulder height."""
+    hip = (520.0, floor - LEG)
+    shoulder = (520.0, hip[1] - TORSO)
+    reach = 0.40 + 0.54 * _clamp(lift)
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(520.0 + reach * ARM, shoulder[1] + 16.0),
+                   hand_r=(520.0 + reach * ARM, shoulder[1] + 44.0),
+                   foot_l=(560.0, floor), foot_r=(496.0, floor),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
+
+
+def tricep_dip_targets(depth: float, floor: float = 1440.0) -> Targets:
+    """Side view: hands behind at hip height, knees bent forward, chest up."""
+    d = _clamp(depth)
+    hip = (560.0, floor - 0.46 * LEG + 0.10 * LEG * d)
+    shoulder = (hip[0] - 26.0, hip[1] - TORSO)
+    hand_y = hip[1] - 62.0 - 26.0 * d
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(hip[0] - 132.0, hand_y), hand_r=(hip[0] - 96.0, hand_y + 14.0),
+                   foot_l=(hip[0] + 0.52 * LEG, floor), foot_r=(hip[0] + 0.42 * LEG, floor),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
+
+
+def jumping_jack_targets(open_: float, floor: float = 1440.0) -> Targets:
+    """Front view: arms up in a V, feet wide apart."""
+    o = _clamp(open_)
+    hip = (540.0, floor - 0.90 * LEG)
+    shoulder = (540.0, hip[1] - TORSO)
+    hand_y = shoulder[1] + 0.34 * ARM - (0.34 + 0.72) * ARM * o
+    hand_x = 0.20 * ARM + 0.10 * ARM * o
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(540.0 - hand_x, hand_y), hand_r=(540.0 + hand_x, hand_y),
+                   foot_l=(540.0 + 0.22 * LEG + 0.18 * LEG * o, floor),
+                   foot_r=(540.0 - 0.22 * LEG - 0.18 * LEG * o, floor),
+                   arm_bend=1.0, leg_bend=1.0, arm_bend_r=-1.0, leg_bend_r=-1.0)
+
+
+def tuck_jump_targets(height: float, floor: float = 1440.0) -> Targets:
+    """Airborne: knees tucked up, arms overhead."""
+    h = _clamp(height)
+    hip = (540.0, floor - (0.64 + 0.08 * h) * LEG)
+    shoulder = (540.0, hip[1] - TORSO)
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(540.0 - 0.34 * ARM, shoulder[1] - 0.90 * ARM),
+                   hand_r=(540.0 + 0.34 * ARM, shoulder[1] - 0.90 * ARM),
+                   foot_l=(540.0 + 0.34 * LEG, hip[1] + 0.22 * LEG),
+                   foot_r=(540.0 + 0.16 * LEG, hip[1] + 0.32 * LEG),
+                   arm_bend=1.0, leg_bend=1.0, arm_bend_r=-1.0, leg_bend_r=1.0)
+
+
+def kick_targets(extend: float, floor: float = 1440.0) -> Targets:
+    """Side view: standing leg planted, other leg kicked forward."""
+    e = _clamp(extend)
+    hip = (520.0, floor - 0.88 * LEG)
+    shoulder = (520.0, hip[1] - TORSO)
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(520.0 - 0.52 * ARM, shoulder[1] + 0.34 * ARM),
+                   hand_r=(520.0 + 0.62 * ARM, shoulder[1] + 0.10 * ARM),
+                   foot_l=(520.0 + 0.10 * LEG + 0.78 * LEG * e, hip[1] - 0.06 * LEG * e),
+                   foot_r=(500.0, floor),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
+
+
+def punch_targets(reach: float, floor: float = 1440.0) -> Targets:
+    """Side view: one arm straight out at shoulder height, the other in guard."""
+    r = _clamp(reach)
+    hip = (500.0, floor - 0.86 * LEG)
+    shoulder = (516.0, hip[1] - TORSO)
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(516.0 + (0.42 + 0.52 * r) * ARM, shoulder[1] + 10.0),
+                   hand_r=(516.0 - 0.10 * ARM, shoulder[1] + 0.34 * ARM),
+                   foot_l=(560.0, floor), foot_r=(452.0, floor),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
+
+
+def side_bend_targets(lean: float, floor: float = 1440.0) -> Targets:
+    """Front view: torso bent to one side, top arm overhead, other arm down."""
+    a = math.radians(-90.0 + 22.0 * _clamp(lean))
+    hip = (540.0, floor - LEG)
+    shoulder = (hip[0] + TORSO * math.cos(a), hip[1] + TORSO * math.sin(a))
+    return Targets(hip=hip, shoulder=shoulder, head_dir=a,
+                   hand_l=(shoulder[0] + 0.92 * ARM * math.cos(a + 0.22),
+                           shoulder[1] + 0.92 * ARM * math.sin(a + 0.22)),
+                   hand_r=(540.0 - 0.34 * ARM, hip[1] - 0.34 * ARM),
+                   foot_l=(540.0 + 74.0, floor), foot_r=(540.0 - 74.0, floor),
+                   arm_bend=1.0, leg_bend=1.0, arm_bend_r=-1.0, leg_bend_r=-1.0)
+
+
+def side_lunge_targets(depth: float, floor: float = 1440.0) -> Targets:
+    """Front view: wide stance, hips shifted over one bent leg."""
+    d = _clamp(depth)
+    hip = (540.0 + 0.16 * LEG * d, floor - 0.78 * LEG + 0.10 * LEG * d)
+    shoulder = (hip[0], hip[1] - TORSO)
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(hip[0] + 0.22 * ARM, shoulder[1] + 0.40 * ARM),
+                   hand_r=(hip[0] - 0.22 * ARM, shoulder[1] + 0.44 * ARM),
+                   foot_l=(540.0 + 0.50 * LEG, floor), foot_r=(540.0 - 0.50 * LEG, floor),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
+
+
+def reverse_lunge_targets(depth: float, floor: float = 1440.0) -> Targets:
+    """Side view: front knee bent, back leg reaching behind with the knee low."""
+    d = _clamp(depth)
+    hip = (540.0, floor - 0.76 * LEG + 0.10 * LEG * d)
+    shoulder = (540.0, hip[1] - TORSO)
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(540.0 + 44.0, hip[1] - 26.0),
+                   hand_r=(540.0 - 44.0, hip[1] - 16.0),
+                   foot_l=(540.0 + 0.42 * LEG, floor),
+                   foot_r=(540.0 - 0.50 * LEG, floor - 0.16 * LEG),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
+
+
+def sumo_squat_targets(depth: float, floor: float = 1440.0) -> Targets:
+    """Front view: very wide stance, deep squat, hands together at the chest."""
+    d = _clamp(depth)
+    hip = (540.0, floor - LEG * (1.0 - 0.44 * d))
+    shoulder = (540.0, hip[1] - TORSO)
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(556.0, shoulder[1] + 0.44 * ARM),
+                   hand_r=(524.0, shoulder[1] + 0.44 * ARM),
+                   foot_l=(540.0 + 0.56 * LEG, floor), foot_r=(540.0 - 0.56 * LEG, floor),
+                   arm_bend=1.0, leg_bend=1.0, arm_bend_r=-1.0, leg_bend_r=-1.0)
+
+
+def pistol_squat_targets(depth: float, floor: float = 1440.0) -> Targets:
+    """Side view: squatting on one leg, the other held out in front."""
+    d = _clamp(depth)
+    hip = (560.0, floor - LEG * (0.86 - 0.36 * d))
+    shoulder = (560.0, hip[1] - TORSO)
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(560.0 + 0.52 * ARM, shoulder[1] + 0.50 * ARM),
+                   hand_r=(560.0 + 0.42 * ARM, shoulder[1] + 0.58 * ARM),
+                   foot_l=(560.0 + 0.90 * LEG, hip[1] + 0.28 * LEG),
+                   foot_r=(560.0 - 24.0, floor),
+                   arm_bend=1.0, leg_bend=1.0, arm_bend_r=-1.0, leg_bend_r=-1.0)
+
+
+def single_leg_hinge_targets(bend: float, floor: float = 1440.0) -> Targets:
+    """Side view: torso folded forward, one leg reaching straight back."""
+    b = _clamp(bend)
+    hip = (560.0, floor - 0.82 * LEG)
+    a = math.radians(6.0 + 10.0 * b)
+    shoulder = (hip[0] + TORSO * math.cos(a), hip[1] + TORSO * math.sin(a))
+    return Targets(hip=hip, shoulder=shoulder, head_dir=a - 0.10,
+                   hand_l=(shoulder[0] + 16.0, floor - 18.0),
+                   hand_r=(shoulder[0] + 52.0, floor - 6.0),
+                   foot_l=(hip[0] - 0.94 * LEG, hip[1] - 0.16 * LEG),
+                   foot_r=(hip[0] - 18.0, floor),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
+
+
+def skater_targets(push: float, floor: float = 1440.0) -> Targets:
+    """Side view: weight on one leg, the other swept back, arms swinging."""
+    p = _clamp(push)
+    hip = (540.0, floor - 0.82 * LEG)
+    shoulder = (540.0 + 26.0, hip[1] - TORSO)
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-1.42,
+                   hand_l=(540.0 + 0.56 * ARM, hip[1] - 0.22 * ARM),
+                   hand_r=(540.0 - 0.48 * ARM, hip[1] - 0.02 * ARM),
+                   foot_l=(540.0 + 0.58 * LEG, floor),
+                   foot_r=(540.0 - 0.66 * LEG - 0.14 * LEG * p, floor - 0.26 * LEG),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
+
+
+def sprint_start_targets(drive: float, floor: float = 1440.0) -> Targets:
+    """Side view: crouched at the line, hands down, one leg reaching back."""
+    d = _clamp(drive)
+    hip = (430.0, floor - 0.56 * LEG)
+    a = math.radians(-12.0)
+    shoulder = (hip[0] + TORSO * math.cos(a), hip[1] + TORSO * math.sin(a))
+    return Targets(hip=hip, shoulder=shoulder, head_dir=a - 0.20,
+                   hand_l=(shoulder[0] + 40.0, floor),
+                   hand_r=(shoulder[0] + 74.0, floor - 10.0),
+                   foot_l=(hip[0] + 0.62 * LEG, floor),
+                   foot_r=(hip[0] - 0.52 * LEG - 0.10 * LEG * d, floor - 26.0),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
+
+
+def wood_chop_targets(drive: float, floor: float = 1440.0) -> Targets:
+    """Front view: both arms swung up and across to one side."""
+    d = _clamp(drive)
+    hip = (540.0, floor - 0.94 * LEG)
+    shoulder = (540.0, hip[1] - TORSO)
+    x = shoulder[0] + 0.46 * ARM + 0.26 * ARM * d
+    y = shoulder[1] - 0.26 * ARM - 0.40 * ARM * d
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(x, y), hand_r=(x + 16.0, y + 26.0),
+                   foot_l=(540.0 + 76.0, floor), foot_r=(540.0 - 76.0, floor),
+                   arm_bend=1.0, leg_bend=1.0, arm_bend_r=-1.0, leg_bend_r=-1.0)

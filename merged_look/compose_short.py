@@ -7,8 +7,10 @@ cumulative-volume chart. Nothing here is random or time-dependent.
 """
 import argparse
 import json
+import math
 import re
 import shutil
+import sys
 from pathlib import Path
 
 parser = argparse.ArgumentParser()
@@ -21,6 +23,8 @@ args = parser.parse_args()
 
 ROOT = Path(args.here)
 OUT = Path(args.out_dir)
+sys.path.insert(0, str(ROOT))
+import body as body_lib  # noqa: E402  (ROOT has to be on the path first)
 (OUT / "assets").mkdir(parents=True, exist_ok=True)
 shutil.copyfile(ROOT / "gsap.min.js", OUT / "assets" / "gsap.min.js")
 
@@ -72,10 +76,17 @@ for index, line in enumerate(lines):
 # Pose rotation. Every video starts at a different point in the cycle and walks
 # the same order, so two Shorts never draw the same figures in the same order.
 # The seed is the topic, so a re-render of the same script keeps its poses.
-POSE_CYCLE = ["pushup", "squat", "row", "hinge", "run", "stretch", "squat_front", "lunge", "curl"]
+POSE_CYCLE = list(body_lib.POSE_ROTATION)
 SEED = str(script.get("topic") or script.get("title") or "")
-OFFSET = sum(ord(ch) for ch in SEED) % len(POSE_CYCLE)
-CYCLE = POSE_CYCLE[OFFSET:] + POSE_CYCLE[:OFFSET]
+HASH = sum((i + 1) * ord(ch) for i, ch in enumerate(SEED))
+OFFSET = HASH % len(POSE_CYCLE)
+# A stride coprime with the library length walks the whole library without
+# repeating, so no pose appears twice in one Short and two Shorts with
+# different topics draw different figures.
+STEP = 1 + (HASH // 7) % (len(POSE_CYCLE) - 1)
+while math.gcd(STEP, len(POSE_CYCLE)) != 1:
+    STEP += 1
+CYCLE = [POSE_CYCLE[(OFFSET + i * STEP) % len(POSE_CYCLE)] for i in range(len(POSE_CYCLE))]
 plan = [
     {"scene": CYCLE[i % len(CYCLE)], "reps": max(1, int(round(durations[i] / 2.4))),
      "start": starts[i], "end": round(starts[i] + durations[i], 2)}

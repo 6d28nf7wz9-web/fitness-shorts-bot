@@ -53,6 +53,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p "test_choose_look.py" -v
           python -m unittest discover -s tests -p "test_upload_guards.py" -v
+          python -m unittest discover -s tests -p "test_pose_library.py" -v
           python -m unittest discover -s tests -p "test_long_cinematic_queue.py" -v
       - name: Test the upload retry path
         run: |

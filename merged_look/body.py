@@ -36,15 +36,33 @@ POSE_BUILDERS = {
     "squat": lambda p: rig.squat_targets(0.06 + 0.90 * p, floor=1460.0),
     "squat_front": lambda p: rig.squat_front_targets(0.06 + 0.90 * p, floor=1460.0),
     "curl": lambda p: rig.curl_targets(0.08 + 0.86 * p, floor=1460.0),
-    "press": lambda p: rig.press_targets(p, floor=1460.0),
     "stretch": lambda p: rig.stretch_targets(p, floor=1460.0),
-    "row": lambda p: rig.row_targets(p, floor=1460.0),
-    "hinge": lambda p: rig.hinge_targets(p, floor=1460.0),
-    "lunge": lambda p: rig.lunge_targets(p, floor=1460.0),
+    "row": lambda p: rig.row_targets(1.0, floor=1460.0),
+    "hinge": lambda p: rig.hinge_targets(1.0, floor=1460.0),
+    "lunge": lambda p: rig.lunge_targets(0.35, floor=1460.0),
     "run": lambda p: rig.run_targets(p, floor=1460.0),
+    "lateral_raise": lambda p: rig.lateral_raise_targets(1.0, floor=1460.0),
+    "front_raise": lambda p: rig.front_raise_targets(1.0, floor=1460.0),
+    "tricep_dip": lambda p: rig.tricep_dip_targets(1.0, floor=1460.0),
+    "jumping_jack": lambda p: rig.jumping_jack_targets(1.0, floor=1460.0),
+    "kick": lambda p: rig.kick_targets(1.0, floor=1460.0),
+    "punch": lambda p: rig.punch_targets(1.0, floor=1460.0),
+    "side_bend": lambda p: rig.side_bend_targets(1.0, floor=1460.0),
+    "side_lunge": lambda p: rig.side_lunge_targets(1.0, floor=1460.0),
+    "reverse_lunge": lambda p: rig.reverse_lunge_targets(1.0, floor=1460.0),
+    "pistol_squat": lambda p: rig.pistol_squat_targets(1.0, floor=1460.0),
+    "single_leg_hinge": lambda p: rig.single_leg_hinge_targets(1.0, floor=1460.0),
+    "skater": lambda p: rig.skater_targets(1.0, floor=1460.0),
+    "sprint_start": lambda p: rig.sprint_start_targets(1.0, floor=1460.0),
+    "wood_chop": lambda p: rig.wood_chop_targets(1.0, floor=1460.0),
     "idle": lambda p: rig.squat_targets(0.04, floor=1460.0),
 }
 SCENES = tuple(POSE_BUILDERS)
+
+# The poses a Short rotates through, one per scene. "idle" is a filler the
+# animation path uses, and "press" is held out because at a static frame it reads
+# the same as "stretch", so neither is worth drawing on its own.
+POSE_ROTATION = tuple(name for name in SCENES if name not in ("idle", "press"))
 
 
 def pose_at_phase(scene: str, phase: float):
