@@ -26,35 +26,36 @@ def load(path: str | Path | None = None) -> list[dict]:
     return data["drawings"]
 
 
+# When nothing in the library fits the scene, show a drawing that is true of any
+# fitness video instead of whatever the rotation happens to land on.
+NEUTRAL = ("lib100_095", "lib100_097", "lib100_099", "lib100_096", "lib100_092")
+
+
 def _tokens(text) -> set[str]:
     return {w for w in re.findall(r"[a-z]+", str(text or "").lower()) if len(w) > 2}
 
 
-def _score(drawing: dict, tokens: set[str]) -> int:
-    """How many of the scene's words the drawing is about.
-
-    Loose on purpose: "sleep" has to reach the drawing tagged "asleep", and
-    "squat" has to reach "squatting", or half the library never matches.
-    """
-    tags = drawing.get("tags") or ()
-    hits = 0
-    for token in tokens:
-        if any(token in tag or tag in token for tag in tags):
-            hits += 1
-    return hits
+def _score(drawing: dict, wanted: set[str], weights: dict[str, float]) -> float:
+    """How much of the scene the drawing is about, rare words counting for more."""
+    tags = set(drawing.get("tags") or ())
+    return sum(weights.get(tag, 1.0) for tag in tags & wanted)
 
 
 def scene_text(scene: dict) -> str:
     """The words a scene is about: its heading, its subtitle and what is said."""
-    return " ".join(str(scene.get(key, "")) for key in ("visual_title", "visual_subtitle", "narration"))
+    # visual_instruction is the generator's own description of the picture it
+    # wants ("stickman asleep in bed"), so it is the best signal in the script.
+    return " ".join(str(scene.get(key, "")) for key in (
+        "visual_instruction", "visual_title", "visual_subtitle", "narration"))
 
 
 def plan(scenes: list[dict], seed: str = "", library: list[dict] | None = None,
          root: str | Path | None = None) -> list[dict]:
     """One drawing per scene, never the same drawing twice in one video.
 
-    A drawing whose words fit the scene is preferred; when nothing fits, the
-    pick walks the library from a point set by the seed, so the same script
+    A drawing whose words fit the scene is preferred, with rare words weighing
+    more than common ones so "sleep" beats "the". When nothing fits, the pick
+    walks a small neutral set from a point set by the seed, so the same script
     keeps its drawings and two videos do not open on the same one.
     """
     drawings = library if library is not None else load()
@@ -62,19 +63,34 @@ def plan(scenes: list[dict], seed: str = "", library: list[dict] | None = None,
         return []
     base = Path(root) / "drawings" if root else LIBRARY
     offset = sum(ord(ch) for ch in str(seed)) % len(drawings)
+    seen: dict[str, int] = {}
+    for drawing in drawings:
+        for tag in set(drawing.get("tags") or ()):
+            seen[tag] = seen.get(tag, 0) + 1
+    weights = {tag: 1.0 + 2.0 * (len(drawings) - count) / len(drawings) for tag, count in seen.items()}
     used: set[str] = set()
     picks: list[dict] = []
-    for scene in scenes:
+    for index, scene in enumerate(scenes):
         tokens = _tokens(scene_text(scene))
-        order = sorted(
-            range(len(drawings)),
-            key=lambda j: (-_score(drawings[j], tokens), (j - offset) % len(drawings)),
+        wanted = tokens
+        order = {d["id"]: i for i, d in enumerate(drawings)}
+        scored = sorted(
+            (d for d in drawings if d["id"] not in used),
+            key=lambda d: (-_score(d, wanted, weights), (order[d["id"]] - offset) % len(drawings)),
         )
-        chosen = None
-        for j in order:
-            if drawings[j]["id"] not in used:
-                chosen = drawings[j]
-                break
+        chosen = scored[0] if scored and _score(scored[0], wanted, weights) >= 3.0 else None
+        if chosen is None:
+            for step in range(len(NEUTRAL) + len(drawings)):
+                if step < len(NEUTRAL):
+                    candidate_id = NEUTRAL[(offset + index + step) % len(NEUTRAL)]
+                else:
+                    candidate_id = drawings[(offset + index + step) % len(drawings)]["id"]
+                if candidate_id in used:
+                    continue
+                match = next((d for d in drawings if d["id"] == candidate_id), None)
+                if match is not None:
+                    chosen = match
+                    break
         if chosen is None:
             break
         used.add(chosen["id"])
