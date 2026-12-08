@@ -77,12 +77,9 @@ def build_ass(tl):
         out.append(
             f"Dialogue: 0,{ass_time(start)},{ass_time(end)},Cap,,0,0,0,,{{\\fs{size}}}{text}"
         )
-    for sec in tl["sections"]:
-        end = min(sec["start"] + 4.5, sec["end"])
-        out.append(
-            f"Dialogue: 1,{ass_time(sec['start'])},{ass_time(end)},Title,,0,0,0,,"
-            f"{{\\fad(300,300)}}{clean(sec['heading'])}"
-        )
+    # The chapter panel drawn into each clip already carries the heading, so the
+    # captions file holds spoken words only. A second heading here printed it
+    # twice, bare text above the panel and again inside it.
     return "\n".join(out) + "\n"
 
 

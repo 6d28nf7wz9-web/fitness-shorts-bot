@@ -116,9 +116,19 @@ def main() -> None:
     offset = int(os.environ.get("CINEMATIC_SHOT_OFFSET", "0") or 0)
     total = timeline["duration"]
 
+    if len(sections) > len(shots):
+        raise SystemExit(
+            f"{len(sections)} chapters but only {len(shots)} wide shots; "
+            "add shots so no chapter repeats one"
+        )
+
+    # Spread the chapters across the library instead of taking the next few in
+    # order, so neighbouring chapters never look like the same photograph.
+    step = max(1, len(shots) // max(len(sections), 1))
+
     chunks = []
     for index, section in enumerate(sections, start=1):
-        shot = shots[(offset + index - 1) % len(shots)]
+        shot = shots[(offset + (index - 1) * step) % len(shots)]
         heading = section.get("heading") or queue.get("title", "")
         start = float(section["start"])
         end = float(section["end"])
