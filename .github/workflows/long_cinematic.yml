@@ -60,22 +60,45 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: Install system packages
-        # The runner image already carries ffmpeg and the DejaVu fonts, and a
-        # live build once sat in apt-get update for over half an hour. Only
-        # touch apt when something is actually missing, and cap it.
+      - name: Install ffmpeg and fonts
+        # apt has taken ten to thirty minutes on this mirror more than once
+        # today, so the known-good static build comes first and apt is only the
+        # fallback. The static build carries the filters this pipeline uses
+        # (ass, loudnorm, alimiter, tpad, amix) and downloads in seconds.
         run: |
-          need=0
-          command -v ffmpeg >/dev/null || need=1
-          test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf || need=1
-          if [ "$need" = 1 ]; then
-            # A runner once pulled these packages at 20-100s each from a slow
-            # mirror, so retry each fetch and give the whole install real room.
-            timeout 1500 sudo apt-get -o Acquire::Retries=3 update
-            timeout 1500 sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-dejavu-core
-          else
-            echo "ffmpeg and DejaVu fonts already on the runner"
+          set -u
+          have_ffmpeg() { command -v ffmpeg >/dev/null 2>&1; }
+          have_fonts() { test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf; }
+          if have_ffmpeg && have_fonts; then echo "ffmpeg and fonts already on the runner"; exit 0; fi
+
+          mkdir -p "$HOME/bin" "$HOME/.fonts"
+          if ! have_ffmpeg; then
+            if curl -fsSL --retry 3 --max-time 240 -o /tmp/ff.tar.xz \
+                https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz; then
+              tar -xf /tmp/ff.tar.xz -C /tmp
+              cp /tmp/ffmpeg-*-amd64-static/ffmpeg /tmp/ffmpeg-*-amd64-static/ffprobe "$HOME/bin/"
+              echo "$HOME/bin" >> "$GITHUB_PATH"
+              export PATH="$HOME/bin:$PATH"
+              echo "static ffmpeg ready"
+            fi
           fi
+          if ! have_fonts; then
+            if curl -fsSL --retry 3 --max-time 180 -o /tmp/dejavu.zip \
+                https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip; then
+              unzip -qo /tmp/dejavu.zip -d /tmp/dejavu
+              sudo mkdir -p /usr/share/fonts/truetype/dejavu
+              sudo cp /tmp/dejavu/*/ttf/DejaVuSans*.ttf /usr/share/fonts/truetype/dejavu/
+              cp /tmp/dejavu/*/ttf/DejaVuSans*.ttf "$HOME/.fonts/"
+              fc-cache -f >/dev/null 2>&1 || true
+            fi
+          fi
+          if ! have_ffmpeg || ! have_fonts; then
+            echo "static install incomplete, falling back to apt"
+            sudo apt-get -o Acquire::Retries=3 update
+            sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-dejavu-core
+          fi
+          ffmpeg -hide_banner -version | head -1
+          ls /usr/share/fonts/truetype/dejavu/ | head -3
 
       - name: Install Python packages
         run: pip install -r requirements.txt
