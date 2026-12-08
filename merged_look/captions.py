@@ -19,32 +19,33 @@ def caption_plan(scenes, words, starts, total):
     and a line breaks at punctuation first, so it ends a sentence instead of
     starting the next one mid-phrase.
     """
-    # 1. Give every word to the scene whose narration it belongs to, in order.
-    #    Matching on the narration tokens rather than on time keeps this right
-    #    even when the caption timings and the scene cards disagree.
-    per_scene, cursor = [], 0
-    for scene in scenes:
-        picked = []
-        for token in [_norm(t) for t in _tokens(scene.get("narration", ""))]:
-            j = cursor
-            while j < len(words) and _norm(words[j]["w"]) != token and j - cursor < 3:
-                j += 1
-            if j < len(words) and _norm(words[j]["w"]) == token:
-                picked.append(dict(words[j]))
-                cursor = j + 1
-        per_scene.append(picked)
+    # 1. Give every word to the scene whose narration it belongs to. The
+    #    transcript and the script do not always spell a line the same way (a
+    #    number, a contraction), so split by how much each scene says instead of
+    #    matching the words themselves. This is what stops a caption from
+    #    sliding onto the next scene's card.
+    counts = [len(_tokens(scene.get("narration", ""))) for scene in scenes]
+    spoken = sum(counts) or 1
+    bounds, walked = [], 0
+    for count in counts:
+        bounds.append(round(len(words) * walked / spoken))
+        walked += count
+    bounds.append(len(words))
 
     caps = []
-    for index, picked in enumerate(per_scene):
+    for index in range(len(scenes)):
+        picked = [dict(w) for w in words[bounds[index]:bounds[index + 1]]]
         if not picked:
             continue
         scene_start = starts[index]
         scene_end = starts[index + 1] if index + 1 < len(starts) else total
-        # 2. Fit the scene's words inside its own card, so a caption can never
-        #    appear over the next scene's heading.
+        # 2. Fit the scene's words inside its own card. The caption timings and
+        #    the card timings come from different sources and can drift apart,
+        #    and a caption that drifts shows over the next scene's heading. The
+        #    words keep their order and their relative pace.
         t0 = picked[0]["t"]
         t1 = max(picked[-1]["t"] + picked[-1]["d"], t0 + 0.4)
-        scale = max(scene_end - scene_start - 0.10, 0.4) / (t1 - t0)
+        scale = max(scene_end - scene_start - 0.12, 0.4) / (t1 - t0)
         for w in picked:
             w["t"] = round(scene_start + (w["t"] - t0) * scale, 3)
             w["d"] = round(max(w["d"] * scale, 0.10), 3)
@@ -74,7 +75,8 @@ def caption_plan(scenes, words, starts, total):
         lines = [line for line in fixed if line]
 
         for k, line in enumerate(lines):
-            start = line[0]["t"]
+            # The line lives inside its own scene's card, never over the next one.
+            start = min(max(line[0]["t"], scene_start), max(scene_end - 0.30, scene_start))
             spoken_end = line[-1]["t"] + line[-1]["d"]
             nxt = lines[k + 1][0]["t"] if k + 1 < len(lines) else scene_end
             end = max(spoken_end, min(nxt - 0.04, spoken_end + 0.9))

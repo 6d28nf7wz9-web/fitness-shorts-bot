@@ -80,6 +80,19 @@ class CaptionPlanTest(unittest.TestCase):
             text = " ".join(str(w["w"]) for w in cap["words"])
             self.assertNotRegex(text, r"\.\s+\S", (cap["scene"], text))
 
+    def test_transcript_that_does_not_match_the_script_still_plans(self):
+        """The transcript can spell a line differently; the plan must not slide."""
+        words = fake_words(SCENES)
+        words[0] = {"w": "2", "t": 0.0, "d": 0.34}
+        words = words + [{"w": "uh", "t": 17.0, "d": 0.3}]
+        caps, starts, total = plan()
+        caps = caption_plan(SCENES, words, starts, total)
+        self.assertGreaterEqual(len(caps), len(SCENES))
+        for cap in caps:
+            self.assertGreaterEqual(len(cap["words"]), 2)
+            hi = starts[cap["scene"] + 1] if cap["scene"] + 1 < len(starts) else total
+            self.assertLessEqual(cap["end"], hi + 0.001)
+
 
 if __name__ == "__main__":
     unittest.main()
