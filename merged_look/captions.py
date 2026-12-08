@@ -1,4 +1,5 @@
 """Caption lines for the paper look: one phrase per line, one scene per line."""
+import difflib
 import re
 
 
@@ -20,21 +21,29 @@ def caption_plan(scenes, words, starts, total):
     starting the next one mid-phrase.
     """
     # 1. Give every word to the scene whose narration it belongs to. The
-    #    transcript and the script do not always spell a line the same way (a
-    #    number, a contraction), so split by how much each scene says instead of
-    #    matching the words themselves. This is what stops a caption from
-    #    sliding onto the next scene's card.
-    counts = [len(_tokens(scene.get("narration", ""))) for scene in scenes]
-    spoken = sum(counts) or 1
-    bounds, walked = [], 0
-    for count in counts:
-        bounds.append(round(len(words) * walked / spoken))
-        walked += count
-    bounds.append(len(words))
+    #    transcript is not a copy of the script: it drops a clause, spells a
+    #    number differently, adds a filler. Align the two token streams and the
+    #    differences fall out, instead of sliding every later scene along.
+    said = []
+    for index, scene in enumerate(scenes):
+        said.extend((index, _norm(token)) for token in _tokens(scene.get("narration", "")))
+    heard = [_norm(w["w"]) for w in words]
+    owner = [0] * len(words)
+    matcher = difflib.SequenceMatcher(a=[token for _, token in said], b=heard, autojunk=False)
+    for block in matcher.get_matching_blocks():
+        for offset in range(block.size):
+            owner[block.b + offset] = said[block.a + offset][0]
+    # words the transcript added take the scene of the word before them
+    last = 0
+    for index in range(len(words)):
+        if owner[index]:
+            last = owner[index]
+        else:
+            owner[index] = last
 
     caps = []
     for index in range(len(scenes)):
-        picked = [dict(w) for w in words[bounds[index]:bounds[index + 1]]]
+        picked = [dict(w) for w, scene in zip(words, owner) if scene == index]
         if not picked:
             continue
         scene_start = starts[index]

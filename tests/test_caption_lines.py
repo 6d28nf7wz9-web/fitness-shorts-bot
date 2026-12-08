@@ -93,6 +93,21 @@ class CaptionPlanTest(unittest.TestCase):
             hi = starts[cap["scene"] + 1] if cap["scene"] + 1 < len(starts) else total
             self.assertLessEqual(cap["end"], hi + 0.001)
 
+    def test_a_dropped_clause_does_not_shift_later_scenes(self):
+        """The transcript can lose a few words; the next scene must not absorb them."""
+        words = fake_words(SCENES)
+        trimmed = words[:10] + words[14:]  # scene 2 loses its first four words
+        durations = [2.9, 2.2, 3.1, 3.3, 3.0]
+        starts, acc = [], 0.0
+        for d in durations:
+            starts.append(round(acc, 2))
+            acc += d
+        caps = caption_plan(SCENES, trimmed, starts, round(acc, 2))
+        for cap in caps:
+            text = " ".join(str(w["w"]) for w in cap["words"])
+            self.assertFalse("too." in text and "Train" in text, text)
+        self.assertTrue(any("charge" in " ".join(str(w["w"]) for w in c["words"]) for c in caps))
+
 
 if __name__ == "__main__":
     unittest.main()
