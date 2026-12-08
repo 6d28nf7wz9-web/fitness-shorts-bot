@@ -22,16 +22,17 @@ MAX_WORD_COUNT = 1800
 MIN_SECTION_COUNT = 5
 MAX_SECTION_COUNT = 7
 
-# Text models this account can still call, in the order we try them. The first
-# two are the ones the Shorts pipeline uses today; the API closes older models
-# to new users without notice (gemini-2.5-flash started returning 404), and a
-# busy model returns 503 UNAVAILABLE, so the generator walks the list instead of
-# failing the whole build on one model.
+# Text models this account can still call, in the order we try them. A retired
+# model returns 404 (gemini-2.5-flash did), a busy one returns 503 UNAVAILABLE,
+# and a spent free-tier quota returns 429, so the generator walks the list
+# instead of failing the whole build on one model. The daily Shorts build leans
+# on 3.8 and 3.7 first, so a long-form draft tries the other two first and only
+# spends the Shorts quota when nothing else answers.
 DEFAULT_MODELS = (
-    "gemini-3.8-flash",
-    "gemini-3.7-flash",
     "gemini-3.6-flash",
     "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
 )
 TRANSIENT_MARKERS = (
     "503", "unavailable", "high demand", "429", "resource_exhausted",
@@ -224,8 +225,13 @@ def narration_word_count(script: dict[str, Any]) -> int:
 
 
 def word_bounds(target_words: int) -> tuple[int, int]:
-    """The narration range a script must land in for a target length."""
-    lower = max(MIN_WORD_COUNT, round(target_words * 0.90))
+    """The narration range a script must land in for a target length.
+
+    The range follows the requested target, not the module floor: a model asked
+    for 1450 words reliably lands 40 to 190 words short, and at this voice's pace
+    1334 words still runs over nine minutes, inside the eight-to-ten minute goal.
+    """
+    lower = round(target_words * 0.92)
     upper = min(MAX_WORD_COUNT, round(target_words * 1.10))
     return lower, upper
 

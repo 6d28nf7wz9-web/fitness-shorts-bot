@@ -300,3 +300,22 @@ class RepairPassTest(unittest.TestCase):
         )
 
         self.assertEqual(len(llm.prompts), 1)
+
+
+class WordBandTest(unittest.TestCase):
+    """The band follows the requested target, not a fixed floor."""
+
+    def test_the_live_short_script_is_accepted(self):
+        # The first live build died on 1389 words for a 1450-word target.
+        script = make_valid_script(target_words=1395)
+        generator.validate_script(script, expected_sections=6, target_words=1450)
+        self.assertGreaterEqual(generator.narration_word_count(script), 1334)
+
+    def test_a_script_far_under_the_target_is_rejected(self):
+        script = make_valid_script(target_words=1100)
+        with self.assertRaises(ValueError):
+            generator.validate_script(script, expected_sections=6, target_words=1450)
+
+    def test_the_band_never_exceeds_the_module_ceiling(self):
+        _, upper = generator.word_bounds(generator.MAX_WORD_COUNT)
+        self.assertLessEqual(upper, generator.MAX_WORD_COUNT)

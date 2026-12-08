@@ -46,7 +46,7 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       # The model the Shorts pipeline uses today; the generator falls back
       # down a list if this one is busy or retired.
-      LONG_FORM_MODEL: gemini-3.8-flash
+      LONG_FORM_MODEL: gemini-3.6-flash
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       LONG_TOPIC: ${{ inputs.topic }}
