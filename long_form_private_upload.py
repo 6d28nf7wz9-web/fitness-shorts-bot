@@ -55,11 +55,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Upload a long video as PRIVATE only.")
     parser.add_argument("--video", default="output/long_video/final_long.mp4")
     parser.add_argument("--script", required=True)
+    parser.add_argument(
+        "--title",
+        default="",
+        help="Optional title override; YouTube caps titles at 100 characters.",
+    )
     args = parser.parse_args()
     try:
         script = json.loads(Path(args.script).read_text(encoding="utf-8"))
-        result = upload_private(args.video, str(script.get("title") or script.get("topic") or "FitFuel video"),
-                                str(script.get("description") or ""))
+        title = args.title.strip() or str(
+            script.get("title") or script.get("topic") or "FitFuel video"
+        )
+        result = upload_private(args.video, title, str(script.get("description") or ""))
         print(json.dumps(result))
         return 0
     except Exception as exc:

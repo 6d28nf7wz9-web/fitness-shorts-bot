@@ -1,0 +1,75 @@
+name: Long-form private upload
+
+# Uploads the exact draft a run produced, PRIVATE only. The owner approves a
+# specific video, so this never rebuilds: it takes the artifact from the run he
+# approved and uploads that file. The privacy setting is hard-coded in
+# long_form_private_upload.py, so no input here can make a video public.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id whose long-form-cinematic-draft artifact should be uploaded"
+        required: true
+        type: string
+      queue_id:
+        description: "Queue id inside the artifact, e.g. L020"
+        required: false
+        type: string
+        default: "L020"
+      title:
+        description: "Optional title override, 100 characters or fewer"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Download the approved draft
+        uses: actions/download-artifact@v4
+        with:
+          name: long-form-cinematic-draft
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: downloaded
+
+      - name: Check the files
+        run: |
+          ls -l "downloaded/output/long/final_long.mp4" "downloaded/queue/${{ inputs.queue_id }}.json"
+
+      - name: Upload as PRIVATE
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TITLE_OVERRIDE: ${{ inputs.title }}
+        run: |
+          python long_form_private_upload.py \
+            --video "downloaded/output/long/final_long.mp4" \
+            --script "downloaded/queue/${{ inputs.queue_id }}.json" \
+            --title "$TITLE_OVERRIDE" | tee upload.json
+
+      - name: Save the upload record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-form-private-upload
+          path: upload.json
+          if-no-files-found: warn
+          retention-days: 14
