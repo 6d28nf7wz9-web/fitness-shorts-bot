@@ -38,10 +38,11 @@ FRAMINGS = (
     (1.16, 0.55, 0.48),
 )
 
-# Hook screens: the two states stand on the gym floor either side of the
-# presenter, clear of his head, of the counter and of the caption band.
-SCREEN_LEFT = (62, 800, 482, 1360)
-SCREEN_RIGHT = (598, 800, 1018, 1360)
+# Hook boards: narrow, low and hard against the edges of the frame, so the two
+# states stand on the gym floor beside him instead of in front of him. Owner's
+# rule, 2026-12-08: the boards must never hide the character or sit over his face.
+SCREEN_LEFT = (8, 1010, 326, 1450)
+SCREEN_RIGHT = (754, 1010, 1072, 1450)
 SCREEN_RADIUS = 18
 
 
