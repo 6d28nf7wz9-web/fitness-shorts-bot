@@ -30,7 +30,7 @@ OUT = "assets/endcard.png"
 
 LINK = "tinyurl.com/coach-mohannad"
 LINE_ONE = "Follow for free"
-LINE_TWO = "Link in the description"
+LINE_TWO = "Tap the link on our channel"
 LINE_THREE = "Free training program + weekly check-ins"
 MARGIN = 90
 
