@@ -17,7 +17,10 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-import stickman_rig as rig
+# stickman_rig sits at the repo root, so make it importable whether this file
+# is run as a script or imported by compose_short.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import stickman_rig as rig  # noqa: E402
 
 INK = (24, 24, 28, 255)
 CLEAR = (0, 0, 0, 0)
