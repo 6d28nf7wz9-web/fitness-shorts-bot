@@ -25,9 +25,23 @@ DISCLAIMER = (
 def main() -> None:
     source = Path("output/long/generated.json")
     script = json.loads(source.read_text(encoding="utf-8"))
-    sections = script.get("sections") or []
-    if not sections:
+    raw_sections = script.get("sections") or []
+    if not raw_sections:
         raise SystemExit("The generated script has no sections.")
+
+    # The generator calls the b-roll list "b_roll_keywords"; the long-form
+    # pipeline (long_transcribe, then the clips) reads "keywords". Normalise
+    # here so the shared pipeline keeps its own field names.
+    sections = []
+    for index, raw in enumerate(raw_sections, start=1):
+        keywords = raw.get("keywords") or raw.get("b_roll_keywords") or []
+        if not keywords:
+            raise SystemExit(f"Section {index} has no b-roll keywords.")
+        sections.append({
+            "heading": raw.get("heading", ""),
+            "keywords": list(keywords),
+            "narration": raw.get("narration", ""),
+        })
 
     topic = os.environ.get("LONG_TOPIC", "").strip() or script.get("title", "")
     raw_id = os.environ.get("LONG_QUEUE_ID", "L020").strip()

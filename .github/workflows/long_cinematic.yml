@@ -71,6 +71,10 @@ jobs:
       - name: Validate Python files
         run: python -m compileall -q .
 
+      - name: Test the script and queue steps
+        run: |
+          python -m unittest tests.test_long_form_script_generator tests.test_long_cinematic_queue -v
+
       - name: Cache speech model
         uses: actions/cache@v4
         with:
