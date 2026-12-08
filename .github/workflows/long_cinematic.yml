@@ -61,9 +61,19 @@ jobs:
           cache: pip
 
       - name: Install system packages
+        # The runner image already carries ffmpeg and the DejaVu fonts, and a
+        # live build once sat in apt-get update for over half an hour. Only
+        # touch apt when something is actually missing, and cap it.
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          need=0
+          command -v ffmpeg >/dev/null || need=1
+          test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf || need=1
+          if [ "$need" = 1 ]; then
+            timeout 600 sudo apt-get update
+            timeout 600 sudo apt-get install -y ffmpeg fonts-dejavu-core
+          else
+            echo "ffmpeg and DejaVu fonts already on the runner"
+          fi
 
       - name: Install Python packages
         run: pip install -r requirements.txt
