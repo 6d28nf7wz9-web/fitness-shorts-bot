@@ -7,6 +7,7 @@ cumulative-volume chart. Nothing here is random or time-dependent.
 """
 import argparse
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -68,6 +69,22 @@ plan = [
      "start": starts[i], "end": round(starts[i] + durations[i], 2)}
     for i in range(len(scenes))
 ]
+# The lib_a look shows one drawing per scene from the 100-drawing library the
+# owner picked on 2026-12-08, instead of the vector rig. Same rule as the poses:
+# no drawing repeats inside a video, and the same script keeps its drawings.
+LOOK = (os.getenv("LOOK") or "paper").strip().lower()
+if LOOK == "lib_a":
+    from drawings import plan as drawing_plan  # noqa: E402  (merged_look is on the path)
+
+    picks = drawing_plan(scenes, seed=SEED, root=ROOT)
+    if len(picks) == len(plan):
+        for seg, pick in zip(plan, picks):
+            seg["drawing"] = pick["path"]
+            seg["drawing_id"] = pick["id"]
+        print("DRAWINGS: " + " ".join(p["id"] for p in picks))
+    else:
+        print("DRAWINGS: skipped - %d drawings for %d scenes" % (len(picks), len(plan)))
+
 (OUT / "assets" / "body_plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
 
 def title_size(title):

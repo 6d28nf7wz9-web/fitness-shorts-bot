@@ -1,0 +1,50 @@
+"""The lib_a drawing library the owner picked on 2026-12-08."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "merged_look"))
+
+import drawings  # noqa: E402
+
+
+def test_library_has_one_hundred_drawings_on_disk():
+    items = drawings.load()
+    assert len(items) == 100
+    assert len({d["id"] for d in items}) == 100
+    assert len({d["file"] for d in items}) == 100
+    for item in items:
+        assert (ROOT / "merged_look" / "drawings" / item["file"]).exists(), item["file"]
+
+
+def test_plan_gives_one_distinct_drawing_per_scene():
+    scenes = [{"visual_title": "Sleep", "visual_subtitle": "muscle",
+               "narration": "sleep is when muscle is repaired"} for _ in range(5)]
+    picks = drawings.plan(scenes, seed="sleep and muscle recovery")
+    assert len(picks) == 5
+    assert len({p["id"] for p in picks}) == 5
+    for pick in picks:
+        assert Path(pick["path"]).exists()
+
+
+def test_plan_is_stable_for_the_same_script():
+    scenes = [{"visual_title": "Protein", "narration": "protein at breakfast"} for _ in range(4)]
+    first = [p["id"] for p in drawings.plan(scenes, seed="protein")]
+    second = [p["id"] for p in drawings.plan(scenes, seed="protein")]
+    assert first == second
+
+
+def test_plan_prefers_a_drawing_that_fits_the_scene():
+    scenes = [{"visual_title": "Sleep debt", "visual_subtitle": "8 hours",
+               "narration": "sleep"}]
+    pick = drawings.plan(scenes, seed="anything")[0]
+    assert "sleep" in pick["text"].lower()
+
+
+def test_plan_never_repeats_across_a_hundred_and_one_scenes():
+    scenes = [{"visual_title": "Step %d" % i, "narration": ""} for i in range(120)]
+    picks = drawings.plan(scenes, seed="long")
+    assert len(picks) == 100
+    assert len({p["id"] for p in picks}) == 100
