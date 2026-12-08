@@ -44,6 +44,8 @@ jobs:
     timeout-minutes: 150
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      # gemini-2.5-flash is closed to new users; the API points at this one.
+      LONG_FORM_MODEL: gemini-3.5-flash-lite
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       LONG_TOPIC: ${{ inputs.topic }}

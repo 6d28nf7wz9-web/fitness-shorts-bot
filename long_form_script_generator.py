@@ -37,7 +37,7 @@ class GeminiTextGenerator:
         if not key:
             raise RuntimeError("Set GEMINI_API_KEY to generate a long-form script.")
         self.client = genai.Client(api_key=key)
-        self.model = model or os.getenv("LONG_FORM_MODEL", "gemini-2.5-flash")
+        self.model = model or os.getenv("LONG_FORM_MODEL", "gemini-3.5-flash-lite")
 
     def generate(self, prompt: str) -> str:
         from google.genai import types
