@@ -319,3 +319,16 @@ class WordBandTest(unittest.TestCase):
     def test_the_band_never_exceeds_the_module_ceiling(self):
         _, upper = generator.word_bounds(generator.MAX_WORD_COUNT)
         self.assertLessEqual(upper, generator.MAX_WORD_COUNT)
+
+
+class LiveWordCountTest(unittest.TestCase):
+    """The numbers a live model actually returned must not fail the build."""
+
+    def test_1505_words_is_accepted_for_a_1650_target(self):
+        script = make_valid_script(target_words=1510)
+        generator.validate_script(script, expected_sections=6, target_words=1650)
+
+    def test_the_floor_is_the_eight_minute_goal(self):
+        lower, _ = generator.word_bounds(1650)
+        minutes = lower / generator.WORDS_PER_MINUTE
+        self.assertGreaterEqual(minutes, generator.MIN_MINUTES)

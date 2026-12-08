@@ -224,14 +224,23 @@ def narration_word_count(script: dict[str, Any]) -> int:
     return sum(len(re.findall(r"\b[\w’'-]+\b", str(part))) for part in spoken)
 
 
+# Measured from the first rendered draft: 1370 spoken words ran 473 seconds,
+# so the voice carries about 173 words a minute. The floor below is the
+# eight-minute goal expressed in words, which is what actually matters; the
+# ceiling leaves room for the ten-minute top of the range.
+WORDS_PER_MINUTE = 173
+MIN_MINUTES = 8.0
+MIN_SPOKEN_WORDS = round(WORDS_PER_MINUTE * MIN_MINUTES)
+
+
 def word_bounds(target_words: int) -> tuple[int, int]:
     """The narration range a script must land in for a target length.
 
-    The range follows the requested target, not the module floor: a model asked
-    for 1450 words reliably lands 40 to 190 words short, and at this voice's pace
-    1334 words still runs over nine minutes, inside the eight-to-ten minute goal.
+    The floor is the eight-minute goal, not a fraction of the request: asked for
+    1650 words, the model answered 1328 and then 1505, both perfectly good
+    scripts that only looked short against a stricter number.
     """
-    lower = round(target_words * 0.92)
+    lower = max(round(target_words * 0.85), MIN_SPOKEN_WORDS)
     upper = min(MAX_WORD_COUNT, round(target_words * 1.10))
     return lower, upper
 
