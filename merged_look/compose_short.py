@@ -69,7 +69,13 @@ for index, line in enumerate(lines):
     end = max(spoken_end, min(nxt - 0.04, spoken_end + 0.9))
     caps.append({"start": round(start, 3), "end": round(end, 3), "words": line})
 
-CYCLE = ["pushup", "squat", "curl"]
+# Pose rotation. Every video starts at a different point in the cycle and walks
+# the same order, so two Shorts never draw the same figures in the same order.
+# The seed is the topic, so a re-render of the same script keeps its poses.
+POSE_CYCLE = ["pushup", "squat", "row", "hinge", "run", "stretch", "squat_front", "lunge", "curl"]
+SEED = str(script.get("topic") or script.get("title") or "")
+OFFSET = sum(ord(ch) for ch in SEED) % len(POSE_CYCLE)
+CYCLE = POSE_CYCLE[OFFSET:] + POSE_CYCLE[:OFFSET]
 plan = [
     {"scene": CYCLE[i % len(CYCLE)], "reps": max(1, int(round(durations[i] / 2.4))),
      "start": starts[i], "end": round(starts[i] + durations[i], 2)}

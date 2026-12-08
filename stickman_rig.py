@@ -399,3 +399,79 @@ def curl_targets(curl: float, floor: float = 1440.0) -> Targets:
         arm_bend_r=-1.0,
         leg_bend_r=-1.0,
     )
+
+
+def _standing(floor: float):
+    """Hip and shoulder for a figure standing on the floor line."""
+    hip = (540.0, floor - LEG)
+    return hip, (540.0, hip[1] - TORSO)
+
+
+def press_targets(drive: float, floor: float = 1440.0) -> Targets:
+    """Overhead press, front view. drive 0 = hands at the shoulders, 1 = locked out."""
+    hip, shoulder = _standing(floor)
+    d = max(0.0, min(1.0, drive))
+    y = shoulder[1] - (0.30 + 0.78 * d) * ARM
+    spread = 0.34 + 0.12 * d
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(540.0 - spread * ARM, y), hand_r=(540.0 + spread * ARM, y),
+                   foot_l=(540.0 + 74.0, floor), foot_r=(540.0 - 74.0, floor),
+                   arm_bend=1.0, leg_bend=1.0, arm_bend_r=-1.0, leg_bend_r=-1.0)
+
+
+def stretch_targets(reach: float, floor: float = 1440.0) -> Targets:
+    """Standing reach, arms wide and high."""
+    hip, shoulder = _standing(floor)
+    y = shoulder[1] - (0.55 + 0.30 * max(0.0, min(1.0, reach))) * ARM
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(540.0 - 0.55 * ARM, y), hand_r=(540.0 + 0.55 * ARM, y),
+                   foot_l=(540.0 + 74.0, floor), foot_r=(540.0 - 74.0, floor),
+                   arm_bend=1.0, leg_bend=1.0, arm_bend_r=-1.0, leg_bend_r=-1.0)
+
+
+def row_targets(pull: float, floor: float = 1440.0) -> Targets:
+    """Bent-over row: torso forward, hands travel from the floor to the ribs."""
+    hip = (560.0, floor - 0.88 * LEG)
+    shoulder = (hip[0] + 0.62 * TORSO, hip[1] - 0.78 * TORSO)
+    low = floor - 0.22 * ARM
+    high = shoulder[1] + 0.42 * ARM
+    y = low + (high - low) * max(0.0, min(1.0, pull))
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-0.28,
+                   hand_l=(shoulder[0] - 14.0, y), hand_r=(shoulder[0] + 26.0, y + 8.0),
+                   foot_l=(hip[0] - 40.0, floor), foot_r=(hip[0] + 40.0, floor),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
+
+
+def hinge_targets(bend: float, floor: float = 1440.0) -> Targets:
+    """Deadlift hinge: hips back, chest down, arms hanging."""
+    hip = (600.0, floor - 0.86 * LEG)
+    shoulder = (hip[0] + 0.66 * TORSO, hip[1] - 0.75 * TORSO)
+    y = floor - 0.10 * ARM - 0.18 * ARM * max(0.0, min(1.0, bend))
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-0.18,
+                   hand_l=(shoulder[0] + 10.0, y), hand_r=(shoulder[0] + 46.0, y),
+                   foot_l=(hip[0] - 46.0, floor), foot_r=(hip[0] + 34.0, floor),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
+
+
+def lunge_targets(depth: float, floor: float = 1440.0) -> Targets:
+    """Split stance: front knee forward, back leg long."""
+    drop = 0.20 * LEG * max(0.0, min(1.0, depth))
+    hip = (540.0, floor - 0.80 * LEG + drop)
+    shoulder = (540.0, hip[1] - TORSO)
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-math.pi / 2,
+                   hand_l=(540.0 - 40.0, hip[1] - 30.0), hand_r=(540.0 + 40.0, hip[1] - 30.0),
+                   foot_l=(540.0 + 0.34 * LEG, floor), foot_r=(540.0 - 0.40 * LEG, floor - 22.0),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=-1.0, leg_bend_r=-1.0)
+
+
+def run_targets(stride: float, floor: float = 1440.0) -> Targets:
+    """Mid-stride: front foot planted, back foot lifted."""
+    s = max(0.0, min(1.0, stride))
+    hip = (540.0, floor - 0.84 * LEG)
+    shoulder = (540.0 + 22.0, hip[1] - TORSO)
+    return Targets(hip=hip, shoulder=shoulder, head_dir=-1.45,
+                   hand_l=(540.0 + 0.42 * ARM, hip[1] - 0.34 * ARM),
+                   hand_r=(540.0 - 0.34 * ARM, hip[1] - 0.20 * ARM),
+                   foot_l=(540.0 + 0.50 * LEG, floor),
+                   foot_r=(540.0 - 0.44 * LEG, floor - 40.0 - 60.0 * s),
+                   arm_bend=1.0, leg_bend=-1.0, arm_bend_r=1.0, leg_bend_r=-1.0)
