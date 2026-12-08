@@ -238,3 +238,65 @@ class ModelFallbackTest(unittest.TestCase):
             instance.generate("prompt")
         for model in failures:
             self.assertIn(model, str(caught.exception))
+
+
+class SequencedLLM:
+    """Returns a queued answer per call and records every prompt it saw."""
+
+    def __init__(self, answers):
+        self.answers = list(answers)
+        self.prompts = []
+
+    def generate(self, prompt):
+        self.prompts.append(prompt)
+        return self.answers.pop(0)
+
+
+class RepairPassTest(unittest.TestCase):
+    """A short or malformed first answer gets one repair request, not a dead build."""
+
+    def test_a_short_script_is_repaired_once(self):
+        short = json.dumps(make_valid_script(target_words=1300))
+        good = json.dumps(make_valid_script(target_words=1500))
+        llm = SequencedLLM([short, good])
+
+        script = generator.generate_script(
+            "What happens if you do 20 push-ups every day",
+            llm,
+            word_count=1450,
+            section_count=6,
+        )
+
+        self.assertEqual(len(llm.prompts), 2)
+        self.assertIn("DID NOT PASS VALIDATION", llm.prompts[1])
+        self.assertIn("words; expected", llm.prompts[1])
+        self.assertGreaterEqual(generator.narration_word_count(script), 1400)
+
+    def test_a_second_failure_names_both_errors(self):
+        short = json.dumps(make_valid_script(target_words=1300))
+        llm = SequencedLLM([short, short])
+
+        with self.assertRaises(ValueError) as caught:
+            generator.generate_script(
+                "What happens if you do 20 push-ups every day",
+                llm,
+                word_count=1450,
+                section_count=6,
+            )
+
+        message = str(caught.exception)
+        self.assertIn("after one repair pass", message)
+        self.assertEqual(len(llm.prompts), 2)
+
+    def test_a_good_first_answer_is_not_repaired(self):
+        good = json.dumps(make_valid_script(target_words=1500))
+        llm = SequencedLLM([good])
+
+        generator.generate_script(
+            "What happens if you do 20 push-ups every day",
+            llm,
+            word_count=1450,
+            section_count=6,
+        )
+
+        self.assertEqual(len(llm.prompts), 1)

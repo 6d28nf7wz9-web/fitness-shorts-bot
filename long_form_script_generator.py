@@ -223,6 +223,13 @@ def narration_word_count(script: dict[str, Any]) -> int:
     return sum(len(re.findall(r"\b[\w’'-]+\b", str(part))) for part in spoken)
 
 
+def word_bounds(target_words: int) -> tuple[int, int]:
+    """The narration range a script must land in for a target length."""
+    lower = max(MIN_WORD_COUNT, round(target_words * 0.90))
+    upper = min(MAX_WORD_COUNT, round(target_words * 1.10))
+    return lower, upper
+
+
 def validate_script(
     script: dict[str, Any],
     expected_sections: int = DEFAULT_SECTION_COUNT,
@@ -268,8 +275,7 @@ def validate_script(
         raise ValueError("outro.disclaimer must be a short line of 1–35 words.")
 
     total = narration_word_count(script)
-    lower = max(MIN_WORD_COUNT, round(target_words * 0.90))
-    upper = min(MAX_WORD_COUNT, round(target_words * 1.10))
+    lower, upper = word_bounds(target_words)
     if not lower <= total <= upper:
         raise ValueError(
             f"Narration contains {total} words; expected {lower}–{upper} "
@@ -292,6 +298,33 @@ def validate_script(
             raise ValueError(f"Viewer-facing narration contains a prohibited claim: {pattern}")
 
 
+def build_repair_prompt(
+    original_prompt: str,
+    previous_answer: str,
+    problem: str,
+    word_count: int,
+) -> str:
+    """Ask for the same script again with one named defect fixed.
+
+    Language models miss a word target by a few dozen words often enough that
+    failing the whole build over it wastes the generation. One bounded repair
+    pass is cheaper than a rerun and keeps every other requirement in place.
+    """
+    lower, upper = word_bounds(word_count)
+    return f"""{original_prompt}
+
+YOUR PREVIOUS ANSWER DID NOT PASS VALIDATION: {problem}
+
+Here is your previous answer, verbatim:
+{previous_answer}
+
+Return the complete corrected JSON object only, with the same structure and the
+same requirements as above. Fix the problem named above. Keep everything that
+already worked. The spoken narration (hook, every section, and the outro) must
+total between {lower} and {upper} words for a {word_count}-word target.
+"""
+
+
 def generate_script(
     topic: str,
     llm: TextGenerator,
@@ -307,11 +340,29 @@ def generate_script(
         raise ValueError(f"section_count must be between {MIN_SECTION_COUNT} and {MAX_SECTION_COUNT}.")
 
     prompt = build_prompt(topic, word_count, section_count)
-    script = _parse_response(llm.generate(prompt))
+    raw = llm.generate(prompt)
+    script = _parse_response(raw)
     # Keep the user's exact input topic authoritative rather than trusting model drift.
     script["topic"] = topic
-    validate_script(script, expected_sections=section_count, target_words=word_count)
-    return script
+    try:
+        validate_script(script, expected_sections=section_count, target_words=word_count)
+        return script
+    except ValueError as first_error:
+        problem = str(first_error)
+
+    print(f"Script failed validation, asking for one repair: {problem}", flush=True)
+    repaired_raw = llm.generate(
+        build_repair_prompt(prompt, _response_text(raw).strip(), problem, word_count)
+    )
+    repaired = _parse_response(repaired_raw)
+    repaired["topic"] = topic
+    try:
+        validate_script(repaired, expected_sections=section_count, target_words=word_count)
+    except ValueError as second_error:
+        raise ValueError(
+            f"{second_error} (after one repair pass; first error: {problem})"
+        ) from second_error
+    return repaired
 
 
 def main(argv: list[str] | None = None, llm: TextGenerator | None = None) -> int:
