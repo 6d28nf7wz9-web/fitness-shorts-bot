@@ -209,6 +209,8 @@ jobs:
           python -c "import json;d=json.load(open('output/script.json'));print('pinned script:',len(d.get('scenes',[])),'scenes')"
 
       - name: Write script
+        env:
+          GEMINI_MODEL: gemini-3.6-flash
         # The generator makes 3 attempts across Gemini models, Groq and
         # OpenRouter. If every provider is exhausted, the whole generator runs
         # again after a pause, because free-tier quota recovers in minutes and
@@ -336,6 +338,8 @@ jobs:
       - name: Install Python packages
         run: pip install -r requirements.txt
       - name: Write script
+        env:
+          GEMINI_MODEL: gemini-3.6-flash
         timeout-minutes: 45
         run: |
           for attempt in 1 2 3; do
