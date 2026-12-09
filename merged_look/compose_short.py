@@ -122,15 +122,16 @@ if LOOK == "lib_a":
     # drawing takes over; the narration timing is untouched.
     if plan and not hook_done:
         try:
-            from blocks import claim_for, hook_png, load_blocks, pick_hook  # noqa: E402
+            from blocks import claim_for, hook_png, is_myth_card, load_blocks, pick_hook  # noqa: E402
 
             print("BLOCKS: %d code-drawn blocks in the library" % len(load_blocks()))
             claim = claim_for(script)
-            device = pick_hook(SEED)
+            myth = is_myth_card(script)
+            device = pick_hook(SEED, myth=myth)
             if not claim:
                 print("HOOK DRAWING: none - the script has no claim to draw")
             else:
-                hook_card = hook_png(device, claim, OUT / "assets" / "hook_card.png")
+                hook_card = hook_png(device, claim, OUT / "assets" / "hook_card.png", myth=myth)
                 length = round(min(2.6, max(1.2, plan[0]["end"] - 1.0)), 2)
                 plan.insert(0, {"scene": CYCLE[0], "reps": 1, "start": 0.0, "end": length,
                                 "drawing": hook_card, "drawing_id": "hook_" + device})

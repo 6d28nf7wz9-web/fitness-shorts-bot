@@ -93,7 +93,8 @@ def main() -> int:
     seed = str(script.get("topic") or script.get("title") or "")
     picks = drawings.mixed_plan(scenes, seed=seed, root=ROOT / "merged_look")
     library = {d["id"]: d for d in drawings.load()}
-    device = blocks.pick_hook(seed)
+    myth = blocks.is_myth_card(script)
+    device = blocks.pick_hook(seed, myth=myth)
     claim = blocks.claim_for(script)
 
     card = {
@@ -106,7 +107,7 @@ def main() -> int:
         "scenes": [],
         "flagged": 0,
     }
-    tiles: list[tuple[str, Image.Image]] = [("hook: %s" % device, blocks.hook_image(device, claim))]
+    tiles: list[tuple[str, Image.Image]] = [("hook: %s" % device, blocks.hook_image(device, claim, myth=myth))]
 
     for i, (scene, pick) in enumerate(zip(scenes, picks), start=1):
         drawing = library.get(pick["id"], {"id": pick["id"], "tags": [], "text": pick.get("text", "")})

@@ -178,11 +178,12 @@ def _card(d, x0, y0, x1, y1, radius=30, width=8) -> None:
     d.rounded_rectangle([x0, y0, x1, y1], radius=radius, fill=PAPER, outline=INK, width=width)
 
 
-def hook_image(device: str, text: str) -> Image.Image:
+def hook_image(device: str, text: str, myth: bool = False) -> Image.Image:
     """One episode's claim, drawn as a card in the lib_a ink language.
 
     Every device puts the claim on the page in the same words; only the treatment
-    changes, so the rotation can never change what the video claims.
+    changes, so the rotation can never change what the video claims. myth=True is
+    for a card that states the myth being tested; the default draws the claim.
     """
     claim = " ".join(str(text or "").split()).upper() or "THE RULE IS WRONG"
     img = Image.new("RGB", HOOK_SIZE, PAPER)
@@ -193,7 +194,7 @@ def hook_image(device: str, text: str) -> Image.Image:
         _card(d, 60, 130, W - 60, 570)
         f, lines, size = _fit_text(d, claim, W - 220, 330, top=104, bottom=40)
         _block_text(d, claim, W / 2, 130 + (440 - len(lines) * size * 1.18) / 2, f, lines, size)
-        _stamp(img, "WRONG", W - 330, 615, -9, size=88)
+        _stamp(img, card_word("stamp", myth), W - 330, 615, -9, size=88)
 
     elif device == "question":
         d.text((92, 40), "?", font=_bold(210), fill=RED)
@@ -210,7 +211,7 @@ def hook_image(device: str, text: str) -> Image.Image:
         _card(d, 50, 110, 480, 660)
         _card(d, 520, 110, W - 50, 660)
         hf = _bold(32)
-        d.text((110, 150), "YOU HEARD", font=hf, fill=RED)
+        d.text((110, 150), card_word("split", myth), font=hf, fill=RED)
         d.text((580, 150), "THE DATA", font=hf, fill=INK)
         f, lines, size = _fit_text(d, claim, 310, 380, top=54, bottom=28)
         _block_text(d, claim, 265, 230, f, lines, size)
@@ -219,7 +220,7 @@ def hook_image(device: str, text: str) -> Image.Image:
             d.line([580, y, 580 + wid, y], fill=col, width=9)
         d.line([580, 548, 900, 548], fill=RED, width=9)
 
-    else:  # slam
+    else:  # slam, a myth treatment: pick_hook sends claim cards to "question"
         _card(d, 60, 140, W - 60, 560)
         f, lines, size = _fit_text(d, claim, W - 240, 320, top=104, bottom=40)
         _block_text(d, claim, W / 2, 140 + (420 - len(lines) * size * 1.18) / 2, f, lines, size)
@@ -229,10 +230,10 @@ def hook_image(device: str, text: str) -> Image.Image:
     return img
 
 
-def hook_png(device: str, text: str, path: Path | str) -> str:
+def hook_png(device: str, text: str, path: Path | str, myth: bool = False) -> str:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    hook_image(device, text).save(path)
+    hook_image(device, text, myth=myth).save(path)
     return str(path)
 
 
@@ -390,11 +391,44 @@ def gate_for(name: str) -> list[str]:
 
 HOOK_ORDER = ("slam", "stamp", "question", "split")
 
+# Three of the four devices were built for a myth card: "slam" stamps MYTH,
+# "stamp" stamps WRONG and "split" labels the claim "YOU HEARD". Put any of those
+# over the episode's own finding and the first second says the opposite of the
+# video. Owner's rule, 2026-12-09: they are only for a card that states the myth.
+# On the episode's own claim the same layouts draw a neutral treatment instead,
+# and "slam" has no neutral form, so it falls back to the question card.
+CLAIM_DEVICE = {"slam": "question", "stamp": "stamp", "question": "question", "split": "split"}
 
-def pick_hook(seed: str) -> str:
-    """Walk the hook devices from a point set by the script, so two videos differ."""
+# The one word each treatment puts on the page, per card type.
+CARD_WORDS = {
+    ("stamp", "claim"): "CHECKED",
+    ("stamp", "myth"): "WRONG",
+    ("split", "claim"): "THE CLAIM",
+    ("split", "myth"): "YOU HEARD",
+}
+
+
+def card_word(device: str, myth: bool) -> str:
+    """The stamp or label word for this card, empty for a device without one."""
+    return CARD_WORDS.get((device, "myth" if myth else "claim"), "")
+
+
+def is_myth_card(script: dict) -> bool:
+    """A script declares its opening card a myth; everything else is the claim."""
+    hook = script.get("hook") or {}
+    mark = script.get("hook_card") or (hook.get("card") if isinstance(hook, dict) else "")
+    return str(mark or "").strip().lower() == "myth"
+
+
+def pick_hook(seed: str, myth: bool = False) -> str:
+    """Walk the hook devices from a point set by the script, so two videos differ.
+
+    A claim card only ever gets a neutral treatment; the myth treatments are
+    reached by a script that says its card states the myth.
+    """
     offset = sum(ord(ch) for ch in str(seed)) % len(HOOK_ORDER)
-    return HOOK_ORDER[offset]
+    device = HOOK_ORDER[offset]
+    return device if myth else CLAIM_DEVICE[device]
 
 
 if __name__ == "__main__":

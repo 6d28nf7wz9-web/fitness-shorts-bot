@@ -85,3 +85,39 @@ def test_a_claim_block_needs_a_scene_about_its_claim():
             pick = _d.plan([scene], seed="gate", library=_d._blocks())[0]
             gate = gated.get(pick["id"], set())
             assert not gate or gate & tokens, (scene["visual_title"], pick["id"], gate)
+
+
+def test_a_claim_card_stamps_checked_and_a_myth_card_stamps_wrong():
+    assert blocks.card_word("stamp", myth=False) == "CHECKED"
+    assert blocks.card_word("stamp", myth=True) == "WRONG"
+    assert blocks.card_word("split", myth=False) == "THE CLAIM"
+    assert blocks.card_word("split", myth=True) == "YOU HEARD"
+    assert blocks.card_word("question", myth=False) == ""
+
+
+def test_a_claim_card_never_asserts_the_claim_is_wrong():
+    # Owner's rule, 2026-12-09: MYTH, WRONG and YOU HEARD belong to a card that
+    # states the myth. On the episode's own claim they said the opposite of the
+    # video in its first second.
+    for seed in ["Tired Day Coffee Trap", "Twice a Week Against Once at Equal Volume",
+                 "protein", "sleep", "fat loss", "creatine", "fibre", "recovery"]:
+        device = blocks.pick_hook(seed)
+        assert device != "slam", seed
+        assert blocks.pick_hook(seed, myth=True) in blocks.HOOK_ORDER
+
+
+def test_a_myth_card_still_gets_the_myth_treatments():
+    assert blocks.pick_hook("a myth seed", myth=True) in blocks.HOOK_ORDER
+    assert blocks.is_myth_card({"hook": {"card": "myth"}})
+    assert blocks.is_myth_card({"hook_card": "myth"})
+    assert not blocks.is_myth_card({"title": "Coffee to fix tiredness can wreck sleep"})
+    assert not blocks.is_myth_card({})
+
+
+def test_the_cleared_coffee_episode_opens_on_the_checked_stamp():
+    # 07:17 on 2026-12-10 was cleared with this claim; its first frame must not
+    # stamp WRONG across it.
+    seed = "Tired Day Coffee Trap"
+    assert blocks.pick_hook(seed) == "stamp"
+    img = blocks.hook_image("stamp", "Coffee to fix tiredness can wreck sleep")
+    assert img.size == blocks.HOOK_SIZE
