@@ -75,3 +75,11 @@ def test_a_plain_finding_with_a_number_is_not_a_dose():
     assert not script_quality.dose_problems(
         "Studies show 5% strength increase after eight weeks of daily ashwagandha supplementation."
     )
+
+
+def test_a_script_with_no_cited_source_is_rejected():
+    assert script_quality.source_problems([])
+
+
+def test_a_cited_source_passes():
+    assert script_quality.source_problems(["36870101"]) == []

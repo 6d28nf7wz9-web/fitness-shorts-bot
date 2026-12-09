@@ -106,6 +106,21 @@ def problems_for_line(line: str, index: int) -> list[str]:
     return found
 
 
+def source_problems(sources) -> list[str]:
+    """A script with no cited paper has nothing behind its claims.
+
+    Owner's rule, 2026-12-09: a claim must be supported by the cited source for
+    the population the source studied. With no source cited there is nothing to
+    check a claim against, so the episode cannot be cleared. Rejecting it at
+    generation time is cheaper than catching it at review, and a missed slot
+    costs less than an unsourced claim on a channel building trust.
+    """
+    cited = [str(part).strip() for part in (sources or []) if str(part).strip()]
+    if not cited:
+        return ["no source cited; every claim needs the paper it came from"]
+    return []
+
+
 def narration_problems(scenes) -> list[str]:
     """Every problem in the narration, in scene order. Empty means it can be read."""
     problems: list[str] = []

@@ -128,7 +128,7 @@ GEMINI_REQUEST_TIMEOUT_MS = _positive_int_env("GEMINI_REQUEST_TIMEOUT_MS", 45000
 GEMINI_MAX_MODELS = _positive_int_env("GEMINI_MAX_MODELS", 3)
 GEMINI_MAX_GENERATION_ATTEMPTS = _positive_int_env("GEMINI_MAX_GENERATION_ATTEMPTS", 3)
 
-from script_quality import narration_problems, dose_problems
+from script_quality import narration_problems, dose_problems, source_problems
 from topics import subject_tokens
 from series_engine import next_episode, SERIES as SERIES_PLAN
 from topic_intelligence import recommend_topics, hook_learning
@@ -607,7 +607,7 @@ def build_prompt(content_type, used, trends, memory, research, series=None, rece
     research_block = chr(10).join(
         f"- PMID {p['pmid']} | {p.get('title', '')} | {p.get('journal', '')} ({p.get('year', '')}) | DOI: {p.get('doi') or 'none'} | Abstract: {str(p.get('abstract', '')).strip()[:420]}"
         for p in research[:4]
-    ) or "No PubMed records retrieved. Use conservative established guidance only and return sources=[]; never fabricate citations."
+    ) or "No PubMed records retrieved. Never fabricate a citation and never write the episode without one: if the source list above is empty, keep every claim general and uncontested."
 
     return f'''
 You are the short-form video scriptwriter for FitFuel,
@@ -639,7 +639,7 @@ Recently used topics (avoid repeating or closely copying):
 
 SCIENTIFIC SOURCES FROM PUBMED (verified records):
 {research_block}
-Use only these papers as evidence. Claims must not exceed their abstracts. Never invent statistics, PMIDs, DOIs, authors, or journals. Include 1-4 supplied PMIDs supporting the main claims in sources; if none, use [].
+Use only these papers as evidence. Claims must not exceed their abstracts. Never invent statistics, PMIDs, DOIs, authors, or journals. Include 1-4 supplied PMIDs supporting the main claims in sources. A script with an empty sources list is rejected, so choose a subject these papers actually support and say only what they show, in the population they studied.
 
 Return ONLY valid JSON with exactly these keys:
 
@@ -895,6 +895,9 @@ def validate(data):
         return "sources contains PMID not retrieved from PubMed"
     if len(cited) > 5:
         return "maximum 5 references"
+    missing_source = source_problems(cited)
+    if missing_source:
+        return missing_source[0]
 
     total_words = sum(word_counts)
 
@@ -1090,6 +1093,11 @@ def generate_script():
         f"PubMed research finished in {time.monotonic() - research_started:.1f}s",
         flush=True,
     )
+    if not research:
+        raise RuntimeError(
+            "No PubMed records retrieved for this angle, so there is nothing to "
+            "cite. Refusing to write an episode with no evidence behind it."
+        )
 
     prompt = build_prompt(
         content_type,

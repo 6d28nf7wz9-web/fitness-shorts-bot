@@ -42,23 +42,42 @@ def fetch_pubmed(topic, limit=5):
         print("[research] PubMed unavailable:",str(exc)[:180])
         return []
 
-def research_for_topic(topic):
+def queries_for_topic(topic):
+    """Every evidence query the angle points at, in priority order.
+
+    An angle line names several domains at once ("training, recovery,
+    genetics"), and taking only the first match handed the writer papers from
+    one domain that did not support the episode it then wrote. Ask each matched
+    domain instead and let research_for_topic merge the records.
+    """
     text=str(topic).lower()
-    if "muscle" in text or "strength" in text:
-        query="resistance training muscle hypertrophy systematic review"
-    elif "fat-loss" in text or "fat loss" in text:
-        query="energy restriction weight loss adults systematic review"
-    elif "hunger" in text or "nutrition" in text:
-        query="dietary protein satiety appetite systematic review"
-    elif "technique" in text or "exercise" in text:
-        query="resistance exercise training technique systematic review"
-    elif "recovery" in text or "training-performance" in text:
-        query="sleep recovery exercise performance systematic review"
-    elif "food" in text or "meal" in text:
-        query="dietary protein nutrition healthy diet systematic review"
-    else:
-        query="exercise nutrition physical activity systematic review"
-    papers=fetch_pubmed(query,5)
+    queries=[]
+    if "muscle" in text or "strength" in text or "hypertrophy" in text:
+        queries.append("resistance training muscle hypertrophy systematic review")
+    if "fat-loss" in text or "fat loss" in text:
+        queries.append("energy restriction weight loss adults systematic review")
+    if "hunger" in text or "nutrition" in text or "supplement" in text:
+        queries.append("dietary protein satiety appetite systematic review")
+    if "technique" in text or "exercise" in text or "training" in text:
+        queries.append("resistance exercise training technique systematic review")
+    if "recovery" in text or "training-performance" in text:
+        queries.append("sleep recovery exercise performance systematic review")
+    if "food" in text or "meal" in text:
+        queries.append("dietary protein nutrition healthy diet systematic review")
+    if not queries:
+        queries.append("exercise nutrition physical activity systematic review")
+    return queries[:3]
+
+
+def research_for_topic(topic, limit=5):
+    papers=[]; seen=set()
+    for query in queries_for_topic(topic):
+        for paper in fetch_pubmed(query,limit):
+            pmid=str(paper.get("pmid") or "")
+            if not pmid or pmid in seen:continue
+            seen.add(pmid); papers.append(paper)
+        if len(papers)>=limit:break
+    papers=papers[:limit]
     os.makedirs("output",exist_ok=True)
     with open("output/research_sources.json","w",encoding="utf-8") as f:json.dump(papers,f,ensure_ascii=False,indent=2)
     print(f"[research] Retrieved {len(papers)} PubMed records for: {topic}")
