@@ -1,0 +1,180 @@
+{
+ "hash": "2d6c4241dc0482b2",
+ "staged_at": "2026-12-09T11:52:43+00:00",
+ "title": "Does a protein‑rich breakfast really keep you full?",
+ "series": "Gym Myth Court",
+ "topic": "High‑Protein Breakfast Satiety Myth",
+ "scenes": 5,
+ "script": {
+  "series": "Gym Myth Court",
+  "topic": "High‑Protein Breakfast Satiety Myth",
+  "title": "Does a protein‑rich breakfast really keep you full?",
+  "description": "Series: Gym Myth Court\nLearn if a high‑protein morning meal truly curbs hunger and a simple swap you can try. Stay tuned for the verdict and follow FitFuel for more myth busts.\n\n#nutrition #satiety #protein #breakfast #mythbusting #Shorts\n\nGeneral fitness information, not medical advice. Consult a qualified professional if you have a health concern.\n\n\n\nSCIENTIFIC REFERENCES (PubMed):\n1. Effect of short- and long-term protein consumption on appetite and appetite-regulating gastrointestinal hormones, a systematic review and meta-analysis of randomized controlled trials. (Physiology & behavior, 2020). PMID: 32768415. DOI: 10.1016/j.physbeh.2020.113123. https://pubmed.ncbi.nlm.nih.gov/32768415/\n2. Dietary protein and appetite sensations in individuals with overweight and obesity: a systematic review. (European journal of nutrition, 2020). PMID: 32648023. DOI: 10.1007/s00394-020-02321-1. https://pubmed.ncbi.nlm.nih.gov/32648023/\n\nEducational illustrations; not medical advice.",
+  "hashtags": [
+   "nutrition",
+   "satiety",
+   "protein",
+   "breakfast",
+   "mythbusting"
+  ],
+  "sources": [
+   "32768415",
+   "32648023"
+  ],
+  "scenes": [
+   {
+    "narration": "Protein at breakfast is supposed to be the only thing that keeps you full until lunch.",
+    "visual_title": "The breakfast rule",
+    "visual_subtitle": "protein or hungry by ten",
+    "visual_type": "process",
+    "visual_instruction": "see the pinned drawing",
+    "anatomy_focus": null,
+    "keyword": "cooking sink water flow",
+    "drawing": "lib100_006"
+   },
+   {
+    "narration": "The trials do find something real, just smaller than the rule promises.",
+    "visual_title": "Something real",
+    "visual_subtitle": "smaller than promised",
+    "visual_type": "food_nutrition",
+    "visual_instruction": "see the pinned drawing",
+    "anatomy_focus": null,
+    "keyword": "protein breakfast plate | cereal breakfast plate",
+    "drawing": "blk_myth_fact_split"
+   },
+   {
+    "narration": "In the pooled trials, protein cut hunger scores by about seven points out of a hundred.",
+    "visual_title": "Seven points",
+    "visual_subtitle": "hunger score, out of 100",
+    "visual_type": "food_nutrition",
+    "visual_instruction": "see the pinned drawing",
+    "anatomy_focus": null,
+    "keyword": "egg breakfast swap | oatmeal bowl",
+    "drawing": "blk_hunger_scale"
+   },
+   {
+    "narration": "Ghrelin, the hunger hormone, fell, and GLP-1, the fullness one, rose.",
+    "visual_title": "The hormones moved",
+    "visual_subtitle": "ghrelin down, GLP-1 up",
+    "visual_type": "process",
+    "visual_instruction": "see the pinned drawing",
+    "anatomy_focus": null,
+    "keyword": "protein appetite hormones chart | carb hormone graph",
+    "drawing": "blk_appetite_hormones"
+   },
+   {
+    "narration": "So keep the protein at breakfast, and drop the rule about the clock.",
+    "visual_title": "Keep the protein",
+    "visual_subtitle": "drop the rule",
+    "visual_type": "food_nutrition",
+    "visual_instruction": "see the pinned drawing",
+    "anatomy_focus": null,
+    "keyword": "balanced breakfast plate | protein meal prep",
+    "drawing": "lib100_095"
+   }
+  ],
+  "episode_number": 20,
+  "episode_topic": "Fresh angle: a new evidence-based training or nutrition myth with a practical verdict. Avoid all previously covered episode topics.",
+  "ai_provider": "Groq",
+  "ai_model": "openai/gpt-oss-120b",
+  "references": [
+   {
+    "pmid": "32768415",
+    "title": "Effect of short- and long-term protein consumption on appetite and appetite-regulating gastrointestinal hormones, a systematic review and meta-analysis of randomized controlled trials.",
+    "journal": "Physiology & behavior",
+    "year": "2020",
+    "doi": "10.1016/j.physbeh.2020.113123",
+    "abstract": "High-protein diets are considered as useful diets for weight loss programs. We collected randomized controlled trials that evaluated the effect of protein on appetite and gastrointestinal hormones involved in appetite regulation. Trials were included if participants were healthy adults and isocaloric treatments were used in control and treatment arms. Random-effects model was used to calculate mean difference and 95% confidence intervals. In total, 49 publications for acute and 19 articles for long-term effect of protein were included. In acute interventions, protein decreased hunger (-7 mm visual analogue scale (VAS), P<0.001), desire to eat (-5 mm, P = 0.045), and prospective food consumption (-5 mm, P = 0.001) and increased fullness (10 mm, P<0.001) and satiety (4 mm, P<0.001). There was also a decrease in ghrelin (-20 pg/ml, P<0.001) and increase in cholecystokinin (30 pg/ml, P<0.001) and glucagon-like peptide-1 (GLP-1) (21 ng/ml, P<0.001), but no change in gastric inhibitory polypeptide and peptide YY was observed. Appetite markers were affected by protein doses < 35 g but ghrelin, cholecystokinin, and GLP-1 changed significantly after doses ≥ 35 g. Long-term ingestion of protein did not affect these outcomes, except for GLP-1 which showed a significant decrease. Results of this meta-analysis showed that acute ingestion of protein suppresses appetite, decreases ghrelin, and augments cholecystokinin and GLP-1. Results of long-term trials are inconclusive and further trials are required before a clear and sound conclusion on these trials could be made.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32768415/"
+   },
+   {
+    "pmid": "32648023",
+    "title": "Dietary protein and appetite sensations in individuals with overweight and obesity: a systematic review.",
+    "journal": "European journal of nutrition",
+    "year": "2020",
+    "doi": "10.1007/s00394-020-02321-1",
+    "abstract": "This systematic review aimed to synthesize the available evidence on the effects of a high-protein diet on appetite sensations in individuals with overweight and obesity. Two authors independently conducted literature searches, study selection, design of the method, and quality appraisal. The main inclusion criteria were studies involving protocols that present a protein intake greater than 1.2 g/kg/day or 25% of the total daily energy content compared to a normal protein diet, i.e., 0.8-1.2 g/kg/day or 15%-20% of the total energy content. Studies that evaluated test meals or diet within a period of less than 7 days and participants with diabetes, cancer, or other specific conditions were excluded from this review. The literature search was updated until November 2019 using the main databases available. Of a total of 4191 records, ten articles met the inclusion criteria and included a total of 1079 subjects. In six studies, participants experienced enhanced fullness or satiety in response to a high-dietary protein intake, of which four studies had an intervention period of 10-12 weeks. Our results suggest that among individuals with overweight or obesity, higher dietary protein intake may influence appetite sensations by enhancing fullness or satiety. The low level of evidence, due to the heterogeneity of the protocols and the high risk of bias, highlights the need for further studies to confirm these results.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32648023/"
+   }
+  ]
+ },
+ "card": {
+  "hash": "2d6c4241dc0482b2",
+  "title": "Does a protein‑rich breakfast really keep you full?",
+  "series": "Gym Myth Court",
+  "topic": "High‑Protein Breakfast Satiety Myth",
+  "slots": "07:17, 13:17, 19:17 Cairo",
+  "hook": {
+   "device": "question",
+   "claim": "Does a protein-rich breakfast really keep you full?"
+  },
+  "scenes": [
+   {
+    "scene": 1,
+    "narration": "Protein at breakfast is supposed to be the only thing that keeps you full until lunch.",
+    "visual_title": "The breakfast rule",
+    "visual_subtitle": "protein or hungry by ten",
+    "drawing": "lib100_006",
+    "drawing_text": "stickman eating chicken and rice at a table, red sparkle on the plate",
+    "flags": [],
+    "lines": [
+     "Protein at breakfast is supposed to be the only thing",
+     "that keeps you full until lunch."
+    ]
+   },
+   {
+    "scene": 2,
+    "narration": "The trials do find something real, just smaller than the rule promises.",
+    "visual_title": "Something real",
+    "visual_subtitle": "smaller than promised",
+    "drawing": "blk_myth_fact_split",
+    "drawing_text": "Two halves: what people say, and what the data says.",
+    "flags": [],
+    "lines": [
+     "The trials do find something real, just smaller than",
+     "the rule promises."
+    ]
+   },
+   {
+    "scene": 3,
+    "narration": "In the pooled trials, protein cut hunger scores by about seven points out of a hundred.",
+    "visual_title": "Seven points",
+    "visual_subtitle": "hunger score, out of 100",
+    "drawing": "blk_hunger_scale",
+    "drawing_text": "A hundred point hunger scale, with the drop the trial measured.",
+    "flags": [],
+    "lines": [
+     "In the pooled trials, protein cut hunger scores by",
+     "about seven points out of a hundred."
+    ]
+   },
+   {
+    "scene": 4,
+    "narration": "Ghrelin, the hunger hormone, fell, and GLP-1, the fullness one, rose.",
+    "visual_title": "The hormones moved",
+    "visual_subtitle": "ghrelin down, GLP-1 up",
+    "drawing": "blk_appetite_hormones",
+    "drawing_text": "Two hormones, moving in opposite directions after a protein meal.",
+    "flags": [],
+    "lines": [
+     "Ghrelin, the hunger hormone, fell, and GLP-1, the",
+     "fullness one, rose."
+    ]
+   },
+   {
+    "scene": 5,
+    "narration": "So keep the protein at breakfast, and drop the rule about the clock.",
+    "visual_title": "Keep the protein",
+    "visual_subtitle": "drop the rule",
+    "drawing": "lib100_095",
+    "drawing_text": "stickman writing in a notebook with a pen, red tick",
+    "flags": [],
+    "lines": [
+     "So keep the protein at breakfast, and drop the rule",
+     "about the clock."
+    ]
+   }
+  ],
+  "flagged": 0
+ }
+}

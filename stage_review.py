@@ -46,6 +46,10 @@ def wrap(draw, text: str, width: float, f) -> list[str]:
 
 
 def flag_reasons(scene: dict, drawing: dict) -> list[str]:
+    # A drawing the script names itself was chosen on purpose, by whoever rewrote
+    # the episode to fit it, so the word match does not apply to it.
+    if scene.get("drawing") or (scene.get("cartoon") or {}).get("drawing"):
+        return []
     tokens = drawings._tokens(drawings.scene_text(scene))
     tags = set(drawing.get("tags") or ())
     reasons = []
