@@ -468,23 +468,101 @@ def word_times(narration: str, duration: float):
     return out
 
 
-def draw_caption(d, words, index):
-    window = words[max(0, index - 3): index + 1]
-    size = 92
-    while size > 44:
-        f_b = font(FONT_B, size)
-        widths = [d.textlength(w["w"], font=f_b) for w in window]
-        total = sum(widths) + 24 * (len(window) - 1)
-        if total <= 960:
+def build_chunks(words, duration):
+    """Group words into phrases a viewer can read without the line moving under them.
+
+    A phrase stays on screen until the next one starts, so the on screen reading rate is the
+    speaking rate. Phrases are grown to five words or a natural break, then repaired so no
+    phrase is shown for less than about a second.
+    """
+    n = len(words)
+    if n == 0:
+        return []
+
+    spans, i = [], 0
+    while i < n:
+        j = i
+        while j < n - 1:
+            end = words[j]["t"] + words[j]["d"]
+            gap = words[j + 1]["t"] - end
+            count = j - i + 1
+            if count >= 5:
+                break
+            if count >= 3 and words[j]["w"][-1] in ".,!?:;":
+                break
+            if gap > 0.42:
+                break
+            if end - words[i]["t"] >= 2.8:
+                break
+            j += 1
+        spans.append([i, j])
+        i = j + 1
+
+    def shown(k):
+        """How long phrase k is actually on screen: until the next phrase starts."""
+        if k + 1 < len(spans):
+            stop = words[spans[k + 1][0]]["t"]
+        else:
+            stop = max(duration, words[spans[k][1]]["t"] + words[spans[k][1]]["d"])
+        return stop - words[spans[k][0]]["t"]
+
+    k = 0
+    while k < len(spans):
+        while shown(k) < 1.05 and k + 1 < len(spans) and (spans[k + 1][1] - spans[k][0] + 1) <= 6:
+            spans[k][1] = spans[k + 1][1]
+            spans.pop(k + 1)
+        if shown(k) < 1.05 and k > 0 and (spans[k][1] - spans[k - 1][0] + 1) <= 6:
+            spans[k - 1][1] = spans[k][1]
+            spans.pop(k)
+            k -= 1
+            continue
+        k += 1
+    return [tuple(c) for c in spans]
+
+
+def draw_caption(d, words, chunks, index):
+    """Whole phrase on screen, only the colour of the spoken word moves."""
+    chunk = None
+    for a, b in chunks:
+        if a <= index <= b:
+            chunk = (a, b)
+            break
+    if chunk is None:
+        return
+    a, b = chunk
+    items = list(range(a, b + 1))
+    max_w = 950
+    size = 88
+    lines = []
+    while size > 40:
+        f = font(FONT_B, size)
+        space = d.textlength(" ", font=f)
+        lines, cur, cur_w = [], [], 0.0
+        for i in items:
+            w = d.textlength(words[i]["w"], font=f)
+            add = w if not cur else cur_w + space + w
+            if cur and add > max_w:
+                lines.append((cur, cur_w))
+                cur, cur_w = [i], w
+            else:
+                cur.append(i)
+                cur_w = add
+        if cur:
+            lines.append((cur, cur_w))
+        if len(lines) <= 2:
             break
         size -= 6
-    f_b, f_r = font(FONT_B, size), font(FONT_R, size)
-    x = (W - total) / 2
-    for j, w in enumerate(window):
-        active = j == len(window) - 1
-        d.text((x, CAPTION_Y), w["w"], font=f_b if active else f_r,
-               fill=(255, 255, 255) if active else DIM)
-        x += d.textlength(w["w"], font=f_b) + 24
+    f = font(FONT_B, size)
+    space = d.textlength(" ", font=f)
+    line_h = int(size * 1.16)
+    y = CAPTION_Y - (46 if len(lines) > 1 else 0)
+    for line, lw in lines:
+        x = (W - lw) / 2
+        for i in line:
+            col = ORANGE if i == index else (236, 236, 240)
+            d.text((x, y), words[i]["w"], font=f, fill=col)
+            x += d.textlength(words[i]["w"], font=f) + space
+        y += line_h
 
 
 def draw_citation(d, p):
@@ -523,11 +601,13 @@ def render(script, audio, out_path: Path, stills=None, timings=None):
     acc = 0.0
     for index, (scene, dur) in enumerate(zip(scenes, durations)):
         cart = scene.get("cartoon") or {}
+        scene_w = scene_words(scene, dur, timings, index)
         timeline.append({
             "scene": scene,
             "start": acc,
             "dur": dur,
-            "words": scene_words(scene, dur, timings, index),
+            "words": scene_w,
+            "chunks": build_chunks(scene_w, dur),
             "diagram": DIAGRAMS.get(cart.get("diagram") or "myth_plate", d_myth_plate),
             "poses": [(float(a), int(b)) for a, b in (cart.get("poses") or [[0, 3]])],
             "flip": bool(cart.get("flip")),
@@ -562,7 +642,7 @@ def render(script, audio, out_path: Path, stills=None, timings=None):
             for i, w in enumerate(words):
                 if local >= w["t"]:
                     idx = i
-            draw_caption(d, words, idx)
+            draw_caption(d, words, entry["chunks"], idx)
 
         remaining = total - t
         if remaining < 2.6:
