@@ -1,6 +1,6 @@
 {
  "version": 1,
- "count": 70,
+ "count": 71,
  "drawings": [
   {
    "id": "blk_amino_pool",
@@ -1095,6 +1095,23 @@
     "options",
     "question",
     "with"
+   ],
+   "gate": [],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_question_open",
+   "file": "blk_question_open.png",
+   "text": "An open question, with nothing written on the card.",
+   "tags": [
+    "card",
+    "evidence",
+    "nothing",
+    "open",
+    "question",
+    "the",
+    "with",
+    "written"
    ],
    "gate": [],
    "source": "diagram_library"

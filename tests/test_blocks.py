@@ -121,3 +121,13 @@ def test_the_cleared_coffee_episode_opens_on_the_checked_stamp():
     assert blocks.pick_hook(seed) == "stamp"
     img = blocks.hook_image("stamp", "Coffee to fix tiredness can wreck sleep")
     assert img.size == blocks.HOOK_SIZE
+
+
+def test_a_wordless_question_card_exists():
+    # Owner's request, 2026-12-09: a question card with nothing baked into it, so
+    # the narration carries the question and the drawing cannot ask a different one.
+    ids = {d["id"]: d for d in blocks.load_blocks()}
+    card = ids["blk_question_open"]
+    assert card["text"] == "An open question, with nothing written on the card."
+    assert card["gate"] == []
+    assert (ROOT / "merged_look" / "drawings" / card["file"]).exists()

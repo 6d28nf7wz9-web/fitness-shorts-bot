@@ -548,6 +548,17 @@ def d_question_card(d, box, t, dur):
              fg=INK if i < 2 else ORANGE, p=q)
 
 
+def d_question_open(d, box, t, dur):
+    """An open question, with nothing written on the card."""
+    x0, y0, x1, y1 = box
+    cx = (x0 + x1) / 2
+    p = ease(t / 0.5)
+    card(d, x0 + 70, y0 + 20, x1 - 70, y1 - 20, p=p)
+    f = font(FONT_B, 300)
+    w = d.textlength("?", font=f)
+    d.text((cx - w / 2, (y0 + y1) / 2 - 190), "?", font=f, fill=lerp(BG, ORANGE, p))
+
+
 def d_clock_24h(d, box, t, dur):
     """A full day, and the small window that got measured."""
     x0, y0, x1, y1 = box
@@ -610,6 +621,7 @@ DIAGRAMS = {
     "effect_size": d_effect_size,
     "citation_card": d_citation_card,
     "question_card": d_question_card,
+    "question_open": d_question_open,
     "clock_24h": d_clock_24h,
     "scale_up": d_scale_up,
 }
@@ -618,7 +630,8 @@ FAMILY = {
     "metabolism": ["amino_pool", "mps_balance", "ribosome", "liver_loop", "fat_vs_muscle", "kidney"],
     "study": ["participants_grid", "timeline_dots", "biopsy", "two_arms", "error_bars", "meta_stack", "dose_ladder"],
     "food": ["food_grid", "per_100kcal", "meal_split", "scoop", "label_read", "cost_per_gram"],
-    "evidence": ["myth_fact_split", "not_shown", "effect_size", "citation_card", "question_card", "clock_24h", "scale_up"],
+    "evidence": ["myth_fact_split", "not_shown", "effect_size", "citation_card", "question_card",
+                 "question_open", "clock_24h", "scale_up"],
 }
 
 
