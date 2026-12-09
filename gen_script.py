@@ -128,7 +128,7 @@ GEMINI_REQUEST_TIMEOUT_MS = _positive_int_env("GEMINI_REQUEST_TIMEOUT_MS", 45000
 GEMINI_MAX_MODELS = _positive_int_env("GEMINI_MAX_MODELS", 3)
 GEMINI_MAX_GENERATION_ATTEMPTS = _positive_int_env("GEMINI_MAX_GENERATION_ATTEMPTS", 3)
 
-from series_engine import next_episode, SERIES as SERIES_PLAN
+from series_engine import next_episode, series_length, SERIES as SERIES_PLAN
 from topic_intelligence import recommend_topics, hook_learning
 
 SERIES = list(SERIES_PLAN)
@@ -1113,6 +1113,8 @@ def generate_script():
                     len(scene["narration"].split()) for scene in data["scenes"]
                 )
                 data["episode_number"] = episode_number
+                # Lets the composition name the series and its real position.
+                data["series_total"] = series_length(series)
                 data["episode_topic"] = episode_topic
                 data["ai_provider"] = provider_name
                 data["ai_model"] = selected_model

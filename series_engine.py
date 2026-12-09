@@ -181,6 +181,16 @@ def series_cycle(weights=None):
 # Owner's instruction, 2026-12-09: Diet Basics starts Thursday 2026-12-10 at the
 # 07:17 Cairo slot (05:17 UTC) and takes every slot except the 13:17 cinematic
 # one until all 15 episodes are out; then the normal rotation resumes.
+# Series with a fixed, numbered arc. The rest are recurring themes that keep going
+# with fresh angles, so "episode 4 of 6" there would be an invented total.
+NUMBERED_SERIES = {"Diet Basics"}
+
+
+def series_length(name):
+    """Planned episode count for a series with a fixed arc, otherwise 0."""
+    return len(SERIES.get(name, [])) if name in NUMBERED_SERIES else 0
+
+
 DIET_SERIES = "Diet Basics"
 DIET_START_UTC = "2026-12-10T05:00:00+00:00"
 DIET_CINEMATIC_HOUR = 11  # UTC, same slot choose_look.py keeps for the cinematic test

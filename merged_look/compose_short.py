@@ -28,12 +28,9 @@ shutil.copyfile(ROOT / "gsap.min.js", OUT / "assets" / "gsap.min.js")
 words = json.load(open(args.words))
 script = json.load(open(args.script))
 scenes = script["scenes"]
-# The counter under the figure is a rep counter only when the script is about reps.
-# On a Short about sleep or hormones, "00 REPS" reads as a bug, so the same counter
-# counts days of the 30-day program instead (the rail already says D30).
+# The chart at the end is a rep chart only when the script is about reps.
 NARRATION = " ".join(str(s.get("narration", "")) for s in scenes).lower()
 HAS_REPS = bool(re.search(r"\b(reps?|sets?)\b", NARRATION))
-UNIT_LABEL = "REPS" if HAS_REPS else "DAYS"
 CHART_TITLE = "TOTAL REPS, CUMULATIVE" if HAS_REPS else "TOTAL, CUMULATIVE"
 audio = json.load(open(args.audio_info))
 durations = [round(float(item["seconds"]), 2) for item in audio]
@@ -49,8 +46,52 @@ total = round(acc, 2)
 LAST = len(scenes) - 1
 
 # Diet Basics is not a 30-day push-up programme, so the programme furniture
-# (day counter, cumulative chart, "30-DAY BODY") is left off its videos.
+# (cumulative chart, "30-DAY BODY", the D30 rail) is left off its videos.
 DIET = str(script.get("series") or "") == "Diet Basics"
+
+# The number under the figure used to count fake days of a 30-day programme. It
+# now names the real series and the video's real position in that series: the
+# series name above the number, and "OF 15" below it for a series with a fixed
+# arc. A video in a recurring series with no fixed arc shows its position with
+# "IN THE SERIES", and a video that belongs to no series shows no number at all.
+SERIES_NAME = " ".join(str(script.get("series") or "").split())
+
+
+def _whole(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return 0
+
+
+EPISODE = _whole(script.get("episode_number"))
+
+
+def _planned_total(name):
+    """Episode count for a series with a fixed arc, from the one place that knows it."""
+    if not name:
+        return 0
+    try:
+        import sys
+
+        sys.path.insert(0, str(ROOT.parent))
+        from series_engine import series_length
+
+        return int(series_length(name))
+    except Exception:
+        return 0
+
+
+SERIES_TOTAL = _whole(script.get("series_total")) or _planned_total(SERIES_NAME)
+NUMBERED = bool(SERIES_NAME) and EPISODE >= 1
+if not NUMBERED:
+    COUNTER_LABEL = ""
+elif SERIES_TOTAL >= EPISODE:
+    COUNTER_LABEL = "OF %d" % SERIES_TOTAL
+else:
+    COUNTER_LABEL = "IN THE SERIES"
+print("SERIES COUNTER: %s" % (
+    "%s %02d %s" % (SERIES_NAME.upper(), EPISODE, COUNTER_LABEL) if NUMBERED else "none"))
 
 PAPER, INK, RED, MUTED = "#FCFBF9", "#16181C", "#D62027", "#73737a"
 
@@ -168,11 +209,6 @@ tl.append('  tl.fromTo("#pfill", { width: 0 }, { width: 1080, duration: %s, ease
 if not DIET:
     tl.append('  tl.fromTo("#railfill", { height: 0 }, { height: 1100, duration: %s, ease: "none" }, 0);' % total)
 if not DIET:
-    tl.append('  const counterObj = { v: 0 };')
-    tl.append(
-        f'  tl.to(counterObj, {{ v: 15, duration: {round(starts[LAST] - starts[0] - 1.0, 2)}, ease: "none", '
-        f'onUpdate: () => {{ document.getElementById("counter").textContent = String(Math.round(counterObj.v)).padStart(2, "0"); }} }}, {round(starts[0] + 0.4, 2)});'
-    )
     tl.append(
         f'  tl.fromTo(".bar", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.55, ease: "power3.out", stagger: 0.16, '
         f'transformOrigin: "bottom center" }}, {round(starts[LAST] + 1.0, 2)});'
@@ -200,6 +236,16 @@ audio_tag = (
     else ""
 )
 
+counter_html = ""
+if NUMBERED:
+    counter_html = (
+        '<div class="counter">'
+        f'<div class="counter-series">{SERIES_NAME.upper()}</div>'
+        f'<div class="reps-num" id="counter">{EPISODE:02d}</div>'
+        f'<div class="reps-label">{COUNTER_LABEL}</div>'
+        "</div>"
+    )
+
 html = f"""<!doctype html>
 <html lang="en" data-resolution="portrait">
   <head>
@@ -226,9 +272,10 @@ html = f"""<!doctype html>
       .rail {{ position: absolute; top: 300px; right: 26px; width: 8px; height: 1100px; background: #E7E4DE; }}
       .rail-fill {{ width: 8px; height: 0; background: var(--ink); }}
       .rail-cap {{ position: absolute; top: -38px; right: -14px; font-size: 20px; font-weight: 700; letter-spacing: 0.12em; color: var(--muted); }}
-      .reps {{ position: absolute; top: 1236px; left: 70px; }}
-      .reps-num {{ display: block; font-size: 122px; line-height: 1; font-weight: 700; color: var(--red); letter-spacing: -0.03em; }}
-      .reps-label {{ display: block; font-size: 24px; letter-spacing: 0.18em; color: var(--muted); font-weight: 700; margin-top: 4px; }}
+      .counter {{ position: absolute; top: 1206px; left: 70px; }}
+      .counter-series {{ display: block; font-size: 24px; letter-spacing: 0.16em; color: var(--muted); font-weight: 700; }}
+      .reps-num {{ display: block; font-size: 122px; line-height: 1; font-weight: 700; color: var(--red); letter-spacing: -0.03em; margin-top: 10px; }}
+      .reps-label {{ display: block; font-size: 24px; letter-spacing: 0.18em; color: var(--muted); font-weight: 700; margin-top: 6px; }}
       .chart {{ position: absolute; top: 620px; left: 70px; width: 420px; }}
       .chart-title {{ font-size: 22px; letter-spacing: 0.14em; color: var(--muted); font-weight: 700; margin-bottom: 24px; }}
       .bars {{ display: flex; align-items: flex-end; gap: 18px; height: 300px; border-bottom: 4px solid var(--ink); }}
@@ -248,7 +295,7 @@ html = f"""<!doctype html>
       <div class="kicker">FITFUEL</div>
       {"" if DIET else '<div class="series">30-DAY BODY</div>'}
       {"" if DIET else '<div class="rail"><div class="rail-fill" id="railfill"></div><div class="rail-cap">D30</div></div>'}
-      {"" if DIET else f'<div class="reps"><span class="reps-num" id="counter">00</span><span class="reps-label">{UNIT_LABEL}</span></div>'}
+      {counter_html}
       <video id="body" class="clip" src="assets/body_short.mp4" data-start="0" data-duration="{total}" data-track-index="1" muted playsinline></video>
 {"".join(scene_html)}
 {"".join(cap_html)}
