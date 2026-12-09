@@ -124,6 +124,26 @@ def main():
     now = datetime.now(timezone.utc)
     allowed, reason = decide(now, upload_times())
 
+    # The review gate. A script that nobody has read does not go out, whatever
+    # the quota says: this is the owner's rule of 2026-12-09.
+    try:
+        from review_gate import hash_of_file, is_approved
+        import json as _json
+        from pathlib import Path as _Path
+
+        script_path = _Path("output/script.json")
+        script = _json.loads(script_path.read_text(encoding="utf-8"))
+        if not is_approved(script):
+            allowed = False
+            reason = (
+                "REVIEW GATE: script %s \"%s\" has not been cleared for publishing. "
+                "Nothing uploads until the episode is read and approved in review/approved/."
+                % (hash_of_file(script_path), script.get("title", ""))
+            )
+    except Exception as err:
+        allowed = False
+        reason = "REVIEW GATE: could not check the review state (%s). Not uploading." % err
+
     print(reason)
 
     output_path = os.getenv("GITHUB_OUTPUT")
