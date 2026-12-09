@@ -8,14 +8,25 @@ HEADERS={"User-Agent":"FitFuelEducationalBot/1.0 (fitness evidence research)"}
 def clean(s):
     return re.sub(r"\\s+"," ",str(s or "")).strip()
 
-def conclusion_of(abstract):
-    """The paper's own conclusion sentence(s), verbatim, or "" when it has none."""
+def conclusion_of(abstract, tail_chars=420):
+    """The paper's own conclusion sentence(s), verbatim, or "" when it has none.
+
+    Structured abstracts label it CONCLUSIONS. An unstructured abstract puts the
+    conclusion last, so the closing sentences are the honest fallback: returning
+    nothing for those papers refused every script that cited one.
+    """
     text = clean(abstract)
     for name in ("CONCLUSIONS:", "CONCLUSION:", "INTERPRETATION:"):
         index = text.upper().rfind(name)
         if index != -1:
             return text[index + len(name):].strip()
-    return ""
+    if not text:
+        return ""
+    if len(text) <= tail_chars:
+        return text
+    tail = text[-tail_chars:]
+    cut = tail.find(". ")
+    return tail[cut + 2:].strip() if cut != -1 else tail.strip()
 
 
 def with_conclusion(abstract, limit=1800):

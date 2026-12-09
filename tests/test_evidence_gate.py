@@ -70,5 +70,31 @@ class EvidenceGate(unittest.TestCase):
         self.assertTrue(problems)
 
 
+    def test_a_quote_differing_only_in_case_and_punctuation_passes(self):
+        claims = [{"scene": 1, "pmid": "34049391", "quote": "Intact particles lowered postprandial glucose."},
+                  {"scene": 2, "pmid": "34049391", "quote": "the manipulation of microstructures may improve postprandial glycemia"}]
+        self.assertEqual(quality_check.evidence_problems(script(claims=claims)), [])
+
+
+class UnlabelledConclusionTests(unittest.TestCase):
+    def test_an_unstructured_abstract_keeps_its_closing_sentences(self):
+        from research_sources import conclusion_of
+
+        abstract = ("We recruited 40 lifters. " * 20
+                    + "Twice a week matched once a week at equal volume. "
+                      "Three sessions a week remains untested.")
+        conclusion = conclusion_of(abstract)
+        self.assertIn("remains untested", conclusion)
+        self.assertLess(len(conclusion), 500)
+
+    def test_a_labelled_conclusion_wins(self):
+        from research_sources import conclusion_of
+
+        self.assertEqual(
+            conclusion_of("RESULTS: nothing much. CONCLUSIONS: Twice a week beat once."),
+            "Twice a week beat once.",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

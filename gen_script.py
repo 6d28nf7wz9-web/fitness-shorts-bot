@@ -667,7 +667,7 @@ Return ONLY valid JSON with exactly these keys:
   "title": "clear, curiosity-driven title, maximum 60 characters",
   "description": "one or two concise sentences",
   "hashtags": ["4 to 6 relevant hashtags without #"],\n  "sources": ["PubMed PMID from supplied list"],
-  "claims": [{{"scene": 1, "pmid": "a PMID from the supplied list", "quote": "one sentence copied word for word from that paper's abstract that supports this scene's line"}}],
+  "claims": [{{"scene": 1, "pmid": "a PMID from the supplied list", "quote": "one sentence copied exactly, character for character, from that paper's abstract that supports this scene's line"}}],
   "scenes": [
     {{"narration": "one complete spoken sentence", "visual_title": "short slide headline", "visual_subtitle": "3-6 word takeaway", "visual_type": "one supported science visual type", "visual_instruction": "specific anatomical or physiological scene with objects, movement, and labels", "anatomy_focus": "optional anatomy focus from the vocabulary below, or null", "keyword": "filmable search 1 | filmable search 2 | filmable search 3", "hook_contrast": ["first thing", "second thing"] (first scene only; omit on later scenes)}}
   ]

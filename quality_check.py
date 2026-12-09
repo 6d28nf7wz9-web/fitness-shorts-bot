@@ -38,6 +38,18 @@ def script_problems(script: dict) -> list[str]:
     return errors
 
 
+def _same_text(haystack, needle):
+    """Containment that ignores case, punctuation runs and line breaks.
+
+    A quote copied by hand can differ in a comma or a capital and still be the
+    paper's sentence. What it cannot do is say something the paper does not say.
+    """
+    def norm(value):
+        return re.sub(r"[^a-z0-9]+", " ", str(value or "").lower()).strip()
+
+    return bool(norm(needle)) and norm(needle) in norm(haystack)
+
+
 def evidence_problems(script):
     """Every line traced to a sentence the cited paper actually wrote.
 
@@ -59,7 +71,7 @@ def evidence_problems(script):
             problems.append(
                 "PMID %s: the paper's own conclusion is not quoted in the script record." % pmid
             )
-        elif conclusion not in abstract:
+        elif not _same_text(abstract, conclusion):
             problems.append(
                 "PMID %s: the quoted conclusion does not appear in the stored abstract." % pmid
             )
@@ -91,7 +103,7 @@ def evidence_problems(script):
         if not quote:
             problems.append("Scene %d has no quoted sentence from PMID %s." % (scene_no, pmid))
             continue
-        if quote not in str(reference.get("abstract") or ""):
+        if not _same_text(reference.get("abstract"), quote):
             problems.append(
                 'Scene %d quotes PMID %s with a sentence that paper does not contain: "%s"'
                 % (scene_no, pmid, quote[:80])
