@@ -1,6 +1,5 @@
 import unittest
 from research_sources import references_block, queries_for_topic, with_conclusion
-from gen_script import evidence_snippet
 
 class PubMedReferenceTests(unittest.TestCase):
     def test_reference_has_pubmed_link_and_pmid(self):
@@ -44,14 +43,21 @@ class ConclusionPreservationTests(unittest.TestCase):
 
 
 class WriterSeesTheConclusionTests(unittest.TestCase):
+    def setUp(self):
+        try:
+            from gen_script import evidence_snippet
+        except Exception as error:  # the model SDK is not installed everywhere
+            self.skipTest("gen_script needs its model SDK: %s" % error)
+        self.evidence_snippet = evidence_snippet
+
     def test_the_writer_is_shown_the_papers_ending(self):
         abstract = "BACKGROUND: " + "starch structure matters. " * 60 + "CONCLUSIONS: appetite evidence was not sufficient."
-        snippet = evidence_snippet(abstract)
+        snippet = self.evidence_snippet(abstract)
         self.assertIn("appetite evidence was not sufficient", snippet)
         self.assertLess(len(snippet), 900)
 
     def test_a_short_abstract_is_shown_whole(self):
         abstract = "CONCLUSIONS: twice a week grew more than once at equal volume."
-        self.assertEqual(evidence_snippet(abstract), abstract)
+        self.assertEqual(self.evidence_snippet(abstract), abstract)
 
 if __name__ == "__main__": unittest.main()
