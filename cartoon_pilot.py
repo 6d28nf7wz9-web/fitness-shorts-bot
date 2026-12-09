@@ -414,6 +414,11 @@ DIAGRAMS = {
     "bench": d_lab_bench,
 }
 
+import diagram_library as _library
+
+_library.bind(globals())
+DIAGRAMS.update(_library.DIAGRAMS)
+
 
 # ---------------------------------------------------------------- mascot
 
@@ -612,6 +617,8 @@ def render(script, audio, out_path: Path, stills=None, timings=None):
             "poses": [(float(a), int(b)) for a, b in (cart.get("poses") or [[0, 3]])],
             "flip": bool(cart.get("flip")),
             "citation": bool(cart.get("citation")),
+            "hook": cart.get("hook") or "",
+            "hook_text": cart.get("hook_text") or "",
         })
         acc += dur
 
@@ -624,7 +631,10 @@ def render(script, audio, out_path: Path, stills=None, timings=None):
         local = t - entry["start"]
         img = bg.copy()
         d = ImageDraw.Draw(img)
-        entry["diagram"](d, DIAGRAM_BOX, local, entry["dur"])
+        if entry["hook"] in _library.HOOKS and local < _library.HOOK_DUR:
+            _library.HOOKS[entry["hook"]](d, local, _library.HOOK_DUR, entry["hook_text"], img)
+        else:
+            entry["diagram"](d, DIAGRAM_BOX, local, entry["dur"])
 
         pose_img, since = pose_at(poses, entry["poses"], local, entry["flip"])
         if pose_img is not None:
