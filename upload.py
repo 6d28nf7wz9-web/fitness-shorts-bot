@@ -12,7 +12,7 @@ from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 from gen_script import mark_used
-from upload_guards import duplicate_upload, look_fallback_reason
+from upload_guards import already_published, duplicate_upload, look_fallback_reason, publish_ref_refusal
 
 import endcard
 
@@ -176,6 +176,17 @@ def main():
             raise SystemExit(f"Preview video is missing or invalid: {FINAL}")
         print(f"SKIP_UPLOAD is enabled: validated {FINAL}; no YouTube client created.")
         return
+
+    refusal = publish_ref_refusal(os.getenv("GITHUB_REF", ""))
+    if refusal:
+        raise SystemExit(refusal)
+
+    repeat = already_published(script)
+    if repeat:
+        raise SystemExit(
+            "REFUSING TO UPLOAD: script %s is already on the channel as %s. "
+            "An episode publishes once." % (script_hash(script), repeat)
+        )
 
     youtube = build("youtube", "v3", credentials=get_credentials())
 

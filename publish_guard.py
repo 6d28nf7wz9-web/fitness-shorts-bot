@@ -140,6 +140,18 @@ def main():
                 "Nothing uploads until the episode is read and approved in review/approved/."
                 % (hash_of_file(script_path), script.get("title", ""))
             )
+        else:
+            # A cleared episode still publishes once. Re-running a dispatch with a
+            # pinned script_json must not put the same episode out twice.
+            from upload_guards import already_published
+
+            repeat = already_published(script)
+            if repeat:
+                allowed = False
+                reason = (
+                    "ALREADY PUBLISHED: script %s is on the channel as %s. "
+                    "The same episode never publishes twice." % (hash_of_file(script_path), repeat)
+                )
     except Exception as err:
         allowed = False
         reason = "REVIEW GATE: could not check the review state (%s). Not uploading." % err

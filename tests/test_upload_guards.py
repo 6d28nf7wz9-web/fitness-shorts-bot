@@ -80,5 +80,55 @@ class LookGuard(unittest.TestCase):
         self.assertEqual(upload.look_fallback_reason("/nonexistent/look_status.json"), "")
 
 
+
+class PublishRefusal(unittest.TestCase):
+    """Only main publishes, and only once per episode."""
+
+    def test_main_may_publish(self):
+        self.assertEqual(upload.publish_ref_refusal("refs/heads/main"), "")
+
+    def test_a_feature_branch_may_not_publish(self):
+        reason = upload.publish_ref_refusal("refs/heads/feat/stickman-static")
+        self.assertIn("REFUSING TO UPLOAD", reason)
+        self.assertIn("feat/stickman-static", reason)
+
+    def test_a_local_run_without_a_ref_is_allowed(self):
+        self.assertEqual(upload.publish_ref_refusal(""), "")
+
+    def test_the_same_script_is_already_published(self):
+        import review_gate
+
+        script = {"title": "Protein Changes Appetite Signals", "scenes": [{"narration": "x"}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "uploaded_videos.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(
+                    [{"video_id": "iv4bfhqUIHc", "status": "uploaded",
+                      "script_hash": review_gate.script_hash(script)}],
+                    f,
+                )
+            self.assertEqual(upload.already_published(script, path), "iv4bfhqUIHc")
+
+    def test_a_script_that_never_published_is_clear(self):
+        import review_gate
+
+        published = {"title": "Protein Changes Appetite Signals", "scenes": [{"narration": "x"}]}
+        new = {"title": "Why Twice a Week Beats Once", "scenes": [{"narration": "y"}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "uploaded_videos.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump([{"video_id": "iv4bfhqUIHc", "status": "uploaded",
+                            "script_hash": review_gate.script_hash(published)}], f)
+            self.assertIsNone(upload.already_published(new, path))
+
+    def test_an_old_record_without_a_hash_is_not_a_match(self):
+        script = {"title": "Protein Changes Appetite Signals", "scenes": [{"narration": "x"}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "uploaded_videos.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump([{"video_id": "QAR-uEmroqM", "status": "uploaded"}], f)
+            self.assertIsNone(upload.already_published(script, path))
+
+
 if __name__ == "__main__":
     unittest.main()

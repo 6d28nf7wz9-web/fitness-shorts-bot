@@ -60,5 +60,20 @@ class HookFrameGateTest(unittest.TestCase):
         self.assertNotIn("no clip metadata", output)
 
 
+    def test_the_gate_reports_the_spoken_word_count(self):
+        # The word count is the number a person clears, so the gate must print it.
+        # It crashed with NameError on 2026-12-09 after the count moved into
+        # script_problems and the print kept a variable that no longer existed.
+        clips = [
+            {"scene": 1, "source": "hook_frame", "file": "hook.mp4", "clips": []},
+            {"scene": 2, "source": "stickman", "file": "s2.mp4", "clips": []},
+            {"scene": 3, "source": "stickman", "file": "s3.mp4", "clips": []},
+            {"scene": 4, "source": "stickman", "file": "s4.mp4", "clips": []},
+        ]
+        words = sum(len(scene["narration"].split()) for scene in SCRIPT["scenes"])
+        output = self.run_gate(clips)
+        self.assertIn(f"{words} spoken words", output)
+
+
 if __name__ == "__main__":
     unittest.main()

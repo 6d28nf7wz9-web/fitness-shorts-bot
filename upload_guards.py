@@ -10,6 +10,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 LOOK_STATUS = "output/look_status.json"
+UPLOAD_LOG = "output/uploaded_videos.json"
 DUPLICATE_WINDOW_HOURS = 36
 
 
@@ -73,3 +74,46 @@ def look_fallback_reason(path=LOOK_STATUS):
             f"(applied: {status.get('applied') or 'nothing'})"
         )
     return ""
+
+
+def publish_ref_refusal(ref):
+    """Why this run must not upload, or "" when it may.
+
+    On 2026-12-07 four workflow_dispatch runs on the feature branch
+    feat/stickman-static uploaded to the live channel. Each one saved its upload
+    record on the branch it ran from, so main's upload log never held those
+    videos, publish_due.py kept reading the slots as unpublished, and the same
+    four titles went out twice inside three hours. Publishing is main's job.
+    """
+    ref = str(ref or "").strip()
+    if not ref or ref == "refs/heads/main":
+        return ""
+    return (
+        "REFUSING TO UPLOAD: this run is on %s, not main. Uploads run only from main, "
+        "because a run on a branch saves its upload record on that branch and the "
+        "publish gate on main cannot see it." % ref
+    )
+
+
+def already_published(script, path=UPLOAD_LOG):
+    """The video id of an earlier upload of this exact script, or None.
+
+    A cleared episode publishes once. Re-running a dispatch with a pinned
+    script_json must not put the same episode on the channel again.
+    """
+    from review_gate import script_hash
+
+    wanted = script_hash(script)
+    try:
+        with open(path, encoding="utf-8") as f:
+            records = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+    for record in records if isinstance(records, list) else []:
+        if not isinstance(record, dict):
+            continue
+        if record.get("status") not in (None, "uploaded"):
+            continue
+        if record.get("script_hash") == wanted:
+            return record.get("video_id") or "an earlier upload"
+    return None

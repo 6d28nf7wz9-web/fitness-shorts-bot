@@ -272,7 +272,7 @@ jobs:
         run: python publish_guard.py
 
       - name: Upload to YouTube
-        if: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.preview_only)) && steps.publish_cap.outputs.blocked != 'true' }}
+        if: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.preview_only)) && github.ref == 'refs/heads/main' && steps.publish_cap.outputs.blocked != 'true' }}
         run: python upload.py
 
       - name: Save preview video artifact

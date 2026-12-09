@@ -83,6 +83,7 @@ def main():
                     f"(IDs {', '.join(weak[:4])}); blocking upload"
                 )
 
+    total = sum(len(str(scene.get("narration", "")).split()) for scene in scenes)
     print(f"Quality gate: {len(scenes)} scenes, {total} spoken words")
     for warning in warnings:
         print("WARN:", warning)
