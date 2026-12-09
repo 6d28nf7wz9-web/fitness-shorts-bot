@@ -145,6 +145,9 @@ BANNED = [
     "guaranteed fat loss",
     "guaranteed muscle growth",
     "spot reduc",
+    "proved",
+    "proves",
+    "proven",
     "miracle",
     "overnight",
     "in 7 days",
@@ -653,7 +656,8 @@ Recently used topics (avoid repeating or closely copying):
 
 SCIENTIFIC SOURCES FROM PUBMED (verified records):
 {research_block}
-Use only these papers as evidence. Claims must not exceed their abstracts. Never invent statistics, PMIDs, DOIs, authors, or journals. Include 1-4 supplied PMIDs supporting the main claims in sources. A script with an empty sources list is rejected, so choose a subject these papers actually support and say only what they show, in the population they studied.
+Use only these papers as evidence. Claims must not exceed their abstracts.
+Every scene needs a claims entry naming the PMID and quoting, word for word, the sentence in that abstract that supports the line. A quote the paper does not contain rejects the whole script, and a scene with no entry is rejected. If a paper concludes that the evidence is insufficient or did not find an effect, do not write a line claiming that effect: choose what the paper did find or pick another subject. Never invent statistics, PMIDs, DOIs, authors, or journals. Include 1-4 supplied PMIDs supporting the main claims in sources. A script with an empty sources list is rejected, so choose a subject these papers actually support and say only what they show, in the population they studied.
 
 Return ONLY valid JSON with exactly these keys:
 
@@ -663,6 +667,7 @@ Return ONLY valid JSON with exactly these keys:
   "title": "clear, curiosity-driven title, maximum 60 characters",
   "description": "one or two concise sentences",
   "hashtags": ["4 to 6 relevant hashtags without #"],\n  "sources": ["PubMed PMID from supplied list"],
+  "claims": [{{"scene": 1, "pmid": "a PMID from the supplied list", "quote": "one sentence copied word for word from that paper's abstract that supports this scene's line"}}],
   "scenes": [
     {{"narration": "one complete spoken sentence", "visual_title": "short slide headline", "visual_subtitle": "3-6 word takeaway", "visual_type": "one supported science visual type", "visual_instruction": "specific anatomical or physiological scene with objects, movement, and labels", "anatomy_focus": "optional anatomy focus from the vocabulary below, or null", "keyword": "filmable search 1 | filmable search 2 | filmable search 3", "hook_contrast": ["first thing", "second thing"] (first scene only; omit on later scenes)}}
   ]
@@ -1252,10 +1257,14 @@ def finalize(data):
     if "#Shorts" not in tags:
         tags.append("#Shorts")
 
-    from research_sources import references_block
+    from research_sources import conclusion_of, references_block
     all_papers = load_json("output/research_sources.json", [])
     cited_pmids = {str(x) for x in data.get("sources", [])}
     cited_papers = [p for p in all_papers if str(p.get("pmid")) in cited_pmids]
+    for paper in cited_papers:
+        # Quoted from the abstract, never written by the model, so a claim can be
+        # checked against what the paper actually concluded.
+        paper["conclusion"] = conclusion_of(paper.get("abstract", ""))
     data["references"] = cited_papers
     ref_text = references_block(cited_papers)
     data["description"] = (

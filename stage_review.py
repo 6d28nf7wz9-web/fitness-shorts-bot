@@ -98,6 +98,12 @@ def main() -> int:
         for problem in problems:
             print("  %s" % problem)
         return 1
+    evidence = quality_check.evidence_problems(script)
+    if evidence:
+        print("STAGE FAIL: every line must be traced to its paper's own sentence:")
+        for problem in evidence:
+            print("  %s" % problem)
+        return 1
     scenes = script.get("scenes") or []
     seed = str(script.get("topic") or script.get("title") or "")
     picks = drawings.mixed_plan(scenes, seed=seed, root=ROOT / "merged_look")

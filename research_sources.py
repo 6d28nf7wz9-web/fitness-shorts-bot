@@ -8,6 +8,16 @@ HEADERS={"User-Agent":"FitFuelEducationalBot/1.0 (fitness evidence research)"}
 def clean(s):
     return re.sub(r"\\s+"," ",str(s or "")).strip()
 
+def conclusion_of(abstract):
+    """The paper's own conclusion sentence(s), verbatim, or "" when it has none."""
+    text = clean(abstract)
+    for name in ("CONCLUSIONS:", "CONCLUSION:", "INTERPRETATION:"):
+        index = text.upper().rfind(name)
+        if index != -1:
+            return text[index + len(name):].strip()
+    return ""
+
+
 def with_conclusion(abstract, limit=1800):
     """Keep the paper's own conclusion when the abstract has to be cut.
 

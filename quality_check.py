@@ -38,6 +38,72 @@ def script_problems(script: dict) -> list[str]:
     return errors
 
 
+def evidence_problems(script):
+    """Every line traced to a sentence the cited paper actually wrote.
+
+    The appetite episode of 2026-12-09 cited a review whose conclusion says the
+    appetite evidence was not sufficient, and nothing in the pipeline compared
+    the two. A person reading a card at night was the only check; this is the
+    gate instead. The conclusion is quoted from the abstract by the generator,
+    and each scene quotes the sentence that supports it.
+    """
+    references = [r for r in (script.get("references") or []) if isinstance(r, dict)]
+    if not references:
+        return ["No cited paper is stored with this script."]
+    problems = []
+    by_pmid = {str(r.get("pmid", "")): r for r in references}
+    for pmid, reference in by_pmid.items():
+        conclusion = str(reference.get("conclusion") or "").strip()
+        abstract = str(reference.get("abstract") or "")
+        if not conclusion:
+            problems.append(
+                "PMID %s: the paper's own conclusion is not quoted in the script record." % pmid
+            )
+        elif conclusion not in abstract:
+            problems.append(
+                "PMID %s: the quoted conclusion does not appear in the stored abstract." % pmid
+            )
+    claims = script.get("claims")
+    if not isinstance(claims, list) or not claims:
+        problems.append(
+            "No claim map: every scene must quote the sentence from its paper that supports the line."
+        )
+        return problems
+    scenes = script.get("scenes") or []
+    covered = set()
+    for entry in claims:
+        if not isinstance(entry, dict):
+            problems.append("A claim entry is not an object.")
+            continue
+        try:
+            scene_no = int(entry.get("scene"))
+        except (TypeError, ValueError):
+            problems.append("A claim entry has no scene number.")
+            continue
+        pmid = str(entry.get("pmid") or "")
+        quote = str(entry.get("quote") or "").strip()
+        reference = by_pmid.get(pmid)
+        if reference is None:
+            problems.append(
+                "Scene %d cites PMID %s, which is not in the sources list." % (scene_no, pmid or "none")
+            )
+            continue
+        if not quote:
+            problems.append("Scene %d has no quoted sentence from PMID %s." % (scene_no, pmid))
+            continue
+        if quote not in str(reference.get("abstract") or ""):
+            problems.append(
+                'Scene %d quotes PMID %s with a sentence that paper does not contain: "%s"'
+                % (scene_no, pmid, quote[:80])
+            )
+            continue
+        covered.add(scene_no)
+    for scene_no in range(1, len(scenes) + 1):
+        if scene_no not in covered:
+            problems.append("Scene %d is not traced to any cited sentence." % scene_no)
+    return problems
+
+
 def main():
     script_path = "output/script.json"
     clip_path = "output/clips_info.json"

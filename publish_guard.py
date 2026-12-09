@@ -143,6 +143,12 @@ def main():
         else:
             # A cleared episode still publishes once. Re-running a dispatch with a
             # pinned script_json must not put the same episode out twice.
+            from quality_check import evidence_problems
+
+            evidence = evidence_problems(script) if script.get("claims") else []
+            if evidence:
+                allowed = False
+                reason = "EVIDENCE GATE: " + evidence[0]
             from upload_guards import already_published
 
             repeat = already_published(script)
