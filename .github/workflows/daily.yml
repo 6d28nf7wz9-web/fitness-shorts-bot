@@ -37,6 +37,12 @@ on:
         type: boolean
         default: true
 
+      stage_only:
+        description: "Stage the next episode for review and stop: no voice, no render, no upload"
+        required: false
+        type: boolean
+        default: false
+
       cinematic_look:
         description: "Kept for the external scheduler's dispatch body. The slot decides the look now; see choose_look.py"
         required: false
@@ -104,7 +110,7 @@ jobs:
           if-no-files-found: ignore
 
   make-and-upload:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.video_ids == '' }}
+    if: ${{ (github.event_name != 'workflow_dispatch' || inputs.video_ids == '') && !inputs.stage_only }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -185,8 +191,16 @@ jobs:
           (cd "$FIXTURE_DIR" && ANATOMY_FIXTURE=1 python "$GITHUB_WORKSPACE/anatomy_render.py")
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$FIXTURE_DIR/output/clips/scene_1.mp4" | grep -Fx "1080,1920,30/1"
 
+      - name: Use the cleared script
+        # The review gate. A script a person has cleared is built exactly as read,
+        # and generation is skipped so the published words cannot drift from the
+        # reviewed ones. With nothing cleared this prints the gate line and the
+        # build falls through to a fresh script, which publish_guard then blocks.
+        id: cleared
+        run: python review_gate.py queue
+
       - name: Use the pinned script
-        if: ${{ inputs.script_json != '' }}
+        if: ${{ inputs.script_json != '' && steps.cleared.outputs.cleared != 'true' }}
         env:
           SCRIPT_JSON: ${{ inputs.script_json }}
         run: |
@@ -200,7 +214,7 @@ jobs:
         # again after a pause, because free-tier quota recovers in minutes and
         # a lost slot costs a video. Keep the step timeout above the worst case.
         timeout-minutes: 45
-        if: ${{ inputs.script_json == '' }}
+        if: ${{ inputs.script_json == '' && steps.cleared.outputs.cleared != 'true' }}
         run: |
           for attempt in 1 2 3; do
             if python gen_script.py; then
@@ -299,3 +313,48 @@ jobs:
           path: output/final.mp4
           retention-days: 2
           if-no-files-found: ignore
+
+  stage:
+    # A staging run writes the next episode's script and the drawings it will use,
+    # then stops. Nothing is voiced, rendered or uploaded: the episode publishes
+    # only after a person clears it in review/approved/.
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.stage_only }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GROQ_MODEL: openai/gpt-oss-120b
+      OPENROUTER_MODEL: openrouter/free
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Write script
+        timeout-minutes: 45
+        run: |
+          for attempt in 1 2 3; do
+            if python gen_script.py; then
+              exit 0
+            fi
+            echo "Script generation attempt $attempt/3 failed; retrying in $((attempt * 90))s"
+            sleep $((attempt * 90))
+          done
+          echo "Script generation failed after 3 attempts"
+          exit 1
+      - name: Stage for review
+        run: python stage_review.py
+      - name: Save the staged episode
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-review
+          path: |
+            output/review/
+            output/script.json
+          retention-days: 14
+          if-no-files-found: error

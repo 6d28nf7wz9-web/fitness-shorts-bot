@@ -1,0 +1,131 @@
+{
+ "hash": "542ed65c8ff09056",
+ "staged_at": "2026-12-09T11:47:18+00:00",
+ "title": "Carbs After 8 PM Do Not Make You Fat",
+ "series": "Protein Myths",
+ "topic": "carbs after 8 pm",
+ "scenes": 5,
+ "script": {
+  "series": "Protein Myths",
+  "topic": "carbs after 8 pm",
+  "title": "Carbs After 8 PM Do Not Make You Fat",
+  "scenes": [
+   {
+    "narration": "Eating carbs after eight pm does not turn them into fat on its own.",
+    "visual_title": "Carbs after 8 pm",
+    "visual_subtitle": "the clock is not the cause",
+    "visual_type": "myth bust",
+    "visual_instruction": "stickman at a dinner table at night, clock on the wall, plate of rice"
+   },
+   {
+    "narration": "What decides fat gain is how much you eat across the whole day.",
+    "visual_title": "The daily total",
+    "visual_subtitle": "energy balance decides",
+    "visual_type": "balance scale",
+    "visual_instruction": "two sides of a scale, food in against energy out"
+   },
+   {
+    "narration": "A late meal is simply a meal, and it still counts toward that total.",
+    "visual_title": "A late meal",
+    "visual_subtitle": "one meal among many",
+    "visual_type": "timeline",
+    "visual_instruction": "a day of meals on a timeline, the last one marked"
+   },
+   {
+    "narration": "Sleep is the part that does change: late eating often shortens it.",
+    "visual_title": "Sleep takes the hit",
+    "visual_subtitle": "shorter sleep, more hunger",
+    "visual_type": "sleep",
+    "visual_instruction": "stickman in bed with a clock showing a short night"
+   },
+   {
+    "narration": "So move the meal earlier if it protects your sleep, not because of the clock.",
+    "visual_title": "The real rule",
+    "visual_subtitle": "protect sleep, not the hour",
+    "visual_type": "summary",
+    "visual_instruction": "stickman ticking a checklist with a clock beside it"
+   }
+  ]
+ },
+ "card": {
+  "hash": "542ed65c8ff09056",
+  "title": "Carbs After 8 PM Do Not Make You Fat",
+  "series": "Protein Myths",
+  "topic": "carbs after 8 pm",
+  "slots": "07:17, 13:17 and 19:17 Cairo time (05:17, 11:17, 17:17 UTC)",
+  "hook": {
+   "device": "question",
+   "claim": "Carbs after 8 pm"
+  },
+  "scenes": [
+   {
+    "scene": 1,
+    "narration": "Eating carbs after eight pm does not turn them into fat on its own.",
+    "visual_title": "Carbs after 8 pm",
+    "visual_subtitle": "the clock is not the cause",
+    "drawing": "lib100_006",
+    "drawing_text": "stickman eating chicken and rice at a table, red sparkle on the plate",
+    "flags": [],
+    "lines": [
+     "Eating carbs after eight pm does not turn them into",
+     "fat on its own."
+    ]
+   },
+   {
+    "scene": 2,
+    "narration": "What decides fat gain is how much you eat across the whole day.",
+    "visual_title": "The daily total",
+    "visual_subtitle": "energy balance decides",
+    "drawing": "blk_meal_split",
+    "drawing_text": "The same total split across the day.",
+    "flags": [],
+    "lines": [
+     "What decides fat gain is how much you eat across",
+     "the whole day."
+    ]
+   },
+   {
+    "scene": 3,
+    "narration": "A late meal is simply a meal, and it still counts toward that total.",
+    "visual_title": "A late meal",
+    "visual_subtitle": "one meal among many",
+    "drawing": "lib100_099",
+    "drawing_text": "stickman standing tall with hands on hips, red star above his head",
+    "flags": [
+     "no drawing in the library matches this line"
+    ],
+    "lines": [
+     "A late meal is simply a meal, and it still counts",
+     "toward that total."
+    ]
+   },
+   {
+    "scene": 4,
+    "narration": "Sleep is the part that does change: late eating often shortens it.",
+    "visual_title": "Sleep takes the hit",
+    "visual_subtitle": "shorter sleep, more hunger",
+    "drawing": "blk_sleep_bar",
+    "drawing_text": "Hours asleep, against the hours you wanted.",
+    "flags": [],
+    "lines": [
+     "Sleep is the part that does change: late eating often",
+     "shortens it."
+    ]
+   },
+   {
+    "scene": 5,
+    "narration": "So move the meal earlier if it protects your sleep, not because of the clock.",
+    "visual_title": "The real rule",
+    "visual_subtitle": "protect sleep, not the hour",
+    "drawing": "lib100_019",
+    "drawing_text": "stickman holding a water bottle with a clock beside him, red drops",
+    "flags": [],
+    "lines": [
+     "So move the meal earlier if it protects your sleep,",
+     "not because of the clock."
+    ]
+   }
+  ],
+  "flagged": 1
+ }
+}

@@ -80,26 +80,14 @@ LOOK = (os.getenv("LOOK") or "paper").strip().lower()
 if LOOK == "lib_a":
     from drawings import plan as drawing_plan  # noqa: E402  (merged_look is on the path)
 
-    # The 66 code-drawn blocks join the rotation instead of replacing it: scenes
-    # alternate between the hand-drawn set the owner approved and a block, so a
-    # video still carries the stickman and still gains the new diagrams. Both
-    # pools are planned separately, so neither repeats inside a video.
-    try:
-        import drawings as _drawings  # noqa: E402
+    # The blocks join the rotation instead of replacing it: scenes alternate
+    # between the hand-drawn set the owner approved and a block, so a video keeps
+    # the stickman and gains the diagrams. drawings.mixed_plan owns that rule.
+    import drawings as _drawings  # noqa: E402
 
-        hand = [d for d in _drawings.load() if not str(d["id"]).startswith("blk_")]
-        drawn_blocks = _drawings._blocks()
-        if hand and drawn_blocks:
-            mixed = [None] * len(scenes)
-            mixed[0::2] = drawing_plan(scenes[0::2], seed=SEED, library=hand, root=ROOT)
-            mixed[1::2] = drawing_plan(scenes[1::2], seed=SEED, library=drawn_blocks, root=ROOT)
-            if all(mixed) and len({m["id"] for m in mixed}) == len(mixed):
-                picks = mixed
-                print("DRAWINGS: mixed hand-drawn and blocks")
-            else:
-                picks = drawing_plan(scenes, seed=SEED, root=ROOT)
-        else:
-            picks = drawing_plan(scenes, seed=SEED, root=ROOT)
+    try:
+        picks = _drawings.mixed_plan(scenes, seed=SEED, root=ROOT)
+        print("DRAWINGS: mixed hand-drawn and blocks")
     except Exception as err:  # any trouble here and the plain library plan stands
         print("DRAWINGS: mix skipped - %s" % err)
         picks = drawing_plan(scenes, seed=SEED, root=ROOT)

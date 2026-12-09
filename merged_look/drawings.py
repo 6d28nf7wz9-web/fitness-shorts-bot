@@ -75,6 +75,25 @@ def scene_text(scene: dict) -> str:
         "visual_instruction", "visual_title", "visual_subtitle", "narration"))
 
 
+def mixed_plan(scenes: list[dict], seed: str = "", root: str | Path | None = None) -> list[dict]:
+    """The daily video's drawings: the hand-drawn set and the blocks, alternating.
+
+    The owner's standing standard is the stickman, so a video keeps it and gains
+    the code-drawn diagrams; both pools are planned separately, so neither
+    repeats inside one video.
+    """
+    everything = load()
+    hand = [d for d in everything if not str(d["id"]).startswith("blk_")]
+    drawn_blocks = _blocks()
+    if hand and drawn_blocks:
+        mixed: list = [None] * len(scenes)
+        mixed[0::2] = plan(scenes[0::2], seed=seed, library=hand, root=root)
+        mixed[1::2] = plan(scenes[1::2], seed=seed, library=drawn_blocks, root=root)
+        if all(mixed) and len({m["id"] for m in mixed}) == len(mixed):
+            return mixed
+    return plan(scenes, seed=seed, root=root)
+
+
 def plan(scenes: list[dict], seed: str = "", library: list[dict] | None = None,
          root: str | Path | None = None) -> list[dict]:
     """One drawing per scene, never the same drawing twice in one video.

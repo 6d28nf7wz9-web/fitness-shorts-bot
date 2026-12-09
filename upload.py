@@ -16,6 +16,8 @@ from upload_guards import duplicate_upload, look_fallback_reason
 
 import endcard
 
+from review_gate import script_hash
+
 FINAL = "output/final.mp4"
 
 SCOPES = [
@@ -80,6 +82,7 @@ def save_upload(video_id, script):
 
     records.append({
         "video_id": video_id,
+        "script_hash": script_hash(script),
         "title": script.get("title", ""),
         "topic": script.get("topic", ""),
         "series": script.get("series", "Unclassified"),
