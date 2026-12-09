@@ -277,6 +277,7 @@ def build_all(verbose: bool = True) -> dict:
             "file": file_name,
             "text": (cp.DIAGRAMS[name].__doc__ or "").strip().split("\n")[0],
             "tags": tags_for(name),
+            "gate": gate_for(name),
             "source": "diagram_library",
         })
         if verbose:
@@ -293,6 +294,82 @@ def load_blocks() -> list[dict]:
         return json.loads(INDEX.read_text(encoding="utf-8")).get("drawings", [])
     except (OSError, ValueError):
         return []
+
+
+# A block carries its own claim on the page ("MEASURED 4 H", "36 MEN, ONE
+# WORKOUT", "SAME TOTAL, ANY SPLIT"). Text that the narration does not back is a
+# wrong claim on a public video, so a block whose claim is about something
+# specific is only allowed into a scene that is about that thing. The gate is
+# the words that make the claim true; a scene that shares none of them cannot
+# use the block, and the hand-drawn set fills in instead.
+GATES = {
+    "amino_pool": "amino protein acid pool",
+    "barbell": "lift lifting training workout",
+    "bench": "men workout samples blood dose protein study participants",
+    "biopsy": "biopsy muscle sample needle",
+    "checkin_bubble": "check adjust progress week",
+    "clock_24h": "measure measured window hours study",
+    "coach_clipboard": "coach plan list",
+    "cost_per_gram": "cost price cheap grams money budget",
+    "damage_repair": "recovery sore repair damage training",
+    "day_total": "protein grams day target total",
+    "deficit_slider": "deficit gap calories fat",
+    "dice_card": "chance random luck",
+    "dose_ladder": "dose grams protein ladder",
+    "effect_size": "protein synthesis dose grams signal",
+    "energy_arrows": "energy balance calories",
+    "error_bars": "spread error result study",
+    "evidence_pyramid": "evidence study review trial",
+    "fat_vs_muscle": "muscle fat body",
+    "fibre_types": "fibre fibers twitch muscle training",
+    "food_grid": "protein food serving grams eat",
+    "forest_plot": "study studies effect meta",
+    "funnel_plot": "effect study size",
+    "grocery_basket": "food grocery week basket shop",
+    "hydration_drops": "water hydration drink",
+    "kidney": "kidney liver nitrogen protein",
+    "label_read": "label pack read grams protein carbs fat",
+    "liver_loop": "amino protein liver kidney digest gut",
+    "meal_split": "total split meals day calories same",
+    "meta_stack": "study meta answer",
+    "mps_balance": "muscle protein balance breakdown made",
+    "muscle": "muscle fibre cross section",
+    "myth_plate": "protein meal grams rule myth",
+    "one_vs_many": "study evidence picture",
+    "participants_grid": "men participants workout dose study",
+    "per_100kcal": "calories kcal protein food",
+    "plate_stack": "serving portion plate food much",
+    "photo_grid": "photo progress picture",
+    "pie_split": "meals protein day split",
+    "pre_post_window": "protein session workout before after",
+    "protein_gauge": "protein target grams day daily",
+    "rep_ranges": "reps sets training strength hypertrophy",
+    "response_curve": "protein synthesis hours dose grams response",
+    "rest_train_week": "training sessions rest week days train",
+    "ribosome": "protein muscle build synthesis",
+    "scale_gauge": "scale weigh number",
+    "scale_up": "zoom small effect",
+    "scoop": "scoop powder grams protein serving",
+    "short_window": "measure measured window hours study protein",
+    "sleep_bar": "sleep night hours slept",
+    "slow_release": "amino protein acid digest signal release",
+    "staircase": "overload training progress lift",
+    "study_design": "men workout dose protein study grams",
+    "supplement_shelf": "supplement supplements powder creatine shelf pills",
+    "tape_measure": "waist measure trend tape",
+    "tdee_meter": "burn maintenance calories energy metabolism",
+    "timeline_dots": "samples blood hours study timeline",
+    "traffic_light": "traffic food meal green red",
+    "trend_noise": "trend scale weigh noise",
+    "two_arms": "groups dose grams protein arms",
+    "villi": "gut amino absorb digest protein",
+    "warmup_ramp": "warm warmup training workout",
+}
+
+
+def gate_for(name: str) -> list[str]:
+    """The words that make this block's own claim true, empty for a neutral block."""
+    return sorted(set(GATES.get(name, "").split()))
 
 
 HOOK_ORDER = ("slam", "stamp", "question", "split")

@@ -21,6 +21,12 @@
     "side",
     "the"
    ],
+   "gate": [
+    "acid",
+    "amino",
+    "pool",
+    "protein"
+   ],
    "source": "diagram_library"
   },
   {
@@ -35,6 +41,12 @@
     "simplest",
     "the",
     "training"
+   ],
+   "gate": [
+    "lift",
+    "lifting",
+    "training",
+    "workout"
    ],
    "source": "diagram_library"
   },
@@ -55,6 +67,16 @@
     "study",
     "the"
    ],
+   "gate": [
+    "blood",
+    "dose",
+    "men",
+    "participants",
+    "protein",
+    "samples",
+    "study",
+    "workout"
+   ],
    "source": "diagram_library"
   },
   {
@@ -69,6 +91,12 @@
     "study",
     "taking"
    ],
+   "gate": [
+    "biopsy",
+    "muscle",
+    "needle",
+    "sample"
+   ],
    "source": "diagram_library"
   },
   {
@@ -82,6 +110,12 @@
     "coaching",
     "message",
     "weekly"
+   ],
+   "gate": [
+    "adjust",
+    "check",
+    "progress",
+    "week"
    ],
    "source": "diagram_library"
   },
@@ -98,6 +132,7 @@
     "paper",
     "the"
    ],
+   "gate": [],
    "source": "diagram_library"
   },
   {
@@ -117,6 +152,13 @@
     "the",
     "window"
    ],
+   "gate": [
+    "hours",
+    "measure",
+    "measured",
+    "study",
+    "window"
+   ],
    "source": "diagram_library"
   },
   {
@@ -128,6 +170,11 @@
     "coach",
     "coaching",
     "list"
+   ],
+   "gate": [
+    "coach",
+    "list",
+    "plan"
    ],
    "source": "diagram_library"
   },
@@ -148,6 +195,14 @@
     "the",
     "way"
    ],
+   "gate": [
+    "budget",
+    "cheap",
+    "cost",
+    "grams",
+    "money",
+    "price"
+   ],
    "source": "diagram_library"
   },
   {
@@ -165,6 +220,13 @@
     "the",
     "training"
    ],
+   "gate": [
+    "damage",
+    "recovery",
+    "repair",
+    "sore",
+    "training"
+   ],
    "source": "diagram_library"
   },
   {
@@ -173,6 +235,13 @@
    "text": "",
    "tags": [
     "day",
+    "total"
+   ],
+   "gate": [
+    "day",
+    "grams",
+    "protein",
+    "target",
     "total"
    ],
    "source": "diagram_library"
@@ -190,6 +259,12 @@
     "slider",
     "the"
    ],
+   "gate": [
+    "calories",
+    "deficit",
+    "fat",
+    "gap"
+   ],
    "source": "diagram_library"
   },
   {
@@ -202,6 +277,11 @@
     "dice",
     "drawn",
     "evidence"
+   ],
+   "gate": [
+    "chance",
+    "luck",
+    "random"
    ],
    "source": "diagram_library"
   },
@@ -220,6 +300,12 @@
     "twenty",
     "zero"
    ],
+   "gate": [
+    "dose",
+    "grams",
+    "ladder",
+    "protein"
+   ],
    "source": "diagram_library"
   },
   {
@@ -237,6 +323,13 @@
     "the",
     "was"
    ],
+   "gate": [
+    "dose",
+    "grams",
+    "protein",
+    "signal",
+    "synthesis"
+   ],
    "source": "diagram_library"
   },
   {
@@ -250,6 +343,11 @@
     "goes",
     "out",
     "what"
+   ],
+   "gate": [
+    "balance",
+    "calories",
+    "energy"
    ],
    "source": "diagram_library"
   },
@@ -267,6 +365,12 @@
     "three",
     "with"
    ],
+   "gate": [
+    "error",
+    "result",
+    "spread",
+    "study"
+   ],
    "source": "diagram_library"
   },
   {
@@ -279,6 +383,12 @@
     "from",
     "pyramid",
     "reviews"
+   ],
+   "gate": [
+    "evidence",
+    "review",
+    "study",
+    "trial"
    ],
    "source": "diagram_library"
   },
@@ -298,6 +408,11 @@
     "tissues",
     "two"
    ],
+   "gate": [
+    "body",
+    "fat",
+    "muscle"
+   ],
    "source": "diagram_library"
   },
   {
@@ -311,6 +426,13 @@
     "training",
     "two",
     "types"
+   ],
+   "gate": [
+    "fibers",
+    "fibre",
+    "muscle",
+    "training",
+    "twitch"
    ],
    "source": "diagram_library"
   },
@@ -331,6 +453,13 @@
     "where",
     "with"
    ],
+   "gate": [
+    "eat",
+    "food",
+    "grams",
+    "protein",
+    "serving"
+   ],
    "source": "diagram_library"
   },
   {
@@ -350,6 +479,12 @@
     "they",
     "together",
     "where"
+   ],
+   "gate": [
+    "effect",
+    "meta",
+    "studies",
+    "study"
    ],
    "source": "diagram_library"
   },
@@ -372,6 +507,11 @@
     "truth",
     "wide"
    ],
+   "gate": [
+    "effect",
+    "size",
+    "study"
+   ],
    "source": "diagram_library"
   },
   {
@@ -386,6 +526,13 @@
     "not",
     "one",
     "the",
+    "week"
+   ],
+   "gate": [
+    "basket",
+    "food",
+    "grocery",
+    "shop",
     "week"
    ],
    "source": "diagram_library"
@@ -403,6 +550,7 @@
     "paper",
     "the"
    ],
+   "gate": [],
    "source": "diagram_library"
   },
   {
@@ -416,6 +564,11 @@
     "one",
     "time",
     "tracking",
+    "water"
+   ],
+   "gate": [
+    "drink",
+    "hydration",
     "water"
    ],
    "source": "diagram_library"
@@ -438,6 +591,12 @@
     "what",
     "you"
    ],
+   "gate": [
+    "kidney",
+    "liver",
+    "nitrogen",
+    "protein"
+   ],
    "source": "diagram_library"
   },
   {
@@ -453,6 +612,15 @@
     "read",
     "reading",
     "the"
+   ],
+   "gate": [
+    "carbs",
+    "fat",
+    "grams",
+    "label",
+    "pack",
+    "protein",
+    "read"
    ],
    "source": "diagram_library"
   },
@@ -475,6 +643,14 @@
     "nitrogen",
     "where"
    ],
+   "gate": [
+    "amino",
+    "digest",
+    "gut",
+    "kidney",
+    "liver",
+    "protein"
+   ],
    "source": "diagram_library"
   },
   {
@@ -489,6 +665,14 @@
     "same",
     "split",
     "the",
+    "total"
+   ],
+   "gate": [
+    "calories",
+    "day",
+    "meals",
+    "same",
+    "split",
     "total"
    ],
    "source": "diagram_library"
@@ -506,6 +690,11 @@
     "stack",
     "stacked",
     "studies",
+    "study"
+   ],
+   "gate": [
+    "answer",
+    "meta",
     "study"
    ],
    "source": "diagram_library"
@@ -528,6 +717,13 @@
     "side",
     "the"
    ],
+   "gate": [
+    "balance",
+    "breakdown",
+    "made",
+    "muscle",
+    "protein"
+   ],
    "source": "diagram_library"
   },
   {
@@ -544,6 +740,12 @@
     "out",
     "section",
     "them"
+   ],
+   "gate": [
+    "cross",
+    "fibre",
+    "muscle",
+    "section"
    ],
    "source": "diagram_library"
   },
@@ -566,6 +768,7 @@
     "two",
     "what"
    ],
+   "gate": [],
    "source": "diagram_library"
   },
   {
@@ -575,6 +778,13 @@
    "tags": [
     "myth",
     "plate"
+   ],
+   "gate": [
+    "grams",
+    "meal",
+    "myth",
+    "protein",
+    "rule"
    ],
    "source": "diagram_library"
   },
@@ -592,6 +802,7 @@
     "the",
     "what"
    ],
+   "gate": [],
    "source": "diagram_library"
   },
   {
@@ -609,6 +820,11 @@
     "whole",
     "work"
    ],
+   "gate": [
+    "evidence",
+    "picture",
+    "study"
+   ],
    "source": "diagram_library"
   },
   {
@@ -624,6 +840,13 @@
     "people",
     "study",
     "the"
+   ],
+   "gate": [
+    "dose",
+    "men",
+    "participants",
+    "study",
+    "workout"
    ],
    "source": "diagram_library"
   },
@@ -641,6 +864,12 @@
     "per",
     "two"
    ],
+   "gate": [
+    "calories",
+    "food",
+    "kcal",
+    "protein"
+   ],
    "source": "diagram_library"
   },
   {
@@ -656,6 +885,11 @@
     "three",
     "tracking"
    ],
+   "gate": [
+    "photo",
+    "picture",
+    "progress"
+   ],
    "source": "diagram_library"
   },
   {
@@ -670,6 +904,12 @@
     "meals",
     "one",
     "pie",
+    "protein",
+    "split"
+   ],
+   "gate": [
+    "day",
+    "meals",
     "protein",
     "split"
    ],
@@ -690,6 +930,13 @@
     "stack",
     "the"
    ],
+   "gate": [
+    "food",
+    "much",
+    "plate",
+    "portion",
+    "serving"
+   ],
    "source": "diagram_library"
   },
   {
@@ -705,6 +952,13 @@
     "the",
     "training",
     "window"
+   ],
+   "gate": [
+    "after",
+    "before",
+    "protein",
+    "session",
+    "workout"
    ],
    "source": "diagram_library"
   },
@@ -722,6 +976,13 @@
     "target",
     "thick"
    ],
+   "gate": [
+    "daily",
+    "day",
+    "grams",
+    "protein",
+    "target"
+   ],
    "source": "diagram_library"
   },
   {
@@ -736,6 +997,7 @@
     "question",
     "with"
    ],
+   "gate": [],
    "source": "diagram_library"
   },
   {
@@ -752,6 +1014,13 @@
     "under",
     "zones"
    ],
+   "gate": [
+    "hypertrophy",
+    "reps",
+    "sets",
+    "strength",
+    "training"
+   ],
    "source": "diagram_library"
   },
   {
@@ -761,6 +1030,14 @@
    "tags": [
     "curve",
     "response"
+   ],
+   "gate": [
+    "dose",
+    "grams",
+    "hours",
+    "protein",
+    "response",
+    "synthesis"
    ],
    "source": "diagram_library"
   },
@@ -772,6 +1049,14 @@
     "and",
     "cells",
     "rest",
+    "train",
+    "training",
+    "week"
+   ],
+   "gate": [
+    "days",
+    "rest",
+    "sessions",
     "train",
     "training",
     "week"
@@ -793,6 +1078,12 @@
     "ribosome",
     "strand"
    ],
+   "gate": [
+    "build",
+    "muscle",
+    "protein",
+    "synthesis"
+   ],
    "source": "diagram_library"
   },
   {
@@ -809,6 +1100,11 @@
     "with",
     "zones"
    ],
+   "gate": [
+    "number",
+    "scale",
+    "weigh"
+   ],
    "source": "diagram_library"
   },
   {
@@ -822,6 +1118,11 @@
     "scale",
     "seen",
     "small"
+   ],
+   "gate": [
+    "effect",
+    "small",
+    "zoom"
    ],
    "source": "diagram_library"
   },
@@ -837,6 +1138,13 @@
     "scoop",
     "serving"
    ],
+   "gate": [
+    "grams",
+    "powder",
+    "protein",
+    "scoop",
+    "serving"
+   ],
    "source": "diagram_library"
   },
   {
@@ -845,6 +1153,14 @@
    "text": "",
    "tags": [
     "short",
+    "window"
+   ],
+   "gate": [
+    "hours",
+    "measure",
+    "measured",
+    "protein",
+    "study",
     "window"
    ],
    "source": "diagram_library"
@@ -864,6 +1180,12 @@
     "wanted",
     "you"
    ],
+   "gate": [
+    "hours",
+    "night",
+    "sleep",
+    "slept"
+   ],
    "source": "diagram_library"
   },
   {
@@ -873,6 +1195,14 @@
    "tags": [
     "release",
     "slow"
+   ],
+   "gate": [
+    "acid",
+    "amino",
+    "digest",
+    "protein",
+    "release",
+    "signal"
    ],
    "source": "diagram_library"
   },
@@ -893,6 +1223,12 @@
     "the",
     "training"
    ],
+   "gate": [
+    "lift",
+    "overload",
+    "progress",
+    "training"
+   ],
    "source": "diagram_library"
   },
   {
@@ -902,6 +1238,14 @@
    "tags": [
     "design",
     "study"
+   ],
+   "gate": [
+    "dose",
+    "grams",
+    "men",
+    "protein",
+    "study",
+    "workout"
    ],
    "source": "diagram_library"
   },
@@ -919,6 +1263,14 @@
     "three",
     "tick",
     "two"
+   ],
+   "gate": [
+    "creatine",
+    "pills",
+    "powder",
+    "shelf",
+    "supplement",
+    "supplements"
    ],
    "source": "diagram_library"
   },
@@ -938,6 +1290,12 @@
     "waist",
     "whole"
    ],
+   "gate": [
+    "measure",
+    "tape",
+    "trend",
+    "waist"
+   ],
    "source": "diagram_library"
   },
   {
@@ -955,6 +1313,13 @@
     "where",
     "with"
    ],
+   "gate": [
+    "burn",
+    "calories",
+    "energy",
+    "maintenance",
+    "metabolism"
+   ],
    "source": "diagram_library"
   },
   {
@@ -971,6 +1336,13 @@
     "were",
     "when"
    ],
+   "gate": [
+    "blood",
+    "hours",
+    "samples",
+    "study",
+    "timeline"
+   ],
    "source": "diagram_library"
   },
   {
@@ -984,6 +1356,13 @@
     "lights",
     "rows",
     "three",
+    "traffic"
+   ],
+   "gate": [
+    "food",
+    "green",
+    "meal",
+    "red",
     "traffic"
    ],
    "source": "diagram_library"
@@ -1001,6 +1380,12 @@
     "trend",
     "underneath"
    ],
+   "gate": [
+    "noise",
+    "scale",
+    "trend",
+    "weigh"
+   ],
    "source": "diagram_library"
   },
   {
@@ -1015,6 +1400,13 @@
     "one",
     "study",
     "two"
+   ],
+   "gate": [
+    "arms",
+    "dose",
+    "grams",
+    "groups",
+    "protein"
    ],
    "source": "diagram_library"
   },
@@ -1034,6 +1426,13 @@
     "the",
     "villi"
    ],
+   "gate": [
+    "absorb",
+    "amino",
+    "digest",
+    "gut",
+    "protein"
+   ],
    "source": "diagram_library"
   },
   {
@@ -1048,6 +1447,12 @@
     "training",
     "warmup",
     "working"
+   ],
+   "gate": [
+    "training",
+    "warm",
+    "warmup",
+    "workout"
    ],
    "source": "diagram_library"
   }

@@ -54,3 +54,26 @@ def test_claim_comes_from_the_episode():
     assert blocks.claim_for(script) == "30 g PER MEAL"
     assert blocks.claim_for({"title": "Fibre", "scenes": [{}]}) == "Fibre"
     assert blocks.claim_for({"scenes": []}) == ""
+
+
+def test_a_claim_block_needs_a_scene_about_its_claim():
+    """A block whose own text names a dose, a window or a group cannot land in a
+    scene that never mentions it: that would be a wrong claim on a public video."""
+    import drawings as _d
+
+    gated = {d["id"]: set(d["gate"]) for d in _d._blocks() if d.get("gate")}
+    assert len(gated) > 40
+    scripts = [
+        [{"visual_title": "Carbs after 8 pm", "narration": "late meals and body fat"},
+         {"visual_title": "The daily total", "narration": "how much you eat across the day"},
+         {"visual_title": "Sleep", "narration": "a short night makes you hungrier"}],
+        [{"visual_title": "Creatine timing", "narration": "when to take a scoop of powder"},
+         {"visual_title": "Water", "narration": "drink water through the day"},
+         {"visual_title": "Waist", "narration": "measure the trend, not one morning"}],
+    ]
+    for scenes in scripts:
+        for scene in scenes:
+            tokens = _d._tokens(_d.scene_text(scene))
+            pick = _d.plan([scene], seed="gate", library=_d._blocks())[0]
+            gate = gated.get(pick["id"], set())
+            assert not gate or gate & tokens, (scene["visual_title"], pick["id"], gate)

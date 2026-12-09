@@ -61,6 +61,12 @@ def _score(drawing: dict, wanted: set[str], weights: dict[str, float]) -> float:
     return sum(weights.get(tag, 1.0) for tag in tags & wanted)
 
 
+def gate_ok(drawing: dict, tokens: set[str]) -> bool:
+    """A block that carries its own claim needs the scene to be about that claim."""
+    gate = set(drawing.get("gate") or ())
+    return not gate or bool(gate & tokens)
+
+
 def scene_text(scene: dict) -> str:
     """The words a scene is about: its heading, its subtitle and what is said."""
     # visual_instruction is the generator's own description of the picture it
@@ -94,20 +100,23 @@ def plan(scenes: list[dict], seed: str = "", library: list[dict] | None = None,
         tokens = _tokens(scene_text(scene))
         wanted = tokens
         order = {d["id"]: i for i, d in enumerate(drawings)}
+        pool = [d for d in drawings if gate_ok(d, tokens)]
+        if not pool:
+            pool = drawings
         scored = sorted(
-            (d for d in drawings if d["id"] not in used),
+            (d for d in pool if d["id"] not in used),
             key=lambda d: (-_score(d, wanted, weights), (order[d["id"]] - offset) % len(drawings)),
         )
         chosen = scored[0] if scored and _score(scored[0], wanted, weights) >= 3.0 else None
         if chosen is None:
-            for step in range(len(NEUTRAL) + len(drawings)):
+            for step in range(len(NEUTRAL) + len(pool)):
                 if step < len(NEUTRAL):
                     candidate_id = NEUTRAL[(offset + index + step) % len(NEUTRAL)]
                 else:
-                    candidate_id = drawings[(offset + index + step) % len(drawings)]["id"]
+                    candidate_id = pool[(offset + index + step) % len(pool)]["id"]
                 if candidate_id in used:
                     continue
-                match = next((d for d in drawings if d["id"] == candidate_id), None)
+                match = next((d for d in pool if d["id"] == candidate_id), None)
                 if match is not None:
                     chosen = match
                     break

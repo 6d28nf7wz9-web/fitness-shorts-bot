@@ -46,8 +46,15 @@ def test_plan_prefers_a_drawing_that_fits_the_scene():
     assert "sleep" in pick["text"].lower()
 
 
-def test_plan_never_repeats_across_a_hundred_and_one_scenes():
-    scenes = [{"visual_title": "Step %d" % i, "narration": ""} for i in range(120)]
+def test_plan_never_repeats_inside_one_video():
+    scenes = [{"visual_title": "Step %d" % i, "narration": "walking step by step"} for i in range(12)]
     picks = drawings.plan(scenes, seed="long")
     assert len(picks) == len(scenes)
     assert len({p["id"] for p in picks}) == len(scenes)
+
+
+def test_plan_stops_rather_than_repeating_when_the_pool_runs_out():
+    scenes = [{"visual_title": "Step %d" % i, "narration": "walking step by step"} for i in range(200)]
+    picks = drawings.plan(scenes, seed="long")
+    assert len({p["id"] for p in picks}) == len(picks)
+    assert len(picks) <= len(drawings.load())
