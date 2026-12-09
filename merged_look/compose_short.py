@@ -272,7 +272,7 @@ html = f"""<!doctype html>
       .rail {{ position: absolute; top: 300px; right: 26px; width: 8px; height: 1100px; background: #E7E4DE; }}
       .rail-fill {{ width: 8px; height: 0; background: var(--ink); }}
       .rail-cap {{ position: absolute; top: -38px; right: -14px; font-size: 20px; font-weight: 700; letter-spacing: 0.12em; color: var(--muted); }}
-      .counter {{ position: absolute; top: 1206px; left: 70px; }}
+      .counter {{ position: absolute; top: 1236px; left: 70px; }}
       .counter-series {{ display: block; font-size: 24px; letter-spacing: 0.16em; color: var(--muted); font-weight: 700; }}
       .reps-num {{ display: block; font-size: 122px; line-height: 1; font-weight: 700; color: var(--red); letter-spacing: -0.03em; margin-top: 10px; }}
       .reps-label {{ display: block; font-size: 24px; letter-spacing: 0.18em; color: var(--muted); font-weight: 700; margin-top: 6px; }}
