@@ -15,6 +15,7 @@ The script carries a "cartoon" block per scene: {"diagram": name,
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import math
 import subprocess
@@ -24,7 +25,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent
-POSES = ROOT / "cartoon_look" / "poses"
+POSES = Path(os.getenv("PILOT_POSES", str(ROOT / "cartoon_look" / "poses")))
 OUT = ROOT / "output"
 W, H, FPS = 1080, 1920, 30
 
