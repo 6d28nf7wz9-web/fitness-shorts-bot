@@ -90,8 +90,22 @@ def mixed_plan(scenes: list[dict], seed: str = "", root: str | Path | None = Non
         mixed[0::2] = plan(scenes[0::2], seed=seed, library=hand, root=root)
         mixed[1::2] = plan(scenes[1::2], seed=seed, library=drawn_blocks, root=root)
         if all(mixed) and len({m["id"] for m in mixed}) == len(mixed):
-            return mixed
-    return plan(scenes, seed=seed, root=root)
+            return _apply_pins(scenes, mixed)
+    return _apply_pins(scenes, plan(scenes, seed=seed, root=root))
+
+
+def _apply_pins(scenes: list[dict], picks: list[dict]) -> list[dict]:
+    """A scene may name the drawing it wants, for a reviewed episode that was
+    rewritten to fit a drawing the library already has."""
+    by_id = {d["id"]: d for d in load()}
+    for scene, pick in zip(scenes, picks):
+        pinned = scene.get("drawing") or (scene.get("cartoon") or {}).get("drawing")
+        if pinned and pinned in by_id:
+            record = by_id[pinned]
+            pick["id"] = record["id"]
+            pick["path"] = str(LIBRARY / record["file"])
+            pick["text"] = record.get("text", "")
+    return picks
 
 
 def plan(scenes: list[dict], seed: str = "", library: list[dict] | None = None,

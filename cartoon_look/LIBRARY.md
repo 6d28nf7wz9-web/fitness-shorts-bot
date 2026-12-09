@@ -4,7 +4,7 @@ Every block is drawn in code in `cartoon_pilot.py` or `diagram_library.py`. No i
 
 Rule: one name, one look. Two blocks never share geometry, so a video that uses two of them never shows the same shape twice.
 
-Total: 66 blocks, 4 hook devices.
+Total: 70 blocks, 4 hook devices.
 
 ## metabolism
 
@@ -16,6 +16,10 @@ Total: 66 blocks, 4 hook devices.
 | `liver_loop` | Gut, blood, muscle, liver: where amino acids go and how nitrogen leaves. |
 | `fat_vs_muscle` | Two tissues side by side: fibre packed muscle against fat cells. |
 | `kidney` | Nitrogen leaving the body: what happens to protein you cannot use. |
+| `fascicle` | One fascicle, closer in: the bundle of fibres packed side by side. |
+| `fiber` | One fibre, closer still: striations, mitochondria, a nucleus at the edge. |
+| `hunger_scale` | A hundred point hunger scale, with the drop the trial measured. |
+| `appetite_hormones` | Two hormones, moving in opposite directions after a protein meal. |
 ## study
 
 | block | what it shows |
@@ -100,13 +104,13 @@ Total: 66 blocks, 4 hook devices.
 | block | what it shows |
 | --- | --- |
 | `bench` | The study bench: beds for the men, a rack of blood and muscle samples. |
-| `day_total` | A day's total, not a per-meal cap. |
+| `day_total` | (no note) |
 | `muscle` | A muscle cross-section: fascicles of fibres, one of them called out. |
-| `myth_plate` | A claim on a plate, struck through. |
-| `response_curve` | The muscle protein response over the hours after eating. |
-| `short_window` | The short measurement window the old studies stopped at. |
-| `slow_release` | Amino acids arriving slowly from a big dose. |
-| `study_design` | Two dose groups, one measurement. |
+| `myth_plate` | (no note) |
+| `response_curve` | (no note) |
+| `short_window` | (no note) |
+| `slow_release` | (no note) |
+| `study_design` | (no note) |
 | `villi` | Villi standing in the gut lumen, passing amino acids into the blood. |
 
 ## hook devices

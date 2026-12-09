@@ -1,6 +1,6 @@
 {
  "version": 1,
- "count": 68,
+ "count": 70,
  "drawings": [
   {
    "id": "blk_amino_pool",
@@ -26,6 +26,32 @@
     "amino",
     "pool",
     "protein"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_appetite_hormones",
+   "file": "blk_appetite_hormones.png",
+   "text": "Two hormones, moving in opposite directions after a protein meal.",
+   "tags": [
+    "after",
+    "appetite",
+    "directions",
+    "hormones",
+    "meal",
+    "metabolism",
+    "moving",
+    "opposite",
+    "protein",
+    "two"
+   ],
+   "gate": [
+    "appetite",
+    "ghrelin",
+    "glp",
+    "hormone",
+    "hormones",
+    "hunger"
    ],
    "source": "diagram_library"
   },
@@ -599,6 +625,31 @@
     "the"
    ],
    "gate": [],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_hunger_scale",
+   "file": "blk_hunger_scale.png",
+   "text": "A hundred point hunger scale, with the drop the trial measured.",
+   "tags": [
+    "drop",
+    "hundred",
+    "hunger",
+    "measured",
+    "metabolism",
+    "point",
+    "scale",
+    "the",
+    "trial",
+    "with"
+   ],
+   "gate": [
+    "appetite",
+    "full",
+    "hunger",
+    "satiety",
+    "score"
+   ],
    "source": "diagram_library"
   },
   {

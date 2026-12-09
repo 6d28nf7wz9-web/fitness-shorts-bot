@@ -1332,3 +1332,59 @@ def d_fiber(d, box, t, dur):
 
 DIAGRAMS.update({"fascicle": d_fascicle, "fiber": d_fiber})
 FAMILY["metabolism"] = FAMILY["metabolism"] + ["fascicle", "fiber"]
+
+
+# ------------------------------------------------------------------ batch four: appetite
+# Two drawings the staged breakfast episode needed and did not have: the hunger
+# score the trials measured, and the two hormones behind it.
+
+def d_hunger_scale(d, box, t, dur):
+    """A hundred point hunger scale, with the drop the trial measured."""
+    x0, y0, x1, y1 = box
+    left, right = x0 + 120, x1 - 120
+    y = y0 + 330
+    p = ease(t / 0.5)
+    d.line([left, y, right, y], fill=lerp(BG, INK, p), width=6)
+    for i in range(11):
+        x = left + (right - left) * i / 10
+        h = 26 if i % 5 == 0 else 14
+        d.line([x, y - h, x, y + h], fill=lerp(BG, DIM, p), width=4)
+    label(d, "0", left, y + 56, font(FONT_B, 26), DIM, p)
+    label(d, "100", right, y + 56, font(FONT_B, 26), DIM, p)
+    before = left + (right - left) * 0.5
+    after = left + (right - left) * 0.43
+    d.line([before, y - 96, before, y - 30], fill=lerp(BG, (150, 156, 168), ease((t - 0.5) / 0.4)), width=5)
+    label(d, "BEFORE", before, y - 136, font(FONT_B, 24), (150, 156, 168), ease((t - 0.5) / 0.4))
+    q = ease((t - 1.0) / 0.5)
+    if q > 0:
+        d.line([after, y - 96, after, y - 30], fill=lerp(BG, ORANGE, q), width=7)
+        label(d, "AFTER", after, y - 136, font(FONT_B, 24), ORANGE, q)
+        d.line([before - 6, y - 190, after + 6, y - 190], fill=lerp(BG, ORANGE, q), width=5)
+        d.line([after + 6, y - 190, after + 24, y - 200], fill=lerp(BG, ORANGE, q), width=5)
+        d.line([after + 6, y - 190, after + 24, y - 180], fill=lerp(BG, ORANGE, q), width=5)
+    chip(d, (x0 + x1) / 2, y0 + 60, "HUNGER SCORE, 7 POINTS DOWN", font(FONT_B, 30), p=ease(t / 0.5))
+
+
+def d_appetite_hormones(d, box, t, dur):
+    """Two hormones, moving in opposite directions after a protein meal."""
+    x0, y0, x1, y1 = box
+    cx = (x0 + x1) / 2
+    rows = [("GHRELIN", "HUNGER", -1, (206, 92, 92)), ("GLP-1", "FULLNESS", 1, ORANGE)]
+    for i, (name, note, direction, col) in enumerate(rows):
+        p = ease((t - 0.2 - 0.3 * i) / 0.5)
+        if p <= 0:
+            continue
+        yy = y0 + 250 + i * 200
+        d.rounded_rectangle([cx - 400, yy - 60, cx + 400, yy + 60], radius=18,
+                            fill=lerp(BG, (26, 30, 38), p), outline=lerp(BG, (96, 102, 114), p), width=4)
+        label(d, name, cx - 240, yy - 22, font(FONT_B, 34), INK, p)
+        label(d, note, cx - 240, yy + 18, font(FONT_R, 24), DIM, p)
+        tip = cx + 150 + 170 * p
+        d.line([cx + 150, yy, tip, yy], fill=lerp(BG, col, p), width=10)
+        dy = -26 if direction < 0 else 26
+        d.line([tip, yy, tip - 30, yy + dy], fill=lerp(BG, col, p), width=10)
+    chip(d, cx, y0 + 60, "APPETITE HORMONES AFTER PROTEIN", font(FONT_B, 28), p=ease(t / 0.5))
+
+
+DIAGRAMS.update({"hunger_scale": d_hunger_scale, "appetite_hormones": d_appetite_hormones})
+FAMILY["metabolism"] = FAMILY["metabolism"] + ["hunger_scale", "appetite_hormones"]
