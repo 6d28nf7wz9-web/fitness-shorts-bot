@@ -1,6 +1,6 @@
 {
  "hash": "b23e532bfb9aafaa",
- "staged_at": "2026-12-09T11:50:32+00:00",
+ "staged_at": "2026-12-09T11:50:44+00:00",
  "title": "Does a protein‑rich breakfast really keep you full?",
  "series": "Gym Myth Court",
  "topic": "High‑Protein Breakfast Satiety Myth",
@@ -102,7 +102,7 @@
   "title": "Does a protein‑rich breakfast really keep you full?",
   "series": "Gym Myth Court",
   "topic": "High‑Protein Breakfast Satiety Myth",
-  "slots": "07:17, 13:17 and 19:17 Cairo time (05:17, 11:17, 17:17 UTC)",
+  "slots": "07:17, 13:17, 19:17 Cairo",
   "hook": {
    "device": "question",
    "claim": "Does a protein-rich breakfast really keep you full?"

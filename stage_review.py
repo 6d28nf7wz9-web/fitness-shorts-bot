@@ -24,7 +24,7 @@ PAPER, INK, RED, MUTED = (252, 251, 249), (22, 24, 28), (214, 32, 39), (108, 112
 FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONT_R = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 OUT = ROOT / "output" / "review"
-SLOTS = "07:17, 13:17 and 19:17 Cairo time (05:17, 11:17, 17:17 UTC)"
+SLOTS = "07:17, 13:17, 19:17 Cairo"
 
 
 def font(path: str, size: int):
@@ -71,6 +71,7 @@ def build_sheet(card: dict, tiles: list[tuple[str, Image.Image]], path: Path) ->
     d.text((24, 68), "%s  |  %s" % (card.get("series", ""), card.get("topic", "")), font=font(FONT_R, 22), fill=MUTED)
     d.text((24, 100), "script %s   %d scenes   %d flagged   slots %s"
            % (card["hash"], len(card["scenes"]), card["flagged"], SLOTS), font=font(FONT_R, 20), fill=MUTED)
+    d.text((24, 124), "cleared for publishing only after a person reads it", font=font(FONT_R, 18), fill=MUTED)
     d.line([24, 148, width - 24, 148], fill=MUTED, width=2)
     for i, (label, image) in enumerate(tiles):
         x = 14 + (i % cols) * (tw + 12)
