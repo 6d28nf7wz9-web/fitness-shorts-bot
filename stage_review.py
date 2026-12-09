@@ -33,7 +33,7 @@ def font(path: str, size: int):
 
 def wrap(draw, text: str, width: float, f) -> list[str]:
     lines, buf = [], ""
-    for word in str(text).split():
+    for word in blocks.clean_text(text).split():
         trial = (buf + " " + word).strip()
         if not buf or draw.textlength(trial, font=f) <= width:
             buf = trial

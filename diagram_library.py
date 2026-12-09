@@ -1282,3 +1282,53 @@ FAMILY["evidence"] = FAMILY["evidence"] + ["funnel_plot", "forest_plot", "eviden
                                            "one_vs_many", "headline_vs_paper", "dice_card"]
 FAMILY["food"] = FAMILY["food"] + ["traffic_light", "grocery_basket", "supplement_shelf"]
 FAMILY["coaching"] = ["coach_clipboard", "checkin_bubble"]
+
+
+# ------------------------------------------------------------------ batch three: the zoom chain
+# Three drawings of the same thing at three distances, so a camera can move
+# inside the muscle instead of cutting to a new card: the whole muscle, one
+# fascicle of fibres, one fibre.
+
+def d_fascicle(d, box, t, dur):
+    """One fascicle, closer in: the bundle of fibres packed side by side."""
+    x0, y0, x1, y1 = box
+    cx, cy = (x0 + x1) / 2, y0 + 300
+    n = 7
+    w = 62
+    gap = 12
+    left = cx - (n * w + (n - 1) * gap) / 2
+    for i in range(n):
+        p = ease((t - 0.08 * i) / 0.4)
+        if p <= 0:
+            continue
+        bx = left + i * (w + gap)
+        top = cy - 205 + (i % 2) * 10
+        bot = cy + 205 - (i % 2) * 6
+        col = ORANGE if i == 3 else (96, 102, 114)
+        d.rounded_rectangle([bx, top, bx + w, bot], radius=w / 2,
+                            fill=lerp(BG, (26, 30, 38), p), outline=lerp(BG, col, p), width=5)
+        for k in range(4):
+            yy = top + 70 + k * 95
+            d.ellipse([bx + w / 2 - 9, yy - 6, bx + w / 2 + 9, yy + 6], fill=lerp(BG, DIM, p))
+    chip(d, cx, y0 + 40, "ONE FASCICLE, MANY FIBRES", font(FONT_B, 30), p=ease(t / 0.5))
+
+
+def d_fiber(d, box, t, dur):
+    """One fibre, closer still: striations, mitochondria, a nucleus at the edge."""
+    x0, y0, x1, y1 = box
+    cx, cy = (x0 + x1) / 2, y0 + 310
+    p = ease(t / 0.45)
+    d.rounded_rectangle([cx - 370, cy - 118, cx + 370, cy + 118], radius=112,
+                        fill=lerp(BG, (28, 32, 40), p), outline=lerp(BG, (150, 156, 168), p), width=8)
+    for i in range(9):
+        x = cx - 300 + i * 75
+        d.line([x, cy - 94, x, cy + 94], fill=lerp(BG, (104, 110, 122), ease((t - 0.25 - 0.05 * i) / 0.4)), width=5)
+    for i in range(5):
+        x = cx - 250 + i * 125
+        d.ellipse([x - 27, cy - 17, x + 27, cy + 17], fill=lerp(BG, ORANGE, ease((t - 0.6 - 0.08 * i) / 0.4)))
+    d.ellipse([cx + 252, cy - 24, cx + 300, cy + 24], fill=lerp(BG, (206, 92, 92), ease((t - 1.0) / 0.4)))
+    label(d, "ONE MUSCLE FIBRE", cx, y0 + 40, font(FONT_B, 32), INK, ease(t / 0.5))
+
+
+DIAGRAMS.update({"fascicle": d_fascicle, "fiber": d_fiber})
+FAMILY["metabolism"] = FAMILY["metabolism"] + ["fascicle", "fiber"]

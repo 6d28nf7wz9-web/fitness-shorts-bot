@@ -1,0 +1,182 @@
+{
+ "hash": "b23e532bfb9aafaa",
+ "staged_at": "2026-12-09T11:50:32+00:00",
+ "title": "Does a protein‑rich breakfast really keep you full?",
+ "series": "Gym Myth Court",
+ "topic": "High‑Protein Breakfast Satiety Myth",
+ "scenes": 5,
+ "script": {
+  "series": "Gym Myth Court",
+  "topic": "High‑Protein Breakfast Satiety Myth",
+  "title": "Does a protein‑rich breakfast really keep you full?",
+  "description": "Series: Gym Myth Court\nLearn if a high‑protein morning meal truly curbs hunger and a simple swap you can try. Stay tuned for the verdict and follow FitFuel for more myth busts.\n\n#nutrition #satiety #protein #breakfast #mythbusting #Shorts\n\nGeneral fitness information, not medical advice. Consult a qualified professional if you have a health concern.\n\n\n\nSCIENTIFIC REFERENCES (PubMed):\n1. Effect of short- and long-term protein consumption on appetite and appetite-regulating gastrointestinal hormones, a systematic review and meta-analysis of randomized controlled trials. (Physiology & behavior, 2020). PMID: 32768415. DOI: 10.1016/j.physbeh.2020.113123. https://pubmed.ncbi.nlm.nih.gov/32768415/\n2. Dietary protein and appetite sensations in individuals with overweight and obesity: a systematic review. (European journal of nutrition, 2020). PMID: 32648023. DOI: 10.1007/s00394-020-02321-1. https://pubmed.ncbi.nlm.nih.gov/32648023/\n\nEducational illustrations; not medical advice.",
+  "hashtags": [
+   "nutrition",
+   "satiety",
+   "protein",
+   "breakfast",
+   "mythbusting"
+  ],
+  "sources": [
+   "32768415",
+   "32648023"
+  ],
+  "scenes": [
+   {
+    "narration": "A clogged drain beside a clean sink.",
+    "visual_title": "Clogged vs Clear",
+    "visual_subtitle": "Flow state contrast",
+    "visual_type": "process",
+    "visual_instruction": "Show a kitchen sink with water flowing freely next to a sink where water backs up due to a pipe blockage, label \"flow\" and \"blocked\".",
+    "anatomy_focus": null,
+    "keyword": "cooking sink water flow",
+    "hook_contrast": [
+     "clogged drain",
+     "clean sink"
+    ]
+   },
+   {
+    "narration": "The myth: only a high‑protein breakfast keeps you full until lunch.",
+    "visual_title": "Breakfast Myth",
+    "visual_subtitle": "Protein vs carbs",
+    "visual_type": "food_nutrition",
+    "visual_instruction": "Display two breakfast plates side by side: one loaded with eggs and Greek yogurt (high protein) and one with cereal and milk (low protein), label each.",
+    "anatomy_focus": null,
+    "keyword": "protein breakfast plate | cereal breakfast plate"
+   },
+   {
+    "narration": "I’ll show you how protein truly impacts hunger and a simple swap.",
+    "visual_title": "Simple Swap",
+    "visual_subtitle": "Add protein easily",
+    "visual_type": "food_nutrition",
+    "visual_instruction": "Show a hand swapping a bowl of oatmeal for a bowl of scrambled eggs, with arrows indicating the change, label \"simple protein swap\".",
+    "anatomy_focus": null,
+    "keyword": "egg breakfast swap | oatmeal bowl"
+   },
+   {
+    "narration": "Studies show 25‑30% of calories from protein suppresses appetite hormones more than carbs.",
+    "visual_title": "Hormone Impact",
+    "visual_subtitle": "Protein reduces hunger",
+    "visual_type": "process",
+    "visual_instruction": "Illustrate a bar chart comparing hormone levels: protein diet bar shows lower ghrelin and higher peptide YY versus carb diet bar, label each hormone.",
+    "anatomy_focus": null,
+    "keyword": "protein appetite hormones chart | carb hormone graph"
+   },
+   {
+    "narration": "Protein breakfast aids satiety, yet any balanced meal will do—got it? Follow for more.",
+    "visual_title": "Balanced Answer",
+    "visual_subtitle": "Any meal ok",
+    "visual_type": "food_nutrition",
+    "visual_instruction": "Show a balanced breakfast plate containing protein, whole grains, fruit, and a question mark overlay, label \"any balanced meal works\".",
+    "anatomy_focus": null,
+    "keyword": "balanced breakfast plate | protein meal prep"
+   }
+  ],
+  "episode_number": 20,
+  "episode_topic": "Fresh angle: a new evidence-based training or nutrition myth with a practical verdict. Avoid all previously covered episode topics.",
+  "ai_provider": "Groq",
+  "ai_model": "openai/gpt-oss-120b",
+  "references": [
+   {
+    "pmid": "32768415",
+    "title": "Effect of short- and long-term protein consumption on appetite and appetite-regulating gastrointestinal hormones, a systematic review and meta-analysis of randomized controlled trials.",
+    "journal": "Physiology & behavior",
+    "year": "2020",
+    "doi": "10.1016/j.physbeh.2020.113123",
+    "abstract": "High-protein diets are considered as useful diets for weight loss programs. We collected randomized controlled trials that evaluated the effect of protein on appetite and gastrointestinal hormones involved in appetite regulation. Trials were included if participants were healthy adults and isocaloric treatments were used in control and treatment arms. Random-effects model was used to calculate mean difference and 95% confidence intervals. In total, 49 publications for acute and 19 articles for long-term effect of protein were included. In acute interventions, protein decreased hunger (-7 mm visual analogue scale (VAS), P<0.001), desire to eat (-5 mm, P = 0.045), and prospective food consumption (-5 mm, P = 0.001) and increased fullness (10 mm, P<0.001) and satiety (4 mm, P<0.001). There was also a decrease in ghrelin (-20 pg/ml, P<0.001) and increase in cholecystokinin (30 pg/ml, P<0.001) and glucagon-like peptide-1 (GLP-1) (21 ng/ml, P<0.001), but no change in gastric inhibitory polypeptide and peptide YY was observed. Appetite markers were affected by protein doses < 35 g but ghrelin, cholecystokinin, and GLP-1 changed significantly after doses ≥ 35 g. Long-term ingestion of protein did not affect these outcomes, except for GLP-1 which showed a significant decrease. Results of this meta-analysis showed that acute ingestion of protein suppresses appetite, decreases ghrelin, and augments cholecystokinin and GLP-1. Results of long-term trials are inconclusive and further trials are required before a clear and sound conclusion on these trials could be made.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32768415/"
+   },
+   {
+    "pmid": "32648023",
+    "title": "Dietary protein and appetite sensations in individuals with overweight and obesity: a systematic review.",
+    "journal": "European journal of nutrition",
+    "year": "2020",
+    "doi": "10.1007/s00394-020-02321-1",
+    "abstract": "This systematic review aimed to synthesize the available evidence on the effects of a high-protein diet on appetite sensations in individuals with overweight and obesity. Two authors independently conducted literature searches, study selection, design of the method, and quality appraisal. The main inclusion criteria were studies involving protocols that present a protein intake greater than 1.2 g/kg/day or 25% of the total daily energy content compared to a normal protein diet, i.e., 0.8-1.2 g/kg/day or 15%-20% of the total energy content. Studies that evaluated test meals or diet within a period of less than 7 days and participants with diabetes, cancer, or other specific conditions were excluded from this review. The literature search was updated until November 2019 using the main databases available. Of a total of 4191 records, ten articles met the inclusion criteria and included a total of 1079 subjects. In six studies, participants experienced enhanced fullness or satiety in response to a high-dietary protein intake, of which four studies had an intervention period of 10-12 weeks. Our results suggest that among individuals with overweight or obesity, higher dietary protein intake may influence appetite sensations by enhancing fullness or satiety. The low level of evidence, due to the heterogeneity of the protocols and the high risk of bias, highlights the need for further studies to confirm these results.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32648023/"
+   }
+  ]
+ },
+ "card": {
+  "hash": "b23e532bfb9aafaa",
+  "title": "Does a protein‑rich breakfast really keep you full?",
+  "series": "Gym Myth Court",
+  "topic": "High‑Protein Breakfast Satiety Myth",
+  "slots": "07:17, 13:17 and 19:17 Cairo time (05:17, 11:17, 17:17 UTC)",
+  "hook": {
+   "device": "question",
+   "claim": "Does a protein-rich breakfast really keep you full?"
+  },
+  "scenes": [
+   {
+    "scene": 1,
+    "narration": "A clogged drain beside a clean sink.",
+    "visual_title": "Clogged vs Clear",
+    "visual_subtitle": "Flow state contrast",
+    "drawing": "lib100_019",
+    "drawing_text": "stickman holding a water bottle with a clock beside him, red drops",
+    "flags": [],
+    "lines": [
+     "A clogged drain beside a clean sink."
+    ]
+   },
+   {
+    "scene": 2,
+    "narration": "The myth: only a high‑protein breakfast keeps you full until lunch.",
+    "visual_title": "Breakfast Myth",
+    "visual_subtitle": "Protein vs carbs",
+    "drawing": "blk_myth_fact_split",
+    "drawing_text": "Two halves: what people say, and what the data says.",
+    "flags": [],
+    "lines": [
+     "The myth: only a high-protein breakfast keeps you",
+     "full until lunch."
+    ]
+   },
+   {
+    "scene": 3,
+    "narration": "I’ll show you how protein truly impacts hunger and a simple swap.",
+    "visual_title": "Simple Swap",
+    "visual_subtitle": "Add protein easily",
+    "drawing": "lib100_092",
+    "drawing_text": "stickman standing nervously at a gym entrance, red sweat drops",
+    "flags": [
+     "no drawing in the library matches this line"
+    ],
+    "lines": [
+     "I’ll show you how protein truly impacts hunger and a",
+     "simple swap."
+    ]
+   },
+   {
+    "scene": 4,
+    "narration": "Studies show 25‑30% of calories from protein suppresses appetite hormones more than carbs.",
+    "visual_title": "Hormone Impact",
+    "visual_subtitle": "Protein reduces hunger",
+    "drawing": "blk_food_grid",
+    "drawing_text": "Where protein actually comes from, with grams per serving.",
+    "flags": [],
+    "lines": [
+     "Studies show 25-30% of calories from protein",
+     "suppresses appetite hormones more than carbs."
+    ]
+   },
+   {
+    "scene": 5,
+    "narration": "Protein breakfast aids satiety, yet any balanced meal will do—got it? Follow for more.",
+    "visual_title": "Balanced Answer",
+    "visual_subtitle": "Any meal ok",
+    "drawing": "lib100_095",
+    "drawing_text": "stickman writing in a notebook with a pen, red tick",
+    "flags": [
+     "no drawing in the library matches this line"
+    ],
+    "lines": [
+     "Protein breakfast aids satiety, yet any balanced",
+     "meal will do-got it? Follow for more."
+    ]
+   }
+  ],
+  "flagged": 2
+ }
+}

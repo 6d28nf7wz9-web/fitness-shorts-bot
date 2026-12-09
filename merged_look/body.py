@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -151,6 +152,9 @@ def body_frame(t: float, seconds: float, reps: int, scene: str = "pushup", box=N
     return canvas
 
 
+CAMERA_ON = os.getenv("CAMERA", "1").strip().lower() not in ("0", "false", "no", "off")
+
+
 def render(out: Path, width: int, height: int, seconds: float, reps: int, fps: int = 30, plan=None, zoom: float = 1.0) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     command = [
@@ -173,7 +177,17 @@ def render(out: Path, width: int, height: int, seconds: float, reps: int, fps: i
                         drawing = seg.get("drawing") or ""
                         break
             if drawing:
-                image = drawing_frame(drawing, width, height)
+                image = None
+                if CAMERA_ON and plan:
+                    try:
+                        import camera
+
+                        image = camera.frame(t, plan, drawing_frame, (width, height))
+                    except Exception as err:  # a broken camera must never cost the video
+                        print("CAMERA: skipped - %s" % err)
+                        image = None
+                if image is None:
+                    image = drawing_frame(drawing, width, height)
             else:
                 image = body_frame(0.0, scene_seconds, scene_reps, scene=scene, box=box_for(width, height, zoom), phase=STATIC_PHASE)
                 image = image.resize((width, height), Image.LANCZOS).convert("RGB")

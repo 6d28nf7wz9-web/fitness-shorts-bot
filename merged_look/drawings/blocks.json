@@ -1,6 +1,6 @@
 {
  "version": 1,
- "count": 66,
+ "count": 68,
  "drawings": [
   {
    "id": "blk_amino_pool",
@@ -393,6 +393,29 @@
    "source": "diagram_library"
   },
   {
+   "id": "blk_fascicle",
+   "file": "blk_fascicle.png",
+   "text": "One fascicle, closer in: the bundle of fibres packed side by side.",
+   "tags": [
+    "bundle",
+    "closer",
+    "fascicle",
+    "fibres",
+    "metabolism",
+    "one",
+    "packed",
+    "side",
+    "the"
+   ],
+   "gate": [
+    "bundle",
+    "fascicle",
+    "fibre",
+    "muscle"
+   ],
+   "source": "diagram_library"
+  },
+  {
    "id": "blk_fat_vs_muscle",
    "file": "blk_fat_vs_muscle.png",
    "text": "Two tissues side by side: fibre packed muscle against fat cells.",
@@ -412,6 +435,31 @@
     "body",
     "fat",
     "muscle"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_fiber",
+   "file": "blk_fiber.png",
+   "text": "One fibre, closer still: striations, mitochondria, a nucleus at the edge.",
+   "tags": [
+    "closer",
+    "edge",
+    "fiber",
+    "fibre",
+    "metabolism",
+    "mitochondria",
+    "nucleus",
+    "one",
+    "still",
+    "striations",
+    "the"
+   ],
+   "gate": [
+    "fiber",
+    "fibre",
+    "muscle",
+    "striation"
    ],
    "source": "diagram_library"
   },

@@ -236,14 +236,26 @@ def hook_png(device: str, text: str, path: Path | str) -> str:
     return str(path)
 
 
+DASHES = {"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-",
+          "\u2015": "-", "\u2212": "-", "\u00a0": " "}
+
+
+def clean_text(text: str) -> str:
+    """The card font has no typographic dashes, so they become plain hyphens."""
+    return "".join(DASHES.get(ch, ch) for ch in str(text or ""))
+
+
 def claim_for(script: dict) -> str:
     """The words on the opening card: the episode's own claim, never a stock line."""
     scenes = script.get("scenes") or []
     first = scenes[0] if scenes else {}
     cartoon = first.get("cartoon") or {}
-    for candidate in (cartoon.get("hook_text"), first.get("visual_title"),
-                      script.get("title"), script.get("topic")):
-        text = " ".join(str(candidate or "").split())
+    # The claim card says what the episode claims, so the episode title wins: a
+    # scene headline can be a metaphor ("clogged vs clear") that means nothing on
+    # its own, and hook_text is the generator's note for the cartoon beat.
+    for candidate in (script.get("title"), first.get("visual_title"),
+                      cartoon.get("hook_text"), script.get("topic")):
+        text = " ".join(clean_text(candidate).split())
         if text:
             return text
     return ""
@@ -320,7 +332,9 @@ GATES = {
     "energy_arrows": "energy balance calories",
     "error_bars": "spread error result study",
     "evidence_pyramid": "evidence study review trial",
+    "fascicle": "muscle fibre fascicle bundle",
     "fat_vs_muscle": "muscle fat body",
+    "fiber": "muscle fibre fiber striation",
     "fibre_types": "fibre fibers twitch muscle training",
     "food_grid": "protein food serving grams eat",
     "forest_plot": "study studies effect meta",
