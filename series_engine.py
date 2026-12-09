@@ -35,7 +35,25 @@ SERIES = {
         "Why genetics change the pace of muscle growth",
         "How to judge fitness claims without comparing physiques",
     ],
+    "Diet Basics": [
+        "Protein first: how much you need a day and why it comes before everything else",
+        "Calories decide weight: the one number behind fat loss and gain",
+        "Spread protein across every meal instead of eating it all at dinner",
+        "Fibre and vegetables: the cheap way to stay full",
+        "Water: how much you actually need",
+        "Liquid calories: the drinks that quietly add hundreds",
+        "Meal prep: decide your food once instead of every hungry moment",
+        "Sugar and ultra-processed food: what to limit without panic",
+        "Eating out and weekends: the 80/20 rule that survives real life",
+        "How to read a nutrition label in ten seconds",
+        "Portion size: why healthy food still adds up",
+        "Slow eating: why the speed of a meal changes how much you eat",
+        "Carbohydrates: what they do for training and when they matter",
+        "Dietary fat: the amount you need and the kind to favour",
+        "Weekly check-in: how to tell if your eating plan is working",
+    ],
 }
+
 
 # Once every planned episode has been published, keep the series format but
 # ask the writer for a genuinely new subtopic instead of wrapping to episode 1.
@@ -55,7 +73,30 @@ RENEWAL_ANGLES = {
         "a new evidence-based question about natural progress, training, "
         "recovery, genetics, or supplement claims"
     ),
+    "Diet Basics": "a new evidence-based everyday eating tip, no fad diets",
 }
+
+# Opening line per Diet Basics episode, in the approved hook shape: a plain fact
+# from ordinary life (never the topic), two things that differ in state, then the
+# fitness point as the second scene. Offered to the writer as the starting idea.
+DIET_HOOKS = [
+    ("A full tank gets you across town.", "a full tank|an empty tank"),
+    ("A bank account only counts what comes in and out.", "money in and out|a balanced account"),
+    ("One big delivery leaves the shelves empty all day.", "stocked shelves|empty shelves"),
+    ("A sponge soaks up what a flat cloth leaves.", "a dry sponge|a soaked sponge"),
+    ("A wilted plant needs water, a watered one stands.", "a wilted plant|a watered plant"),
+    ("A bath keeps rising while the drain stays shut.", "an open drain|a shut drain"),
+    ("A packed bag by the door beats a rushed morning.", "a packed bag|an empty bag"),
+    ("A clean engine runs where a clogged one coughs.", "a clean engine|a clogged engine"),
+    ("A phone on charger overnight starts full.", "a charged phone|a dead phone"),
+    ("A sealed box tells you what is inside.", "a labelled box|a blank box"),
+    ("A glass that is too small spills when poured.", "a full glass|an overflowing glass"),
+    ("A slow tap fills the cup, a fast one floods it.", "a slow tap|a flooding tap"),
+    ("A fire needs fuel, but too much smothers it.", "a bright fire|a smothered fire"),
+    ("A gear without oil grinds, with oil it turns.", "an oiled gear|a dry gear"),
+    ("A car needs a service before it stalls.", "a serviced car|a stalled car"),
+]
+
 
 
 def _uploads():
@@ -73,7 +114,7 @@ CYCLE_SLOTS = 10
 # Series the channel is steering away from: measured weakest on views, so it takes
 # no slot in the cycle until a measured video earns one back. It stays a valid
 # series name, so an approved script can still name it.
-PAUSED_SERIES = {"Hormone Lab"}
+PAUSED_SERIES = {"Hormone Lab", "Diet Basics"}  # Diet Basics waits for the owner's start date
 
 
 def _series_weights():
@@ -151,6 +192,11 @@ def next_episode():
     episode_number = completed[name] + 1
     if completed[name] < len(SERIES[name]):
         topic = SERIES[name][completed[name]]
+        if name == "Diet Basics":
+            line, contrast = DIET_HOOKS[completed[name]]
+            first, second = contrast.split("|")
+            topic += (". Suggested opening (adjust the wording, keep the shape): "
+                      '"%s" with hook_contrast "%s" and "%s"' % (line, first, second))
     else:
         topic = (
             f"Fresh angle: {RENEWAL_ANGLES[name]}. "

@@ -786,7 +786,7 @@ def validate(data):
             return f"missing key: {key}"
 
     if data.get("series") not in SERIES:
-        return "series must be one of the four approved FitFuel series"
+        return "series must be one of the approved FitFuel series"
 
     if (
         not isinstance(data["scenes"], list)
