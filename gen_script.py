@@ -664,11 +664,19 @@ STRICT SCRIPT RULES:
 - Use numbers only when reliable and useful.
 - Never invent studies or statistics.
 - No long intro, greeting, recap, generic like-and-subscribe,
-  or spoken disclaimer. The final scene MUST include a natural topic-specific
-  question mark and the exact word "follow" with a brief FitFuel invitation.
+  or spoken disclaimer. The final scene ends on the claim itself: no follow
+  invitation, no call to action, no question asking for comments.
+- Every spoken line must be something a person says out loud. Never describe
+  the picture ("beside", "next to", "on the left", "on the right", "shows",
+  "we see", "you see", "diagram", "graphic", "on screen", "label"), and never
+  open a line with a promise ("you will learn", "I'll show you", "let's look",
+  "here's what", "I'll explain").
+- At least one scene carries a real number: a figure, a percentage or a
+  counted quantity that the research supports.
 - Before returning, verify: 4-5 scenes, 50-55 total narration words,
-  first scene 4-9 words, final scene has "?" and "follow", and sources
-  are selected only from the supplied PMID list.
+  first scene 4-9 words, at least one number in the narration, no call to
+  action and no picture description in any line, and sources selected only
+  from the supplied PMID list.
 - Title must accurately match the video, include the main topic naturally, and stay within 60 characters.
 - Front-load the clearest topic phrase; create curiosity through a specific viewer problem or useful payoff, never misleading clickbait.
 - Make each title distinct from recent uploads; avoid generic titles such as "Build Muscle Faster" without a specific angle.
@@ -849,10 +857,6 @@ def validate(data):
         return "maximum 5 references"
 
     total_words = sum(word_counts)
-
-    final_line = str(data["scenes"][-1].get("narration", "")).lower()
-    if "?" not in final_line or not any(word in final_line for word in ("follow", "next episode", "next part")):
-        return "final scene needs a comment question and a short follow invitation"
 
     if not 45 <= total_words <= 68:
         return (
