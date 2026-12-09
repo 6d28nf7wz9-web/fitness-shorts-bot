@@ -161,6 +161,20 @@ def main() -> int:
         for reason in entry["flags"]:
             md.append("FLAG: %s" % reason)
         md.append("")
+    # What the cited paper says it found. A claim is cleared against its source,
+    # so the source's own conclusion belongs on the card next to the line.
+    sources = script.get("references") or []
+    if sources:
+        md.append("## Sources")
+        for source in sources:
+            abstract = str(source.get("abstract") or "")
+            marker = max(abstract.upper().rfind("CONCLUSIONS:"), abstract.upper().rfind("CONCLUSION:"))
+            conclusion = abstract[marker:].strip() if marker != -1 else abstract[-420:].strip()
+            md.append("")
+            md.append("PMID %s, %s (%s)" % (source.get("pmid", ""), source.get("title", ""), source.get("year", "")))
+            md.append("")
+            md.append("Concluded: %s" % conclusion)
+        md.append("")
     (OUT / ("%s.md" % card["hash"])).write_text("\n".join(md) + "\n", encoding="utf-8")
     build_sheet(card, tiles, OUT / ("%s.png" % card["hash"]))
 

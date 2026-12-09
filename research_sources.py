@@ -8,6 +8,27 @@ HEADERS={"User-Agent":"FitFuelEducationalBot/1.0 (fitness evidence research)"}
 def clean(s):
     return re.sub(r"\\s+"," ",str(s or "")).strip()
 
+def with_conclusion(abstract, limit=1800):
+    """Keep the paper's own conclusion when the abstract has to be cut.
+
+    A blind cut at 1800 characters dropped the one sentence that says what the
+    paper found. The starch review ends "Sufficient evidence was not found to
+    suggest how these structural factors influence appetite"; the writer never
+    saw that, and staged an episode titled Why Whole Starches Control Your
+    Hunger. The head keeps the design, the conclusion keeps the claim honest.
+    """
+    text = clean(abstract)
+    if len(text) <= limit:
+        return text
+    marker = -1
+    for name in ("CONCLUSIONS:", "CONCLUSION:", "INTERPRETATION:"):
+        marker = text.upper().rfind(name)
+        if marker != -1:
+            break
+    tail = text[marker:] if marker != -1 else text[-600:]
+    head = text[: max(0, limit - len(tail) - 6)]
+    return head + " [...] " + tail
+
 def fetch_pubmed(topic, limit=5):
     """Search PubMed and return verified PMID/title/year/DOI/abstract records."""
     if not topic: return []
@@ -35,7 +56,7 @@ def fetch_pubmed(topic, limit=5):
             for aid in article.findall(".//ArticleId"):
                 if aid.attrib.get("IdType")=="doi":doi=clean(aid.text);break
             if pmid and title:
-                out.append({"pmid":pmid,"title":title,"journal":journal,"year":year,"doi":doi,"abstract":abstract[:1800],
+                out.append({"pmid":pmid,"title":title,"journal":journal,"year":year,"doi":doi,"abstract":with_conclusion(abstract),
                   "url":"https://pubmed.ncbi.nlm.nih.gov/"+pmid+"/"})
         return out
     except Exception as exc:

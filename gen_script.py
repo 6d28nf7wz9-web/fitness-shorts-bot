@@ -265,6 +265,20 @@ def recent_subjects(days=RECENT_DAYS):
     return seen
 
 
+def evidence_snippet(abstract, head=320, tail=520):
+    """The paper's opening and its conclusion.
+
+    The prompt used to show only the first 420 characters, which is the design
+    and never the finding. A writer that cannot see the conclusion claims
+    whatever the title suggests: on 2026-12-09 it wrote an appetite episode from
+    a paper whose conclusion says the appetite evidence was not sufficient.
+    """
+    text = str(abstract or "").strip()
+    if len(text) <= head + tail + 6:
+        return text
+    return text[:head] + " [...] " + text[-tail:]
+
+
 def load_used():
     data = load_json("used_topics.json", [])
 
@@ -605,7 +619,7 @@ def build_prompt(content_type, used, trends, memory, research, series=None, rece
         )
 
     research_block = chr(10).join(
-        f"- PMID {p['pmid']} | {p.get('title', '')} | {p.get('journal', '')} ({p.get('year', '')}) | DOI: {p.get('doi') or 'none'} | Abstract: {str(p.get('abstract', '')).strip()[:420]}"
+        f"- PMID {p['pmid']} | {p.get('title', '')} | {p.get('journal', '')} ({p.get('year', '')}) | DOI: {p.get('doi') or 'none'} | Abstract: {evidence_snippet(p.get('abstract', ''))}"
         for p in research[:4]
     ) or "No PubMed records retrieved. Never fabricate a citation and never write the episode without one: if the source list above is empty, keep every claim general and uncontested."
 

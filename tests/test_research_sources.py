@@ -1,5 +1,6 @@
 import unittest
-from research_sources import references_block, queries_for_topic
+from research_sources import references_block, queries_for_topic, with_conclusion
+from gen_script import evidence_snippet
 
 class PubMedReferenceTests(unittest.TestCase):
     def test_reference_has_pubmed_link_and_pmid(self):
@@ -19,5 +20,38 @@ class PubMedReferenceTests(unittest.TestCase):
 
     def test_an_unmatched_angle_still_asks_one_query(self):
         self.assertEqual(len(queries_for_topic("something else entirely")),1)
+
+
+class ConclusionPreservationTests(unittest.TestCase):
+    """A cut abstract must keep the sentence that says what the paper found."""
+
+    def test_a_long_abstract_keeps_its_conclusion(self):
+        abstract = ("RESULTS: " + "glucose fell in the pooled trials. " * 80
+                    + "CONCLUSIONS: The manipulation of microstructures may improve glycemia, "
+                      "and sufficient evidence was not found for appetite.")
+        kept = with_conclusion(abstract)
+        self.assertLessEqual(len(kept), 1900)
+        self.assertIn("sufficient evidence was not found for appetite", kept)
+
+    def test_a_short_abstract_is_untouched(self):
+        abstract = "CONCLUSIONS: Protein at breakfast did not change total intake."
+        self.assertEqual(with_conclusion(abstract), abstract)
+
+    def test_an_abstract_without_a_conclusion_label_keeps_its_ending(self):
+        abstract = "RESULTS: " + "hunger scores were unchanged. " * 100
+        kept = with_conclusion(abstract)
+        self.assertTrue(kept.endswith("hunger scores were unchanged."))
+
+
+class WriterSeesTheConclusionTests(unittest.TestCase):
+    def test_the_writer_is_shown_the_papers_ending(self):
+        abstract = "BACKGROUND: " + "starch structure matters. " * 60 + "CONCLUSIONS: appetite evidence was not sufficient."
+        snippet = evidence_snippet(abstract)
+        self.assertIn("appetite evidence was not sufficient", snippet)
+        self.assertLess(len(snippet), 900)
+
+    def test_a_short_abstract_is_shown_whole(self):
+        abstract = "CONCLUSIONS: twice a week grew more than once at equal volume."
+        self.assertEqual(evidence_snippet(abstract), abstract)
 
 if __name__ == "__main__": unittest.main()
