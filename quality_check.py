@@ -11,17 +11,16 @@ def words(s):
     return set(re.findall(r"[a-z]{3,}", str(s).lower()))
 
 
-def main():
-    script_path = "output/script.json"
-    clip_path = "output/clips_info.json"
-    if not os.path.exists(script_path):
-        raise SystemExit("Missing output/script.json")
-    with open(script_path, encoding="utf-8") as f:
-        script = json.load(f)
+def script_problems(script: dict) -> list[str]:
+    """The script-level rules a video must pass before it can be uploaded.
 
-    scenes = script.get("scenes", [])
+    Kept in one place so staging runs the same checks as the publish gate: a
+    script that cannot publish must never reach the owner for clearance. On
+    2026-12-09 a cleared episode failed here at 19:17 and the slot went empty,
+    because staging and publishing disagreed about the limits.
+    """
+    scenes = script.get("scenes", []) or []
     errors = []
-    warnings = []
     if not 4 <= len(scenes) <= 5:
         errors.append(f"Short must have 4-5 scenes, found {len(scenes)}")
     total = sum(len(str(s.get("narration", "")).split()) for s in scenes)
@@ -36,6 +35,20 @@ def main():
             errors.append(f"Hook has {hook} words; expected 4-12")
     if len(str(script.get("title", ""))) > 60:
         errors.append("Title exceeds 60 characters")
+    return errors
+
+
+def main():
+    script_path = "output/script.json"
+    clip_path = "output/clips_info.json"
+    if not os.path.exists(script_path):
+        raise SystemExit("Missing output/script.json")
+    with open(script_path, encoding="utf-8") as f:
+        script = json.load(f)
+
+    scenes = script.get("scenes", [])
+    errors = script_problems(script)
+    warnings = []
 
     if not os.path.exists(clip_path):
         errors.append("Clip metadata is missing; refusing to pass the quality gate before footage verification.")

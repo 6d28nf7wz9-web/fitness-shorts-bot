@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "merged_look"))
 
 import blocks  # noqa: E402
+import quality_check  # noqa: E402
 import drawings  # noqa: E402
 import review_gate  # noqa: E402
 
@@ -89,6 +90,14 @@ def build_sheet(card: dict, tiles: list[tuple[str, Image.Image]], path: Path) ->
 
 def main() -> int:
     script = json.loads((ROOT / "output" / "script.json").read_text(encoding="utf-8"))
+    # The same rules the publish gate applies, run here first: a script that
+    # cannot publish must not be offered for clearance.
+    problems = quality_check.script_problems(script)
+    if problems:
+        print("STAGE FAIL: this script cannot pass the publish gate:")
+        for problem in problems:
+            print("  %s" % problem)
+        return 1
     scenes = script.get("scenes") or []
     seed = str(script.get("topic") or script.get("title") or "")
     picks = drawings.mixed_plan(scenes, seed=seed, root=ROOT / "merged_look")

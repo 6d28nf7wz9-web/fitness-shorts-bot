@@ -901,10 +901,10 @@ def validate(data):
 
     total_words = sum(word_counts)
 
-    if not 45 <= total_words <= 68:
+    if not 45 <= total_words <= 65:
         return (
             f"narration is {total_words} words "
-            "(target 45-68)"
+            "(target 45-65; the publish gate rejects anything longer)"
         )
 
     if not 4 <= word_counts[0] <= 9:
