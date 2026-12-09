@@ -205,7 +205,11 @@ def main():
         print("No upload history yet; nothing to sync.")
         return
 
-    end = date.today() - timedelta(days=2)  # Analytics data can lag.
+    # Analytics data can lag, so the default window ends two days back. A read of
+    # the newest uploads can ask for a shorter lag; the rows that exist are what
+    # the API has processed, and the report says which windows are incomplete.
+    lag_days = max(int(os.getenv("ANALYTICS_LAG_DAYS", "2") or 2), 0)
+    end = date.today() - timedelta(days=lag_days)
     start = end - timedelta(days=WINDOW_DAYS - 1)
     print(f"Analytics window: {start} -> {end}")
     api = build("youtubeAnalytics", "v2", credentials=get_credentials())

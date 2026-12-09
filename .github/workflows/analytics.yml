@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "35 14 * * *"
   workflow_dispatch:
+    inputs:
+      lag_days:
+        description: "Days to hold back from today, because Analytics lags. 2 is the default; 0 reads the newest uploads."
+        required: false
+        type: string
+        default: "2"
 
 permissions:
   contents: write
@@ -22,6 +28,7 @@ jobs:
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       EXPECTED_YOUTUBE_CHANNEL_ID: UC9t30aJ_9gSxrNaBhFvRnEg
       ANALYTICS_WINDOW_DAYS: "28"
+      ANALYTICS_LAG_DAYS: ${{ inputs.lag_days || '2' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
