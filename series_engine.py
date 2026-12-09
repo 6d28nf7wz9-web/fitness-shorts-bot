@@ -178,12 +178,47 @@ def series_cycle(weights=None):
     return cycle
 
 
+# Owner's instruction, 2026-12-09: Diet Basics starts Thursday 2026-12-10 at the
+# 07:17 Cairo slot (05:17 UTC) and takes every slot except the 13:17 cinematic
+# one until all 15 episodes are out; then the normal rotation resumes.
+DIET_SERIES = "Diet Basics"
+DIET_START_UTC = "2026-12-10T05:00:00+00:00"
+DIET_CINEMATIC_HOUR = 11  # UTC, same slot choose_look.py keeps for the cinematic test
+
+
+def _diet_episode(uploads, now=None):
+    """(series, episode, topic) when this slot belongs to Diet Basics, else None."""
+    from datetime import datetime, timezone
+    now = now or datetime.now(timezone.utc)
+    if now < datetime.fromisoformat(DIET_START_UTC):
+        return None
+    done = sum(1 for item in uploads if item.get("series") == DIET_SERIES)
+    if done >= len(SERIES[DIET_SERIES]):
+        return None
+    try:
+        from publish_due import latest_slot
+        slot = latest_slot(now)
+    except Exception:
+        slot = None
+    if slot is not None and slot.hour == DIET_CINEMATIC_HOUR:
+        return None
+    line, contrast = DIET_HOOKS[done]
+    first, second = contrast.split("|")
+    topic = (SERIES[DIET_SERIES][done]
+             + ". Suggested opening (adjust the wording, keep the shape): "
+             + '"%s" with hook_contrast "%s" and "%s"' % (line, first, second))
+    return DIET_SERIES, done + 1, topic
+
+
 def next_episode():
     """Pick the series for the next Short from the weighted cycle, then its next topic.
 
     Only recorded uploads advance the cycle, so previews never shift it.
     """
     uploads = _uploads()
+    diet = _diet_episode(uploads)
+    if diet:
+        return diet
     used = sum(1 for item in uploads if item.get("status", "uploaded") == "uploaded")
     cycle = series_cycle()
     name = cycle[used % len(cycle)]

@@ -48,6 +48,10 @@ total = round(acc, 2)
 # The script generator allows four or five scenes, so nothing here may assume five.
 LAST = len(scenes) - 1
 
+# Diet Basics is not a 30-day push-up programme, so the programme furniture
+# (day counter, cumulative chart, "30-DAY BODY") is left off its videos.
+DIET = str(script.get("series") or "") == "Diet Basics"
+
 PAPER, INK, RED, MUTED = "#FCFBF9", "#16181C", "#D62027", "#73737a"
 
 from captions import caption_plan  # noqa: E402  (merged_look is on the path)
@@ -85,6 +89,21 @@ if LOOK == "lib_a":
     else:
         print("DRAWINGS: skipped - %d drawings for %d scenes" % (len(picks), len(plan)))
 
+    # Diet Basics opens on an ordinary-life object pair drawn for that episode's
+    # hook, so the first scene shows the contrast the narration states.
+    if DIET and plan:
+        try:
+            episode = int(script.get("episode_number") or 0)
+        except (TypeError, ValueError):
+            episode = 0
+        hook_file = ROOT / "drawings" / ("hook_%02d.png" % episode)
+        if 1 <= episode <= 15 and hook_file.exists():
+            plan[0]["drawing"] = str(hook_file)
+            plan[0]["drawing_id"] = "hook_%02d" % episode
+            print("HOOK DRAWING: hook_%02d" % episode)
+        else:
+            print("HOOK DRAWING: none for episode %s" % episode)
+
 (OUT / "assets" / "body_plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
 
 def title_size(title):
@@ -102,7 +121,7 @@ def title_size(title):
 scene_html = []
 for i, (scene, start, dur) in enumerate(zip(scenes, starts, durations)):
     extra = ""
-    if i == LAST:
+    if i == LAST and not DIET:
         bars = [("D1", 20), ("D7", 140), ("D14", 280), ("D30", 600)]
         rows = []
         for name, value in bars:
@@ -143,19 +162,21 @@ for i in range(len(scenes)):
     else:
         tl.append(f'  tl.fromTo("#day{i}", {{ y: 60, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {starts[i]});')
         tl.append(f'  tl.fromTo("#sub{i}", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }}, {round(starts[i] + 0.18, 2)});')
-tl.append(f'  tl.to("#body", {{ scale: 0.55, transformOrigin: "100% 100%", duration: 0.55, ease: "power2.inOut" }}, {round(starts[LAST] - 0.15, 2)});')
+if not DIET:  # the shrink only makes room for the chart Diet Basics does not show
+    tl.append(f'  tl.to("#body", {{ scale: 0.55, transformOrigin: "100% 100%", duration: 0.55, ease: "power2.inOut" }}, {round(starts[LAST] - 0.15, 2)});')
 tl.append('  tl.fromTo("#pfill", { width: 0 }, { width: 1080, duration: %s, ease: "none" }, 0);' % total)
 tl.append('  tl.fromTo("#railfill", { height: 0 }, { height: 1100, duration: %s, ease: "none" }, 0);' % total)
-tl.append('  const counterObj = { v: 0 };')
-tl.append(
-    f'  tl.to(counterObj, {{ v: 15, duration: {round(starts[LAST] - starts[0] - 1.0, 2)}, ease: "none", '
-    f'onUpdate: () => {{ document.getElementById("counter").textContent = String(Math.round(counterObj.v)).padStart(2, "0"); }} }}, {round(starts[0] + 0.4, 2)});'
-)
-tl.append(
-    f'  tl.fromTo(".bar", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.55, ease: "power3.out", stagger: 0.16, '
-    f'transformOrigin: "bottom center" }}, {round(starts[LAST] + 1.0, 2)});'
-)
-tl.append(f'  tl.fromTo(".bar-value", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, stagger: 0.16 }}, {round(starts[LAST] + 1.35, 2)});')
+if not DIET:
+    tl.append('  const counterObj = { v: 0 };')
+    tl.append(
+        f'  tl.to(counterObj, {{ v: 15, duration: {round(starts[LAST] - starts[0] - 1.0, 2)}, ease: "none", '
+        f'onUpdate: () => {{ document.getElementById("counter").textContent = String(Math.round(counterObj.v)).padStart(2, "0"); }} }}, {round(starts[0] + 0.4, 2)});'
+    )
+    tl.append(
+        f'  tl.fromTo(".bar", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.55, ease: "power3.out", stagger: 0.16, '
+        f'transformOrigin: "bottom center" }}, {round(starts[LAST] + 1.0, 2)});'
+    )
+    tl.append(f'  tl.fromTo(".bar-value", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, stagger: 0.16 }}, {round(starts[LAST] + 1.35, 2)});')
 for i, cap in enumerate(caps):
     # The whole line lands together: a viewer reads the phrase, and the red
     # highlight alone follows the voice. A word-by-word reveal left stills
@@ -224,9 +245,9 @@ html = f"""<!doctype html>
       <div class="topbar"></div>
       <div class="progress"><div class="progress-fill" id="pfill"></div></div>
       <div class="kicker">FITFUEL</div>
-      <div class="series">30-DAY BODY</div>
+      {"" if DIET else '<div class="series">30-DAY BODY</div>'}
       <div class="rail"><div class="rail-fill" id="railfill"></div><div class="rail-cap">D30</div></div>
-      <div class="reps"><span class="reps-num" id="counter">00</span><span class="reps-label">{UNIT_LABEL}</span></div>
+      {"" if DIET else f'<div class="reps"><span class="reps-num" id="counter">00</span><span class="reps-label">{UNIT_LABEL}</span></div>'}
       <video id="body" class="clip" src="assets/body_short.mp4" data-start="0" data-duration="{total}" data-track-index="1" muted playsinline></video>
 {"".join(scene_html)}
 {"".join(cap_html)}
