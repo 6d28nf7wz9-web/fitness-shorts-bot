@@ -707,6 +707,10 @@ STRICT SCRIPT RULES:
 - Never give a dose, a protocol, a cycle or a routine instruction. No
   "take 600 mg", no "each day for a month", no "try X for four weeks". State
   what the research found, not what the viewer should swallow or schedule.
+- Only state what the cited study actually shows, in the population it studied.
+  If the evidence comes from a clinical or injured group, either say so in the
+  video ("in athletes recovering from concussion") or pick another subject.
+  Never stretch a narrow finding into general training advice.
 - Do not build the episode on any subject listed as covered in the last seven
   days. Choose a different subject for this episode.
 - Before returning, verify: 4-5 scenes, 50-55 total narration words,
