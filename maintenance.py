@@ -43,7 +43,7 @@ def main():
     yt = client()
 
     records = []
-    resp = yt.videos().list(part="snippet,status,contentDetails", id=",".join(ids)).execute()
+    resp = yt.videos().list(part="snippet,status,contentDetails,statistics", id=",".join(ids)).execute()
     for item in resp.get("items", []):
         sn = item.get("snippet", {})
         records.append({
@@ -58,10 +58,15 @@ def main():
             "privacyStatus": item.get("status", {}).get("privacyStatus"),
             "madeForKids": item.get("status", {}).get("madeForKids"),
             "duration": item.get("contentDetails", {}).get("duration"),
+            # The channel's own view count, so a pair of copies can be compared
+            # before either is removed.
+            "views": int((item.get("statistics") or {}).get("viewCount") or 0),
+            "likes": int((item.get("statistics") or {}).get("likeCount") or 0),
+            "comments": int((item.get("statistics") or {}).get("commentCount") or 0),
             "thumbnail": (sn.get("thumbnails") or {}).get("maxres", {}).get("url")
                          or (sn.get("thumbnails") or {}).get("high", {}).get("url"),
         })
-        print(f"described {item['id']}: {sn.get('title')!r} ({len(sn.get('description') or '')} chars)")
+        print(f"described {item['id']}: {sn.get('title')!r} views={(item.get('statistics') or {}).get('viewCount')}")
     missing = set(ids) - {r["id"] for r in records}
     for vid in missing:
         print(f"not found: {vid}")
