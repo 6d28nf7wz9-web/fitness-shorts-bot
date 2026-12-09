@@ -1349,19 +1349,26 @@ def d_hunger_scale(d, box, t, dur):
         x = left + (right - left) * i / 10
         h = 26 if i % 5 == 0 else 14
         d.line([x, y - h, x, y + h], fill=lerp(BG, DIM, p), width=4)
-    label(d, "0", left, y + 56, font(FONT_B, 26), DIM, p)
-    label(d, "100", right, y + 56, font(FONT_B, 26), DIM, p)
-    before = left + (right - left) * 0.5
-    after = left + (right - left) * 0.43
-    d.line([before, y - 96, before, y - 30], fill=lerp(BG, (150, 156, 168), ease((t - 0.5) / 0.4)), width=5)
-    label(d, "BEFORE", before - 74, y - 136, font(FONT_B, 24), (150, 156, 168), ease((t - 0.5) / 0.4))
+    label(d, "0", left, y + 70, font(FONT_B, 26), DIM, p)
+    label(d, "100", right, y + 70, font(FONT_B, 26), DIM, p)
+    before = left + (right - left) * 0.56
+    after = left + (right - left) * 0.42
+    # Two labels, each pinned to its own tick from the outside, so they can never
+    # run together at slot size.
+    for cx, text, col, start in ((before, "BEFORE", (150, 156, 168), 0.5), (after, "AFTER", ORANGE, 1.0)):
+        q = ease((t - start) / 0.5)
+        if q <= 0:
+            continue
+        f = font(FONT_B, 26)
+        w = d.textlength(text, font=f)
+        # BEFORE sits further right on the scale, so its label goes outward
+        # to the right and AFTER's goes outward to the left.
+        tx = cx + 12 if text == "BEFORE" else cx - w - 12
+        label(d, text, tx + w / 2, y - 150, f, col, q)
+    d.line([before, y - 96, before, y - 34], fill=lerp(BG, (150, 156, 168), ease((t - 0.5) / 0.4)), width=5)
     q = ease((t - 1.0) / 0.5)
     if q > 0:
-        d.line([after, y - 96, after, y - 30], fill=lerp(BG, ORANGE, q), width=7)
-        label(d, "AFTER", after + 76, y - 136, font(FONT_B, 24), ORANGE, q)
-        d.line([before - 6, y - 190, after + 6, y - 190], fill=lerp(BG, ORANGE, q), width=5)
-        d.line([after + 6, y - 190, after + 24, y - 200], fill=lerp(BG, ORANGE, q), width=5)
-        d.line([after + 6, y - 190, after + 24, y - 180], fill=lerp(BG, ORANGE, q), width=5)
+        d.line([after, y - 96, after, y - 34], fill=lerp(BG, ORANGE, q), width=7)
     chip(d, (x0 + x1) / 2, y0 + 60, "HUNGER SCORE, 7 POINTS DOWN", font(FONT_B, 30), p=ease(t / 0.5))
 
 
@@ -1380,9 +1387,9 @@ def d_appetite_hormones(d, box, t, dur):
         label(d, name, cx - 240, yy - 22, font(FONT_B, 34), INK, p)
         label(d, note, cx - 240, yy + 18, font(FONT_R, 24), DIM, p)
         # A flat line, then an arrow that clearly goes down (fell) or up (rose).
-        d.line([cx + 60, yy, cx + 330, yy], fill=lerp(BG, (96, 102, 114), p), width=5)
-        ax = cx + 330
-        reach = 74 * p
+        ax = cx + 330 if direction < 0 else cx + 236
+        d.line([cx + 60, yy, ax, yy], fill=lerp(BG, (96, 102, 114), p), width=5)
+        reach = 62 * p
         tip_y = yy - direction * reach
         d.line([ax, yy, ax, tip_y], fill=lerp(BG, col, p), width=10)
         head = 26

@@ -128,6 +128,7 @@ GEMINI_REQUEST_TIMEOUT_MS = _positive_int_env("GEMINI_REQUEST_TIMEOUT_MS", 45000
 GEMINI_MAX_MODELS = _positive_int_env("GEMINI_MAX_MODELS", 3)
 GEMINI_MAX_GENERATION_ATTEMPTS = _positive_int_env("GEMINI_MAX_GENERATION_ATTEMPTS", 3)
 
+from script_quality import narration_problems
 from series_engine import next_episode, SERIES as SERIES_PLAN
 from topic_intelligence import recommend_topics, hook_learning
 
@@ -875,6 +876,10 @@ def validate(data):
         return "hook starts with a generic greeting/setup; lead with the viewer problem or payoff"
     if hook.endswith("?") and len(hook.split()) < 5:
         return "hook question is too short to establish a specific curiosity"
+
+    narration = narration_problems(data["scenes"])
+    if narration:
+        return narration[0]
 
     packaging_problem = validate_packaging(data["title"], data["topic"], data["description"])
     if packaging_problem:
