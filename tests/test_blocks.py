@@ -49,11 +49,19 @@ def test_hook_rotation_moves_between_videos():
 
 
 def test_claim_comes_from_the_episode():
+    # The episode title is the claim; a scene headline can be a metaphor
+    # ("clogged vs clear") that means nothing as an opening card.
     script = {"title": "The 30 Gram Rule", "topic": "protein",
               "scenes": [{"visual_title": "30 g per meal", "cartoon": {"hook_text": "30 g PER MEAL"}}]}
-    assert blocks.claim_for(script) == "30 g PER MEAL"
+    assert blocks.claim_for(script) == "The 30 Gram Rule"
+    assert blocks.claim_for({"scenes": [{"visual_title": "30 g per meal"}]}) == "30 g per meal"
+    assert blocks.claim_for({"scenes": [{"cartoon": {"hook_text": "30 g PER MEAL"}}]}) == "30 g PER MEAL"
     assert blocks.claim_for({"title": "Fibre", "scenes": [{}]}) == "Fibre"
     assert blocks.claim_for({"scenes": []}) == ""
+
+
+def test_typographic_dashes_never_reach_the_card():
+    assert blocks.clean_text("protein\u2011rich \u2014 test\u00a0here") == "protein-rich - test here"
 
 
 def test_a_claim_block_needs_a_scene_about_its_claim():
