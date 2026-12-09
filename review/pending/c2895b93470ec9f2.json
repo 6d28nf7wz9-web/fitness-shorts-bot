@@ -1,0 +1,95 @@
+{
+ "hash": "c2895b93470ec9f2",
+ "staged_at": "2026-12-09T14:30:36+00:00",
+ "title": "Coffee to fix tiredness can wreck sleep",
+ "series": "Natural vs Enhanced",
+ "topic": "Tired Day Coffee Trap",
+ "scenes": 5,
+ "script": {
+  "series": "Natural vs Enhanced",
+  "topic": "Tired Day Coffee Trap",
+  "title": "Coffee to fix tiredness can wreck sleep",
+  "description": "Series: Natural vs Enhanced\nLearn why using caffeine to rescue a tired day can make falling and staying asleep harder that night. Follow FitFuel for practical natural recovery choices that support training.\n\n#caffeine #sleepquality #naturaltraining #recovery #training #Shorts\n\nGeneral fitness information, not medical advice. Consult a qualified professional if you have a health concern.\n\n\n\nSCIENTIFIC REFERENCES (PubMed):\n1. The effect of caffeine on subsequent sleep: A systematic review and meta-analysis. (Sleep medicine reviews, 2023). PMID: 36870101. DOI: 10.1016/j.smrv.2023.101764. https://pubmed.ncbi.nlm.nih.gov/36870101/\n\nEducational illustrations; not medical advice.",
+  "hashtags": [
+   "caffeine",
+   "sleepquality",
+   "naturaltraining",
+   "recovery",
+   "training"
+  ],
+  "sources": [
+   "36870101"
+  ],
+  "scenes": [
+   {
+    "narration": "Coffee to fix tiredness just moves the problem to tonight.",
+    "visual_title": "The top up",
+    "visual_subtitle": "tiredness moved to tonight",
+    "visual_type": "process",
+    "visual_instruction": "Stickman holding a coffee cup with a clock showing the afternoon; the cup is the top up, the clock is the night it costs.",
+    "anatomy_focus": null,
+    "keyword": "smartphone charging on kitchen counter cooking | meal prep kitchen counter smartphone charging",
+    "hook_contrast": [
+     "fully charged phone battery",
+     "dead phone battery"
+    ],
+    "drawing": "lib100_059"
+   },
+   {
+    "narration": "Caffeine to rescue poor sleep can impair your following night of sleep.",
+    "visual_title": "Caffeine Rescue Backfires",
+    "visual_subtitle": "Tiredness fix harms tonight",
+    "visual_type": "recovery_sleep",
+    "visual_instruction": "Athlete in bed at night tossing under a blanket while a coffee cup sits on the nightstand, a clock moving past bedtime, labels reading caffeine intake and restless sleep, slow movement as the athlete turns over repeatedly.",
+    "anatomy_focus": null,
+    "keyword": "athlete drinking coffee before bed workout recovery | coffee cup on nightstand at night sleep | gym athlete tired morning workout exercise",
+    "drawing": "blk_sleep_bar"
+   },
+   {
+    "narration": "A review of 24 studies linked caffeine for tiredness with harder sleep onset.",
+    "visual_title": "24 Studies, One Pattern",
+    "visual_subtitle": "Caffeine makes falling asleep harder",
+    "visual_type": "recovery_sleep",
+    "visual_instruction": "Person lying awake in a dark bedroom watching the clock advance toward midnight, tossing and turning in bed, labels reading sleep onset and caffeine timing, gentle camera movement following restless turns.",
+    "anatomy_focus": null,
+    "keyword": "athlete lying awake in bed at night workout recovery | athlete drinking coffee in evening gym exercise",
+    "drawing": "blk_headline_vs_paper"
+   },
+   {
+    "narration": "It can also disrupt sleep maintenance through the night after poor sleep.",
+    "visual_title": "Broken Sleep Maintenance",
+    "visual_subtitle": "Waking repeatedly through the night",
+    "visual_type": "recovery_sleep",
+    "visual_instruction": "Athlete lying in bed waking repeatedly under a blanket while a clock advances through the night, labels reading sleep maintenance and repeated waking, movement showing tossing and turning then brief stillness then waking again.",
+    "anatomy_focus": null,
+    "keyword": "athlete waking during night sleep recovery | person tossing and turning in bed at night | athlete resting in bed after workout exercise",
+    "drawing": "lib100_004"
+   },
+   {
+    "narration": "Protect natural sleep instead of topping up tiredness all day.",
+    "visual_title": "Protect Natural Sleep First",
+    "visual_subtitle": "Skip the daytime top up",
+    "visual_type": "recovery_sleep",
+    "visual_instruction": "Athlete sleeping peacefully in a dark bedroom with a coffee cup moved away from the nightstand, then sitting up refreshed in morning light, labels reading natural sleep and no late caffeine, calm breathing movement and relaxed posture.",
+    "anatomy_focus": null,
+    "keyword": "athlete sleeping peacefully recovery workout | coffee cup in kitchen morning athlete eating breakfast | gym athlete morning exercise workout stretch",
+    "drawing": "lib100_013"
+   }
+  ],
+  "episode_number": 22,
+  "episode_topic": "Fresh angle: a new evidence-based question about natural progress, training, recovery, genetics, or supplement claims. Avoid all previously covered episode topics.",
+  "ai_provider": "OpenRouter",
+  "ai_model": "openrouter/free",
+  "references": [
+   {
+    "pmid": "36870101",
+    "title": "The effect of caffeine on subsequent sleep: A systematic review and meta-analysis.",
+    "journal": "Sleep medicine reviews",
+    "year": "2023",
+    "doi": "10.1016/j.smrv.2023.101764",
+    "abstract": "The consumption of caffeine in response to insufficient sleep may impair the onset and maintenance of subsequent sleep. This systematic review and meta-analysis investigated the effect of caffeine on the characteristics of night-time sleep, with the intent to identify the time after which caffeine should not be consumed prior to bedtime. A systematic search of the literature was undertaken with 24 studies included in the analysis. Caffeine consumption reduced total sleep time by 45 min and sleep efficiency by 7%, with an increase in sleep onset latency of 9 min and wake after sleep onset of 12 min. Duration (+6.1 min) and proportion (+1.7%) of light sleep (N1) increased with caffeine intake and the duration (-11.4 min) and proportion (-1.4%) of deep sleep (N3 and N4) decreased with caffeine intake. To avoid reductions in total sleep time, coffee (107 mg per 250 mL) should be consumed at least 8.8 h prior to bedtime and a standard serve of pre-workout supplement (217.5 mg) should be consumed at least 13.2 h prior to bedtime. The results of the present study provide evidence-based guidance for the appropriate consumption of caffeine to mitigate the deleterious effects on sleep.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36870101/"
+   }
+  ]
+ }
+}
