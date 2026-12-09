@@ -200,7 +200,7 @@ def hook_image(device: str, text: str) -> Image.Image:
         f, lines, size = _fit_text(d, claim, W - 200, 300, top=104, bottom=40)
         _block_text(d, claim, W / 2, 330, f, lines, size)
         chip_f = _bold(34)
-        label = "SO WHAT IS THE LIMIT?"
+        label = "SO WHAT ACTUALLY MATTERS?"
         cw = d.textlength(label, font=chip_f)
         d.rounded_rectangle([W / 2 - cw / 2 - 34, 640, W / 2 + cw / 2 + 34, 716], radius=38,
                             fill=PAPER, outline=INK, width=6)
