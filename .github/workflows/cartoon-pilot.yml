@@ -1,0 +1,93 @@
+name: Cartoon Pilot (preview only)
+
+# One-off pilot for the owner: the approved mascot in the reel's layout, on the
+# 30 g protein myth. It narrates the pinned script, renders every frame in
+# cartoon_pilot.py and saves the file as an artifact. It never uploads, never
+# touches a slot, the Diet Basics schedule or the cinematic 13:17 slot.
+on:
+  workflow_dispatch:
+    inputs:
+      script_json:
+        description: "Optional script.json body to pin instead of the committed pilot script"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cartoon-pilot
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: "1"
+      TTS_ENGINE: kokoro
+      KOKORO_VOICE: am_michael
+      KOKORO_MODEL_DIR: ${{ github.workspace }}/.kokoro-model
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Cache Kokoro narration model
+        uses: actions/cache@v4
+        with:
+          path: .kokoro-model
+          key: kokoro-model-v1.0-fp32
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Python packages
+        run: pip install pillow numpy kokoro-onnx==0.6.1
+
+      - name: Use the pinned script
+        if: ${{ inputs.script_json != '' }}
+        env:
+          SCRIPT_JSON: ${{ inputs.script_json }}
+        run: |
+          mkdir -p output
+          printf '%s' "$SCRIPT_JSON" > output/script.json
+          python -c "import json;d=json.load(open('output/script.json'));print('pinned script:',len(d.get('scenes',[])),'scenes')"
+
+      - name: Use the committed pilot script
+        if: ${{ inputs.script_json == '' }}
+        run: |
+          mkdir -p output
+          cp cartoon_look/pilot_script.json output/script.json
+          python -c "import json;d=json.load(open('output/script.json'));print('pilot script:',len(d.get('scenes',[])),'scenes')"
+
+      - name: Narration
+        run: python voice.py
+
+      - name: Render the cartoon pilot
+        run: python cartoon_pilot.py
+
+      - name: Frames for review
+        run: |
+          mkdir -p output/review_frames
+          for t in 2 6 11 15 20 25 29 33 38 43 46; do
+            ffmpeg -y -loglevel error -ss "$t" -i output/cartoon_pilot.mp4 -frames:v 1 "output/review_frames/frame_${t}s.png"
+          done
+          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 output/cartoon_pilot.mp4
+          ls output/review_frames
+
+      - name: Save the pilot
+        uses: actions/upload-artifact@v4
+        with:
+          name: cartoon-pilot
+          path: |
+            output/cartoon_pilot.mp4
+            output/review_frames
+            output/audio_info.json
+          retention-days: 14
