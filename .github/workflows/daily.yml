@@ -337,7 +337,16 @@ jobs:
           python-version: "3.12"
       - name: Install Python packages
         run: pip install -r requirements.txt
+      - name: Use the pinned script
+        if: ${{ inputs.script_json != '' }}
+        env:
+          SCRIPT_JSON: ${{ inputs.script_json }}
+        run: |
+          mkdir -p output
+          printf '%s' "$SCRIPT_JSON" > output/script.json
+          python -c "import json;d=json.load(open('output/script.json'));print('pinned script:',len(d.get('scenes',[])),'scenes')"
       - name: Write script
+        if: ${{ inputs.script_json == '' }}
         env:
           GEMINI_MODEL: gemini-3.6-flash
         timeout-minutes: 45
