@@ -1354,11 +1354,11 @@ def d_hunger_scale(d, box, t, dur):
     before = left + (right - left) * 0.5
     after = left + (right - left) * 0.43
     d.line([before, y - 96, before, y - 30], fill=lerp(BG, (150, 156, 168), ease((t - 0.5) / 0.4)), width=5)
-    label(d, "BEFORE", before, y - 136, font(FONT_B, 24), (150, 156, 168), ease((t - 0.5) / 0.4))
+    label(d, "BEFORE", before - 74, y - 136, font(FONT_B, 24), (150, 156, 168), ease((t - 0.5) / 0.4))
     q = ease((t - 1.0) / 0.5)
     if q > 0:
         d.line([after, y - 96, after, y - 30], fill=lerp(BG, ORANGE, q), width=7)
-        label(d, "AFTER", after, y - 136, font(FONT_B, 24), ORANGE, q)
+        label(d, "AFTER", after + 76, y - 136, font(FONT_B, 24), ORANGE, q)
         d.line([before - 6, y - 190, after + 6, y - 190], fill=lerp(BG, ORANGE, q), width=5)
         d.line([after + 6, y - 190, after + 24, y - 200], fill=lerp(BG, ORANGE, q), width=5)
         d.line([after + 6, y - 190, after + 24, y - 180], fill=lerp(BG, ORANGE, q), width=5)
@@ -1379,10 +1379,15 @@ def d_appetite_hormones(d, box, t, dur):
                             fill=lerp(BG, (26, 30, 38), p), outline=lerp(BG, (96, 102, 114), p), width=4)
         label(d, name, cx - 240, yy - 22, font(FONT_B, 34), INK, p)
         label(d, note, cx - 240, yy + 18, font(FONT_R, 24), DIM, p)
-        tip = cx + 150 + 170 * p
-        d.line([cx + 150, yy, tip, yy], fill=lerp(BG, col, p), width=10)
-        dy = -26 if direction < 0 else 26
-        d.line([tip, yy, tip - 30, yy + dy], fill=lerp(BG, col, p), width=10)
+        # A flat line, then an arrow that clearly goes down (fell) or up (rose).
+        d.line([cx + 60, yy, cx + 330, yy], fill=lerp(BG, (96, 102, 114), p), width=5)
+        ax = cx + 330
+        reach = 74 * p
+        tip_y = yy - direction * reach
+        d.line([ax, yy, ax, tip_y], fill=lerp(BG, col, p), width=10)
+        head = 26
+        d.polygon([(ax - head, tip_y + direction * head), (ax + head, tip_y + direction * head), (ax, tip_y)],
+                  fill=lerp(BG, col, p))
     chip(d, cx, y0 + 60, "APPETITE HORMONES AFTER PROTEIN", font(FONT_B, 28), p=ease(t / 0.5))
 
 
