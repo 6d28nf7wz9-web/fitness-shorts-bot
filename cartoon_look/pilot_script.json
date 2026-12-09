@@ -5,85 +5,31 @@
   "scenes": [
     {
       "narration": "Thirty grams of protein per meal. That is the rule you hear everywhere, and it is not a real limit.",
-      "cartoon": {
-        "diagram": "myth_plate",
-        "poses": [
-          [
-            0.0,
-            7
-          ],
-          [
-            4.4,
-            3
-          ]
-        ]
-      }
+      "cartoon": {"diagram": "myth_plate", "poses": [[0.0, 7], [4.4, 3]]}
     },
     {
-      "narration": "It came from short studies that watched muscle protein synthesis for only a few hours after eating.",
-      "cartoon": {
-        "diagram": "short_window",
-        "poses": [
-          [
-            0.0,
-            2
-          ]
-        ]
-      }
+      "narration": "It came from short studies that stopped measuring after four hours.",
+      "cartoon": {"diagram": "short_window", "poses": [[0.0, 2]]}
     },
     {
-      "narration": "So researchers gave thirty six young men twenty five or one hundred grams of protein after a workout, and measured them for twelve hours.",
-      "cartoon": {
-        "diagram": "study_design",
-        "poses": [
-          [
-            0.0,
-            3
-          ]
-        ]
-      }
+      "narration": "They watched muscle protein synthesis, the signal that builds new muscle protein.",
+      "cartoon": {"diagram": "muscle", "poses": [[0.0, 3]]}
+    },
+    {
+      "narration": "So researchers gave thirty six young men twenty five or one hundred grams of protein, and took blood and muscle samples for twelve hours.",
+      "cartoon": {"diagram": "bench", "poses": [[0.0, 3]]}
     },
     {
       "narration": "The hundred gram group built muscle protein for longer, and their response was still raised at the end of the test.",
-      "cartoon": {
-        "diagram": "response_curve",
-        "poses": [
-          [
-            0.0,
-            2
-          ]
-        ],
-        "citation": true,
-        "flip": true
-      }
+      "cartoon": {"diagram": "response_curve", "poses": [[0.0, 2]], "citation": true, "flip": true}
     },
     {
-      "narration": "The extra protein was not wasted. It was digested slower, and it kept the signal on.",
-      "cartoon": {
-        "diagram": "slow_release",
-        "poses": [
-          [
-            0.0,
-            4
-          ]
-        ]
-      }
+      "narration": "The extra protein was not wasted. It was digested slower, so amino acids kept arriving long after the meal.",
+      "cartoon": {"diagram": "villi", "poses": [[0.0, 4]]}
     },
     {
       "narration": "So stop counting grams per meal. Count the day instead: around one point six grams per kilo, however you like to eat it.",
-      "cartoon": {
-        "diagram": "day_total",
-        "poses": [
-          [
-            0.0,
-            5
-          ],
-          [
-            7.0,
-            8
-          ]
-        ]
-      }
+      "cartoon": {"diagram": "day_total", "poses": [[0.0, 5], [6.0, 8]]}
     }
   ]
 }
