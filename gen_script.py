@@ -128,7 +128,8 @@ GEMINI_REQUEST_TIMEOUT_MS = _positive_int_env("GEMINI_REQUEST_TIMEOUT_MS", 45000
 GEMINI_MAX_MODELS = _positive_int_env("GEMINI_MAX_MODELS", 3)
 GEMINI_MAX_GENERATION_ATTEMPTS = _positive_int_env("GEMINI_MAX_GENERATION_ATTEMPTS", 3)
 
-from script_quality import narration_problems
+from script_quality import narration_problems, dose_problems
+from topics import subject_tokens
 from series_engine import next_episode, SERIES as SERIES_PLAN
 from topic_intelligence import recommend_topics, hook_learning
 
@@ -235,6 +236,33 @@ def save_json(path, data):
 
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+RECENT_DAYS = 7
+
+
+def recent_subjects(days=RECENT_DAYS):
+    """Subjects covered by uploads in the last seven days (owner's rule)."""
+    from datetime import datetime, timedelta, timezone
+
+    uploads = load_json("output/uploaded_videos.json", [])
+    if not uploads:
+        # In CI the local upload log is not committed; performance memory is,
+        # and it carries the same topic and upload time for every video.
+        uploads = load_json("performance_memory.json", {}).get("video_performance", [])
+    now = datetime.now(timezone.utc)
+    seen = set()
+    for item in uploads if isinstance(uploads, list) else []:
+        if not isinstance(item, dict):
+            continue
+        try:
+            when = datetime.fromisoformat(str(item.get("uploaded_at", "")).replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            continue
+        if now - when > timedelta(days=days):
+            continue
+        seen |= subject_tokens(str(item.get("topic", "")) + " " + str(item.get("title", "")))
+    return seen
 
 
 def load_used():
@@ -552,8 +580,9 @@ def performance_context(memory):
         return baseline_text + chr(10) + "Performance evidence (soft guidance only):" + chr(10) + chr(10).join(lines)
     return baseline_text
 
-def build_prompt(content_type, used, trends, memory, research, series=None):
+def build_prompt(content_type, used, trends, memory, research, series=None, recent_subject_list=None):
     series = series or SERIES[len(used) % len(SERIES)]
+    recent_subject_text = ", ".join(sorted(recent_subject_list)) if recent_subject_list else "none"
     recent = (
         ", ".join(str(topic) for topic in used[-25:])
         if used
@@ -591,6 +620,8 @@ and stay until the payoff.
 TODAY'S SERIES: {series}
 Approved series names: {', '.join(SERIES)}. Use the assigned series exactly.
 TODAY'S ANGLE: {content_type}
+SUBJECTS ALREADY COVERED IN THE LAST SEVEN DAYS: {recent_subject_text}
+Do not build this episode on any subject in that list. Pick a different subject.
 
 CHANNEL PERFORMANCE LEARNING:
 
@@ -673,6 +704,11 @@ STRICT SCRIPT RULES:
   "here's what", "I'll explain").
 - At least one scene carries a real number: a figure, a percentage or a
   counted quantity that the research supports.
+- Never give a dose, a protocol, a cycle or a routine instruction. No
+  "take 600 mg", no "each day for a month", no "try X for four weeks". State
+  what the research found, not what the viewer should swallow or schedule.
+- Do not build the episode on any subject listed as covered in the last seven
+  days. Choose a different subject for this episode.
 - Before returning, verify: 4-5 scenes, 50-55 total narration words,
   first scene 4-9 words, at least one number in the narration, no call to
   action and no picture description in any line, and sources selected only
@@ -885,6 +921,17 @@ def validate(data):
     if narration:
         return narration[0]
 
+    for problem in dose_problems(str(data.get("description", ""))):
+        return f"description {problem}"
+
+    repeated = subject_tokens(str(data.get("topic", "")) + " " + str(data.get("title", ""))) & recent_subjects()
+    if repeated:
+        return (
+            "topic repeats a subject covered in the last seven days ("
+            + ", ".join(sorted(repeated))
+            + "); choose a different subject"
+        )
+
     packaging_problem = validate_packaging(data["title"], data["topic"], data["description"])
     if packaging_problem:
         return packaging_problem
@@ -1047,6 +1094,7 @@ def generate_script():
         memory,
         research,
         series,
+        recent_subjects(),
     )
 
     print(

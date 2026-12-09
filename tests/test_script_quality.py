@@ -55,3 +55,23 @@ def test_a_script_with_no_number_is_rejected():
         "Protein at breakfast is supposed to keep you full until lunch.",
         "So keep the protein and drop the rule about the clock.",
     ))
+
+
+def test_a_dose_with_a_unit_is_rejected():
+    assert script_quality.narration_problems(_scenes(
+        "The trials found a seven point drop in hunger scores.",
+        "Try 600 mg of standardized extract each day for a month.",
+    ))
+
+
+def test_a_routine_instruction_is_rejected():
+    assert script_quality.dose_problems("Take it daily and track your lifts.")
+
+
+def test_a_plain_finding_with_a_number_is_not_a_dose():
+    assert not script_quality.dose_problems(
+        "A review of 24 studies linked caffeine for tiredness with harder sleep onset."
+    )
+    assert not script_quality.dose_problems(
+        "Studies show 5% strength increase after eight weeks of daily ashwagandha supplementation."
+    )

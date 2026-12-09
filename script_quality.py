@@ -38,6 +38,35 @@ CTA_MARKERS = (
 
 DASHES = ("\u2014", "\u2013", "\u2010", "\u2011", "\u2012", "\u2015")
 
+# Owner's rule, 2026-12-09: never give a dose, a protocol or a "try X for a
+# month" instruction. That is prescriptive advice, not a claim.
+DOSE_UNIT = re.compile(
+    r"\b\d+(?:\.\d+)?\s?(?:mg|mcg|ug|g|gram|grams|iu|ml|milligram|milligrams|tablespoon|teaspoon)\b"
+)
+DOSE_WORDS = re.compile(
+    r"\b(?:dosage|dose|protocol|cycle of|stack with)\b"
+)
+DOSE_ROUTINE = re.compile(
+    r"\b(?:take|try|use|supplement with)\b[^.]{0,40}\b(?:each day|every day|daily|per day|for a month|"
+    r"for \d+ weeks|for \w+ weeks|for \d+ days)\b"
+)
+DOSE_DURATION = re.compile(
+    r"\bfor (?:a|one|two|three|four|six|eight|\d+)\s?(?:month|months|week|weeks)\b"
+)
+
+
+def dose_problems(text: str) -> list[str]:
+    """A dose, a protocol or a routine instruction. Empty means it reads as a claim."""
+    value = str(text or "")
+    low = value.lower()
+    if DOSE_UNIT.search(low):
+        return ["gives a dose with a unit; state the finding, not a dose"]
+    if DOSE_WORDS.search(low):
+        return ["gives a dose, protocol or cycle instruction; state the finding, not a protocol"]
+    if DOSE_ROUTINE.search(low) or DOSE_DURATION.search(low):
+        return ["tells the viewer to do something for a set time; state the finding, not a routine"]
+    return []
+
 
 def _sentences(text: str) -> list[str]:
     return [part.strip() for part in re.split(r"(?<=[.!?])\s+", str(text or "")) if part.strip()]
@@ -65,6 +94,8 @@ def problems_for_line(line: str, index: int) -> list[str]:
         if marker in low:
             found.append("scene %d describes a picture, not something said (\"%s\")" % (index, marker.strip()))
             break
+
+    found.extend(dose_problems(text))
 
     words = low.split()
     if len(words) <= 12 and words[:1] in (["a"], ["an"]) and not any(

@@ -47,3 +47,28 @@ def similarity(a, b):
 
 def too_similar(topic, used, threshold=THRESHOLD):
     return any(similarity(topic, u) >= threshold for u in used)
+
+# Owner's rule, 2026-12-09: no subject repeats within seven days. A subject is a
+# theme, not a wording, so "Tired Day Coffee Trap" and "Caffeine Timing vs
+# Recovery" are the same subject.
+SUBJECT_GROUPS = {
+    "caffeine": ("caffeine", "coffee", "espresso", "pre-workout", "preworkout", "energy drink"),
+    "sleep": ("sleep", "insomnia", "bedtime", "melatonin", "nap"),
+    "alcohol": ("alcohol", "beer", "wine", "drinking", "hangover"),
+    "steroids": ("steroid", "anabolic", "trt", "testosterone", "sarm", "ped"),
+    "protein": ("protein", "whey", "casein", "amino acid"),
+    "creatine": ("creatine",),
+    "fat_loss": ("fat loss", "weight loss", "calorie", "deficit", "cutting", "diet"),
+    "carbs": ("carb", "sugar", "glycogen", "fiber", "fibre"),
+    "training": ("hypertrophy", "rep range", "reps", "sets", "training volume", "failure", "rir", "progressive overload"),
+    "recovery": ("recovery", "soreness", "rest day", "deload"),
+    "supplements": ("supplement", "ashwagandha", "beta-alanine", "bcaa", "multivitamin"),
+    "hydration": ("hydration", "electrolyte", "sodium", "water intake"),
+    "fasting": ("fasting", "intermittent", "meal timing", "breakfast"),
+}
+
+
+def subject_tokens(text):
+    """The subjects a topic or title touches, as canonical group names."""
+    low = str(text or "").lower()
+    return {name for name, words in SUBJECT_GROUPS.items() if any(w in low for w in words)}
