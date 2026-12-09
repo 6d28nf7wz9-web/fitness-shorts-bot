@@ -41,8 +41,9 @@ FONT_R = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
 CAPTION_Y = 232
 DIAGRAM_BOX = (80, 470, 1000, 1090)
-MASCOT_HEIGHT = 620
-MASCOT_BOTTOM = 1740
+MASCOT_HEIGHT = 690
+MASCOT_BOTTOM = 1720
+MASCOT_RIGHT_GAP = 150  # keeps clear of the Shorts buttons on the right edge
 CITATION = ("TROMMELEN ET AL., 2023", "Cell Rep Med 4(12), 101324")
 
 
@@ -154,7 +155,7 @@ def d_study_design(d, box, t, dur):
     x0, y0, x1, y1 = box
     cx = (x0 + x1) / 2
     f_val = font(FONT_B, 44)
-    base_y = y0 + 420
+    base_y = y0 + 380
     bars = [("0 g", 34, (58, 63, 74), 0.0), ("25 g", 190, ORANGE, 0.12), ("100 g", 330, BLUE, 0.24)]
     width, gap = 132, 96
     total = len(bars) * width + (len(bars) - 1) * gap
@@ -168,8 +169,8 @@ def d_study_design(d, box, t, dur):
                             fill=lerp(BG, colour, g))
         label(d, name, x + width / 2, base_y + 22, f_val, lerp(BG, INK, g))
     d.line([start - 30, base_y, start + total + 30, base_y], fill=FAINT, width=4)
-    label(d, "PROTEIN AFTER A WORKOUT", cx, y0 + 16, font(FONT_R, 40), DIM, ease(t / 0.5))
-    chip(d, cx, base_y + 120, "36 MEN  ·  MEASURED 12 H", font(FONT_B, 34), fg=INK,
+    label(d, "PROTEIN AFTER A WORKOUT", cx, y0 - 22, font(FONT_R, 40), DIM, ease(t / 0.5))
+    chip(d, cx, base_y + 108, "36 MEN  ·  MEASURED 12 H", font(FONT_B, 34), fg=INK,
          p=ease((t - 1.2) / 0.5))
 
 
@@ -307,7 +308,7 @@ def build_endcard(bg, poses) -> Image.Image:
     d = ImageDraw.Draw(img)
     pose = poses.get((8, False))
     if pose is not None:
-        img.paste(pose, (W - pose.width - 46, MASCOT_BOTTOM - pose.height), pose)
+        img.paste(pose, (max(40, W - pose.width - MASCOT_RIGHT_GAP), MASCOT_BOTTOM - pose.height), pose)
     label(d, "FIT FUEL", W / 2, 600, font(FONT_B, 134), INK)
     label(d, "follow for more", W / 2, 790, font(FONT_R, 56), DIM)
     d.rounded_rectangle([W / 2 - 95, 900, W / 2 + 95, 908], radius=4, fill=ORANGE)
@@ -331,7 +332,7 @@ def word_times(narration: str, duration: float):
 
 def draw_caption(d, words, index):
     window = words[max(0, index - 3): index + 1]
-    size = 86
+    size = 92
     while size > 44:
         f_b = font(FONT_B, size)
         widths = [d.textlength(w["w"], font=f_b) for w in window]
@@ -401,7 +402,7 @@ def render(script, audio, out_path: Path, stills=None):
         pose_img, since = pose_at(poses, entry["poses"], local, entry["flip"])
         if pose_img is not None:
             rise = int(46 * (1 - ease(since / 0.4)))
-            x = W - pose_img.width - 46
+            x = max(40, W - pose_img.width - MASCOT_RIGHT_GAP)
             y = MASCOT_BOTTOM - pose_img.height + rise
             img.paste(pose_img, (x, y), pose_img)
 
