@@ -80,7 +80,29 @@ LOOK = (os.getenv("LOOK") or "paper").strip().lower()
 if LOOK == "lib_a":
     from drawings import plan as drawing_plan  # noqa: E402  (merged_look is on the path)
 
-    picks = drawing_plan(scenes, seed=SEED, root=ROOT)
+    # The 66 code-drawn blocks join the rotation instead of replacing it: scenes
+    # alternate between the hand-drawn set the owner approved and a block, so a
+    # video still carries the stickman and still gains the new diagrams. Both
+    # pools are planned separately, so neither repeats inside a video.
+    try:
+        import drawings as _drawings  # noqa: E402
+
+        hand = [d for d in _drawings.load() if not str(d["id"]).startswith("blk_")]
+        drawn_blocks = _drawings._blocks()
+        if hand and drawn_blocks:
+            mixed = [None] * len(scenes)
+            mixed[0::2] = drawing_plan(scenes[0::2], seed=SEED, library=hand, root=ROOT)
+            mixed[1::2] = drawing_plan(scenes[1::2], seed=SEED, library=drawn_blocks, root=ROOT)
+            if all(mixed) and len({m["id"] for m in mixed}) == len(mixed):
+                picks = mixed
+                print("DRAWINGS: mixed hand-drawn and blocks")
+            else:
+                picks = drawing_plan(scenes, seed=SEED, root=ROOT)
+        else:
+            picks = drawing_plan(scenes, seed=SEED, root=ROOT)
+    except Exception as err:  # any trouble here and the plain library plan stands
+        print("DRAWINGS: mix skipped - %s" % err)
+        picks = drawing_plan(scenes, seed=SEED, root=ROOT)
     if len(picks) == len(plan):
         for seg, pick in zip(plan, picks):
             seg["drawing"] = pick["path"]
@@ -91,6 +113,7 @@ if LOOK == "lib_a":
 
     # Diet Basics opens on an ordinary-life object pair drawn for that episode's
     # hook, so the first scene shows the contrast the narration states.
+    hook_done = False
     if DIET and plan:
         try:
             episode = int(script.get("episode_number") or 0)
@@ -100,9 +123,33 @@ if LOOK == "lib_a":
         if 1 <= episode <= 15 and hook_file.exists():
             plan[0]["drawing"] = str(hook_file)
             plan[0]["drawing_id"] = "hook_%02d" % episode
+            hook_done = True
             print("HOOK DRAWING: hook_%02d" % episode)
         else:
             print("HOOK DRAWING: none for episode %s" % episode)
+
+    # The claim card. Every video opens on the episode's own claim, drawn in the
+    # same ink language, with the device rotating from video to video so two
+    # Shorts never open the same way. It holds the first seconds, then the scene
+    # drawing takes over; the narration timing is untouched.
+    if plan and not hook_done:
+        try:
+            from blocks import claim_for, hook_png, load_blocks, pick_hook  # noqa: E402
+
+            print("BLOCKS: %d code-drawn blocks in the library" % len(load_blocks()))
+            claim = claim_for(script)
+            device = pick_hook(SEED)
+            if not claim:
+                print("HOOK DRAWING: none - the script has no claim to draw")
+            else:
+                hook_card = hook_png(device, claim, OUT / "assets" / "hook_card.png")
+                length = round(min(2.6, max(1.2, plan[0]["end"] - 1.0)), 2)
+                plan.insert(0, {"scene": CYCLE[0], "reps": 1, "start": 0.0, "end": length,
+                                "drawing": hook_card, "drawing_id": "hook_" + device})
+                plan[1]["start"] = length
+                print("HOOK DRAWING: %s \"%s\" (%.2fs)" % (device, claim, length))
+        except Exception as err:  # a broken card must never cost the video
+            print("HOOK DRAWING: none - %s" % err)
 
 (OUT / "assets" / "body_plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
 

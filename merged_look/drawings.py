@@ -20,10 +20,30 @@ LIBRARY = HERE / "drawings"
 INDEX = LIBRARY / "index.json"
 
 
+BLOCKS_INDEX = LIBRARY / "blocks.json"
+
+
+def _blocks() -> list[dict]:
+    """The code-drawn diagram blocks, rendered into the same ink-on-paper look.
+
+    Kept in their own index so the hand-drawn set stays exactly as the owner
+    approved it, and a broken block render can never take the drawings with it.
+    """
+    if not BLOCKS_INDEX.exists():
+        return []
+    try:
+        return json.loads(BLOCKS_INDEX.read_text(encoding="utf-8")).get("drawings", [])
+    except (OSError, ValueError):
+        return []
+
+
 def load(path: str | Path | None = None) -> list[dict]:
-    """Every drawing in the library, in id order."""
+    """Every drawing in the library: the hand-drawn set first, then the blocks."""
     data = json.loads(Path(path or INDEX).read_text(encoding="utf-8"))
-    return data["drawings"]
+    items = list(data["drawings"])
+    if path is None:
+        items.extend(_blocks())
+    return items
 
 
 # When nothing in the library fits the scene, show a drawing that is true of any

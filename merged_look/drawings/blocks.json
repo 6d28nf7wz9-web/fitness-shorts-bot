@@ -1,0 +1,1055 @@
+{
+ "version": 1,
+ "count": 66,
+ "drawings": [
+  {
+   "id": "blk_amino_pool",
+   "file": "blk_amino_pool.png",
+   "text": "A pool of amino acids fed from food on one side and breakdown on the other.",
+   "tags": [
+    "acids",
+    "amino",
+    "and",
+    "breakdown",
+    "fed",
+    "food",
+    "from",
+    "metabolism",
+    "one",
+    "other",
+    "pool",
+    "side",
+    "the"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_barbell",
+   "file": "blk_barbell.png",
+   "text": "A loaded bar: the simplest picture of training.",
+   "tags": [
+    "bar",
+    "barbell",
+    "loaded",
+    "picture",
+    "simplest",
+    "the",
+    "training"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_bench",
+   "file": "blk_bench.png",
+   "text": "The study bench: beds for the men, a rack of blood and muscle samples.",
+   "tags": [
+    "and",
+    "beds",
+    "bench",
+    "blood",
+    "for",
+    "men",
+    "muscle",
+    "rack",
+    "samples",
+    "study",
+    "the"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_biopsy",
+   "file": "blk_biopsy.png",
+   "text": "A needle taking a muscle sample.",
+   "tags": [
+    "biopsy",
+    "muscle",
+    "needle",
+    "sample",
+    "study",
+    "taking"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_checkin_bubble",
+   "file": "blk_checkin_bubble.png",
+   "text": "A weekly check-in, as a message.",
+   "tags": [
+    "bubble",
+    "check",
+    "checkin",
+    "coaching",
+    "message",
+    "weekly"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_citation_card",
+   "file": "blk_citation_card.png",
+   "text": "The paper behind the claim.",
+   "tags": [
+    "behind",
+    "card",
+    "citation",
+    "claim",
+    "evidence",
+    "paper",
+    "the"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_clock_24h",
+   "file": "blk_clock_24h.png",
+   "text": "A full day, and the small window that got measured.",
+   "tags": [
+    "and",
+    "clock",
+    "day",
+    "evidence",
+    "full",
+    "got",
+    "measured",
+    "small",
+    "that",
+    "the",
+    "window"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_coach_clipboard",
+   "file": "blk_coach_clipboard.png",
+   "text": "A coach's list.",
+   "tags": [
+    "clipboard",
+    "coach",
+    "coaching",
+    "list"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_cost_per_gram",
+   "file": "blk_cost_per_gram.png",
+   "text": "Cost against grams: the cheap way to hit a target.",
+   "tags": [
+    "against",
+    "cheap",
+    "cost",
+    "food",
+    "gram",
+    "grams",
+    "hit",
+    "per",
+    "target",
+    "the",
+    "way"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_damage_repair",
+   "file": "blk_damage_repair.png",
+   "text": "The dip after training and the repair that follows.",
+   "tags": [
+    "after",
+    "and",
+    "damage",
+    "dip",
+    "follows",
+    "repair",
+    "that",
+    "the",
+    "training"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_day_total",
+   "file": "blk_day_total.png",
+   "text": "",
+   "tags": [
+    "day",
+    "total"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_deficit_slider",
+   "file": "blk_deficit_slider.png",
+   "text": "A slider: how big the gap is.",
+   "tags": [
+    "big",
+    "deficit",
+    "energy",
+    "gap",
+    "how",
+    "slider",
+    "the"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_dice_card",
+   "file": "blk_dice_card.png",
+   "text": "Chance, drawn as dice.",
+   "tags": [
+    "card",
+    "chance",
+    "dice",
+    "drawn",
+    "evidence"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_dose_ladder",
+   "file": "blk_dose_ladder.png",
+   "text": "A dose ladder: zero, twenty five, one hundred grams.",
+   "tags": [
+    "dose",
+    "five",
+    "grams",
+    "hundred",
+    "ladder",
+    "one",
+    "study",
+    "twenty",
+    "zero"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_effect_size",
+   "file": "blk_effect_size.png",
+   "text": "How much bigger the response was.",
+   "tags": [
+    "bigger",
+    "effect",
+    "evidence",
+    "how",
+    "much",
+    "response",
+    "size",
+    "the",
+    "was"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_energy_arrows",
+   "file": "blk_energy_arrows.png",
+   "text": "What goes in and what goes out.",
+   "tags": [
+    "and",
+    "arrows",
+    "energy",
+    "goes",
+    "out",
+    "what"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_error_bars",
+   "file": "blk_error_bars.png",
+   "text": "Three results with their spread.",
+   "tags": [
+    "bars",
+    "error",
+    "results",
+    "spread",
+    "study",
+    "their",
+    "three",
+    "with"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_evidence_pyramid",
+   "file": "blk_evidence_pyramid.png",
+   "text": "From anecdotes up to reviews.",
+   "tags": [
+    "anecdotes",
+    "evidence",
+    "from",
+    "pyramid",
+    "reviews"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_fat_vs_muscle",
+   "file": "blk_fat_vs_muscle.png",
+   "text": "Two tissues side by side: fibre packed muscle against fat cells.",
+   "tags": [
+    "against",
+    "cells",
+    "fat",
+    "fibre",
+    "metabolism",
+    "muscle",
+    "packed",
+    "side",
+    "tissues",
+    "two"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_fibre_types",
+   "file": "blk_fibre_types.png",
+   "text": "Two fibre types, drawn differently.",
+   "tags": [
+    "differently",
+    "drawn",
+    "fibre",
+    "training",
+    "two",
+    "types"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_food_grid",
+   "file": "blk_food_grid.png",
+   "text": "Where protein actually comes from, with grams per serving.",
+   "tags": [
+    "actually",
+    "comes",
+    "food",
+    "from",
+    "grams",
+    "grid",
+    "per",
+    "protein",
+    "serving",
+    "where",
+    "with"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_forest_plot",
+   "file": "blk_forest_plot.png",
+   "text": "One line per study, and where they land together.",
+   "tags": [
+    "and",
+    "evidence",
+    "forest",
+    "land",
+    "line",
+    "one",
+    "per",
+    "plot",
+    "study",
+    "they",
+    "together",
+    "where"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_funnel_plot",
+   "file": "blk_funnel_plot.png",
+   "text": "Small studies scatter wide, big ones sit near the truth.",
+   "tags": [
+    "big",
+    "evidence",
+    "funnel",
+    "near",
+    "ones",
+    "plot",
+    "scatter",
+    "sit",
+    "small",
+    "studies",
+    "the",
+    "truth",
+    "wide"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_grocery_basket",
+   "file": "blk_grocery_basket.png",
+   "text": "A basket of the week, not one meal.",
+   "tags": [
+    "basket",
+    "food",
+    "grocery",
+    "meal",
+    "not",
+    "one",
+    "the",
+    "week"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_headline_vs_paper",
+   "file": "blk_headline_vs_paper.png",
+   "text": "The headline and the paper it came from.",
+   "tags": [
+    "and",
+    "came",
+    "evidence",
+    "from",
+    "headline",
+    "paper",
+    "the"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_hydration_drops",
+   "file": "blk_hydration_drops.png",
+   "text": "Water, one drop at a time.",
+   "tags": [
+    "drop",
+    "drops",
+    "hydration",
+    "one",
+    "time",
+    "tracking",
+    "water"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_kidney",
+   "file": "blk_kidney.png",
+   "text": "Nitrogen leaving the body: what happens to protein you cannot use.",
+   "tags": [
+    "body",
+    "cannot",
+    "happens",
+    "kidney",
+    "leaving",
+    "metabolism",
+    "nitrogen",
+    "protein",
+    "the",
+    "use",
+    "what",
+    "you"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_label_read",
+   "file": "blk_label_read.png",
+   "text": "Reading the number on the back of the pack.",
+   "tags": [
+    "back",
+    "food",
+    "label",
+    "number",
+    "pack",
+    "read",
+    "reading",
+    "the"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_liver_loop",
+   "file": "blk_liver_loop.png",
+   "text": "Gut, blood, muscle, liver: where amino acids go and how nitrogen leaves.",
+   "tags": [
+    "acids",
+    "amino",
+    "and",
+    "blood",
+    "gut",
+    "how",
+    "leaves",
+    "liver",
+    "loop",
+    "metabolism",
+    "muscle",
+    "nitrogen",
+    "where"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_meal_split",
+   "file": "blk_meal_split.png",
+   "text": "The same total split across the day.",
+   "tags": [
+    "across",
+    "day",
+    "food",
+    "meal",
+    "same",
+    "split",
+    "the",
+    "total"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_meta_stack",
+   "file": "blk_meta_stack.png",
+   "text": "Many studies stacked into one answer.",
+   "tags": [
+    "answer",
+    "into",
+    "many",
+    "meta",
+    "one",
+    "stack",
+    "stacked",
+    "studies",
+    "study"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_mps_balance",
+   "file": "blk_mps_balance.png",
+   "text": "A balance scale: protein made on one side, protein broken down on the other.",
+   "tags": [
+    "balance",
+    "broken",
+    "down",
+    "made",
+    "metabolism",
+    "mps",
+    "one",
+    "other",
+    "protein",
+    "scale",
+    "side",
+    "the"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_muscle",
+   "file": "blk_muscle.png",
+   "text": "A muscle cross-section: fascicles of fibres, one of them called out.",
+   "tags": [
+    "called",
+    "cross",
+    "fascicles",
+    "fibres",
+    "muscle",
+    "one",
+    "out",
+    "section",
+    "them"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_myth_fact_split",
+   "file": "blk_myth_fact_split.png",
+   "text": "Two halves: what people say, and what the data says.",
+   "tags": [
+    "and",
+    "data",
+    "evidence",
+    "fact",
+    "halves",
+    "myth",
+    "people",
+    "say",
+    "says",
+    "split",
+    "the",
+    "two",
+    "what"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_myth_plate",
+   "file": "blk_myth_plate.png",
+   "text": "",
+   "tags": [
+    "myth",
+    "plate"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_not_shown",
+   "file": "blk_not_shown.png",
+   "text": "What the study did not measure.",
+   "tags": [
+    "did",
+    "evidence",
+    "measure",
+    "not",
+    "shown",
+    "study",
+    "the",
+    "what"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_one_vs_many",
+   "file": "blk_one_vs_many.png",
+   "text": "One study against the whole body of work.",
+   "tags": [
+    "against",
+    "body",
+    "evidence",
+    "many",
+    "one",
+    "study",
+    "the",
+    "whole",
+    "work"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_participants_grid",
+   "file": "blk_participants_grid.png",
+   "text": "The people in the study, one dot each.",
+   "tags": [
+    "dot",
+    "each",
+    "grid",
+    "one",
+    "participants",
+    "people",
+    "study",
+    "the"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_per_100kcal",
+   "file": "blk_per_100kcal.png",
+   "text": "Two foods compared per hundred calories.",
+   "tags": [
+    "calories",
+    "compared",
+    "food",
+    "foods",
+    "hundred",
+    "kcal",
+    "per",
+    "two"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_photo_grid",
+   "file": "blk_photo_grid.png",
+   "text": "Three check-ins, side by side.",
+   "tags": [
+    "check",
+    "grid",
+    "ins",
+    "photo",
+    "side",
+    "three",
+    "tracking"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_pie_split",
+   "file": "blk_pie_split.png",
+   "text": "One day of protein, cut into meals.",
+   "tags": [
+    "cut",
+    "day",
+    "energy",
+    "into",
+    "meals",
+    "one",
+    "pie",
+    "protein",
+    "split"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_plate_stack",
+   "file": "blk_plate_stack.png",
+   "text": "Portion size, seen from the side.",
+   "tags": [
+    "energy",
+    "from",
+    "plate",
+    "portion",
+    "seen",
+    "side",
+    "size",
+    "stack",
+    "the"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_pre_post_window",
+   "file": "blk_pre_post_window.png",
+   "text": "The window either side of a session.",
+   "tags": [
+    "either",
+    "post",
+    "pre",
+    "session",
+    "side",
+    "the",
+    "training",
+    "window"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_protein_gauge",
+   "file": "blk_protein_gauge.png",
+   "text": "A thick ring showing a daily target.",
+   "tags": [
+    "daily",
+    "energy",
+    "gauge",
+    "protein",
+    "ring",
+    "showing",
+    "target",
+    "thick"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_question_card",
+   "file": "blk_question_card.png",
+   "text": "An open question with options.",
+   "tags": [
+    "card",
+    "evidence",
+    "open",
+    "options",
+    "question",
+    "with"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_rep_ranges",
+   "file": "blk_rep_ranges.png",
+   "text": "Three rep zones under one bracket.",
+   "tags": [
+    "bracket",
+    "one",
+    "ranges",
+    "rep",
+    "three",
+    "training",
+    "under",
+    "zones"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_response_curve",
+   "file": "blk_response_curve.png",
+   "text": "",
+   "tags": [
+    "curve",
+    "response"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_rest_train_week",
+   "file": "blk_rest_train_week.png",
+   "text": "A week of training and rest, as cells.",
+   "tags": [
+    "and",
+    "cells",
+    "rest",
+    "train",
+    "training",
+    "week"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_ribosome",
+   "file": "blk_ribosome.png",
+   "text": "A ribosome reading a strand and building a chain of amino acids.",
+   "tags": [
+    "acids",
+    "amino",
+    "and",
+    "building",
+    "chain",
+    "metabolism",
+    "reading",
+    "ribosome",
+    "strand"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_scale_gauge",
+   "file": "blk_scale_gauge.png",
+   "text": "A dial with a needle and zones.",
+   "tags": [
+    "and",
+    "dial",
+    "gauge",
+    "needle",
+    "scale",
+    "tracking",
+    "with",
+    "zones"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_scale_up",
+   "file": "blk_scale_up.png",
+   "text": "A small effect seen up close.",
+   "tags": [
+    "close",
+    "effect",
+    "evidence",
+    "scale",
+    "seen",
+    "small"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_scoop",
+   "file": "blk_scoop.png",
+   "text": "A scoop of powder against a real serving of food.",
+   "tags": [
+    "against",
+    "food",
+    "powder",
+    "real",
+    "scoop",
+    "serving"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_short_window",
+   "file": "blk_short_window.png",
+   "text": "",
+   "tags": [
+    "short",
+    "window"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_sleep_bar",
+   "file": "blk_sleep_bar.png",
+   "text": "Hours asleep, against the hours you wanted.",
+   "tags": [
+    "against",
+    "asleep",
+    "bar",
+    "hours",
+    "sleep",
+    "the",
+    "tracking",
+    "wanted",
+    "you"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_slow_release",
+   "file": "blk_slow_release.png",
+   "text": "",
+   "tags": [
+    "release",
+    "slow"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_staircase",
+   "file": "blk_staircase.png",
+   "text": "Progressive overload: the same lift, a little more, again and again.",
+   "tags": [
+    "again",
+    "and",
+    "lift",
+    "little",
+    "more",
+    "overload",
+    "progressive",
+    "same",
+    "staircase",
+    "the",
+    "training"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_study_design",
+   "file": "blk_study_design.png",
+   "text": "",
+   "tags": [
+    "design",
+    "study"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_supplement_shelf",
+   "file": "blk_supplement_shelf.png",
+   "text": "Three bottles, one tick, two crosses.",
+   "tags": [
+    "bottles",
+    "crosses",
+    "food",
+    "one",
+    "shelf",
+    "supplement",
+    "three",
+    "tick",
+    "two"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_tape_measure",
+   "file": "blk_tape_measure.png",
+   "text": "A waist tape: the number that is not the whole story.",
+   "tags": [
+    "measure",
+    "not",
+    "number",
+    "story",
+    "tape",
+    "that",
+    "the",
+    "tracking",
+    "waist",
+    "whole"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_tdee_meter",
+   "file": "blk_tdee_meter.png",
+   "text": "A meter with a marker showing where a day lands.",
+   "tags": [
+    "day",
+    "energy",
+    "lands",
+    "marker",
+    "meter",
+    "showing",
+    "tdee",
+    "where",
+    "with"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_timeline_dots",
+   "file": "blk_timeline_dots.png",
+   "text": "When the samples were taken.",
+   "tags": [
+    "dots",
+    "samples",
+    "study",
+    "taken",
+    "the",
+    "timeline",
+    "were",
+    "when"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_traffic_light",
+   "file": "blk_traffic_light.png",
+   "text": "Three lights against three rows.",
+   "tags": [
+    "against",
+    "food",
+    "light",
+    "lights",
+    "rows",
+    "three",
+    "traffic"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_trend_noise",
+   "file": "blk_trend_noise.png",
+   "text": "Daily noise against the trend underneath.",
+   "tags": [
+    "against",
+    "daily",
+    "noise",
+    "the",
+    "tracking",
+    "trend",
+    "underneath"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_two_arms",
+   "file": "blk_two_arms.png",
+   "text": "Two groups, two doses, one comparison.",
+   "tags": [
+    "arms",
+    "comparison",
+    "doses",
+    "groups",
+    "one",
+    "study",
+    "two"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_villi",
+   "file": "blk_villi.png",
+   "text": "Villi standing in the gut lumen, passing amino acids into the blood.",
+   "tags": [
+    "acids",
+    "amino",
+    "blood",
+    "gut",
+    "into",
+    "lumen",
+    "passing",
+    "standing",
+    "the",
+    "villi"
+   ],
+   "source": "diagram_library"
+  },
+  {
+   "id": "blk_warmup_ramp",
+   "file": "blk_warmup_ramp.png",
+   "text": "The ramp into a working set.",
+   "tags": [
+    "into",
+    "ramp",
+    "set",
+    "the",
+    "training",
+    "warmup",
+    "working"
+   ],
+   "source": "diagram_library"
+  }
+ ]
+}

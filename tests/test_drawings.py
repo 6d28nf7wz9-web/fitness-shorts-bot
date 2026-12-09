@@ -10,11 +10,14 @@ sys.path.insert(0, str(ROOT / "merged_look"))
 import drawings  # noqa: E402
 
 
-def test_library_has_one_hundred_drawings_on_disk():
+def test_library_has_the_hand_drawn_set_plus_the_blocks():
     items = drawings.load()
-    assert len(items) == 100
-    assert len({d["id"] for d in items}) == 100
-    assert len({d["file"] for d in items}) == 100
+    hand = drawings.load(drawings.INDEX)
+    blocks = drawings._blocks()
+    assert len(hand) == 100
+    assert len(items) == len(hand) + len(blocks)
+    assert len({d["id"] for d in items}) == len(items)
+    assert len({d["file"] for d in items}) == len(items)
     for item in items:
         assert (ROOT / "merged_look" / "drawings" / item["file"]).exists(), item["file"]
 
@@ -46,5 +49,5 @@ def test_plan_prefers_a_drawing_that_fits_the_scene():
 def test_plan_never_repeats_across_a_hundred_and_one_scenes():
     scenes = [{"visual_title": "Step %d" % i, "narration": ""} for i in range(120)]
     picks = drawings.plan(scenes, seed="long")
-    assert len(picks) == 100
-    assert len({p["id"] for p in picks}) == 100
+    assert len(picks) == len(scenes)
+    assert len({p["id"] for p in picks}) == len(scenes)
