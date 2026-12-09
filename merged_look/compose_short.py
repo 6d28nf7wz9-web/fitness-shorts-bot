@@ -165,7 +165,8 @@ for i in range(len(scenes)):
 if not DIET:  # the shrink only makes room for the chart Diet Basics does not show
     tl.append(f'  tl.to("#body", {{ scale: 0.55, transformOrigin: "100% 100%", duration: 0.55, ease: "power2.inOut" }}, {round(starts[LAST] - 0.15, 2)});')
 tl.append('  tl.fromTo("#pfill", { width: 0 }, { width: 1080, duration: %s, ease: "none" }, 0);' % total)
-tl.append('  tl.fromTo("#railfill", { height: 0 }, { height: 1100, duration: %s, ease: "none" }, 0);' % total)
+if not DIET:
+    tl.append('  tl.fromTo("#railfill", { height: 0 }, { height: 1100, duration: %s, ease: "none" }, 0);' % total)
 if not DIET:
     tl.append('  const counterObj = { v: 0 };')
     tl.append(
@@ -246,7 +247,7 @@ html = f"""<!doctype html>
       <div class="progress"><div class="progress-fill" id="pfill"></div></div>
       <div class="kicker">FITFUEL</div>
       {"" if DIET else '<div class="series">30-DAY BODY</div>'}
-      <div class="rail"><div class="rail-fill" id="railfill"></div><div class="rail-cap">D30</div></div>
+      {"" if DIET else '<div class="rail"><div class="rail-fill" id="railfill"></div><div class="rail-cap">D30</div></div>'}
       {"" if DIET else f'<div class="reps"><span class="reps-num" id="counter">00</span><span class="reps-label">{UNIT_LABEL}</span></div>'}
       <video id="body" class="clip" src="assets/body_short.mp4" data-start="0" data-duration="{total}" data-track-index="1" muted playsinline></video>
 {"".join(scene_html)}
