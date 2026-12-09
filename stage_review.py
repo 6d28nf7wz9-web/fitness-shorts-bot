@@ -174,8 +174,12 @@ def main() -> int:
         md.append("## Sources")
         for source in sources:
             abstract = str(source.get("abstract") or "")
-            marker = max(abstract.upper().rfind("CONCLUSIONS:"), abstract.upper().rfind("CONCLUSION:"))
-            conclusion = abstract[marker:].strip() if marker != -1 else abstract[-420:].strip()
+            # The generator quotes the conclusion into the record; use that quote
+            # rather than re-slicing the abstract, which can start mid-sentence.
+            conclusion = str(source.get("conclusion") or "").strip()
+            if not conclusion:
+                marker = max(abstract.upper().rfind("CONCLUSIONS:"), abstract.upper().rfind("CONCLUSION:"))
+                conclusion = abstract[marker:].strip() if marker != -1 else abstract[-420:].strip()
             md.append("")
             md.append("PMID %s, %s (%s)" % (source.get("pmid", ""), source.get("title", ""), source.get("year", "")))
             md.append("")
