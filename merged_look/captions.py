@@ -56,7 +56,10 @@ def caption_plan(scenes, words, starts, total):
                 continue
             span = max(scene_end - scene_start - 0.2, 0.6)
             step = span / len(spoken)
-            picked = [{"w": t, "t": round(scene_start + i * step, 3),
+            # The transcript lines are upper case, so the line written from the
+            # script is too. A sentence-case first line under upper-case lines
+            # after it reads as a bug on screen.
+            picked = [{"w": t.upper(), "t": round(scene_start + i * step, 3),
                        "d": round(step * 0.9, 3)} for i, t in enumerate(spoken)]
         # 2. Fit the scene's words inside its own card. The caption timings and
         #    the card timings come from different sources and can drift apart,
@@ -91,6 +94,30 @@ def caption_plan(scenes, words, starts, total):
                     continue
                 line = [fixed[-1].pop()] + line
             fixed.append(line)
+        # A comma is not the end of a sentence. A line that stops at one and
+        # carries a word or two is a fragment ("THE GYM," on its own), so it
+        # joins the line beside it instead of standing alone.
+        joined, carry = [], []
+        for line in fixed:
+            line = carry + line
+            carry = []
+            text = " ".join(str(w["w"]) for w in line)
+            ends_sentence = bool(re.search(r"[.!?]$", text))
+            if len(line) < 3 and not ends_sentence:
+                previous = joined[-1] if joined else []
+                previous_closed = bool(re.search(r"[.!?]$", " ".join(str(w["w"]) for w in previous)))
+                if previous and not previous_closed and len(previous) + len(line) <= 6:
+                    joined[-1].extend(line)
+                else:
+                    carry = line
+                continue
+            joined.append(line)
+        if carry:
+            if joined:
+                joined[-1].extend(carry)
+            else:
+                joined.append(carry)
+        fixed = joined
         # a lone word at the start of a scene merges forward instead
         while len(fixed) > 1 and len(fixed[0]) == 1:
             fixed[1] = fixed[0] + fixed[1]

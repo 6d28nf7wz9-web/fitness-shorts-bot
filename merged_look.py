@@ -174,7 +174,7 @@ def build() -> bool:
 
 def main() -> int:
     cinematic = os.getenv("CINEMATIC_LOOK", "0").lower() in ("1", "true", "yes", "on")
-    requested = "cinematic" if cinematic else "paper"
+    requested = (os.getenv("LOOK") or "").strip().lower() or ("cinematic" if cinematic else "paper")
     if os.getenv("MERGED_LOOK", "1").lower() in ("0", "false", "no", "off"):
         print("MERGED_LOOK: disabled by env")
         write_status(requested, None, False)
@@ -191,12 +191,20 @@ def main() -> int:
         print("MERGED_LOOK: failed, keeping the assembled video")
         traceback.print_exc()
     cinematic_applied = LOOK_STATE["cinematic_applied"]
-    applied_look = "cinematic" if cinematic_applied else ("paper" if applied else None)
-    fallback = bool(cinematic and not cinematic_applied)
+    if cinematic_applied:
+        applied_look = "cinematic"
+    elif applied:
+        applied_look = "lib_a" if requested == "lib_a" else "paper"
+    else:
+        applied_look = None
+    # A look the slot asked for and did not get must not publish: lib_a is the
+    # owner's standing look now, so a paper render of it is not the video he
+    # approved. The cinematic test keeps the rule it already had.
+    fallback = bool(requested in ("cinematic", "lib_a") and applied_look != requested)
     write_status(requested, applied_look, fallback)
     if fallback:
-        print("LOOK STATUS: the cinematic look was requested and did not build; "
-              "this video is not the cinematic test", flush=True)
+        print(f"LOOK STATUS: the {requested} look was requested and did not build; "
+              "this video must not publish", flush=True)
     return 0
 
 

@@ -1,7 +1,8 @@
 """Decide which look this publish slot builds.
 
-Owner's instruction, 2026-12-08: the paper look is the default again, and the
-cinematic look gets exactly one slot a day as a controlled test.
+Owner's instruction, 2026-12-08, later the same night: work from the lib_a
+drawing style, so lib_a is what every normal slot builds now. The cinematic
+look keeps the one slot a day it already had as a controlled test.
 
 Why: the paper look was switched off on 2026-12-07 at 09:54 EET and every slot
 after that either built the cinematic look or fell back to a paper render of a
@@ -13,7 +14,7 @@ two paper slots on the same day are the comparison.
 
     python choose_look.py >> "$GITHUB_ENV"
 
-FORCE_LOOK=paper|cinematic overrides the slot, for a manual preview dispatch.
+FORCE_LOOK=lib_a|paper|cinematic overrides the slot, for a manual preview dispatch.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ from datetime import datetime, timezone
 from publish_due import latest_slot
 
 CINEMATIC_SLOT_HOUR = 11  # UTC
+LIBA = "lib_a"
 PAPER = "paper"
 CINEMATIC = "cinematic"
 
@@ -31,12 +33,12 @@ CINEMATIC = "cinematic"
 def look_for(now: datetime | None = None, forced: str = "") -> str:
     """The look this slot builds: an explicit override, else the slot's look."""
     forced = (forced or "").strip().lower()
-    if forced in {PAPER, CINEMATIC}:
+    if forced in {LIBA, PAPER, CINEMATIC}:
         return forced
     slot = latest_slot(now or datetime.now(timezone.utc))
     if slot is not None and slot.hour == CINEMATIC_SLOT_HOUR:
         return CINEMATIC
-    return PAPER
+    return LIBA
 
 
 def env_lines(look: str) -> list[str]:

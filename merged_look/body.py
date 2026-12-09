@@ -5,6 +5,9 @@ RGBA canvas, then encoded to VP9/WebM with an alpha channel, so a HyperFrames
 composition can lay its typography, captions, numbers and charts over it.
 
     python body.py --out assets/body_short.webm --width 900 --height 620 --seconds 44.9 --reps 20
+
+A plan segment may carry "drawing": <path to a lib_a PNG>. That scene is the
+drawing itself, laid on the same white slot, instead of the vector rig.
 """
 from __future__ import annotations
 
@@ -66,6 +69,31 @@ def box_for(width: int, height: int, zoom: float = 1.0):
     return (x0, FLOOR_Y - h, x0 + w, FLOOR_Y)
 
 FIGURE = rig.Figure.default()
+
+# The lib_a look ships drawings, not the rig: one white-background PNG per scene.
+# They are loaded once and reused, because a Short asks for the same drawing on
+# every frame of its scene.
+_DRAWINGS: dict[str, Image.Image] = {}
+
+
+def drawing_frame(path: str, width: int, height: int) -> Image.Image:
+    """One lib_a drawing, fitted into the body slot on the same white ground."""
+    source = _DRAWINGS.get(path)
+    if source is None:
+        # The drawings are transparent PNGs; lay one on white, the way the slot
+        # shows it, so a transparent background never comes out black.
+        raw = Image.open(path)
+        if raw.mode in ("RGBA", "LA", "P"):
+            raw = raw.convert("RGBA")
+            raw = Image.alpha_composite(Image.new("RGBA", raw.size, (255, 255, 255, 255)), raw)
+        source = raw.convert("RGB")
+        _DRAWINGS[path] = source
+    scale = min(width / source.width, (height * 0.96) / source.height)
+    fitted = source.resize(
+        (max(1, int(source.width * scale)), max(1, int(source.height * scale))), Image.LANCZOS)
+    canvas = Image.new("RGB", (width, height), WHITE)
+    canvas.paste(fitted, ((width - fitted.width) // 2, (height - fitted.height) // 2))
+    return canvas
 
 
 def _tapered(draw, points, width=26, color=INK):
@@ -135,16 +163,20 @@ def render(out: Path, width: int, height: int, seconds: float, reps: int, fps: i
     try:
         for index in range(total):
             t = index / fps
-            scene, scene_seconds, scene_reps = "pushup", seconds, reps
+            scene, scene_seconds, scene_reps, drawing = "pushup", seconds, reps, ""
             if plan:
                 for seg in plan:
                     if seg["start"] <= t < seg["end"]:
                         scene = seg.get("scene", "pushup")
                         scene_seconds = max(1.0, seg["end"] - seg["start"])
                         scene_reps = seg.get("reps", max(1, int(scene_seconds / 2.2)))
+                        drawing = seg.get("drawing") or ""
                         break
-            image = body_frame(0.0, scene_seconds, scene_reps, scene=scene, box=box_for(width, height, zoom), phase=STATIC_PHASE)
-            image = image.resize((width, height), Image.LANCZOS).convert("RGB")
+            if drawing:
+                image = drawing_frame(drawing, width, height)
+            else:
+                image = body_frame(0.0, scene_seconds, scene_reps, scene=scene, box=box_for(width, height, zoom), phase=STATIC_PHASE)
+                image = image.resize((width, height), Image.LANCZOS).convert("RGB")
             process.stdin.write(image.tobytes())
     finally:
         process.stdin.close()
