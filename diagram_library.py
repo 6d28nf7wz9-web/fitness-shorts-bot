@@ -697,7 +697,10 @@ def hook_stamp(d, t, dur, text, img=None):
         ld.text(((460 - w) / 2, 34), "WRONG", font=sf, fill=(240, 122, 26, 255))
         lay = lay.rotate(-9, expand=True, resample=Image.BICUBIC)
         lay = lay.resize((int(lay.width * s), int(lay.height * s)))
-        img.paste(lay, (int(cx - lay.width / 2 + 96), int(cy - lay.height / 2 + 62)), lay)
+        # Owner's note, 2026-12-10: the stamp used to land across the claim and eat
+        # its words. It now sits on the card's lower edge, clear of the text, so
+        # the claim stays readable in the same frame the stamp lands.
+        img.paste(lay, (int(cx - lay.width / 2 + 40), int(cy + 44)), lay)
 
 
 def hook_question(d, t, dur, text, img=None):

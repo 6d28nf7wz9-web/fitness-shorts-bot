@@ -42,7 +42,7 @@ BLOCK_HINTS = (
     (("supplement", "creatine", "whey"), "supplement_shelf"),
 )
 
-LAST_SCENE_BLOCK = "myth_fact_split"  # the ending: what people assume against what the data says
+LAST_SCENE_BLOCK = "showman_verdict"  # the ending prints the verdict in words
 MIDDLE_SCENE_BLOCK = "two_arms"      # one side against the other
 
 # Filler for a scene whose subject already took its block: the owner's rule is
@@ -52,7 +52,7 @@ MIDDLE_SCENE_BLOCK = "two_arms"      # one side against the other
 # their own labels (two_arms says "25 g / 100 g", effect_size names muscle protein
 # synthesis), which would be a lie on an unrelated episode.
 SPARE_BLOCKS = (
-    "myth_fact_split", "not_shown", "trend_noise", "question_card",
+    "not_shown", "trend_noise", "question_card",
     "headline_vs_paper", "participants_grid", "meta_stack",
 )
 
@@ -67,9 +67,7 @@ def pick_block(text: str, index: int, total: int, used=()) -> str:
     """A drawing for this scene that the video has not used yet."""
     lowered = text.lower()
     used = set(used)
-    # The verdict plate belongs to the ending; keep it out of the middle.
-    if index != total - 1:
-        used.add(LAST_SCENE_BLOCK)
+    used.add(LAST_SCENE_BLOCK)   # the verdict plate belongs to the ending only
     best, best_score = None, 0
     for words, block in BLOCK_HINTS:
         if block in used or block not in pilot.DIAGRAMS:
@@ -79,8 +77,7 @@ def pick_block(text: str, index: int, total: int, used=()) -> str:
             best, best_score = block, score
     if best:
         return best
-    preferred = [LAST_SCENE_BLOCK] if index == total - 1 else []
-    for block in preferred + list(SPARE_BLOCKS):
+    for block in SPARE_BLOCKS:
         if block in pilot.DIAGRAMS and block not in used:
             return block
     return MIDDLE_SCENE_BLOCK
@@ -91,6 +88,52 @@ def _pose_for(index: int, seed: int, previous: int) -> int:
     if pose == previous:
         pose = (pose % 8) + 1
     return pose
+
+
+def _verdict_plate(words: str):
+    """The ending plate, with the verdict written out.
+
+    The library's myth/fact plate draws blank grey lines where the fact should be,
+    which reads as a box that never fills. This prints the words instead.
+    """
+    from diagram_library import (BG, FONT_B, INK, card, chip, ease, font, label, lerp)
+
+    def draw(d, box, t, dur):
+        x0, y0, x1, y1 = box
+        cx = (x0 + x1) / 2
+        p = ease(t / 0.6)
+        card(d, x0 + 60, y0 + 150, x1 - 60, y0 + 430, p, fill=(18, 26, 22), outline=(62, 96, 72))
+        chip(d, cx, y0 + 60, "WHAT TO DO INSTEAD", font(FONT_B, 30), fg=(120, 210, 140), p=p)
+        body = font(FONT_B, 48)
+        width = (x1 - x0) - 260
+        lines, buf = [], ""
+        for word in str(words or "").split():
+            trial = (buf + " " + word).strip()
+            if buf and d.textlength(trial, font=body) > width:
+                lines.append(buf)
+                buf = word
+            else:
+                buf = trial
+        if buf:
+            lines.append(buf)
+        top = y0 + 268 - (len(lines[:4]) - 1) * 34
+        for i, line in enumerate(lines[:4]):
+            d.text((cx - d.textlength(line, font=body) / 2, top + i * 66), line,
+                   font=body, fill=lerp(BG, INK, ease((t - 0.4) / 0.5)))
+        q = ease((t - 1.0) / 0.4)
+        if q > 0:
+            d.line([cx - 44, y0 + 352, cx - 12, y0 + 386], fill=lerp(BG, (120, 210, 140), q), width=11)
+            d.line([cx - 12, y0 + 386, cx + 52, y0 + 312], fill=lerp(BG, (120, 210, 140), q), width=11)
+
+    return draw
+
+
+def _verdict_words(script: dict) -> str:
+    scenes = script.get("scenes") or []
+    if not scenes:
+        return ""
+    last = scenes[-1]
+    return str(last.get("visual_subtitle") or last.get("narration") or "").strip()
 
 
 def cartoon_blocks(script: dict) -> list[dict]:
@@ -128,7 +171,9 @@ def cartoon_blocks(script: dict) -> list[dict]:
         second = _pose_for(index + 4, seed, first)
         previous_pose = second
         block = {
-            "diagram": pick_block(text, index, total, used_blocks),
+            # The ending always prints the verdict; a keyword match there would
+            # put a diagram where the closing words belong.
+            "diagram": LAST_SCENE_BLOCK if index == total - 1 else pick_block(text, index, total, used_blocks),
             "poses": [[0, first], [0.55, second]],
             "flip": bool((seed + index) % 2),
             "citation": cited_scene is not None and index == cited_scene,
@@ -145,6 +190,7 @@ def cartoon_blocks(script: dict) -> list[dict]:
 
 def with_blocks(script: dict) -> dict:
     prepared = json.loads(json.dumps(script))
+    pilot.DIAGRAMS[LAST_SCENE_BLOCK] = _verdict_plate(_verdict_words(script))
     for scene, block in zip(prepared.get("scenes", []), cartoon_blocks(script)):
         scene["cartoon"] = block
     return prepared

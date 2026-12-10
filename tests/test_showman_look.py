@@ -55,6 +55,10 @@ class BlockTests(unittest.TestCase):
         blocks = adapter.cartoon_blocks(script())
         self.assertEqual(len(blocks), 4)
         for block in blocks:
+            # The ending plate is registered by with_blocks, since it carries the
+            # verdict words of this script rather than being a fixed library drawing.
+            if block["diagram"] == adapter.LAST_SCENE_BLOCK:
+                continue
             self.assertIn(block["diagram"], pilot.DIAGRAMS)
 
     def test_the_opening_scene_gets_a_hook_device(self):
@@ -131,3 +135,33 @@ class ClearanceTests(unittest.TestCase):
         import upload_guards
         self.write_status("lib_a")
         self.assertEqual(upload_guards.look_clearance_reason(), "")
+
+
+class VerdictPlateTest(unittest.TestCase):
+    """Owner's note, 2026-12-10: a box that never fills cannot ship."""
+
+    def setUp(self):
+        import showman_look
+        self.adapter = showman_look
+        self.script = {
+            "topic": "test topic",
+            "scenes": [
+                {"narration": "One.", "visual_title": "One"},
+                {"narration": "Two.", "visual_title": "Two"},
+                {"narration": "Protect sleep instead.", "visual_subtitle": "Skip the top up"},
+            ],
+        }
+
+    def test_the_ending_prints_words_not_blank_lines(self):
+        blocks = self.adapter.cartoon_blocks(self.script)
+        self.assertEqual(blocks[-1]["diagram"], "showman_verdict")
+
+    def test_the_blank_fact_plate_is_never_chosen(self):
+        self.assertNotIn("myth_fact_split", self.adapter.SPARE_BLOCKS)
+        for count in range(2, 9):
+            script = {"topic": "t", "scenes": [{"narration": f"scene {i}"} for i in range(count)]}
+            names = [b["diagram"] for b in self.adapter.cartoon_blocks(script)]
+            self.assertNotIn("myth_fact_split", names)
+
+    def test_the_verdict_words_come_from_the_last_scene(self):
+        self.assertEqual(self.adapter._verdict_words(self.script), "Skip the top up")
