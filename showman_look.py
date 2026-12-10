@@ -16,12 +16,10 @@ from pathlib import Path
 
 import cartoon_pilot as pilot
 
-ROOT = Path(__file__).resolve().parent.parent
 HOOK_NAMES = ("slam", "stamp", "question", "split")
 
-# Scene words -> a block from the library, first match wins. The blocks are the
-# ones already drawn for these subjects; a scene that matches nothing gets the
-# two-sided comparison plate, which is what a Head to Head episode is about.
+# Scene words -> a block from the library, first match wins. A scene that matches
+# nothing falls through to SPARE_BLOCKS below.
 BLOCK_HINTS = (
     (("caffeine", "coffee", "espresso"), "clock_24h"),
     (("sleep", "insomnia", "bedtime", "bed"), "sleep_bar"),
