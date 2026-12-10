@@ -1274,5 +1274,21 @@
     "status": "uploaded",
     "built_script_hash": "4ede19b7e6e3bf5b",
     "hash_note": "the cleared script the 13:17 run built (REVIEW GATE log line, run 48533812652); the build recorded 4ede19b7e6e3bf5b instead, which matched no approval"
+  },
+  {
+    "video_id": "_4twhwMZB1I",
+    "script_hash": "f668c102923f5b75",
+    "built_script_hash": "d923d068cea25cc1",
+    "title": "Train Twice a Week vs Once: What Builds More Muscle",
+    "topic": "Twice a Week Against Once at Equal Volume",
+    "series": "Gym Myth Court",
+    "episode_number": 22,
+    "episode_topic": "Training frequency: twice a week against once at equal weekly volume",
+    "hook": "Once a week per muscle may be costing you growth.",
+    "script_word_count": 59,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-10T13:57:32.958663+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
