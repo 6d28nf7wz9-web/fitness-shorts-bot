@@ -7,6 +7,9 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
     "https://www.googleapis.com/auth/yt-analytics.readonly",
+    # Deleting a video needs this one: videos.delete refuses the upload scope
+    # with "Request had insufficient authentication scopes" (2026-12-10).
+    "https://www.googleapis.com/auth/youtube.force-ssl",
 ]
 
 REDIRECT = "http://localhost:8080/"
