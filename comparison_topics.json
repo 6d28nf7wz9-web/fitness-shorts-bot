@@ -69,7 +69,33 @@
       "action": "Pick the one you will keep doing; the fat loss follows the work, not the format."
     },
     {
-      "rank": 6,
+      "id": "breakfast-vs-skip",
+      "topic": "Breakfast vs Skipping Breakfast",
+      "family": "nutrition",
+      "a": "eating breakfast",
+      "b": "skipping breakfast",
+      "pmids": [
+        "30700403"
+      ],
+      "evidence": "Systematic review with meta-analysis of randomised controlled trials (BMJ 2019): adding breakfast to the day might not be a good idea for weight loss, and the review found no clear support for the claim that eating breakfast helps people lose weight.",
+      "action": "Eat it because you like it or because it fits your day, not because you were told it burns fat.",
+      "rank": 6
+    },
+    {
+      "id": "low-fat-vs-low-carb",
+      "topic": "Low-Fat vs Low-Carb",
+      "family": "weight loss",
+      "a": "low-fat diets",
+      "b": "low-carbohydrate diets",
+      "pmids": [
+        "26527511"
+      ],
+      "evidence": "Systematic review with meta-analysis of randomised trials (Lancet Diabetes & Endocrinology 2015): low-carbohydrate interventions led to significantly greater weight loss than low-fat interventions when the comparison was at similar intensity, while low-fat versus higher-fat produced similar weight loss.",
+      "action": "The fat or carb label matters less than whether you can hold the intake; if you want the edge the trials show, the carb side has it at equal intensity.",
+      "rank": 7
+    },
+    {
+      "rank": 8,
       "id": "heavy-load-vs-bfr",
       "topic": "Heavy Weights vs Light Weights With BFR",
       "family": "training",
@@ -82,7 +108,7 @@
       "action": "Light weights plus restriction build similar size; if strength is the goal, keep some heavy work."
     },
     {
-      "rank": 7,
+      "rank": 9,
       "id": "weights-vs-cardio-order",
       "topic": "Weights Before vs After Cardio",
       "family": "training",
@@ -96,7 +122,7 @@
       "action": "Put the one you care about first; the order costs you the second one, not the first."
     },
     {
-      "rank": 8,
+      "rank": 10,
       "id": "whey-vs-plant-protein",
       "topic": "Whey vs Plant Protein",
       "family": "nutrition",
@@ -109,7 +135,7 @@
       "action": "Pick the one you will take consistently and keep total protein where it should be; the caveat has to be said out loud."
     },
     {
-      "rank": 9,
+      "rank": 11,
       "id": "even-vs-skewed-protein",
       "topic": "Protein Spread Through the Day vs One Big Dose",
       "family": "nutrition",
@@ -123,7 +149,33 @@
       "action": "Spread it if you can; one big dose is not wasted, it is just not better."
     },
     {
-      "rank": 10,
+      "id": "rep-duration",
+      "topic": "Fast Reps vs Slow Reps",
+      "family": "training",
+      "a": "fast repetitions",
+      "b": "slow repetitions",
+      "pmids": [
+        "25601394"
+      ],
+      "evidence": "Systematic review with meta-analysis on repetition duration and hypertrophy: hypertrophic outcomes were similar across a fairly wide range of rep durations, though the authors call for caution in drawing definitive conclusions.",
+      "action": "Control the weight and stop counting seconds; the tempo is not the variable that grows muscle.",
+      "rank": 12
+    },
+    {
+      "id": "failure-vs-rir",
+      "topic": "Training to Failure vs Stopping Short",
+      "family": "training",
+      "a": "training to momentary failure",
+      "b": "stopping one to two reps short",
+      "pmids": [
+        "38393985"
+      ],
+      "evidence": "Randomised trial in resistance-trained lifters, eight weeks: muscle hypertrophy was similar between training to momentary failure and stopping with one to two reps in reserve, with similar volume.",
+      "action": "Leave one or two in the tank; failure costs recovery and does not buy extra size.",
+      "rank": 13
+    },
+    {
+      "rank": 14,
       "id": "stretching-vs-foam-rolling",
       "topic": "Stretching vs Foam Rolling",
       "family": "recovery",
@@ -136,7 +188,7 @@
       "action": "Either one raises range of motion; pick the one you will do, and do not expect more than that."
     },
     {
-      "rank": 11,
+      "rank": 15,
       "id": "fasted-vs-fed-training",
       "topic": "Fasted vs Fed Training",
       "family": "nutrition",
