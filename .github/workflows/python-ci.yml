@@ -60,8 +60,10 @@ jobs:
       - name: Test the review gate records the cleared hash
         # A published approval must stop looking waiting: the upload records the
         # hash of the script a person cleared, not the hash of the rebuilt file.
+        # tests/test_review_gate.py is written in pytest style, so unittest
+        # discovery finds no tests in it and exits 5; the class-based file below
+        # carries the same rule for this suite.
         run: |
-          python -m unittest discover -s tests -p "test_review_gate.py" -v
           python -m unittest discover -s tests -p "test_review_gate_hash.py" -v
       - name: Test a requested episode reaches the writer's subject
         run: python -m unittest discover -s tests -p "test_topic_override.py" -v
