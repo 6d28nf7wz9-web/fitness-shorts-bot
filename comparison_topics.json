@@ -188,6 +188,32 @@
       "rank": 14
     },
     {
+      "id": "one-set-vs-three",
+      "topic": "One Set vs Three Sets",
+      "family": "training",
+      "a": "one set per exercise",
+      "b": "two to three sets",
+      "pmids": [
+        "19661829"
+      ],
+      "evidence": "Meta-regression of single versus multiple sets per exercise: two to three sets produced about 46% greater strength gains than one set, in both trained and untrained subjects, with no difference between one set and three sets for the extra beyond that.",
+      "action": "Do two or three sets per exercise rather than one.",
+      "rank": 15
+    },
+    {
+      "id": "heavy-vs-light-loads",
+      "topic": "Heavy Loads vs Light Loads",
+      "family": "training",
+      "a": "heavy loads",
+      "b": "light loads",
+      "pmids": [
+        "25530577"
+      ],
+      "evidence": "Systematic review with meta-analysis of load in resistance training: strength outcomes were greater with high loads than low loads, while hypertrophy showed a trend toward high loads and remained similar across a wide load range.",
+      "action": "Lift heavy for strength; light loads build size if you take them close to failure.",
+      "rank": 16
+    },
+    {
       "id": "sleep-more-vs-short",
       "topic": "Sleeping More vs Staying at Six Hours",
       "family": "recovery",
@@ -199,10 +225,10 @@
       ],
       "evidence": "A randomised controlled trial in overweight male short sleepers extended total sleep time and improved markers of metabolic health. A second randomised trial in adults with prediabetes and short sleep found no significant between-group difference in glucose control, though advancing sleep onset predicted greater weight loss.",
       "action": "Go to bed earlier rather than longer: the trials that helped were the ones that moved sleep onset.",
-      "rank": 15
+      "rank": 17
     },
     {
-      "rank": 16,
+      "rank": 18,
       "id": "stretching-vs-foam-rolling",
       "topic": "Stretching vs Foam Rolling",
       "family": "recovery",
@@ -215,7 +241,7 @@
       "action": "Either one raises range of motion; pick the one you will do, and do not expect more than that."
     },
     {
-      "rank": 17,
+      "rank": 19,
       "id": "fasted-vs-fed-training",
       "topic": "Fasted vs Fed Training",
       "family": "nutrition",
