@@ -52,11 +52,32 @@ def is_used(pair, used):
     return normalise(pair["a"]) in text and normalise(pair["b"]) in text
 
 
-def next_comparison(used, path=TOPICS):
-    for pair in load_topics(path):
-        if not is_used(pair, used):
-            return pair
+def recent_family(used, pairs):
+    """The family of the most recent comparison already used."""
+    labels = [normalise(topic) for topic in used or []]
+    for label in reversed(labels):
+        for pair in pairs:
+            if normalise(pair.get("topic")) == label:
+                return pair.get("family")
     return None
+
+
+def next_comparison(used, path=TOPICS):
+    """The best pair not yet used, spaced away from the last one's subject.
+
+    Three comparisons a day on one channel can look repetitive even when the
+    topics differ, so a pair from the same family as the most recent episode is
+    passed over when another family is available.
+    """
+    pairs = load_topics(path)
+    candidates = [pair for pair in pairs if not is_used(pair, used)]
+    if not candidates:
+        return None
+    last_family = recent_family(used, pairs)
+    for pair in candidates:
+        if pair.get("family") != last_family:
+            return pair
+    return candidates[0]
 
 
 def angle_for(pair):

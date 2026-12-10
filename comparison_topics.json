@@ -1,63 +1,150 @@
 {
-  "_note": "Comparison episodes, A versus B. Ordered by how well the evidence supports both sides. Every pair has at least one study that compares the two sides directly, which is what makes each side citable. A pair where one side has no evidence is not on this list.",
+  "_note": "Comparison episodes, A versus B, ordered by how well the evidence supports both sides. Every pair has at least one study that compares the two sides directly, which is what makes each side citable. family is used to keep two close subjects out of back-to-back slots.",
   "pairs": [
     {
       "rank": 1,
       "id": "morning-vs-evening",
       "topic": "Morning vs Evening Training",
+      "family": "training",
       "a": "morning training",
       "b": "evening training",
-      "pmids": ["30704301"],
-      "evidence": "Systematic review with meta-analysis of time-of-day-specific resistance training. Muscle size gains were similar whatever the time of day; strength was greater in the evening and morning training raised morning strength to a similar level.",
+      "pmids": [
+        "30704301"
+      ],
+      "evidence": "Systematic review with meta-analysis of time-of-day-specific resistance training: muscle size gains were similar whatever the time of day; strength was greater in the evening and morning training raised morning strength to a similar level.",
       "action": "Train at the hour you will be tested at, or the hour you will actually turn up; size does not care."
     },
     {
       "rank": 2,
       "id": "free-weights-vs-machines",
       "topic": "Free Weights vs Machines",
+      "family": "training",
       "a": "free weights",
       "b": "machines",
-      "pmids": ["37582807"],
-      "evidence": "Systematic review with meta-analysis, 13 studies, maximal strength and jump performance. No differences detected in the direct comparison.",
+      "pmids": [
+        "37582807"
+      ],
+      "evidence": "Systematic review with meta-analysis, 13 studies, maximal strength and jump performance: no differences detected in the direct comparison.",
       "action": "The tool is not the variable; use whichever you can load and progress."
     },
     {
       "rank": 3,
+      "id": "fasting-vs-calorie-restriction",
+      "topic": "Intermittent Fasting vs Calorie Restriction",
+      "family": "weight loss",
+      "a": "intermittent fasting",
+      "b": "continuous calorie restriction",
+      "pmids": [
+        "35565749",
+        "41692034"
+      ],
+      "evidence": "A systematic review with meta-analysis found no significant difference in BMI between intermittent fasting and continuous restriction, and a 2026 Cochrane review found the two approaches did not differ in achieving weight loss, on very uncertain evidence.",
+      "action": "Match the calories and the method stops mattering; pick the pattern you can keep."
+    },
+    {
+      "rank": 4,
       "id": "cold-vs-hot-immersion",
       "topic": "Cold vs Hot Water After Training",
+      "family": "recovery",
       "a": "cold water immersion",
       "b": "hot water immersion",
-      "pmids": ["36284024", "34852731"],
+      "pmids": [
+        "36284024",
+        "34852731"
+      ],
       "evidence": "Randomised crossover, 12 weeks, academy rugby players: repeated post-training whole-body cold or hot immersion changed neither body composition nor performance. A second randomised crossover found no separation in short-term recovery of contractile properties.",
       "action": "Neither one buys adaptation; use the one that helps you feel ready to train again."
     },
     {
-      "rank": 4,
-      "id": "whey-vs-plant-protein",
-      "topic": "Whey vs Plant Protein",
-      "a": "whey protein",
-      "b": "plant protein",
-      "pmids": ["42954267"],
-      "evidence": "Systematic review with meta-analysis in untrained adults doing resistance training: both supported favourable body composition with no significant between-group difference, but some outcomes rest on a single study and the confidence intervals preclude firm conclusions.",
-      "action": "Pick the one you will take consistently, and keep total protein where it should be; the caveat has to be said out loud."
+      "rank": 5,
+      "id": "hiit-vs-steady-cardio",
+      "topic": "HIIT vs Steady Cardio",
+      "family": "training",
+      "a": "high-intensity intervals",
+      "b": "steady moderate cardio",
+      "pmids": [
+        "28513103"
+      ],
+      "evidence": "Systematic review with meta-analysis of interval versus moderate-intensity continuous training on body adiposity: interval training appears to provide similar benefits to steady cardio for fat loss.",
+      "action": "Pick the one you will keep doing; the fat loss follows the work, not the format."
     },
     {
-      "rank": 5,
+      "rank": 6,
+      "id": "heavy-load-vs-bfr",
+      "topic": "Heavy Weights vs Light Weights With BFR",
+      "family": "training",
+      "a": "heavy-load training",
+      "b": "low-load training with blood-flow restriction",
+      "pmids": [
+        "29043659"
+      ],
+      "evidence": "Systematic review with meta-analysis: hypertrophy was similar between heavy-load training and low-load blood-flow-restricted training, while maximum strength may be best optimized with heavy loads.",
+      "action": "Light weights plus restriction build similar size; if strength is the goal, keep some heavy work."
+    },
+    {
+      "rank": 7,
+      "id": "weights-vs-cardio-order",
+      "topic": "Weights Before vs After Cardio",
+      "family": "training",
+      "a": "weights before cardio",
+      "b": "cardio before weights",
+      "pmids": [
+        "28783467",
+        "28917030"
+      ],
+      "evidence": "Two systematic reviews with meta-analysis on concurrent training sequence: the order did not change aerobic capacity, and the interference effect depends on the sequence rather than appearing regardless of it.",
+      "action": "Put the one you care about first; the order costs you the second one, not the first."
+    },
+    {
+      "rank": 8,
+      "id": "whey-vs-plant-protein",
+      "topic": "Whey vs Plant Protein",
+      "family": "nutrition",
+      "a": "whey protein",
+      "b": "plant protein",
+      "pmids": [
+        "42954267"
+      ],
+      "evidence": "Systematic review with meta-analysis in untrained adults doing resistance training: both supported favourable body composition with no significant between-group difference, but some outcomes rest on a single study and the confidence intervals preclude firm conclusions.",
+      "action": "Pick the one you will take consistently and keep total protein where it should be; the caveat has to be said out loud."
+    },
+    {
+      "rank": 9,
+      "id": "even-vs-skewed-protein",
+      "topic": "Protein Spread Through the Day vs One Big Dose",
+      "family": "nutrition",
+      "a": "protein spread evenly across meals",
+      "b": "protein skewed into one large dose",
+      "pmids": [
+        "24477298",
+        "39736329"
+      ],
+      "evidence": "A 7-day crossover feeding trial found 24-hour muscle protein synthesis higher with even protein distribution than skewed, and a randomised trial in middle-aged and older adults tested protein spread across two meals rather than many.",
+      "action": "Spread it if you can; one big dose is not wasted, it is just not better."
+    },
+    {
+      "rank": 10,
       "id": "stretching-vs-foam-rolling",
       "topic": "Stretching vs Foam Rolling",
+      "family": "recovery",
       "a": "static stretching",
       "b": "foam rolling",
-      "pmids": ["38760635"],
+      "pmids": [
+        "38760635"
+      ],
       "evidence": "Systematic review with meta-analysis: both raised range of motion, similarly, against control. Range of motion only; nothing here about performance or injury.",
       "action": "Either one raises range of motion; pick the one you will do, and do not expect more than that."
     },
     {
-      "rank": 6,
+      "rank": 11,
       "id": "fasted-vs-fed-training",
       "topic": "Fasted vs Fed Training",
+      "family": "nutrition",
       "a": "fasted training",
       "b": "fed training",
-      "pmids": ["41316673"],
+      "pmids": [
+        "41316673"
+      ],
       "evidence": "Systematic review with meta-analysis of four studies, three rated high risk of bias: similar effects on body composition, hypertrophy and strength. Both sides have evidence, the evidence is weak, and the episode has to say so.",
       "action": "Eat or do not eat by how you train best; the pooled evidence does not separate them."
     }

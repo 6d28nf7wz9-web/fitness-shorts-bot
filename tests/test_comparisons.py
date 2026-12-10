@@ -11,8 +11,9 @@ import quality_check
 
 PAIRS = {
     "pairs": [
-        {"rank": 2, "topic": "Free Weights vs Machines", "a": "free weights", "b": "machines", "pmids": ["37582807"]},
-        {"rank": 1, "topic": "Morning vs Evening Training", "a": "morning training", "b": "evening training", "pmids": ["30704301"]},
+        {"rank": 2, "topic": "Free Weights vs Machines", "family": "training", "a": "free weights", "b": "machines", "pmids": ["37582807"]},
+        {"rank": 1, "topic": "Morning vs Evening Training", "family": "training", "a": "morning training", "b": "evening training", "pmids": ["30704301"]},
+        {"rank": 3, "topic": "Fasting vs Calorie Restriction", "family": "weight loss", "a": "intermittent fasting", "b": "calorie restriction", "pmids": ["35565749"]},
     ]
 }
 
@@ -85,11 +86,26 @@ class PairList(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = self._write(tmp)
             pair = comparisons.next_comparison(["Morning vs Evening Training"], path=path)
-        self.assertEqual(pair["topic"], "Free Weights vs Machines")
+        self.assertNotEqual(pair["topic"], "Morning vs Evening Training")
+
+    def test_with_nothing_used_the_top_pair_is_picked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(tmp)
+            pair = comparisons.next_comparison([], path=path)
+        self.assertEqual(pair["topic"], "Morning vs Evening Training")
 
     def test_every_pair_on_the_real_list_cites_a_paper(self):
         for pair in comparisons.load_topics():
             self.assertTrue(pair["pmids"], pair["topic"])
+
+
+    def test_a_pair_from_the_last_family_is_spaced(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(tmp)
+            # The most recent comparison was a training pair, so the next pick is
+            # the weight-loss pair even though a training pair ranks higher.
+            pair = comparisons.next_comparison(["Morning vs Evening Training"], path=path)
+        self.assertEqual(pair["topic"], "Fasting vs Calorie Restriction")
 
 
 if __name__ == "__main__":
