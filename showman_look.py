@@ -16,33 +16,38 @@ from pathlib import Path
 
 import cartoon_pilot as pilot
 
-HOOK_NAMES = ("slam", "stamp", "question", "split")
+# "split" is out: its THE DATA side draws blank grey lines, which is the box that
+# never fills that the owner rejected on the ending plate.
+HOOK_NAMES = ("slam", "stamp", "question")
 
 # Scene words -> a block from the library, first match wins. A scene that matches
 # nothing falls through to SPARE_BLOCKS below.
 BLOCK_HINTS = (
+    # Only drawings whose own labels are generic. Blocks that print a specific
+    # claim of their own (rep ranges 1-5/6-12/15+, the 25 g against 100 g bars, a
+    # "someone else's traffic light" chip) were landing on scenes about something
+    # else and contradicting the line, so they are out of the pool entirely.
     (("caffeine", "coffee", "espresso"), "clock_24h"),
     (("sleep", "insomnia", "bedtime", "bed"), "sleep_bar"),
-    (("protein", "grams of protein"), "protein_gauge"),
-    (("serving", "scoop", "per gram", "cost"), "scoop"),
     (("breakfast", "morning meal"), "plate_stack"),
     (("fasting", "eating window", "meal timing", "meals"), "meal_split"),
     (("food", "diet", "calories in"), "food_grid"),
     (("muscle", "hypertrophy", "size gains"), "fat_vs_muscle"),
-    (("sets", "repetitions", "reps", "failure", "rir"), "rep_ranges"),
     (("cardio", "hiit", "steady state", "aerobic", "running", "walking"), "energy_arrows"),
-    (("fat loss", "body fat", "weight loss", "deficit", "calorie"), "deficit_slider"),
-    (("blood pressure", "hypertension"), "effect_size"),
     (("stretch", "mobility", "warm up", "warmup"), "warmup_ramp"),
-    (("cold", "ice bath", "heat", "sauna"), "traffic_light"),
     (("review", "pooled", "meta-analysis", "meta analysis"), "meta_stack"),
-    (("studies", "trials", "participants", "randomised", "randomized"), "participants_grid"),
+    # participants_grid is out of the hints too: its chip prints "36 YOUNG MEN",
+    # a number about one study, which is wrong on any other episode.
+    (("randomised", "randomized", "placebo"), "headline_vs_paper"),
     (("rest", "recovery days", "days off"), "rest_train_week"),
     (("water", "hydration"), "hydration_drops"),
-    (("supplement", "creatine", "whey"), "supplement_shelf"),
 )
 
 LAST_SCENE_BLOCK = "showman_verdict"  # the ending prints the verdict in words
+NEUTRAL_BLOCK = "showman_neutral"
+# Three shapes of the neutral drawing, so a video that needs it twice does not
+# show the same picture twice.
+NEUTRAL_VARIANTS = ("showman_neutral", "showman_neutral_b", "showman_neutral_c")
 MIDDLE_SCENE_BLOCK = "two_arms"      # one side against the other
 
 # Filler for a scene whose subject already took its block: the owner's rule is
@@ -51,10 +56,13 @@ MIDDLE_SCENE_BLOCK = "two_arms"      # one side against the other
 # Only blocks that carry no subject of their own: several library drawings print
 # their own labels (two_arms says "25 g / 100 g", effect_size names muscle protein
 # synthesis), which would be a lie on an unrelated episode.
-SPARE_BLOCKS = (
-    "not_shown", "trend_noise", "question_card",
-    "headline_vs_paper", "participants_grid", "meta_stack",
-)
+# Blocks that make no claim of their own, used when a scene matches nothing.
+# "not_shown", "trend_noise" and "participants_grid" are out: their chips say
+# NOT MEASURED HERE, TREND NOT ONE DAY and 36 YOUNG MEN, which are claims about
+# a study, and one of them landed on a line it contradicted.
+# question_card is out as well: its third chip sits where the mascot's head is
+# drawn and the words were hidden behind him.
+SPARE_BLOCKS = ("headline_vs_paper", "meta_stack")
 
 
 def _seed(script: dict) -> int:
@@ -68,6 +76,7 @@ def pick_block(text: str, index: int, total: int, used=()) -> str:
     lowered = text.lower()
     used = set(used)
     used.add(LAST_SCENE_BLOCK)   # the verdict plate belongs to the ending only
+    used |= {name for name in NEUTRAL_VARIANTS if name in used}
     best, best_score = None, 0
     for words, block in BLOCK_HINTS:
         if block in used or block not in pilot.DIAGRAMS:
@@ -80,7 +89,10 @@ def pick_block(text: str, index: int, total: int, used=()) -> str:
     for block in SPARE_BLOCKS:
         if block in pilot.DIAGRAMS and block not in used:
             return block
-    return MIDDLE_SCENE_BLOCK
+    for variant in NEUTRAL_VARIANTS:
+        if variant not in used:
+            return variant
+    return NEUTRAL_BLOCK
 
 
 def _pose_for(index: int, seed: int, previous: int) -> int:
@@ -88,6 +100,40 @@ def _pose_for(index: int, seed: int, previous: int) -> int:
     if pose == previous:
         pose = (pose % 8) + 1
     return pose
+
+
+def _neutral_plate(variant: int = 0):
+    """A drawing that says nothing: rising bars and dots, no words.
+
+    The fallback for a scene no hint matches. Every library block carries a chip
+    or a number of its own, and a fallback that makes a claim is worse than a
+    quiet picture, so this one has no text at all.
+    """
+    from diagram_library import BG, ORANGE, card, ease, lerp
+
+    def draw(d, box, t, dur):
+        x0, y0, x1, y1 = box
+        base = y0 + 470
+        bars = ((150, 250, 330), (240, 190, 320), (180, 320, 240))[variant % 3]
+        for index, height in enumerate(bars):
+            p = ease((t - 0.12 * index) / 0.6)
+            left = x0 + 250 + index * 190
+            d.rounded_rectangle(
+                [left, base - height * p, left + 130, base],
+                radius=14,
+                fill=lerp(BG, ORANGE if index == 2 else (120, 126, 140), p),
+            )
+        dots = (12, 8, 16)[variant % 3]
+        for index in range(dots):
+            p = ease((t - 0.05 * index) / 0.5)
+            d.ellipse(
+                [x0 + 210 + (index % 6) * 110, y0 + 96 + (index // 6) * 70,
+                 x0 + 236 + (index % 6) * 110, y0 + 122 + (index // 6) * 70],
+                fill=lerp(BG, (150, 156, 168), p),
+            )
+        d.line([x0 + 180, base + 26, x1 - 180, base + 26], fill=lerp(BG, (96, 102, 116), ease(t / 0.5)), width=5)
+
+    return draw
 
 
 def _verdict_plate(words: str):
@@ -191,6 +237,8 @@ def cartoon_blocks(script: dict) -> list[dict]:
 def with_blocks(script: dict) -> dict:
     prepared = json.loads(json.dumps(script))
     pilot.DIAGRAMS[LAST_SCENE_BLOCK] = _verdict_plate(_verdict_words(script))
+    for variant, name in enumerate(NEUTRAL_VARIANTS):
+        pilot.DIAGRAMS[name] = _neutral_plate(variant)
     for scene, block in zip(prepared.get("scenes", []), cartoon_blocks(script)):
         scene["cartoon"] = block
     return prepared
