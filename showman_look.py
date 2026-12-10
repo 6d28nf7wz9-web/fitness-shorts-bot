@@ -117,12 +117,33 @@ def _allowed_poses(text: str) -> list[int]:
     return sorted(allowed)
 
 
-def _pose_for(index: int, seed: int, previous: int, allowed=None) -> int:
+PRESENTING_POSE = 7   # both palms out: the pose that shows you something
+THUMBS_UP_POSE = 8    # the answer beat, on the scene just before the verdict
+
+
+def _pose_for(index: int, seed: int, previous: int, allowed=None, used=(), force=None,
+              banned=()) -> int:
+    """A pose this scene can use: never a repeat of the scene before it.
+
+    Poses are dealt out of a seeded rotation and a pose the video has not used
+    yet comes first. The previous scene's poses are skipped outright, because two
+    scenes in a row carrying the same drawing is what reads as machine-made. A
+    scene that shows the study is drawn presenting, since that is the beat.
+    """
     allowed = sorted(allowed or range(1, 9))
-    pose = allowed[(seed + index * 3) % len(allowed)]
-    if pose == previous and len(allowed) > 1:
-        pose = allowed[(allowed.index(pose) + 1) % len(allowed)]
-    return pose
+    if len(allowed) == 1:
+        return allowed[0]
+    if force in allowed and force not in banned:
+        return force
+    pool = [pose for pose in allowed if pose not in banned] or allowed
+    rotation = pool[(seed + index) % len(pool):] + pool[:(seed + index) % len(pool)]
+    for pose in rotation:
+        if pose != previous and pose not in used:
+            return pose
+    for pose in rotation:
+        if pose != previous:
+            return pose
+    return rotation[0]
 
 
 def _neutral_plate(variant: int = 0):
@@ -278,7 +299,7 @@ def _verdict_words(script: dict) -> str:
     return str(last.get("visual_subtitle") or last.get("narration") or "").strip()
 
 
-def cartoon_blocks(script: dict) -> list[dict]:
+def cartoon_blocks(script: dict, durations=None) -> list[dict]:
     """One block per scene: which drawing, which poses, where the citation goes."""
     scenes = script.get("scenes") or []
     total = len(scenes)
@@ -303,21 +324,47 @@ def cartoon_blocks(script: dict) -> list[dict]:
             cited_scene = max(1, total - 2)
     blocks = []
     used_blocks = []
+    used_poses = set()
     previous_pose = 0
+    previous_pair = ()
     for index, scene in enumerate(scenes):
         text = " ".join(
             str(scene.get(key, ""))
             for key in ("narration", "visual_title", "visual_subtitle", "visual_instruction")
         )
         allowed = _allowed_poses(text)
-        first = _pose_for(index, seed, previous_pose, allowed)
-        second = _pose_for(index + 4, seed, first, allowed)
+        block_name = LAST_SCENE_BLOCK if index == total - 1 else pick_block(text, index, total, used_blocks)
+        shows_the_study = block_name == "meta_stack"
+        # A scene may not draw the same two poses as the scene before it: that is
+        # the repetition that reads as machine-made, and skipping only the single
+        # pose it ended on still let the pair come back one scene later.
+        answer_beat = index == total - 2
+        banned = set(previous_pair)
+        if not answer_beat:
+            # The thumbs up belongs to the answer beat only. Letting any other
+            # scene take it is how scenes 2 and 4 ended up the same drawing.
+            banned.add(THUMBS_UP_POSE)
+        if not shows_the_study:
+            # Same for the presenting gesture: it belongs on the scene that shows
+            # the study, so no other scene takes it and pushes it off that beat.
+            banned.add(PRESENTING_POSE)
+        first = _pose_for(index, seed, previous_pose, allowed, used_poses,
+                          force=PRESENTING_POSE if shows_the_study else None, banned=banned)
+        second = _pose_for(index + 4, seed, first, allowed, used_poses,
+                           force=THUMBS_UP_POSE if answer_beat else None,
+                           banned=banned | {first})
+        used_poses.add(first)
+        used_poses.add(second)
         previous_pose = second
+        previous_pair = (first, second)
         block = {
             # The ending always prints the verdict; a keyword match there would
             # put a diagram where the closing words belong.
-            "diagram": LAST_SCENE_BLOCK if index == total - 1 else pick_block(text, index, total, used_blocks),
-            "poses": [[0, first], [0.55, second]],
+            "diagram": block_name,
+            # The second pose lands a little past halfway through the scene. It
+            # used to be 0.55 seconds in, so the first pose was gone before anyone
+            # could see it and every scene looked like the same drawing.
+            "poses": [[0, first], [round(0.55 * float(durations[index]), 2) if durations else 0.55, second]],
             "flip": bool((seed + index) % 2),
             "citation": cited_scene is not None and index == cited_scene,
         }
@@ -331,7 +378,7 @@ def cartoon_blocks(script: dict) -> list[dict]:
     return blocks
 
 
-def with_blocks(script: dict) -> dict:
+def with_blocks(script: dict, durations=None) -> dict:
     prepared = json.loads(json.dumps(script))
     pilot.DIAGRAMS[LAST_SCENE_BLOCK] = _verdict_plate(_verdict_words(script))
     for variant, name in enumerate(NEUTRAL_VARIANTS):
@@ -342,7 +389,7 @@ def with_blocks(script: dict) -> dict:
     else:
         # Nothing to print means the library's blank-line stack would come back.
         pilot.DIAGRAMS.pop("meta_stack", None)
-    for scene, block in zip(prepared.get("scenes", []), cartoon_blocks(script)):
+    for scene, block in zip(prepared.get("scenes", []), cartoon_blocks(script, durations)):
         scene["cartoon"] = block
     return prepared
 
@@ -372,7 +419,7 @@ def build(script_path: Path, audio_path: Path, out_path: Path) -> Path:
             f"script has {len(script.get('scenes') or [])} scenes, audio has {len(audio)}"
         )
     pilot.CITATION = citation_line(script)
-    prepared = with_blocks(script)
+    prepared = with_blocks(script, [float(item["seconds"]) for item in audio])
     print(
         "SHOWMAN: %d scenes, blocks %s"
         % (
