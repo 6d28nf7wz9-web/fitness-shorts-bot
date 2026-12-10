@@ -14,6 +14,21 @@ ENGINE = os.getenv("TTS_ENGINE", "kokoro").strip().lower()
 KOKORO_VOICE = os.getenv("KOKORO_VOICE") or "am_michael"
 KOKORO_SPEED = float(os.getenv("KOKORO_SPEED") or 1.08)
 
+# The showman narration is the voice the owner approved with the character on
+# 2026-12-09 13:21: Kokoro am_onyx, slowed, chosen for the deep theatrical
+# delivery, and pilot v5 was rendered with it (median pitch 87 Hz against 115 Hz
+# for the channel's am_michael). The voice follows the look, so a showman slot
+# does not silently fall back to the channel narrator.
+SHOWMAN_VOICE = os.getenv("SHOWMAN_VOICE") or "am_onyx"
+SHOWMAN_SPEED = float(os.getenv("SHOWMAN_SPEED") or 0.88)
+
+
+def narration_settings() -> tuple[str, float]:
+    """The Kokoro voice and speed for this slot's look."""
+    if (os.getenv("LOOK") or "").strip().lower() == "showman":
+        return SHOWMAN_VOICE, SHOWMAN_SPEED
+    return KOKORO_VOICE, KOKORO_SPEED
+
 RATE = "+8%"
 OUT_DIR = "output/audio"
 
@@ -98,7 +113,7 @@ async def try_kokoro(text, path, voice):
             text,
             temp_path,
             voice=voice,
-            speed=KOKORO_SPEED,
+            speed=narration_settings()[1],
         )
 
         if not os.path.exists(temp_path):
@@ -124,14 +139,15 @@ async def make_audio_kokoro(text, path):
     for attempt in range(1, MAX_RETRIES + 1):
         try:
             print(
-                f"Trying Kokoro voice {KOKORO_VOICE} "
+                f"Trying Kokoro voice {narration_settings()[0]} "
                 f"(attempt {attempt}/{MAX_RETRIES})"
             )
 
-            await try_kokoro(text, path, KOKORO_VOICE)
+            voice, _ = narration_settings()
+            await try_kokoro(text, path, voice)
 
-            print(f"Audio created successfully using Kokoro {KOKORO_VOICE}")
-            return f"kokoro:{KOKORO_VOICE}"
+            print(f"Audio created successfully using Kokoro {voice}")
+            return f"kokoro:{voice}"
 
         except Exception as e:
             last_error = e
@@ -231,7 +247,7 @@ async def build_audio():
 
     print("\nVoice generation completed!")
     if ENGINE == "kokoro":
-        print(f"Engine: kokoro ({KOKORO_VOICE}, speed {KOKORO_SPEED})")
+        print(f"Engine: kokoro ({narration_settings()[0]}, speed {narration_settings()[1]})")
     else:
         print(f"Primary voice: {VOICE}")
         print(f"Fallback voice: {FALLBACK_VOICE}")
