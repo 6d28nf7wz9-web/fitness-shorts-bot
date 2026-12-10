@@ -1247,5 +1247,20 @@
     "uploaded_at": "2026-12-10T05:21:38.721628+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "ydCBGcvWGpM",
+    "script_hash": "4ede19b7e6e3bf5b",
+    "title": "Why Twice a Week Beats Once",
+    "topic": "Twice a Week Against Once at Equal Volume",
+    "series": "Gym Myth Court",
+    "episode_number": 22,
+    "episode_topic": "Training frequency: twice a week against once at equal weekly volume",
+    "hook": "Ten trials in healthy adults compared once a week with twice.",
+    "script_word_count": 57,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-10T11:20:46.735970+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
