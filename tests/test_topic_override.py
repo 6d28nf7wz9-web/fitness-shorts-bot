@@ -162,3 +162,21 @@ class ResearchQueryTest(unittest.TestCase):
 
         queries = research_sources.queries_for_topic("muscle hypertrophy")
         self.assertTrue(all("alcohol" not in q.lower() for q in queries))
+
+class SubjectFilterTest(unittest.TestCase):
+    """A requested subject must not be built on papers about something else."""
+
+    def test_papers_that_never_mention_the_subject_are_dropped(self):
+        import research_sources
+
+        papers = [
+            {"pmid": "111", "title": "Alcohol and muscle protein synthesis",
+             "abstract": "Ethanol blunts muscle protein synthesis."},
+            {"pmid": "222", "title": "Low versus high load training",
+             "abstract": "Loads and hypertrophy in trained men."},
+        ]
+        with mock.patch.object(research_sources, "fetch_pubmed", lambda q, n: papers):
+            kept = research_sources.research_for_topic(
+                "alcohol drinking muscle", limit=5, require=["alcohol"], first_query_only=True
+            )
+        self.assertEqual([p["pmid"] for p in kept], ["111"])

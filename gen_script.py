@@ -1233,11 +1233,14 @@ def generate_script():
         # verb"), and searching it returned papers about anything but the
         # subject. Its distinctive terms name what to look up.
         if override:
-            search_for = " ".join(subject_terms(override["topic"])) or content_type
+            terms = subject_terms(override["topic"])
+            search_for = " ".join(terms) or content_type
             print("Researching the requested subject: %s" % search_for, flush=True)
+            research = research_for_topic(
+                search_for, require=terms[:1], first_query_only=True
+            )
         else:
-            search_for = content_type
-        research = research_for_topic(search_for)
+            research = research_for_topic(content_type)
     print(
         f"PubMed research finished in {time.monotonic() - research_started:.1f}s",
         flush=True,

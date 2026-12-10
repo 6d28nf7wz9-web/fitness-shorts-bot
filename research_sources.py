@@ -166,12 +166,33 @@ def save_papers(papers):
     return papers
 
 
-def research_for_topic(topic, limit=5):
+def mentions_subject(paper, terms):
+    """Whether this paper's title or abstract uses any of the subject's words."""
+    text = (str(paper.get("title") or "") + " " + str(paper.get("abstract") or "")).lower()
+    return any(str(term).lower() in text for term in terms)
+
+
+def research_for_topic(topic, limit=5, require=None, first_query_only=False):
+    """Papers for an angle, optionally only those that name the subject.
+
+    A requested episode must be built on papers about its own subject. The
+    alcohol search returned a cocaine self-administration study in rats and two
+    generic training reviews, and the writer then produced generic training
+    lines for an alcohol episode (2026-12-10). require drops any paper that never
+    mentions the subject, and first_query_only stops the generic queries from
+    topping the pool up.
+    """
+    queries=queries_for_topic(topic)
+    if first_query_only:
+        queries=queries[:1]
     papers=[]; seen=set()
-    for query in queries_for_topic(topic):
+    for query in queries:
         for paper in fetch_pubmed(query,limit):
             pmid=str(paper.get("pmid") or "")
             if not pmid or pmid in seen:continue
+            if require and not mentions_subject(paper, require):
+                print(f"[research] skipped {pmid}: does not mention {', '.join(require)}")
+                continue
             seen.add(pmid); papers.append(paper)
         if len(papers)>=limit:break
     papers=papers[:limit]
