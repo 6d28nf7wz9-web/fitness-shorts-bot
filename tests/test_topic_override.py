@@ -109,3 +109,39 @@ class RequestedEpisodeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class RepeatedSubjectTest(unittest.TestCase):
+    """The seven-day subject rule must not refuse the subject that was requested."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self._tmp.name) / "topic_override.json"
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def _run(self, override_payload, script):
+        import gen_script
+
+        if override_payload is None:
+            patch = mock.patch.object(series_engine, "OVERRIDE_PATH", str(self.path))
+        else:
+            self.path.write_text(json.dumps(override_payload), encoding="utf-8")
+            patch = mock.patch.object(series_engine, "OVERRIDE_PATH", str(self.path))
+        with patch, mock.patch.object(gen_script, "recent_subjects", lambda days=7: {"alcohol"}):
+            return gen_script.repeated_subject_problem(script)
+
+    def test_the_requested_subject_is_not_a_repeat(self):
+        problem = self._run({"series": "Head to Head", "topic": ALCOHOL_BRIEF}, _alcohol_script())
+        self.assertEqual(problem, "")
+
+    def test_another_subject_is_still_a_repeat(self):
+        problem = self._run(
+            {"series": "Head to Head", "topic": "Creatine timing against placebo. A cited paper each side."},
+            _alcohol_script(),
+        )
+        self.assertIn("repeats a subject covered in the last seven days", problem)
+
+    def test_without_a_request_the_rule_still_refuses(self):
+        problem = self._run(None, _alcohol_script())
+        self.assertIn("repeats a subject covered in the last seven days", problem)

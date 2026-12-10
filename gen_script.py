@@ -902,6 +902,32 @@ def assign_series(data, series):
     return data
 
 
+def repeated_subject_problem(data):
+    """Why this script repeats a recent subject, or "" when it does not.
+
+    The owner's rule is one subject per seven days. A requested test episode
+    names its own subject, and on 2026-12-10 that rule rejected the one script a
+    provider did produce for the requested alcohol episode: the request is the
+    newer instruction, so the requested subject is not a repeat. Every other
+    repeated subject is still refused.
+    """
+    repeated = subject_tokens(
+        str(data.get("topic", "")) + " " + str(data.get("title", ""))
+    ) & recent_subjects()
+    if not repeated:
+        return ""
+    override = requested_override()
+    if override:
+        repeated -= subject_tokens(override["topic"])
+    if not repeated:
+        return ""
+    return (
+        "topic repeats a subject covered in the last seven days ("
+        + ", ".join(sorted(repeated))
+        + "); choose a different subject"
+    )
+
+
 def validate(data):
     required = (
         "series",
@@ -1019,13 +1045,9 @@ def validate(data):
     for problem in dose_problems(str(data.get("description", ""))):
         return f"description {problem}"
 
-    repeated = subject_tokens(str(data.get("topic", "")) + " " + str(data.get("title", ""))) & recent_subjects()
-    if repeated:
-        return (
-            "topic repeats a subject covered in the last seven days ("
-            + ", ".join(sorted(repeated))
-            + "); choose a different subject"
-        )
+    repeated_problem = repeated_subject_problem(data)
+    if repeated_problem:
+        return repeated_problem
 
     packaging_problem = validate_packaging(data["title"], data["topic"], data["description"])
     if packaging_problem:
