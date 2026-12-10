@@ -95,10 +95,33 @@ def pick_block(text: str, index: int, total: int, used=()) -> str:
     return NEUTRAL_BLOCK
 
 
-def _pose_for(index: int, seed: int, previous: int) -> int:
-    pose = ((seed + index * 3) % 8) + 1
-    if pose == previous:
-        pose = (pose % 8) + 1
+# Two of the eight approved poses hold something. A bottle belongs on a line
+# about drinking, a dinner plate on a line about eating; anywhere else the prop
+# lands against a line it has nothing to do with, which reads as machine-made.
+PROP_POSES = {
+    4: ("coffee", "caffeine", "espresso", "water", "drink", "drinking", "bottle",
+        "hydration", "tea", "alcohol", "beer", "wine", "shake", "smoothie", "thirsty"),
+    5: ("food", "eat", "eats", "eating", "meal", "breakfast", "lunch", "dinner",
+        "plate", "protein", "calorie", "calories", "diet", "chicken", "rice", "snack",
+        "appetite", "hungry", "fullness", "carbs"),
+}
+
+
+def _allowed_poses(text: str) -> list[int]:
+    """The poses this line can be drawn in: no prop the line is not about."""
+    lowered = (text or "").lower()
+    allowed = [pose for pose in range(1, 9) if pose not in PROP_POSES]
+    for pose, words in PROP_POSES.items():
+        if any(word in lowered for word in words):
+            allowed.append(pose)
+    return sorted(allowed)
+
+
+def _pose_for(index: int, seed: int, previous: int, allowed=None) -> int:
+    allowed = sorted(allowed or range(1, 9))
+    pose = allowed[(seed + index * 3) % len(allowed)]
+    if pose == previous and len(allowed) > 1:
+        pose = allowed[(allowed.index(pose) + 1) % len(allowed)]
     return pose
 
 
@@ -286,8 +309,9 @@ def cartoon_blocks(script: dict) -> list[dict]:
             str(scene.get(key, ""))
             for key in ("narration", "visual_title", "visual_subtitle", "visual_instruction")
         )
-        first = _pose_for(index, seed, previous_pose)
-        second = _pose_for(index + 4, seed, first)
+        allowed = _allowed_poses(text)
+        first = _pose_for(index, seed, previous_pose, allowed)
+        second = _pose_for(index + 4, seed, first, allowed)
         previous_pose = second
         block = {
             # The ending always prints the verdict; a keyword match there would
