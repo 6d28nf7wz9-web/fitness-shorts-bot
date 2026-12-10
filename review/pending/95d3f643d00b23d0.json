@@ -1,0 +1,134 @@
+{
+ "hash": "95d3f643d00b23d0",
+ "staged_at": "2026-12-10T08:32:47+00:00",
+ "title": "Morning vs Evening Workouts: Which Wins?",
+ "series": "Head to Head",
+ "topic": "Morning vs Evening Training Timing",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Morning vs Evening Training Timing",
+  "title": "Morning vs Evening Workouts: Which Wins?",
+  "description": "Series: Head to Head\nWe analyze the research on morning versus evening resistance training for strength and hypertrophy. Learn how workout timing affects your gains and consistency.\n\n#workouttiming #morningworkout #hypertrophy #strengthtraining #fitnesstips #Shorts\n\nGeneral fitness information, not medical advice. Consult a qualified professional if you have a health concern.\n\n\n\nSCIENTIFIC REFERENCES (PubMed):\n1. The effects of time of day-specific resistance training on adaptations in skeletal muscle hypertrophy and muscle strength: A systematic review and meta-analysis. (Chronobiology international, 2019). PMID: 30704301. DOI: 10.1080/07420528.2019.1567524. https://pubmed.ncbi.nlm.nih.gov/30704301/\n\nEducational illustrations; not medical advice.",
+  "hashtags": [
+   "workouttiming",
+   "morningworkout",
+   "hypertrophy",
+   "strengthtraining",
+   "fitnesstips"
+  ],
+  "sources": [
+   "30704301"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "30704301",
+    "quote": "The present paper endeavored to elucidate the topic on the effects of morning versus evening resistance training on muscle strength and hypertrophy by conducting a systematic review and a meta-analysis of studies that examined time of day-specific resistance training."
+   },
+   {
+    "scene": 2,
+    "pmid": "30704301",
+    "quote": "when comparing the effects between the groups training in the morning versus in the evening hours, increases in strength are similar in both groups, regardless of the time of day at which strength assessment is conducted;"
+   },
+   {
+    "scene": 3,
+    "pmid": "30704301",
+    "quote": "training in the evening hours, however, maintains the general difference in strength across the day, with greater strength observed in the evening hours;"
+   },
+   {
+    "scene": 4,
+    "pmid": "30704301",
+    "quote": "increases in muscle size are similar irrespective of the time of day at which the training is performed."
+   },
+   {
+    "scene": 5,
+    "pmid": "30704301",
+    "quote": "when comparing the effects between the groups training in the morning versus in the evening hours, increases in strength are similar in both groups, regardless of the time of day at which strength assessment is conducted;"
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "Morning Training",
+    "pmids": [
+     "30704301"
+    ]
+   },
+   "b": {
+    "label": "Evening Training",
+    "pmids": [
+     "30704301"
+    ]
+   },
+   "verdict": "no_difference",
+   "action": "Train at whatever time fits your schedule consistently every week."
+  },
+  "scenes": [
+   {
+    "narration": "Does morning or evening actually win?",
+    "visual_title": "Timing Battle",
+    "visual_subtitle": "Morning versus evening training",
+    "visual_type": "process",
+    "visual_instruction": "Side-by-side illustration of a ticking mechanical desk clock next to a stopped broken clock, transitioning into dawn and dusk icons.",
+    "anatomy_focus": null,
+    "keyword": "morning workout gym athlete | night gym workout exercise",
+    "hook_contrast": [
+     "a ticking mechanical clock",
+     "a stopped broken clock"
+    ]
+   },
+   {
+    "narration": "Morning lifts raise early strength so morning performance matches evening baseline levels.",
+    "visual_title": "Morning Adaptation",
+    "visual_subtitle": "Early strength matches evening baseline",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "Anatomical view of an athlete performing morning barbell squats with quadriceps activation highlighting neural adaptation.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "morning athlete barbell squat | morning gym workout exercise | morning weightlifting training"
+   },
+   {
+    "narration": "Evening lifting maintains peak baseline strength across the entire day.",
+    "visual_title": "Evening Baseline",
+    "visual_subtitle": "Peak daily force output",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "Diagram showing evening dumbbell press execution with biceps tension and optimal core temperature force production.",
+    "anatomy_focus": "biceps",
+    "keyword": "evening athlete dumbbell bench press | evening gym exercise workout | night lifting barbell squat"
+   },
+   {
+    "narration": "Long term muscle growth came out similar at both times, so timing did not decide it.",
+    "visual_title": "Hypertrophy Match",
+    "visual_subtitle": "Similar growth at both times",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "Cross-section comparison of muscle fiber hypertrophy showing similar size increases regardless of training time.",
+    "anatomy_focus": "muscle_fiber",
+    "keyword": "muscle anatomy bicep flex | athlete gym hypertrophy training | exercise strength workout"
+   },
+   {
+    "narration": "Train whenever your schedule allows you to stay consistent every week.",
+    "visual_title": "Consistency Wins",
+    "visual_subtitle": "Stick to your routine",
+    "visual_type": "process",
+    "visual_instruction": "A weekly training calendar chart highlighting consistent daily workout logs over consecutive weeks.",
+    "anatomy_focus": null,
+    "keyword": "athlete workout routine gym | weekly exercise training plan | barbell gym workout setup"
+   }
+  ],
+  "episode_number": 20,
+  "episode_topic": "Fresh angle: a new evidence-based question about steroid health risks, fertility, recovery, or medical supervision. Avoid all previously covered episode topics.",
+  "ai_provider": "Gemini",
+  "ai_model": "gemini-3.6-flash",
+  "references": [
+   {
+    "pmid": "30704301",
+    "title": "The effects of time of day-specific resistance training on adaptations in skeletal muscle hypertrophy and muscle strength: A systematic review and meta-analysis.",
+    "journal": "Chronobiology international",
+    "year": "2019",
+    "doi": "10.1080/07420528.2019.1567524",
+    "abstract": "The present paper endeavored to elucidate the topic on the effects of morning versus evening resistance training on muscle strength and hypertrophy by conducting a systematic review and a meta-analysis of studies that examined time of day-specific resistance training. This systematic review was performed in accordance with the Preferred Reporting Items for Systematic Reviews and Meta-Analyses guidelines with searches conducted through PubMed/MEDLINE, Scopus, and SPORTDiscus databases. The Downs and Black checklist was used for the assessment of the methodological quality of the included studies. Studies that examined the effects of time of day-specific resistance training (while equating all other training variables, such as training frequency and volume, between the groups) on muscle strength and/or muscle size were included in the present review. The random effects model was used for the meta-analysis. Meta-analyses explored (1) the differences in strength expression between morning and evening hours at baseline; (2) the differences in strength within the groups training in the morning and evening by using their post-intervention strength data from the morning and evening s [...] rs may increase strength assessed in the morning to similar levels as strength assessed in the evening; (3) training in the evening hours, however, maintains the general difference in strength across the day, with greater strength observed in the evening hours; (4) when comparing the effects between the groups training in the morning versus in the evening hours, increases in strength are similar in both groups, regardless of the time of day at which strength assessment is conducted; and (5) increases in muscle size are similar irrespective of the time of day at which the training is performed.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30704301/",
+    "conclusion": "in strength across the day, with greater strength observed in the evening hours; (4) when comparing the effects between the groups training in the morning versus in the evening hours, increases in strength are similar in both groups, regardless of the time of day at which strength assessment is conducted; and (5) increases in muscle size are similar irrespective of the time of day at which the training is performed."
+   }
+  ]
+ }
+}
