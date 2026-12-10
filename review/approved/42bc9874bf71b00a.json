@@ -1,0 +1,202 @@
+{
+ "hash": "42bc9874bf71b00a",
+ "staged_at": "2026-12-10T15:56:33+00:00",
+ "title": "Drinking After Training Cuts Muscle Building",
+ "series": "Head to Head",
+ "topic": "Alcohol Against Dry Training Nights",
+ "scenes": 4,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Alcohol Against Dry Training Nights",
+  "title": "Drinking After Training Cuts Muscle Building",
+  "description": "Series: Head to Head\nA night of drinking after a session cut muscle protein synthesis by 24 percent in active men, while a second trial found jump power recovered the same.\n\n#Alcohol #MuscleGrowth #ProteinSynthesis #Recovery #EvidenceBased #Shorts\n\nGeneral fitness information, not medical advice. Consult a qualified professional if you have a health concern.\n\n\n\nSCIENTIFIC REFERENCES (PubMed):\n1. Alcohol ingestion impairs maximal post-exercise rates of myofibrillar protein synthesis following a single bout of concurrent training. (PloS one, 2014). PMID: 24533082. DOI: 10.1371/journal.pone.0088384. https://pubmed.ncbi.nlm.nih.gov/24533082/\n2. Alcohol After Resistance Exercise Does Not Affect Muscle Power Recovery. (Journal of strength and conditioning research, 2020). PMID: 29385007. DOI: 10.1519/JSC.0000000000002455. https://pubmed.ncbi.nlm.nih.gov/29385007/\n\nEducational illustrations; not medical advice.",
+  "hashtags": [
+   "Alcohol",
+   "MuscleGrowth",
+   "ProteinSynthesis",
+   "Recovery",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "24533082",
+   "29385007"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "24533082",
+    "quote": "However, compared to PRO, there was a hierarchical reduction in MPS with ALC-PRO (24%, P<0.05) and with ALC-CHO (37%, P<0.05)."
+   },
+   {
+    "scene": 2,
+    "pmid": "24533082",
+    "quote": "We provide novel data demonstrating that alcohol consumption reduces rates of MPS following a bout of concurrent exercise, even when co-ingested with protein."
+   },
+   {
+    "scene": 3,
+    "pmid": "29385007",
+    "quote": "When consumed after a non-novel heavy eccentric resistance exercise bout, alcohol did not affect soreness or recovery of muscular power."
+   },
+   {
+    "scene": 4,
+    "pmid": "24533082",
+    "quote": "We conclude that alcohol ingestion suppresses the anabolic response in skeletal muscle and may therefore impair recovery and adaptation to training and/or subsequent performance."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "a night of drinking after training",
+    "pmids": [
+     "24533082"
+    ]
+   },
+   "b": {
+    "label": "training nights with no alcohol",
+    "pmids": [
+     "29385007"
+    ]
+   },
+   "verdict": "b",
+   "action": "Keep the drinking away from the training day: the muscle-building signal dropped even with protein eaten alongside it, while power recovery came back the same."
+  },
+  "scenes": [
+   {
+    "narration": "Does drinking cut muscle building by 24 percent?",
+    "visual_title": "24 Percent Down",
+    "visual_subtitle": "the cost of a drinking night",
+    "visual_type": "protein_synthesis",
+    "visual_instruction": "A muscle fibre with two ribosomes at work, one building at full speed and one stalled, a 24 percent gap marked between them.",
+    "anatomy_focus": "muscle_fiber",
+    "keyword": "beer glass table | barbell rack gym | weight plates gym",
+    "hook_contrast": [
+     "a muscle building at full rate",
+     "a muscle building stalled"
+    ],
+    "drawing": "blk_mps_balance",
+    "drawing_text": "Protein made on one side, protein broken down on the other, and the scale tipped against building."
+   },
+   {
+    "narration": "In eight active men, alcohol after training cut muscle protein synthesis 24 percent.",
+    "visual_title": "Eight Active Men",
+    "visual_subtitle": "protein synthesis fell 24 percent",
+    "visual_type": "protein_synthesis",
+    "visual_instruction": "A biopsy sample beside two muscle cross-sections, the alcohol one with fewer new protein strands forming.",
+    "anatomy_focus": "muscle_fiber",
+    "keyword": "man lifting weights gym | muscle anatomy | lab sample muscle",
+    "drawing": "blk_biopsy",
+    "drawing_text": "A needle taking a muscle sample."
+   },
+   {
+    "narration": "Ten recreationally trained men drank after heavy squats, and jump power recovered the same.",
+    "visual_title": "Jump Power Unchanged",
+    "visual_subtitle": "ten men, no drop",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A vertical jump measured on a force plate at the start, then at 24 and 48 hours, the three bars at the same height.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "squat rack gym | vertical jump test | gym force plate",
+    "drawing": "blk_headline_vs_paper",
+    "drawing_text": "The claim and the paper it came from, side by side."
+   },
+   {
+    "narration": "So if size is the goal, keep the drinking away from your training day.",
+    "visual_title": "Keep It Apart",
+    "visual_subtitle": "training day, no drinks",
+    "visual_type": "recovery_sleep",
+    "visual_instruction": "A calendar day with the training block marked and the evening after it kept clear.",
+    "anatomy_focus": null,
+    "keyword": "gym calendar plan | training log notebook | water bottle gym",
+    "drawing": "lib100_092",
+    "drawing_text": "A stickman walking into the gym."
+   }
+  ],
+  "references": [
+   {
+    "pmid": "24533082",
+    "title": "Alcohol ingestion impairs maximal post-exercise rates of myofibrillar protein synthesis following a single bout of concurrent training.",
+    "journal": "PloS one",
+    "year": "2014",
+    "doi": "10.1371/journal.pone.0088384",
+    "abstract": "The culture in many team sports involves consumption of large amounts of alcohol after training/competition. The effect of such a practice on recovery processes underlying protein turnover in human skeletal muscle are unknown. We determined the effect of alcohol intake on rates of myofibrillar protein synthesis (MPS) following strenuous exercise with carbohydrate (CHO) or protein ingestion. In a randomized cross-over design, 8 physically active males completed three experimental trials comprising resistance exercise (8×5 reps leg extension, 80% 1 repetition maximum) followed by continuous (30 min, 63% peak power output (PPO)) and high intensity interval (10×30 s, 110% PPO) cycling. Immediately, and 4 h post-exercise, subjects consumed either 500 mL of whey protein (25 g; PRO), alcohol (1.5 g·kg body mass⁻¹), 12±2 standard drinks) co-ingested with protein (ALC-PRO), or an energy-matched quantity of carbohydrate also with alcohol (25 g maltodextrin; ALC-CHO). Subjects also consumed a CHO meal (1.5 g CHO·kg body mass⁻¹) 2 h post-exercise. Muscle biopsies were taken at rest, 2 and 8 h post-exercise. Blood alcohol concentration was elevated above baseline with ALC-CHO and ALC-PRO  [...] st-exercise with ALC-PRO and PRO compared to ALC-CHO (P<0.05). Rates of MPS increased above rest for all conditions (∼29-109%, P<0.05). However, compared to PRO, there was a hierarchical reduction in MPS with ALC-PRO (24%, P<0.05) and with ALC-CHO (37%, P<0.05). We provide novel data demonstrating that alcohol consumption reduces rates of MPS following a bout of concurrent exercise, even when co-ingested with protein. We conclude that alcohol ingestion suppresses the anabolic response in skeletal muscle and may therefore impair recovery and adaptation to training and/or subsequent performance.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24533082/",
+    "conclusion": "We provide novel data demonstrating that alcohol consumption reduces rates of MPS following a bout of concurrent exercise, even when co-ingested with protein. We conclude that alcohol ingestion suppresses the anabolic response in skeletal muscle and may therefore impair recovery and adaptation to training and/or subsequent performance."
+   },
+   {
+    "pmid": "29385007",
+    "title": "Alcohol After Resistance Exercise Does Not Affect Muscle Power Recovery.",
+    "journal": "Journal of strength and conditioning research",
+    "year": "2020",
+    "doi": "10.1519/JSC.0000000000002455",
+    "abstract": "Levitt, DE, Idemudia, NO, Cregar, CM, Duplanty, AA, Hill, DW, and Vingren, JL. Alcohol after resistance exercise does not affect muscle power recovery. J Strength Cond Res 34(7): 1938-1944, 2020-The purpose of this study was to investigate the effect of alcohol consumed after heavy eccentric resistance exercise on measures of muscle power. After familiarization and an initial eccentric exercise bout to control for the \"repeated-bout effect,\" 10 recreationally resistance-trained men completed 2 identical heavy eccentric squat bouts (4 sets of 10 repetitions at 110% of concentric 1-repetition maximum) 1 week apart. Each exercise bout was followed by ingestion of a beverage containing either alcohol (1.09 g ethanol·kg fat-free body mass) or no alcohol (placebo; volume of alcohol replaced with water). Vertical jump (VJ) peak power, VJ peak force, VJ jump height, change-of-direction ability (shuttle run), sprint acceleration (sprint test), and muscle soreness were measured before (PRE), 24 hours after (24H), and 48 hours after (48H) each eccentric exercise bout. Although the exercise bout resulted in significantly (p ≤ 0.05) decreased VJ peak power at 24H, significantly decreased  [...] ness at 24H and 48H, consuming alcohol after the exercise bout did not affect any of the performance outcome measures. When consumed after a non-novel heavy eccentric resistance exercise bout, alcohol did not affect soreness or recovery of muscular power. Practitioners can use this information to advise their athletes with regard to responsible alcohol use after non-novel exercise. Although short-term anaerobic performance does not seem compromised as a result of acute postexercise alcohol ingestion, practitioners and athletes should be aware of potential long-term effects of such alcohol use.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29385007/",
+    "conclusion": "Practitioners can use this information to advise their athletes with regard to responsible alcohol use after non-novel exercise. Although short-term anaerobic performance does not seem compromised as a result of acute postexercise alcohol ingestion, practitioners and athletes should be aware of potential long-term effects of such alcohol use."
+   }
+  ]
+ },
+ "card": {
+  "hash": "42bc9874bf71b00a",
+  "title": "Drinking After Training Cuts Muscle Building",
+  "series": "Head to Head",
+  "topic": "Alcohol Against Dry Training Nights",
+  "slots": "07:17, 13:17, 19:17 Cairo",
+  "hook": {
+   "device": "stamp",
+   "claim": "Drinking After Training Cuts Muscle Building"
+  },
+  "scenes": [
+   {
+    "scene": 1,
+    "narration": "Does drinking cut muscle building by 24 percent?",
+    "visual_title": "24 Percent Down",
+    "visual_subtitle": "the cost of a drinking night",
+    "drawing": "blk_mps_balance",
+    "drawing_text": "A balance scale: protein made on one side, protein broken down on the other.",
+    "flags": [],
+    "lines": [
+     "Does drinking cut muscle building by 24 percent?"
+    ]
+   },
+   {
+    "scene": 2,
+    "narration": "In eight active men, alcohol after training cut muscle protein synthesis 24 percent.",
+    "visual_title": "Eight Active Men",
+    "visual_subtitle": "protein synthesis fell 24 percent",
+    "drawing": "blk_biopsy",
+    "drawing_text": "A needle taking a muscle sample.",
+    "flags": [],
+    "lines": [
+     "In eight active men, alcohol after training cut muscle",
+     "protein synthesis 24 percent."
+    ]
+   },
+   {
+    "scene": 3,
+    "narration": "Ten recreationally trained men drank after heavy squats, and jump power recovered the same.",
+    "visual_title": "Jump Power Unchanged",
+    "visual_subtitle": "ten men, no drop",
+    "drawing": "blk_headline_vs_paper",
+    "drawing_text": "The headline and the paper it came from.",
+    "flags": [],
+    "lines": [
+     "Ten recreationally trained men drank after heavy",
+     "squats, and jump power recovered the same."
+    ]
+   },
+   {
+    "scene": 4,
+    "narration": "So if size is the goal, keep the drinking away from your training day.",
+    "visual_title": "Keep It Apart",
+    "visual_subtitle": "training day, no drinks",
+    "drawing": "lib100_092",
+    "drawing_text": "stickman standing nervously at a gym entrance, red sweat drops",
+    "flags": [],
+    "lines": [
+     "So if size is the goal, keep the drinking away from",
+     "your training day."
+    ]
+   }
+  ],
+  "flagged": 0
+ },
+ "approved_at": "2026-12-10T15:57:06+00:00",
+ "approved_by": "parent agent, on the owner's clearing, 2026-12-10 17:57 EET"
+}
