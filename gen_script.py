@@ -1220,7 +1220,7 @@ def generate_script():
         print("Comparison: %s versus %s (rank %s)" % (pair["a"], pair["b"], pair.get("rank")), flush=True)
     print("Using channel performance memory:", MEMORY_FILE, flush=True)
 
-    from research_sources import fetch_by_pmids, research_for_topic, save_papers
+    from research_sources import fetch_by_pmids, research_for_topic, save_papers, subject_queries
     print("Starting PubMed research...", flush=True)
     research_started = time.monotonic()
     research = fetch_by_pmids(pair["pmids"]) if pair else []
@@ -1237,7 +1237,7 @@ def generate_script():
             search_for = " ".join(terms) or content_type
             print("Researching the requested subject: %s" % search_for, flush=True)
             research = research_for_topic(
-                search_for, require=terms[:1], first_query_only=True
+                search_for, require=terms[:1], queries=subject_queries(terms)
             )
         else:
             research = research_for_topic(content_type)

@@ -180,3 +180,35 @@ class SubjectFilterTest(unittest.TestCase):
                 "alcohol drinking muscle", limit=5, require=["alcohol"], first_query_only=True
             )
         self.assertEqual([p["pmid"] for p in kept], ["111"])
+
+class SubjectSearchWidensTest(unittest.TestCase):
+    """A narrow subject query that finds nothing widens instead of ending the run."""
+
+    def test_subject_queries_start_narrow_and_stay_on_subject(self):
+        import research_sources
+
+        queries = research_sources.subject_queries(["alcohol", "weeks"])
+        self.assertEqual(queries[0], "alcohol muscle protein synthesis")
+        self.assertTrue(all("alcohol" in q for q in queries))
+        self.assertGreater(len(queries), 1)
+
+    def test_empty_first_query_falls_through_to_the_next(self):
+        import research_sources
+
+        calls = []
+
+        def fake_fetch(query, limit):
+            calls.append(query)
+            if len(calls) == 1:
+                return []
+            return [{"pmid": "333", "title": "Alcohol and muscle protein synthesis",
+                     "abstract": "Ethanol lowered muscle protein synthesis."}]
+
+        with mock.patch.object(research_sources, "fetch_pubmed", fake_fetch), \
+                mock.patch.object(research_sources, "save_papers", lambda papers: papers):
+            kept = research_sources.research_for_topic(
+                "alcohol muscle protein synthesis", limit=5, require=["alcohol"],
+                queries=research_sources.subject_queries(["alcohol"]),
+            )
+        self.assertEqual([p["pmid"] for p in kept], ["333"])
+        self.assertGreater(len(calls), 1)

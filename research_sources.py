@@ -134,7 +134,8 @@ def queries_for_topic(topic):
     # was a generic resistance-training one and the episode was written on
     # papers that say nothing about alcohol (2026-12-10 staging run).
     if "alcohol" in text or "drinking" in text or "ethanol" in text or "dry weeks" in text:
-        queries.append("alcohol consumption resistance training muscle hypertrophy strength")
+        # PubMed ANDs every word, so a long query returns nothing at all.
+        queries.append("alcohol muscle protein synthesis")
     if "muscle" in text or "strength" in text or "hypertrophy" in text:
         queries.append("resistance training muscle hypertrophy systematic review")
     if "fat-loss" in text or "fat loss" in text:
@@ -172,7 +173,27 @@ def mentions_subject(paper, terms):
     return any(str(term).lower() in text for term in terms)
 
 
-def research_for_topic(topic, limit=5, require=None, first_query_only=False):
+def subject_queries(terms):
+    """Search queries for a requested subject, narrowest first.
+
+    A requested episode names one subject. PubMed ANDs every word of a query, so
+    the prose brief turned into a string of keywords ("alcohol weeks drinking
+    destroy muscle training") returned nothing, and three staging runs died with
+    nothing to cite (2026-12-10). The first distinctive word names the subject;
+    the queries below stay on it and get wider, so an empty narrow query widens
+    instead of ending the run.
+    """
+    term = str((terms or [""])[0]).strip().lower()
+    if not term:
+        return []
+    return [
+        f"{term} muscle protein synthesis",
+        f"{term} resistance training strength",
+        f"{term} muscle mass",
+    ]
+
+
+def research_for_topic(topic, limit=5, require=None, first_query_only=False, queries=None):
     """Papers for an angle, optionally only those that name the subject.
 
     A requested episode must be built on papers about its own subject. The
@@ -182,9 +203,9 @@ def research_for_topic(topic, limit=5, require=None, first_query_only=False):
     mentions the subject, and first_query_only stops the generic queries from
     topping the pool up.
     """
-    queries=queries_for_topic(topic)
-    if first_query_only:
-        queries=queries[:1]
+    queries=list(queries) if queries else queries_for_topic(topic)
+    if first_query_only and not queries:
+        queries=queries_for_topic(topic)[:1]
     papers=[]; seen=set()
     for query in queries:
         for paper in fetch_pubmed(query,limit):
