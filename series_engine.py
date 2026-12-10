@@ -212,12 +212,39 @@ def _diet_episode(uploads, now=None):
     return DIET_SERIES, done + 1, topic
 
 
+OVERRIDE_PATH = "topic_override.json"
+
+
+def _override():
+    """A one-off episode asked for ahead of the rotation, from topic_override.json.
+
+    The owner's team asks for a specific test episode now and then; the rotation
+    is deterministic, so there has to be a way to put one episode in front of it
+    without editing the series lists. The file is deleted once the episode is
+    recorded, so it cannot repeat.
+    """
+    try:
+        with open(OVERRIDE_PATH, encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, json.JSONDecodeError):
+        return None
+    series = str(data.get("series") or "").strip()
+    topic = str(data.get("topic") or "").strip()
+    if not series or not topic or series in RETIRED_SERIES:
+        return None
+    completed = sum(1 for item in _uploads() if item.get("series") == series)
+    return series, completed + 1, topic
+
+
 def next_episode():
     """Pick the series for the next Short from the weighted cycle, then its next topic.
 
     Only recorded uploads advance the cycle, so previews never shift it.
     """
     uploads = _uploads()
+    override = _override()
+    if override:
+        return override
     diet = _diet_episode(uploads)
     if diet:
         return diet

@@ -1,9 +1,11 @@
 import json
 import os
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
 
+import series_engine as engine
 from series_engine import (CYCLE_SLOTS, RENEWAL_ANGLES, SERIES, _series_weights,
                             next_episode, series_cycle)
 
@@ -139,3 +141,37 @@ class SeriesEngineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TopicOverrideTests(unittest.TestCase):
+    """A one-off episode can be put in front of the rotation, then removed."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.old = os.getcwd()
+        os.chdir(self.dir)
+        os.makedirs("output", exist_ok=True)
+        with open("output/uploaded_videos.json", "w", encoding="utf-8") as handle:
+            json.dump([{"series": "Head to Head", "status": "uploaded"}], handle)
+
+    def tearDown(self):
+        os.chdir(self.old)
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def test_the_override_is_the_next_episode(self):
+        with open("topic_override.json", "w", encoding="utf-8") as handle:
+            json.dump({"series": "Head to Head", "topic": "Alcohol against none."}, handle)
+        series, number, topic = engine.next_episode()
+        self.assertEqual(series, "Head to Head")
+        self.assertEqual(number, 2)
+        self.assertEqual(topic, "Alcohol against none.")
+
+    def test_without_the_file_the_rotation_decides(self):
+        series, _, topic = engine.next_episode()
+        self.assertNotEqual(topic, "Alcohol against none.")
+
+    def test_a_retired_series_name_is_refused(self):
+        with open("topic_override.json", "w", encoding="utf-8") as handle:
+            json.dump({"series": "Gym Myth Court", "topic": "Anything."}, handle)
+        series, _, _ = engine.next_episode()
+        self.assertNotEqual(series, "Gym Myth Court")
