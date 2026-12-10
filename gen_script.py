@@ -1128,6 +1128,9 @@ def generate_script():
     print(f"Episode topic: {episode_topic}", flush=True)
     if pair:
         content_type = comparisons.angle_for(pair)
+        # Comparisons are their own series from 2026-12-10, and Diet Basics is
+        # paused: an episode with two sides is not a diet-basics lesson.
+        series = "Head to Head"
         print("Comparison: %s versus %s (rank %s)" % (pair["a"], pair["b"], pair.get("rank")), flush=True)
     print("Using channel performance memory:", MEMORY_FILE, flush=True)
 

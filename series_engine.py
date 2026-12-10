@@ -3,6 +3,15 @@ import json
 import os
 
 SERIES = {
+    # Comparisons are the channel's format from 2026-12-10: two sides, both cited.
+    "Head to Head": [
+        "Which one actually wins: the comparison the evidence can settle",
+        "Two ways to do the same thing, one set of studies",
+        "The choice that sounds like it matters and often does not",
+        "What the trials say when two methods are put against each other",
+        "One side has the evidence, the other has the marketing",
+        "Pick a side only after you have seen both numbers",
+    ],
     "Steroid Reality Check": [
         "Do steroids build muscle faster—and at what cost?",
         "What happens to natural testosterone during a steroid cycle?",
