@@ -175,7 +175,34 @@
       "rank": 13
     },
     {
-      "rank": 14,
+      "id": "supersets-vs-straight",
+      "topic": "Supersets vs Straight Sets",
+      "family": "training",
+      "a": "supersets",
+      "b": "straight sets",
+      "pmids": [
+        "39903375"
+      ],
+      "evidence": "Systematic review with meta-analysis of superset versus traditional resistance training: supersets produced similar repetitions and similar chronic strength adaptations, with shorter sessions and greater training efficiency, while agonist-antagonist supersets increased the number of repetitions performed.",
+      "action": "Superset when time is the constraint; the size and strength outcome is the same.",
+      "rank": 14
+    },
+    {
+      "id": "sleep-more-vs-short",
+      "topic": "Sleeping More vs Staying at Six Hours",
+      "family": "recovery",
+      "a": "extending sleep",
+      "b": "staying a short sleeper",
+      "pmids": [
+        "34459060",
+        "42910621"
+      ],
+      "evidence": "A randomised controlled trial in overweight male short sleepers extended total sleep time and improved markers of metabolic health. A second randomised trial in adults with prediabetes and short sleep found no significant between-group difference in glucose control, though advancing sleep onset predicted greater weight loss.",
+      "action": "Go to bed earlier rather than longer: the trials that helped were the ones that moved sleep onset.",
+      "rank": 15
+    },
+    {
+      "rank": 16,
       "id": "stretching-vs-foam-rolling",
       "topic": "Stretching vs Foam Rolling",
       "family": "recovery",
@@ -188,7 +215,7 @@
       "action": "Either one raises range of motion; pick the one you will do, and do not expect more than that."
     },
     {
-      "rank": 15,
+      "rank": 17,
       "id": "fasted-vs-fed-training",
       "topic": "Fasted vs Fed Training",
       "family": "nutrition",
