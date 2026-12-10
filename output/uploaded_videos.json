@@ -1232,5 +1232,20 @@
     "uploaded_at": "2026-12-09T11:23:46.319387+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "UHTBuDUWvtQ",
+    "script_hash": "8408c9b766ba8922",
+    "title": "Coffee to fix tiredness can wreck sleep",
+    "topic": "Tired Day Coffee Trap",
+    "series": "Natural vs Enhanced",
+    "episode_number": 22,
+    "episode_topic": "Fresh angle: a new evidence-based question about natural progress, training, recovery, genetics, or supplement claims. Avoid all previously covered episode topics.",
+    "hook": "Coffee to fix tiredness just moves the problem to tonight.",
+    "script_word_count": 57,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-10T05:21:38.721628+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
