@@ -6,10 +6,14 @@ Kept apart from upload.py so the checks can be tested without the YouTube SDK.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import re
 from datetime import datetime, timedelta, timezone
 
 LOOK_STATUS = "output/look_status.json"
+# Owner's rule, 2026-12-10: he sees the frames of a new look before anything in it
+# publishes. This file is added only after he clears them.
+SHOWMAN_CLEARANCE = "showman_cleared.json"
 UPLOAD_LOG = "output/uploaded_videos.json"
 DUPLICATE_WINDOW_HOURS = 36
 
@@ -74,6 +78,23 @@ def look_fallback_reason(path=LOOK_STATUS):
             f"(applied: {status.get('applied') or 'nothing'})"
         )
     return ""
+
+
+def look_clearance_reason(path=LOOK_STATUS, clearance=SHOWMAN_CLEARANCE):
+    """Why a showman video must not publish yet: the owner has not cleared the frames."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            status = json.load(f)
+    except (OSError, ValueError):
+        return ""
+    if status.get("applied") != "showman":
+        return ""
+    if Path(clearance).exists():
+        return ""
+    return (
+        "the showman look has not been cleared by the owner yet, so this video "
+        "stays staged instead of publishing"
+    )
 
 
 def publish_ref_refusal(ref):

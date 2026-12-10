@@ -28,7 +28,7 @@ HF_VERSION = "0.10.15"
 # Stable string: another agent watches the run log for this line.
 CINEMATIC_FALLBACK_MARKER = "CINEMATIC: fell back to the current look for this video"
 STATUS = ROOT / "output" / "look_status.json"
-LOOK_STATE = {"cinematic_applied": False}
+LOOK_STATE = {"cinematic_applied": False, "showman_applied": False}
 
 
 def write_status(requested: str, applied: str | None, fallback: bool) -> None:
@@ -88,13 +88,65 @@ def hyperframes_bin() -> str:
     return str(binary)
 
 
-def build() -> bool:
+def mux_with_audio(video: Path, total: float) -> bool:
+    """Put the narration and music assemble.py already mixed back over a silent look."""
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(FINAL),
+         "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k",
+         "-movflags", "+faststart", "-t", str(total), str(TEMP)])
+
+    if not TEMP.exists() or TEMP.stat().st_size < 300_000:
+        print("MERGED_LOOK: skipped - mux produced no usable video")
+        return False
+
+    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                            "-of", "default=nw=1:nk=1", str(TEMP)],
+                           capture_output=True, text=True)
+    try:
+        duration = float(probe.stdout.strip())
+    except ValueError:
+        duration = 0.0
+    if abs(duration - total) > 1.5:
+        print(f"MERGED_LOOK: skipped - duration {duration:.2f}s vs expected {total:.2f}s")
+        return False
+
+    os.replace(TEMP, FINAL)
+    print(f"MERGED_LOOK: applied - {FINAL} ({duration:.2f}s, {FINAL.stat().st_size / 1e6:.1f} MB)")
+    return True
+
+
+def build_showman(audio) -> bool:
+    """The showman base look: the approved mascot, drawn locally, no model call."""
+    sys.path.insert(0, str(ROOT))
+    spec = importlib.util.spec_from_file_location("showman_build", ROOT / "showman_look.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    video = ROOT / "output" / "showman.mp4"
+    module.build(ROOT / "output" / "script.json", ROOT / "output" / "audio_info.json", video)
+    if not video.exists() or video.stat().st_size < 300_000:
+        print("SHOWMAN: no usable video")
+        return False
+    total = round(sum(float(item["seconds"]) for item in audio), 2)
+    if not mux_with_audio(video, total):
+        return False
+    LOOK_STATE["showman_applied"] = True
+    return True
+
+
+def build(requested: str = "paper") -> bool:
     script = json.loads((ROOT / "output" / "script.json").read_text(encoding="utf-8"))
     audio = json.loads((ROOT / "output" / "audio_info.json").read_text(encoding="utf-8"))
     scenes = script.get("scenes", [])
     if not scenes or len(scenes) != len(audio):
         print(f"MERGED_LOOK: skipped - {len(scenes)} scenes vs {len(audio)} audio files")
         return False
+
+    if requested == "showman":
+        try:
+            return build_showman(audio)
+        except Exception:
+            traceback.print_exc()
+            return False
 
     words = words_from_ass(ROOT / "output" / "captions.ass")
     if len(words) < 20:
@@ -147,29 +199,17 @@ def build() -> bool:
         return False
 
     # keep the narration + music track assemble.py already mixed
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(FINAL),
-         "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-         "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k",
-         "-movflags", "+faststart", "-t", str(total), str(TEMP)])
+    return mux_with_audio(silent, total)
 
-    if not TEMP.exists() or TEMP.stat().st_size < 300_000:
-        print("MERGED_LOOK: skipped - mux produced no usable video")
-        return False
 
-    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                            "-of", "default=nw=1:nk=1", str(TEMP)],
-                           capture_output=True, text=True)
-    try:
-        duration = float(probe.stdout.strip())
-    except ValueError:
-        duration = 0.0
-    if abs(duration - total) > 1.5:
-        print(f"MERGED_LOOK: skipped - duration {duration:.2f}s vs expected {total:.2f}s")
-        return False
+def look_fallback(requested: str, applied_look: str | None) -> bool:
+    """A look the slot asked for and did not get must not publish.
 
-    os.replace(TEMP, FINAL)
-    print(f"MERGED_LOOK: applied - {FINAL} ({duration:.2f}s, {FINAL.stat().st_size / 1e6:.1f} MB)")
-    return True
+    lib_a is the owner's standing look, and a paper render of it is not the video
+    he approved. The showman is the base look from 2026-12-10 by the same rule,
+    and the cinematic test keeps the rule it already had.
+    """
+    return bool(requested in ("cinematic", "lib_a", "showman") and applied_look != requested)
 
 
 def main() -> int:
@@ -185,7 +225,7 @@ def main() -> int:
         return 0
     applied = False
     try:
-        applied = build()
+        applied = build(requested)
     except Exception:
         # the assembled video stays in place; the scheduled publish still happens
         print("MERGED_LOOK: failed, keeping the assembled video")
@@ -193,6 +233,8 @@ def main() -> int:
     cinematic_applied = LOOK_STATE["cinematic_applied"]
     if cinematic_applied:
         applied_look = "cinematic"
+    elif LOOK_STATE["showman_applied"]:
+        applied_look = "showman"
     elif applied:
         applied_look = "lib_a" if requested == "lib_a" else "paper"
     else:
@@ -200,7 +242,7 @@ def main() -> int:
     # A look the slot asked for and did not get must not publish: lib_a is the
     # owner's standing look now, so a paper render of it is not the video he
     # approved. The cinematic test keeps the rule it already had.
-    fallback = bool(requested in ("cinematic", "lib_a") and applied_look != requested)
+    fallback = look_fallback(requested, applied_look)
     write_status(requested, applied_look, fallback)
     if fallback:
         print(f"LOOK STATUS: the {requested} look was requested and did not build; "

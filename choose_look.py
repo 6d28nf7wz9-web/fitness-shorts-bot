@@ -28,24 +28,28 @@ CINEMATIC_SLOT_HOUR = 11  # UTC
 LIBA = "lib_a"
 PAPER = "paper"
 CINEMATIC = "cinematic"
+SHOWMAN = "showman"
 
 
 def look_for(now: datetime | None = None, forced: str = "") -> str:
-    """The look this slot builds: an explicit override, else the slot's look."""
+    """The look this slot builds: an explicit override, else the showman.
+
+    Owner's instruction, 2026-12-10: the approved showman mascot is the base
+    look for every slot from the next one onward, replacing the stickman and the
+    cinematic character. The slot no longer picks the look; FORCE_LOOK still
+    overrides it for manual previews.
+    """
     forced = (forced or "").strip().lower()
-    if forced in {LIBA, PAPER, CINEMATIC}:
+    if forced in {LIBA, PAPER, CINEMATIC, SHOWMAN}:
         return forced
-    slot = latest_slot(now or datetime.now(timezone.utc))
-    if slot is not None and slot.hour == CINEMATIC_SLOT_HOUR:
-        return CINEMATIC
-    return LIBA
+    return SHOWMAN
 
 
 def env_lines(look: str) -> list[str]:
     """The env this look needs.
 
-    MERGED_LOOK stays on for both looks: it is the assembly step that composes
-    the paper look, and the cinematic build runs inside it.
+    MERGED_LOOK stays on for every look: it is the assembly step that composes
+    the video, and the cinematic and showman builds run inside it.
     """
     return [
         "MERGED_LOOK=1",

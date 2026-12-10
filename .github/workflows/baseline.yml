@@ -1,0 +1,36 @@
+name: Baseline snapshot
+
+# Owner's instruction, 2026-12-10: the showman look is locked for one week and
+# judged against the week before it, so the numbers it will be judged against are
+# frozen first. Read-only: this workflow never publishes or changes a video.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install google-api-python-client google-auth
+      - name: Freeze the baseline
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python baseline_snapshot.py
+      - name: Save the baseline
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: baseline-showman
+          path: output/baseline_showman.json
+          retention-days: 30
+          if-no-files-found: warn

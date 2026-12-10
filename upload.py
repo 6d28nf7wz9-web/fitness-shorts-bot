@@ -12,7 +12,8 @@ from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 from gen_script import mark_used
-from upload_guards import already_published, duplicate_upload, look_fallback_reason, publish_ref_refusal
+from upload_guards import (already_published, duplicate_upload, look_clearance_reason,
+                           look_fallback_reason, publish_ref_refusal)
 
 import endcard
 
@@ -196,6 +197,12 @@ def main():
     fallback = look_fallback_reason()
     if fallback:
         print(f"SKIP UPLOAD: {fallback}.")
+        print("Nothing was published for this slot.")
+        return
+
+    clearance = look_clearance_reason()
+    if clearance:
+        print(f"SKIP UPLOAD: {clearance}.")
         print("Nothing was published for this slot.")
         return
 
