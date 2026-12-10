@@ -66,6 +66,31 @@ def get_credentials():
     return creds
 
 
+def set_thumbnail(youtube, video_id):
+    """Upload a designed thumbnail when the run was given one.
+
+    A frame grab of a vertical video is not a 16:9 thumbnail: at feed size the
+    text is unreadable and the mascot is a strip in the middle of a black canvas.
+    THUMBNAIL_FILE names a 1280x720 image built for the feed; without it nothing
+    changes and YouTube picks its own frame.
+    """
+    path = os.getenv("THUMBNAIL_FILE", "").strip()
+    if not path:
+        print("THUMBNAIL: none given; YouTube will pick its own frame.")
+        return
+    if not os.path.exists(path):
+        print(f"THUMBNAIL: {path} does not exist; YouTube will pick its own frame.")
+        return
+    try:
+        youtube.thumbnails().set(
+            videoId=video_id,
+            media_body=MediaFileUpload(path, mimetype="image/jpeg"),
+        ).execute()
+        print(f"THUMBNAIL: set from {path}")
+    except Exception as error:  # a thumbnail failure must not undo a good upload
+        print(f"THUMBNAIL: set failed ({error}); the video is up without it.")
+
+
 def save_upload(video_id, script, digest=None):
     os.makedirs("output", exist_ok=True)
 
@@ -283,6 +308,8 @@ def main():
             raise
 
     video_id = response["id"]
+
+    set_thumbnail(youtube, video_id)
 
     save_upload(video_id, script, digest)
     log_publish(video_id)

@@ -60,6 +60,12 @@ on:
         required: false
         type: string
         default: ""
+
+      thumbnail_file:
+        description: "Optional path in the repo to a designed 1280x720 thumbnail to set on the upload"
+        required: false
+        type: string
+        default: ""
       video_ids:
         description: "Maintenance only: comma separated video ids, leave empty to build a video"
         required: false
@@ -139,6 +145,7 @@ jobs:
       # the cinematic look gets exactly one slot a day. MERGED_LOOK and
       # CINEMATIC_LOOK are set by the "Choose the look for this slot" step below.
       FORCE_LOOK: ${{ inputs.force_look }}
+      THUMBNAIL_FILE: ${{ inputs.thumbnail_file }}
       HYPERFRAMES_RENDER: "1"
       # Narration voice. Kokoro runs on the CPU from the cached model; set
       # TTS_ENGINE=edge to fall back to edge-tts without any other change.
@@ -202,7 +209,10 @@ jobs:
         # and generation is skipped so the published words cannot drift from the
         # reviewed ones. With nothing cleared this prints the gate line and the
         # build falls through to a fresh script, which publish_guard then blocks.
+        # A pinned script_json is a deliberate re-render of one known episode, so
+        # the queue must not hand this run a different episode's cleared script.
         id: cleared
+        if: ${{ inputs.script_json == '' }}
         run: python review_gate.py queue
 
       - name: Use the pinned script
