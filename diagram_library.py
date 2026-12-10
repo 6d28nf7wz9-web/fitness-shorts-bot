@@ -688,19 +688,20 @@ def hook_stamp(d, t, dur, text, img=None):
     d.text((cx - d.textlength(text, font=f) / 2, cy - f.size * 0.62), text, font=f, fill=lerp(BG, INK, p))
     land = ease((t - 0.8) / 0.3)
     if land > 0:
-        s = 1.15 - 0.25 * land
-        lay = Image.new("RGBA", (460, 170), (0, 0, 0, 0))
+        s = 1.30 - 0.28 * land
+        lay = Image.new("RGBA", (520, 190), (0, 0, 0, 0))
         ld = ImageDraw.Draw(lay)
-        ld.rounded_rectangle([6, 6, 454, 164], radius=16, outline=(240, 122, 26, 255), width=10)
-        sf = font(FONT_B, 84)
+        ld.rounded_rectangle([6, 6, 514, 184], radius=16, outline=(240, 122, 26, 255), width=10)
+        sf = font(FONT_B, 96)
         w = ld.textlength("WRONG", font=sf)
-        ld.text(((460 - w) / 2, 34), "WRONG", font=sf, fill=(240, 122, 26, 255))
+        ld.text(((520 - w) / 2, 38), "WRONG", font=sf, fill=(240, 122, 26, 255))
         lay = lay.rotate(-9, expand=True, resample=Image.BICUBIC)
         lay = lay.resize((int(lay.width * s), int(lay.height * s)))
-        # Owner's note, 2026-12-10: the stamp used to land across the claim and eat
-        # its words. It now sits on the card's lower edge, clear of the text, so
-        # the claim stays readable in the same frame the stamp lands.
-        img.paste(lay, (int(cx - lay.width / 2 + 40), int(cy + 44)), lay)
+        # Owner's note, 2026-12-10: the stamp lands on the card, slanted across its
+        # width, a little larger than the first version. The card is fully readable
+        # in every frame before it lands (it starts at 0.8s), which is what keeps
+        # the claim legible and then stamped rather than hidden.
+        img.paste(lay, (int(cx - lay.width / 2 + 96), int(cy - lay.height / 2 + 62)), lay)
 
 
 def hook_question(d, t, dur, text, img=None):
