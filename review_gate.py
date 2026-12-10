@@ -35,6 +35,9 @@ SCRIPT = ROOT / "output" / "script.json"
 PENDING = ROOT / "review" / "pending"
 APPROVED = ROOT / "review" / "approved"
 UPLOAD_LOG = ROOT / "output" / "uploaded_videos.json"
+# The hash of the script the queue step wrote, so the upload records the hash of
+# the episode a person cleared rather than the hash of the file as it was built.
+CLEARED_HASH = ROOT / "output" / "cleared_hash.txt"
 
 
 def canonical(script: dict) -> str:
@@ -47,6 +50,31 @@ def script_hash(script: dict) -> str:
 
 def hash_of_file(path: str | Path = SCRIPT) -> str:
     return script_hash(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+def write_cleared_hash(digest: str, path: str | Path | None = None) -> None:
+    """Record the cleared hash the build is working from."""
+    target = Path(path) if path else CLEARED_HASH
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(digest + "\n", encoding="utf-8")
+
+
+def read_cleared_hash(path: str | Path | None = None) -> str:
+    """The cleared hash the queue step recorded, or "" when it recorded none."""
+    target = Path(path) if path else CLEARED_HASH
+    try:
+        return target.read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+
+
+def clear_cleared_hash(path: str | Path | None = None) -> None:
+    """Drop a stale hash so a freshly generated script is not called cleared."""
+    target = Path(path) if path else CLEARED_HASH
+    try:
+        target.unlink()
+    except OSError:
+        pass
 
 
 def _records(folder: Path) -> list[dict]:
@@ -168,12 +196,14 @@ def main() -> int:
     if args.command == "queue":
         record = next_cleared()
         if record is None:
+            clear_cleared_hash()
             print("REVIEW GATE: nothing cleared for publishing")
             _set_output("cleared", "false")
             return 0
         SCRIPT.parent.mkdir(parents=True, exist_ok=True)
         SCRIPT.write_text(json.dumps(record["script"], ensure_ascii=False, indent=1) + "\n",
                           encoding="utf-8")
+        write_cleared_hash(record["hash"])
         print("REVIEW GATE: building cleared script %s \"%s\"" % (record["hash"], record.get("title", "")))
         _set_output("cleared", "true")
         return 0

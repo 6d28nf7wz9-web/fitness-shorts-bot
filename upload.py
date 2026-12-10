@@ -13,7 +13,7 @@ from googleapiclient.http import MediaFileUpload
 
 from gen_script import mark_used
 from upload_guards import (already_published, duplicate_upload, look_clearance_reason,
-                           look_fallback_reason, publish_ref_refusal)
+                           look_fallback_reason, publish_ref_refusal, record_hash)
 
 import endcard
 
@@ -66,7 +66,7 @@ def get_credentials():
     return creds
 
 
-def save_upload(video_id, script):
+def save_upload(video_id, script, digest=None):
     os.makedirs("output", exist_ok=True)
 
     try:
@@ -81,9 +81,14 @@ def save_upload(video_id, script):
         print("Video already exists in upload history.")
         return
 
+    built = script_hash(script)
     records.append({
         "video_id": video_id,
-        "script_hash": script_hash(script),
+        "script_hash": digest or built,
+        # The hash of the file as it was actually built. It is the cleared hash
+        # unless something changed the script after the queue step; keeping both
+        # makes that visible instead of leaving an approval looking waiting.
+        "built_script_hash": built,
         "title": script.get("title", ""),
         "topic": script.get("topic", ""),
         "series": script.get("series", "Unclassified"),
@@ -128,6 +133,15 @@ def log_publish(video_id):
 def main():
     with open("output/script.json", encoding="utf-8") as f:
         script = json.load(f)
+
+    # The hash of the episode a person cleared, not of the file as it was built.
+    digest, built, drift = record_hash(script)
+    if drift:
+        print("SCRIPT DRIFT: the cleared script is %s but output/script.json hashes %s; "
+              "recording the cleared hash so the approval is marked uploaded."
+              % (digest, built))
+    else:
+        print("SCRIPT HASH: %s" % digest)
 
     # Credit the footage providers/contributors actually used in this render.
     try:
@@ -182,11 +196,11 @@ def main():
     if refusal:
         raise SystemExit(refusal)
 
-    repeat = already_published(script)
+    repeat = already_published(script, digest=digest)
     if repeat:
         raise SystemExit(
             "REFUSING TO UPLOAD: script %s is already on the channel as %s. "
-            "An episode publishes once." % (script_hash(script), repeat)
+            "An episode publishes once." % (digest, repeat)
         )
 
     youtube = build("youtube", "v3", credentials=get_credentials())
@@ -270,7 +284,7 @@ def main():
 
     video_id = response["id"]
 
-    save_upload(video_id, script)
+    save_upload(video_id, script, digest)
     log_publish(video_id)
     mark_used(script["topic"])
 

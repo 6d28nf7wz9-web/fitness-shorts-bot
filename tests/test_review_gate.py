@@ -21,6 +21,7 @@ def _isolate(tmp_path, monkeypatch):
     monkeypatch.setattr(review_gate, "APPROVED", tmp_path / "approved")
     monkeypatch.setattr(review_gate, "UPLOAD_LOG", tmp_path / "uploaded.json")
     monkeypatch.setattr(review_gate, "SCRIPT", tmp_path / "script.json")
+    monkeypatch.setattr(review_gate, "CLEARED_HASH", tmp_path / "cleared_hash.txt")
 
 
 def test_hash_ignores_key_order_and_names_the_text():

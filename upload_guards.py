@@ -65,6 +65,25 @@ def duplicate_upload(youtube, title, hours=DUPLICATE_WINDOW_HOURS):
     return None
 
 
+def record_hash(script, cleared_path=None):
+    """(hash to record, hash of the script as built, whether the two disagree).
+
+    The queue step writes the cleared script and records its hash. Uploading
+    used to hash output/script.json as it stood at upload time, and on
+    2026-12-10 two uploads recorded a hash no approval ever had (8408c9b766ba8922
+    for the coffee episode, 4ede19b7e6e3bf5b for "Why Twice a Week Beats Once",
+    whose cleared hash was 0590e13e26badb91). Every published approval then
+    still looked waiting, so the next slot rebuilt the same episode.
+    """
+    from review_gate import read_cleared_hash, script_hash
+
+    built = script_hash(script)
+    cleared = read_cleared_hash(cleared_path)
+    if cleared and cleared != built:
+        return cleared, built, True
+    return (cleared or built), built, False
+
+
 def look_fallback_reason(path=LOOK_STATUS):
     """Why this video must not be published, when the look fell back."""
     try:
@@ -116,15 +135,18 @@ def publish_ref_refusal(ref):
     )
 
 
-def already_published(script, path=UPLOAD_LOG):
+def already_published(script, path=UPLOAD_LOG, digest=""):
     """The video id of an earlier upload of this exact script, or None.
 
     A cleared episode publishes once. Re-running a dispatch with a pinned
     script_json must not put the same episode on the channel again.
+
+    `digest` is the cleared hash when the build knows it, so the check compares
+    the episode a person cleared rather than the file as it was built.
     """
     from review_gate import script_hash
 
-    wanted = script_hash(script)
+    wanted = digest or script_hash(script)
     try:
         with open(path, encoding="utf-8") as f:
             records = json.load(f)

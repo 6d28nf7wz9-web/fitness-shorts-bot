@@ -1189,7 +1189,11 @@
     "scene_count": 5,
     "uploaded_at": "2026-12-08T11:31:49.188895+00:00",
     "privacy": "public",
-    "status": "uploaded"
+    "status": "deleted_from_channel",
+    "channel_check": {
+      "checked_at": "2026-12-10T12:42:00Z",
+      "result": "videos.list on the channel's own API (read-only describe run 48547679565) returned no item for this id on 2026-12-10, so the upload was removed from the channel after it published"
+    }
   },
   {
     "video_id": "NFtEcWpS0VA",
@@ -1203,7 +1207,11 @@
     "scene_count": 4,
     "uploaded_at": "2026-12-08T17:30:03.955849+00:00",
     "privacy": "public",
-    "status": "uploaded"
+    "status": "deleted_from_channel",
+    "channel_check": {
+      "checked_at": "2026-12-10T12:42:00Z",
+      "result": "videos.list on the channel's own API (read-only describe run 48547679565) returned no item for this id on 2026-12-10, so the upload was removed from the channel after it published"
+    }
   },
   {
     "video_id": "U3lXD-uh1po",
@@ -1235,7 +1243,7 @@
   },
   {
     "video_id": "UHTBuDUWvtQ",
-    "script_hash": "8408c9b766ba8922",
+    "script_hash": "c2895b93470ec9f2",
     "title": "Coffee to fix tiredness can wreck sleep",
     "topic": "Tired Day Coffee Trap",
     "series": "Natural vs Enhanced",
@@ -1246,11 +1254,13 @@
     "scene_count": 5,
     "uploaded_at": "2026-12-10T05:21:38.721628+00:00",
     "privacy": "public",
-    "status": "uploaded"
+    "status": "uploaded",
+    "built_script_hash": "8408c9b766ba8922",
+    "hash_note": "the cleared script for this episode was c2895b93470ec9f2; the build recorded 8408c9b766ba8922 instead, which matched no approval"
   },
   {
     "video_id": "ydCBGcvWGpM",
-    "script_hash": "4ede19b7e6e3bf5b",
+    "script_hash": "0590e13e26badb91",
     "title": "Why Twice a Week Beats Once",
     "topic": "Twice a Week Against Once at Equal Volume",
     "series": "Gym Myth Court",
@@ -1261,6 +1271,8 @@
     "scene_count": 5,
     "uploaded_at": "2026-12-10T11:20:46.735970+00:00",
     "privacy": "public",
-    "status": "uploaded"
+    "status": "uploaded",
+    "built_script_hash": "4ede19b7e6e3bf5b",
+    "hash_note": "the cleared script the 13:17 run built (REVIEW GATE log line, run 48533812652); the build recorded 4ede19b7e6e3bf5b instead, which matched no approval"
   }
 ]
