@@ -65,8 +65,13 @@ on:
         required: false
         type: string
         default: ""
+      series_name:
+        description: "Maintenance only: with maintenance_action set_series, the series label to write into each description"
+        required: false
+        type: string
+        default: ""
       maintenance_action:
-        description: "Maintenance only: describe or delete"
+        description: "Maintenance only: describe, set_series or delete"
         required: false
         type: string
         default: "describe"
@@ -99,6 +104,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IDS: ${{ inputs.video_ids }}
           ACTION: ${{ inputs.maintenance_action }}
+          SERIES_NAME: ${{ inputs.series_name }}
         run: python maintenance.py
       - name: Save metadata
         if: always()

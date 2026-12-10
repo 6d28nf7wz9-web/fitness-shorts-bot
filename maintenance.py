@@ -1,12 +1,15 @@
-"""Capture YouTube metadata for a list of videos, and optionally delete them.
+"""Capture YouTube metadata for a list of videos, optionally edit or delete them.
 
     python maintenance.py            # uses IDS / ACTION from the environment
 
-ACTION=describe only reads. ACTION=delete reads first, writes the metadata
-file, then deletes each video, so the record survives the deletion.
+ACTION=describe only reads. ACTION=set_series rewrites the "Series:" line in
+each description to SERIES_NAME, leaving the rest of the description, the title
+and the tags as they were. ACTION=delete reads first, writes the metadata file,
+then deletes each video, so the record survives the deletion.
 """
 import json
 import os
+import re
 import sys
 
 from google.auth.transport.requests import Request
@@ -33,6 +36,24 @@ def client():
     )
     creds.refresh(Request())
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+SERIES_LINE = re.compile(r"(?i)(series:\s*)([^.\n]*)")
+
+
+def set_series_line(description, name):
+    """Rewrite the Series label in a description, keeping every other line as it is.
+
+    The label sits on its own line on some videos and inline at the end of a
+    sentence on others, so the label runs to the next full stop or newline
+    rather than to the end of the line.
+    """
+    text = str(description or "")
+    if not text.strip():
+        return "Series: " + name
+    if SERIES_LINE.search(text):
+        return SERIES_LINE.sub(lambda m: m.group(1) + name, text, count=1)
+    return "Series: " + name + "\n" + text
 
 
 def main():
@@ -75,6 +96,32 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, indent=2)
     print(f"wrote {OUT} with {len(records)} records")
+
+    if action == "set_series":
+        name = (os.environ.get("SERIES_NAME") or "").strip()
+        if not name:
+            raise SystemExit("set_series needs SERIES_NAME")
+        for rec in records:
+            before = rec.get("description") or ""
+            after = set_series_line(before, name)
+            if after == before:
+                print(f"unchanged {rec['id']}: series line already reads {name!r}")
+                continue
+            snippet = {
+                "title": rec.get("title") or "",
+                "description": after,
+                "categoryId": rec.get("categoryId") or "22",
+            }
+            if rec.get("tags"):
+                snippet["tags"] = rec["tags"]
+            if rec.get("defaultLanguage"):
+                snippet["defaultLanguage"] = rec["defaultLanguage"]
+            if rec.get("defaultAudioLanguage"):
+                snippet["defaultAudioLanguage"] = rec["defaultAudioLanguage"]
+            yt.videos().update(part="snippet", body={"id": rec["id"], "snippet": snippet}).execute()
+            print(f"updated {rec['id']}: series now {name!r}")
+            print("first lines now: " + " / ".join(after.split("\n")[:2]))
+        return 0
 
     if action != "delete":
         print("describe only; nothing deleted")
