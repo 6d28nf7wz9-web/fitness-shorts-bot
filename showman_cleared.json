@@ -1,0 +1,13 @@
+{
+  "cleared_by": "owner",
+  "cleared_via": "main agent, relayed from the owner",
+  "cleared_at": "2026-12-10T09:07:00+02:00",
+  "look": "showman",
+  "frames_reviewed": [
+    "hook at 1.5s, claim card readable with the WRONG stamp on its lower edge",
+    "ending at 26.2s, verdict printed in words with the green tick"
+  ],
+  "owner_words": "approved, the showman is the cleared visual base",
+  "lock": "one week from the first showman publish, no look changes inside it",
+  "note": "Adapter stills only. A full render still has to be shown to the owner before its upload fires."
+}
