@@ -129,6 +129,12 @@ def queries_for_topic(topic):
     """
     text=str(topic).lower()
     queries=[]
+    # A requested alcohol episode must search alcohol. The brief carries the
+    # words "muscle" and "training" too, so without this branch the first query
+    # was a generic resistance-training one and the episode was written on
+    # papers that say nothing about alcohol (2026-12-10 staging run).
+    if "alcohol" in text or "drinking" in text or "ethanol" in text or "dry weeks" in text:
+        queries.append("alcohol consumption resistance training muscle hypertrophy strength")
     if "muscle" in text or "strength" in text or "hypertrophy" in text:
         queries.append("resistance training muscle hypertrophy systematic review")
     if "fat-loss" in text or "fat loss" in text:

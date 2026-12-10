@@ -131,7 +131,7 @@ GEMINI_MAX_GENERATION_ATTEMPTS = _positive_int_env("GEMINI_MAX_GENERATION_ATTEMP
 from script_quality import narration_problems, dose_problems, source_problems
 from topics import subject_tokens
 from series_engine import next_episode, SERIES as SERIES_PLAN, RETIRED_SERIES
-from series_engine import requested_override, subject_conflict
+from series_engine import requested_override, subject_conflict, subject_terms
 from topic_intelligence import recommend_topics, hook_learning
 
 SERIES = list(SERIES_PLAN)
@@ -1228,7 +1228,16 @@ def generate_script():
         print("Pair papers did not come back; falling back to a search.", flush=True)
         research = research_for_topic(content_type)
     elif not pair:
-        research = research_for_topic(content_type)
+        # A requested episode searches its own subject, not the whole brief.
+        # The brief is prose written for a person ("the title carries a loss
+        # verb"), and searching it returned papers about anything but the
+        # subject. Its distinctive terms name what to look up.
+        if override:
+            search_for = " ".join(subject_terms(override["topic"])) or content_type
+            print("Researching the requested subject: %s" % search_for, flush=True)
+        else:
+            search_for = content_type
+        research = research_for_topic(search_for)
     print(
         f"PubMed research finished in {time.monotonic() - research_started:.1f}s",
         flush=True,

@@ -145,3 +145,20 @@ class RepeatedSubjectTest(unittest.TestCase):
     def test_without_a_request_the_rule_still_refuses(self):
         problem = self._run(None, _alcohol_script())
         self.assertIn("repeats a subject covered in the last seven days", problem)
+
+class ResearchQueryTest(unittest.TestCase):
+    """A requested alcohol episode must search alcohol, not the brief's prose."""
+
+    def test_the_alcohol_brief_searches_alcohol_first(self):
+        import research_sources
+
+        queries = research_sources.queries_for_topic(
+            "alcohol weeks drinking destroy muscle training"
+        )
+        self.assertIn("alcohol", queries[0].lower())
+
+    def test_a_plain_training_angle_keeps_its_own_query(self):
+        import research_sources
+
+        queries = research_sources.queries_for_topic("muscle hypertrophy")
+        self.assertTrue(all("alcohol" not in q.lower() for q in queries))
