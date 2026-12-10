@@ -570,6 +570,37 @@ def draw_caption(d, words, chunks, index):
         y += line_h
 
 
+def fit_lines(d, text, f, max_w, max_lines=2):
+    """Wrap text to the frame, then cut it at a word with an ellipsis.
+
+    A citation that runs off the edge looks broken, so a line that will not fit
+    is shortened rather than clipped.
+    """
+    words = str(text or "").split()
+    lines, buf = [], ""
+    for word in words:
+        trial = (buf + " " + word).strip()
+        if buf and d.textlength(trial, font=f) > max_w:
+            lines.append(buf)
+            buf = word
+        else:
+            buf = trial
+    if buf:
+        lines.append(buf)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        last = lines[-1]
+        while last and d.textlength(last + " ...", font=f) > max_w and " " in last:
+            last = last.rsplit(" ", 1)[0]
+        lines[-1] = last + " ..."
+    out = []
+    for line in lines:
+        while line and d.textlength(line, font=f) > max_w and " " in line:
+            line = line.rsplit(" ", 1)[0]
+        out.append(line)
+    return [line for line in out if line]
+
+
 def draw_citation(d, p):
     if p <= 0:
         return
@@ -577,8 +608,11 @@ def draw_citation(d, p):
     f_b = font(FONT_R, 26)
     x = 70
     y = H - 210
-    d.text((x, y), CITATION[0], font=f_a, fill=lerp(BG, (150, 156, 168), p))
-    d.text((x, y + 38), CITATION[1], font=f_b, fill=lerp(BG, (104, 110, 122), p))
+    max_w = W - 140
+    for line in fit_lines(d, CITATION[0], f_a, max_w, 1):
+        d.text((x, y), line, font=f_a, fill=lerp(BG, (150, 156, 168), p))
+    for index, line in enumerate(fit_lines(d, CITATION[1], f_b, max_w, 2)):
+        d.text((x, y + 38 + index * 32), line, font=f_b, fill=lerp(BG, (104, 110, 122), p))
 
 
 def scene_words(scene, duration, timings, index):

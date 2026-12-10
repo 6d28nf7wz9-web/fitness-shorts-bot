@@ -103,35 +103,108 @@ def _pose_for(index: int, seed: int, previous: int) -> int:
 
 
 def _neutral_plate(variant: int = 0):
-    """A drawing that says nothing: rising bars and dots, no words.
+    """A drawing that says nothing: bars, a rising line or a run of dots.
 
     The fallback for a scene no hint matches. Every library block carries a chip
     or a number of its own, and a fallback that makes a claim is worse than a
-    quiet picture, so this one has no text at all.
+    quiet picture, so none of these three has a single word on it. The three are
+    different shapes on purpose: a video that needs the fallback twice must not
+    show the same picture twice.
     """
-    from diagram_library import BG, ORANGE, card, ease, lerp
+    from diagram_library import BG, ORANGE, ease, lerp
 
     def draw(d, box, t, dur):
         x0, y0, x1, y1 = box
         base = y0 + 470
-        bars = ((150, 250, 330), (240, 190, 320), (180, 320, 240))[variant % 3]
-        for index, height in enumerate(bars):
-            p = ease((t - 0.12 * index) / 0.6)
-            left = x0 + 250 + index * 190
-            d.rounded_rectangle(
-                [left, base - height * p, left + 130, base],
-                radius=14,
-                fill=lerp(BG, ORANGE if index == 2 else (120, 126, 140), p),
-            )
-        dots = (12, 8, 16)[variant % 3]
-        for index in range(dots):
-            p = ease((t - 0.05 * index) / 0.5)
-            d.ellipse(
-                [x0 + 210 + (index % 6) * 110, y0 + 96 + (index // 6) * 70,
-                 x0 + 236 + (index % 6) * 110, y0 + 122 + (index // 6) * 70],
-                fill=lerp(BG, (150, 156, 168), p),
-            )
-        d.line([x0 + 180, base + 26, x1 - 180, base + 26], fill=lerp(BG, (96, 102, 116), ease(t / 0.5)), width=5)
+        shape = variant % 3
+
+        if shape == 0:
+            for index, height in enumerate((150, 250, 330)):
+                p = ease((t - 0.12 * index) / 0.6)
+                left = x0 + 250 + index * 190
+                d.rounded_rectangle(
+                    [left, base - height * p, left + 130, base],
+                    radius=14,
+                    fill=lerp(BG, ORANGE if index == 2 else (120, 126, 140), p),
+                )
+            for index in range(12):
+                p = ease((t - 0.05 * index) / 0.5)
+                d.ellipse(
+                    [x0 + 210 + (index % 6) * 110, y0 + 96 + (index // 6) * 70,
+                     x0 + 236 + (index % 6) * 110, y0 + 122 + (index // 6) * 70],
+                    fill=lerp(BG, (150, 156, 168), p),
+                )
+            d.line([x0 + 180, base + 26, x1 - 180, base + 26],
+                   fill=lerp(BG, (96, 102, 116), ease(t / 0.5)), width=5)
+
+        elif shape == 1:
+            # A grid of dots: no axis, no trend, nothing to read as a claim.
+            for index in range(24):
+                q = ease((t - 0.05 * index) / 0.45)
+                if q <= 0:
+                    continue
+                px = x0 + 240 + (index % 6) * 120
+                py = y0 + 150 + (index // 6) * 90
+                hot = (index % 6) == 4
+                d.ellipse([px - 19, py - 19, px + 19, py + 19],
+                          fill=lerp(BG, ORANGE if hot else (140, 146, 160), q))
+
+        else:
+            # A loose cluster of dots: sizes and places vary, nothing rises.
+            places = ((300, 300, 26), (420, 240, 18), (540, 330, 22), (660, 260, 16),
+                      (760, 360, 24), (350, 410, 16), (470, 430, 20), (610, 420, 18),
+                      (720, 200, 14), (250, 220, 14), (800, 300, 16), (560, 190, 12))
+            for index, (dx, dy, r) in enumerate(places):
+                q = ease((t - 0.06 * index) / 0.45)
+                if q <= 0:
+                    continue
+                px, py = x0 + dx, y0 + dy
+                d.ellipse([px - r, py - r, px + r, py + r],
+                          fill=lerp(BG, ORANGE if index == 2 else (140, 146, 160), q))
+
+    return draw
+
+
+def _source_card(reference: dict):
+    """The paper the episode rests on, printed large enough to read on a phone.
+
+    The library's meta stack draws six rows of blank grey strokes, which is the
+    box that never fills the owner rejected on the ending plate. This prints the
+    reference the script already carries instead of pretending to summarise six
+    studies nobody named.
+    """
+    from diagram_library import BG, FONT_B, FONT_R, card, chip, ease, font, lerp
+
+    def draw(d, box, t, dur):
+        x0, y0, x1, y1 = box
+        cx = (x0 + x1) / 2
+        width = (x1 - x0) - 200
+        p = ease(t / 0.6)
+        card(d, x0 + 50, y0 + 96, x1 - 50, y0 + 470, p, fill=(19, 22, 28),
+             outline=(78, 84, 98), radius=24)
+        chip(d, cx, y0 + 40, "THE STUDY", font(FONT_B, 30), p=ease(t / 0.5))
+
+        journal = str(reference.get("journal") or "").strip()
+        year = str(reference.get("year") or "").strip()
+        title = str(reference.get("title") or "").strip()
+        pmid = str(reference.get("pmid") or "").strip()
+        label = " ".join(part for part in (journal.upper(), year) if part)
+
+        f_label = font(FONT_B, 30)
+        for index, line in enumerate(pilot.fit_lines(d, label, f_label, width, 2)):
+            d.text((cx - d.textlength(line, font=f_label) / 2, y0 + 122 + index * 34),
+                   line, font=f_label, fill=lerp(BG, (150, 210, 160), ease((t - 0.2) / 0.4)))
+
+        f_title = font(FONT_R, 30)
+        for index, line in enumerate(pilot.fit_lines(d, title, f_title, width, 3)):
+            d.text((cx - d.textlength(line, font=f_title) / 2, y0 + 214 + index * 40),
+                   line, font=f_title, fill=lerp(BG, (232, 234, 240), ease((t - 0.35) / 0.45)))
+
+        if pmid:
+            f_pmid = font(FONT_R, 24)
+            words = "PMID " + pmid
+            d.text((cx - d.textlength(words, font=f_pmid) / 2, y0 + 420), words,
+                   font=f_pmid, fill=lerp(BG, (128, 134, 148), ease((t - 0.5) / 0.45)))
 
     return draw
 
@@ -239,6 +312,12 @@ def with_blocks(script: dict) -> dict:
     pilot.DIAGRAMS[LAST_SCENE_BLOCK] = _verdict_plate(_verdict_words(script))
     for variant, name in enumerate(NEUTRAL_VARIANTS):
         pilot.DIAGRAMS[name] = _neutral_plate(variant)
+    references = script.get("references") or []
+    if references:
+        pilot.DIAGRAMS["meta_stack"] = _source_card(references[0])
+    else:
+        # Nothing to print means the library's blank-line stack would come back.
+        pilot.DIAGRAMS.pop("meta_stack", None)
     for scene, block in zip(prepared.get("scenes", []), cartoon_blocks(script)):
         scene["cartoon"] = block
     return prepared
@@ -254,7 +333,10 @@ def citation_line(script: dict):
     year = str(paper.get("year") or "").strip()
     title = str(paper.get("title") or "").strip()
     label = " ".join(part for part in (journal.upper(), year) if part) or "PUBMED"
-    return (label[:44], title[:64])
+    # The title goes through whole and draw_citation wraps it. Cutting it at a
+    # character count left a line that stopped mid-word ("Muscle H"), which reads
+    # as a frame that broke rather than a paper being cited.
+    return (label[:44], title)
 
 
 def build(script_path: Path, audio_path: Path, out_path: Path) -> Path:
