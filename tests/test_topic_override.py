@@ -1,0 +1,111 @@
+"""A requested episode's subject reaches the writer, not just the series label.
+
+On 2026-12-10 the alcohol test was requested twice and both staging runs wrote a
+morning against evening episode: series_engine.next_episode() returned the
+requested label, but the comparison rotation then replaced both the series and
+the angle the writer was given. These tests fail if the request stops reaching
+the subject the writer is asked for, or if a script on another subject is
+accepted.
+"""
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import series_engine  # noqa: E402
+import topic_intelligence  # noqa: E402
+
+ALCOHOL_BRIEF = (
+    "Alcohol against dry weeks. Does drinking destroy the muscle you are training for? "
+    "A comparison with a cited paper on each side and a verdict the evidence supports. "
+    "The title carries a loss verb. The first line must be a question that names a number "
+    "and puts the cost on the viewer's own group, for example 'Does alcohol cost natural "
+    "lifters twice the gains of a dry month?' Four scenes, about twenty seconds of narration."
+)
+
+
+def _alcohol_script():
+    return {
+        "title": "Alcohol Steals Your Gains",
+        "topic": "alcohol and muscle",
+        "scenes": [
+            {"narration": "Does drinking cost you twice the muscle of a dry month?"},
+            {"narration": "A dry month let lifters add more lean mass than drinkers did."},
+        ],
+    }
+
+
+def _morning_script():
+    return {
+        "title": "Morning vs Evening Training: Which Wins?",
+        "topic": "morning versus evening",
+        "scenes": [
+            {"narration": "Two groups trained the same muscle at different times of day."},
+            {"narration": "Long term muscle growth came out similar at both times."},
+        ],
+    }
+
+
+class RequestedEpisodeTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name)
+        self.path = self.tmp / "topic_override.json"
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def _write_override(self, payload):
+        self.path.write_text(json.dumps(payload), encoding="utf-8")
+        return mock.patch.object(series_engine, "OVERRIDE_PATH", str(self.path))
+
+    def test_a_requested_episode_is_read_from_the_override_file(self):
+        with self._write_override({"series": "Head to Head", "topic": ALCOHOL_BRIEF}):
+            override = series_engine.requested_override()
+        self.assertEqual(override["series"], "Head to Head")
+        self.assertEqual(override["topic"], ALCOHOL_BRIEF)
+
+    def test_a_retired_series_cannot_be_requested(self):
+        with self._write_override({"series": "Gym Myth Court", "topic": ALCOHOL_BRIEF}):
+            self.assertIsNone(series_engine.requested_override())
+
+    def test_the_written_subject_must_match_the_requested_one(self):
+        self.assertEqual(series_engine.subject_conflict(_alcohol_script(), ALCOHOL_BRIEF), "")
+
+    def test_a_script_on_another_subject_is_refused(self):
+        problem = series_engine.subject_conflict(_morning_script(), ALCOHOL_BRIEF)
+        self.assertTrue(problem, "a morning against evening script must not pass as the alcohol episode")
+        self.assertIn("requested subject", problem)
+
+    def test_the_requested_subject_is_the_whole_shortlist(self):
+        shortlist = topic_intelligence.recommend_topics({}, used=[], trends=[], required=ALCOHOL_BRIEF)
+        self.assertEqual(len(shortlist), 1)
+        self.assertEqual(shortlist[0]["topic"], ALCOHOL_BRIEF)
+        self.assertEqual(shortlist[0]["category"], "requested")
+
+    def test_the_prompt_gives_the_writer_the_requested_subject(self):
+        import gen_script
+
+        prompt = gen_script.build_prompt(
+            ALCOHOL_BRIEF, [], [], {}, [], "Head to Head", [], pair=None, requested=ALCOHOL_BRIEF,
+        )
+        self.assertIn("ITS SUBJECT IS FIXED", prompt)
+        self.assertIn(ALCOHOL_BRIEF, prompt)
+        self.assertIn("Do not replace it", prompt)
+
+    def test_the_prompt_without_a_request_keeps_the_normal_shortlist(self):
+        import gen_script
+
+        prompt = gen_script.build_prompt("an angle", [], [], {}, [], "Head to Head", [], pair=None)
+        self.assertNotIn("ITS SUBJECT IS FIXED", prompt)
+
+
+if __name__ == "__main__":
+    unittest.main()

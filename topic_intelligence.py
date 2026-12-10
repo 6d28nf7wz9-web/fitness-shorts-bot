@@ -110,8 +110,24 @@ def _mature_video_rows(memory):
     return rows
 
 
-def recommend_topics(memory, used=None, trends=None, limit=5):
-    """Return a transparent shortlist ranked from mature channel evidence."""
+def recommend_topics(memory, used=None, trends=None, limit=5, required=""):
+    """Return a transparent shortlist ranked from mature channel evidence.
+
+    `required` is the subject of a requested test episode. When it is set the
+    shortlist is that subject and nothing else, because a requested episode has a
+    fixed subject and a list of alternatives next to it is an invitation to write
+    a different video. On 2026-12-10 the analytics shortlist was what the writer
+    followed while the request only reached the series label.
+    """
+    required = str(required or "").strip()
+    if required:
+        return [{
+            "topic": required,
+            "category": "requested",
+            "score": 1.0,
+            "evidence_videos": 0,
+            "evidence": "requested test episode; this subject is fixed",
+        }]
     used = [str(value) for value in (used or [])]
     trends = trends if isinstance(trends, list) else []
     rows = _mature_video_rows(memory if isinstance(memory, dict) else {})

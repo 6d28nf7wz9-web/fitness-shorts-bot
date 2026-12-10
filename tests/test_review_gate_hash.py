@@ -12,7 +12,10 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
+import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -26,82 +29,86 @@ def _script(title="Test short"):
             "scenes": [{"narration": "one line", "visual_title": "One"}]}
 
 
-def _isolate(tmp_path, monkeypatch):
-    monkeypatch.setattr(review_gate, "PENDING", tmp_path / "pending")
-    monkeypatch.setattr(review_gate, "APPROVED", tmp_path / "approved")
-    monkeypatch.setattr(review_gate, "UPLOAD_LOG", tmp_path / "uploaded.json")
-    monkeypatch.setattr(review_gate, "SCRIPT", tmp_path / "script.json")
-    monkeypatch.setattr(review_gate, "CLEARED_HASH", tmp_path / "cleared_hash.txt")
-    return tmp_path / "cleared_hash.txt"
+class ReviewGateHashTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name)
+        self.cleared = self.tmp / "cleared_hash.txt"
+        self._patches = [
+            mock.patch.object(review_gate, "PENDING", self.tmp / "pending"),
+            mock.patch.object(review_gate, "APPROVED", self.tmp / "approved"),
+            mock.patch.object(review_gate, "UPLOAD_LOG", self.tmp / "uploaded.json"),
+            mock.patch.object(review_gate, "SCRIPT", self.tmp / "script.json"),
+            mock.patch.object(review_gate, "CLEARED_HASH", self.cleared),
+        ]
+        for patch in self._patches:
+            patch.start()
+
+    def tearDown(self):
+        for patch in reversed(self._patches):
+            patch.stop()
+        self._tmp.cleanup()
+
+    def _cleared_record(self):
+        script = _script()
+        record = review_gate.stage(script)
+        review_gate.approve(self.tmp / "pending" / ("%s.json" % record["hash"]), by="test")
+        return script, record
+
+    def _queue(self):
+        with mock.patch.object(sys, "argv", ["review_gate.py", "queue"]):
+            return review_gate.main()
+
+    def test_queue_records_the_cleared_hash(self):
+        _record_script, record = self._cleared_record()
+        self.assertEqual(self._queue(), 0)
+        self.assertEqual(self.cleared.read_text(encoding="utf-8").strip(), record["hash"])
+        written = json.loads((self.tmp / "script.json").read_text(encoding="utf-8"))
+        self.assertEqual(review_gate.script_hash(written), record["hash"])
+
+    def test_queue_drops_a_stale_hash_when_nothing_is_cleared(self):
+        self.cleared.write_text("deadbeefdeadbeef\n", encoding="utf-8")
+        self.assertEqual(self._queue(), 0)
+        self.assertEqual(review_gate.read_cleared_hash(), "")
+
+    def test_a_matching_build_is_not_flagged(self):
+        script, record = self._cleared_record()
+        self.cleared.write_text(record["hash"] + "\n", encoding="utf-8")
+        digest, built, drift = upload_guards.record_hash(script, self.cleared)
+        self.assertEqual((digest, built, drift), (record["hash"], record["hash"], False))
+
+    def test_a_drifted_build_records_the_cleared_hash(self):
+        script, record = self._cleared_record()
+        self.cleared.write_text(record["hash"] + "\n", encoding="utf-8")
+        drifted = json.loads(json.dumps(script))
+        drifted["scenes"][0]["narration"] = "one line, rebuilt"
+        digest, built, drift = upload_guards.record_hash(drifted, self.cleared)
+        self.assertTrue(drift, "a build that no longer matches the cleared script must be flagged")
+        self.assertEqual(digest, record["hash"], "the upload must record the hash a person cleared")
+        self.assertNotEqual(built, digest)
+
+    def test_the_two_hashes_must_agree_or_the_test_fails(self):
+        """The recorded hash equals the approved hash even after a drifted build."""
+        script, record = self._cleared_record()
+        self.assertEqual(self._queue(), 0)
+        drifted = json.loads(json.dumps(script))
+        drifted["scenes"][0]["visual_title"] = "One, rebuilt"
+        digest, _built, _drift = upload_guards.record_hash(drifted, self.cleared)
+        self.assertEqual(digest, record["hash"])
+
+    def test_a_published_approval_stops_looking_waiting(self):
+        script, record = self._cleared_record()
+        self.cleared.write_text(record["hash"] + "\n", encoding="utf-8")
+        drifted = json.loads(json.dumps(script))
+        drifted["scenes"][0]["narration"] = "one line, rebuilt"
+        digest, _built, _drift = upload_guards.record_hash(drifted, self.cleared)
+        (self.tmp / "uploaded.json").write_text(
+            json.dumps([{"video_id": "abc123", "script_hash": digest, "status": "uploaded"}]),
+            encoding="utf-8",
+        )
+        self.assertIsNone(review_gate.next_cleared())
+        self.assertEqual(review_gate.uploaded_hashes(), {record["hash"]})
 
 
-def _cleared_record(tmp_path):
-    script = _script()
-    record = review_gate.stage(script)
-    review_gate.approve(tmp_path / "pending" / ("%s.json" % record["hash"]), by="test")
-    return script, record
-
-
-def test_queue_records_the_cleared_hash(tmp_path, monkeypatch):
-    cleared_path = _isolate(tmp_path, monkeypatch)
-    script, record = _cleared_record(tmp_path)
-    monkeypatch.setattr(sys, "argv", ["review_gate.py", "queue"])
-    assert review_gate.main() == 0
-    assert cleared_path.read_text(encoding="utf-8").strip() == record["hash"]
-    assert review_gate.script_hash(json.loads((tmp_path / "script.json").read_text(encoding="utf-8"))) == record["hash"]
-
-
-def test_queue_drops_a_stale_hash_when_nothing_is_cleared(tmp_path, monkeypatch):
-    cleared_path = _isolate(tmp_path, monkeypatch)
-    cleared_path.write_text("deadbeefdeadbeef\n", encoding="utf-8")
-    monkeypatch.setattr(sys, "argv", ["review_gate.py", "queue"])
-    assert review_gate.main() == 0
-    assert review_gate.read_cleared_hash() == ""
-
-
-def test_a_matching_build_is_not_flagged(tmp_path, monkeypatch):
-    cleared_path = _isolate(tmp_path, monkeypatch)
-    script, record = _cleared_record(tmp_path)
-    cleared_path.write_text(record["hash"] + "\n", encoding="utf-8")
-    digest, built, drift = upload_guards.record_hash(script, cleared_path)
-    assert (digest, built, drift) == (record["hash"], record["hash"], False)
-
-
-def test_a_drifted_build_records_the_cleared_hash(tmp_path, monkeypatch):
-    cleared_path = _isolate(tmp_path, monkeypatch)
-    script, record = _cleared_record(tmp_path)
-    cleared_path.write_text(record["hash"] + "\n", encoding="utf-8")
-    # Something after the queue step rewrote the script the build uploaded.
-    drifted = json.loads(json.dumps(script))
-    drifted["scenes"][0]["narration"] = "one line, rebuilt"
-    digest, built, drift = upload_guards.record_hash(drifted, cleared_path)
-    assert drift is True, "a build that no longer matches the cleared script must be flagged"
-    assert digest == record["hash"], "the upload must record the hash a person cleared"
-    assert built != digest
-
-
-def test_the_two_hashes_must_agree_or_the_test_fails(tmp_path, monkeypatch):
-    """The recorded hash equals the approved hash even after a drifted build."""
-    cleared_path = _isolate(tmp_path, monkeypatch)
-    script, record = _cleared_record(tmp_path)
-    monkeypatch.setattr(sys, "argv", ["review_gate.py", "queue"])
-    assert review_gate.main() == 0
-    drifted = json.loads(json.dumps(script))
-    drifted["scenes"][0]["visual_title"] = "One, rebuilt"
-    digest, _built, _drift = upload_guards.record_hash(drifted, cleared_path)
-    assert digest == record["hash"]
-
-
-def test_a_published_approval_stops_looking_waiting(tmp_path, monkeypatch):
-    cleared_path = _isolate(tmp_path, monkeypatch)
-    script, record = _cleared_record(tmp_path)
-    cleared_path.write_text(record["hash"] + "\n", encoding="utf-8")
-    drifted = json.loads(json.dumps(script))
-    drifted["scenes"][0]["narration"] = "one line, rebuilt"
-    digest, _built, _drift = upload_guards.record_hash(drifted, cleared_path)
-    (tmp_path / "uploaded.json").write_text(
-        json.dumps([{"video_id": "abc123", "script_hash": digest, "status": "uploaded"}]),
-        encoding="utf-8",
-    )
-    assert review_gate.next_cleared() is None
-    assert review_gate.uploaded_hashes() == {record["hash"]}
+if __name__ == "__main__":
+    unittest.main()

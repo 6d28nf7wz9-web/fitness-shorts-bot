@@ -1,6 +1,7 @@
 """Structured recurring Shorts series and upload-aware episode sequencing."""
 import json
 import os
+import re
 
 SERIES = {
     # Comparisons are the channel's format from 2026-12-10: two sides, both cited.
@@ -234,6 +235,83 @@ def _override():
         return None
     completed = sum(1 for item in _uploads() if item.get("series") == series)
     return series, completed + 1, topic
+
+
+def requested_override():
+    """The requested test episode as {series, topic, why}, or None.
+
+    The rotation is deterministic, so a requested episode has to be able to put
+    one subject in front of it. This is the one place that reads the request.
+    """
+    try:
+        with open(OVERRIDE_PATH, encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, json.JSONDecodeError):
+        return None
+    series = str(data.get("series") or "").strip()
+    topic = str(data.get("topic") or "").strip()
+    if not series or not topic or series in RETIRED_SERIES or series not in SERIES:
+        return None
+    return {"series": series, "topic": topic, "why": str(data.get("why") or "").strip()}
+
+
+SUBJECT_STOPWORDS = {
+    "about", "above", "after", "again", "against", "being", "between", "carries",
+    "cited", "could", "does", "each", "episode", "every", "first", "from", "have",
+    "into", "line", "must", "names", "number", "other", "paper", "question", "scene",
+    "scenes", "side", "than", "that", "their", "them", "then", "there", "these",
+    "they", "this", "title", "twenty", "verdict", "what", "when", "where", "which",
+    "while", "with", "your", "example", "shape", "cost", "viewer", "viewers", "group",
+    "own", "puts", "carry", "carrying", "comparison", "evidence", "supports", "loss",
+    "verb", "seconds", "four", "one", "two", "three",
+}
+
+
+def subject_terms(requested_topic, limit=6):
+    """The distinctive words of a requested subject, in the order they appear."""
+    words = re.findall(r"[a-z]{4,}", str(requested_topic or "").lower())
+    terms = []
+    for word in words:
+        if word in SUBJECT_STOPWORDS or word in terms:
+            continue
+        terms.append(word)
+        if len(terms) >= limit:
+            break
+    return terms
+
+
+def subject_conflict(script, requested_topic, needed=2):
+    """Why a written script does not answer the requested subject, or "".
+
+    A requested episode fixes the subject. On 2026-12-10 two staging runs wrote a
+    morning against evening episode while the request asked for alcohol against
+    dry weeks, because the request only reached the series label and the writer
+    was given the comparison rotation's angle instead.
+
+    The first distinctive word of a request names its subject, so a script that
+    never uses it is answering something else. Two matching words are required
+    where the request offers them, because one shared word ("muscle" in a
+    morning against evening episode) is not the same subject.
+    """
+    terms = subject_terms(requested_topic)
+    if not terms:
+        return ""
+    if not isinstance(script, dict):
+        return "no script was written for the requested subject"
+    written = " ".join(
+        [str(script.get("title") or ""), str(script.get("topic") or "")]
+        + [str(scene.get("narration") or "") for scene in script.get("scenes") or []
+           if isinstance(scene, dict)]
+    ).lower()
+    hits = [term for term in terms if term in written]
+    want = min(needed, len(terms))
+    if terms[0] in hits and len(hits) >= want:
+        return ""
+    return (
+        "the requested subject is %r and the script answers a different one "
+        "(it mentions %s of the words that name the requested subject: %s)"
+        % (str(requested_topic)[:90], len(hits), ", ".join(terms))
+    )
 
 
 def next_episode():

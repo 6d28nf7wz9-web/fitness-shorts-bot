@@ -131,6 +131,7 @@ GEMINI_MAX_GENERATION_ATTEMPTS = _positive_int_env("GEMINI_MAX_GENERATION_ATTEMP
 from script_quality import narration_problems, dose_problems, source_problems
 from topics import subject_tokens
 from series_engine import next_episode, SERIES as SERIES_PLAN, RETIRED_SERIES
+from series_engine import requested_override, subject_conflict
 from topic_intelligence import recommend_topics, hook_learning
 
 SERIES = list(SERIES_PLAN)
@@ -387,7 +388,7 @@ def choose_series(used):
     return next_episode()
 
 
-def performance_context(memory):
+def performance_context(memory, requested=""):
     baseline = memory.get("baseline", {})
     signals = memory.get("topic_signals", [])
     lines = []
@@ -587,7 +588,8 @@ def performance_context(memory):
             )
 
     # Use only mature, adequately sampled videos to guide the next topic and hook.
-    recommendations = recommend_topics(memory, used=all_used(), trends=load_trends(), limit=5)
+    recommendations = recommend_topics(memory, used=all_used(), trends=load_trends(), limit=5,
+                                      required=requested)
     if recommendations:
         lines.append(
             "Analytics-driven topic shortlist (directional; use a fresh angle, "
@@ -620,7 +622,7 @@ def performance_context(memory):
         return baseline_text + chr(10) + "Performance evidence (soft guidance only):" + chr(10) + chr(10).join(lines)
     return baseline_text
 
-def build_prompt(content_type, used, trends, memory, research, series=None, recent_subject_list=None, pair=None):
+def build_prompt(content_type, used, trends, memory, research, series=None, recent_subject_list=None, pair=None, requested=""):
     series = series or SERIES[len(used) % len(SERIES)]
     recent_subject_text = ", ".join(sorted(recent_subject_list)) if recent_subject_list else "none"
     recent = (
@@ -662,6 +664,18 @@ def build_prompt(content_type, used, trends, memory, research, series=None, rece
             % (pair["a"], pair["b"])
         )
 
+    requested_block = ""
+    if requested:
+        requested_block = (
+            "THIS EPISODE WAS REQUESTED AND ITS SUBJECT IS FIXED:\n"
+            f"{requested}\n"
+            "- That subject is the episode. Do not replace it with anything from the "
+            "performance learning, the analytics shortlist or the trends block.\n"
+            "- Keep the shape the request asks for: its title rule, its first line and "
+            "its scene count.\n"
+            "- A script on a different subject is rejected and rewritten.\n"
+        )
+
     return f'''
 You are the short-form video scriptwriter for FitFuel,
 a practical fitness channel about building muscle and losing fat.
@@ -674,12 +688,13 @@ TODAY'S SERIES: {series}
 Approved series names: {', '.join(SERIES)}. Use the assigned series exactly.
 TODAY'S ANGLE: {content_type}
 
+{requested_block}
 {comparison_block}SUBJECTS ALREADY COVERED IN THE LAST SEVEN DAYS: {recent_subject_text}
 Do not build this episode on any subject in that list. Pick a different subject.
 
 CHANNEL PERFORMANCE LEARNING:
 
-{performance_context(memory)}
+{performance_context(memory, requested)}
 
 Use performance clues to choose a promising angle,
 but do not repeat a successful topic word-for-word.
@@ -1159,11 +1174,23 @@ def generate_script():
     # order, and its papers are fetched by PMID rather than searched for.
     import comparisons
 
-    pair = comparisons.next_comparison(all_used())
+    # A requested episode owns the subject: it is not the comparison rotation's
+    # turn. On 2026-12-10 the rotation overwrote both the series and the angle
+    # here, so two staging runs wrote a morning against evening episode while the
+    # request asked for alcohol against dry weeks.
+    override = requested_override()
+    pair = None if override else comparisons.next_comparison(all_used())
     content_type = episode_topic
     print(f"Video series: {series} | Episode {episode_number}", flush=True)
     print(f"Episode topic: {episode_topic}", flush=True)
-    if pair:
+    if override:
+        series = override["series"]
+        content_type = override["topic"]
+        print(
+            "Requested episode: %s | subject fixed by topic_override.json" % override["series"],
+            flush=True,
+        )
+    elif pair:
         content_type = comparisons.angle_for(pair)
         # Comparisons are their own series from 2026-12-10, and Diet Basics is
         # paused: an episode with two sides is not a diet-basics lesson.
@@ -1203,6 +1230,7 @@ def generate_script():
         series,
         recent_subjects(),
         pair=pair,
+        requested=override["topic"] if override else "",
     )
 
     print(
@@ -1263,6 +1291,8 @@ def generate_script():
                     repair_keywords(parse_json(response_text)), series
                 )
                 problem = validate(data)
+                if not problem and override:
+                    problem = subject_conflict(data, override["topic"])
                 if problem:
                     last_problem = problem
                     print(
