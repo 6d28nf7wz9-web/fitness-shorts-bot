@@ -269,17 +269,40 @@ def recent_subjects(days=RECENT_DAYS):
 
 
 def evidence_snippet(abstract, head=320, tail=520):
-    """The paper's opening and its conclusion.
+    """The paper's opening and its conclusion, cut on sentence boundaries.
 
     The prompt used to show only the first 420 characters, which is the design
     and never the finding. A writer that cannot see the conclusion claims
     whatever the title suggests: on 2026-12-09 it wrote an appetite episode from
     a paper whose conclusion says the appetite evidence was not sufficient.
+
+    On 2026-12-10 the cut landed mid-sentence inside the opening sentence, the
+    writer finished that sentence itself, and the trace gate rejected the whole
+    script because the quote was not in the paper. Whole sentences at both ends
+    are what make a word-for-word quote possible.
     """
-    text = str(abstract or "").strip()
+    text = re.sub(r"\s+", " ", str(abstract or "")).strip()
     if len(text) <= head + tail + 6:
         return text
-    return text[:head] + " [...] " + text[-tail:]
+    sentences = [part for part in re.split(r"(?<=[.!?]) ", text) if part.strip()]
+    # Trailing index lines are not part of what the paper says.
+    while sentences and re.match(r"^(DOI|PMID)\b", sentences[-1].strip()):
+        sentences.pop()
+    opening, used = [], 0
+    for sentence in sentences:
+        if used + len(sentence) > head and opening:
+            break
+        opening.append(sentence)
+        used += len(sentence) + 1
+    closing, used = [], 0
+    for sentence in reversed(sentences[len(opening):]):
+        if used + len(sentence) > tail and closing:
+            break
+        closing.insert(0, sentence)
+        used += len(sentence) + 1
+    if not closing:
+        return " ".join(opening)
+    return " ".join(opening) + " [...] " + " ".join(closing)
 
 
 def load_used():
@@ -671,7 +694,7 @@ Recently used topics (avoid repeating or closely copying):
 SCIENTIFIC SOURCES FROM PUBMED (verified records):
 {research_block}
 Use only these papers as evidence. Claims must not exceed their abstracts.
-Every scene needs a claims entry naming the PMID and quoting, word for word, the sentence in that abstract that supports the line. A quote the paper does not contain rejects the whole script, and a scene with no entry is rejected. If a paper concludes that the evidence is insufficient or did not find an effect, do not write a line claiming that effect: choose what the paper did find or pick another subject. Never invent statistics, PMIDs, DOIs, authors, or journals. Include 1-4 supplied PMIDs supporting the main claims in sources. A script with an empty sources list is rejected, so choose a subject these papers actually support and say only what they show, in the population they studied.
+Every scene needs a claims entry naming the PMID and quoting, word for word, the sentence in that abstract that supports the line. A quote the paper does not contain rejects the whole script, and a scene with no entry is rejected. If a paper concludes that the evidence is insufficient or did not find an effect, do not write a line claiming that effect: choose what the paper did find or pick another subject. Never invent statistics, PMIDs, DOIs, authors, or journals. Include 1-4 supplied PMIDs supporting the main claims in sources. A script with an empty sources list is rejected, so choose a subject these papers actually support and say only what they show, in the population they studied. The abstract is shown with whole sentences, and the two parts are separated by [...]: copy a quote from one sentence exactly as printed, and never complete, shorten mid-sentence, or merge two sentences into one quote.
 
 Return ONLY valid JSON with exactly these keys:
 

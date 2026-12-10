@@ -1,5 +1,9 @@
 import unittest
+from pathlib import Path
+
 from research_sources import references_block, queries_for_topic, with_conclusion
+
+ROOT = Path(__file__).resolve().parent.parent
 
 class PubMedReferenceTests(unittest.TestCase):
     def test_reference_has_pubmed_link_and_pmid(self):
@@ -61,3 +65,50 @@ class WriterSeesTheConclusionTests(unittest.TestCase):
         self.assertEqual(self.evidence_snippet(abstract), abstract)
 
 if __name__ == "__main__": unittest.main()
+
+
+class EvidenceSnippetTest(unittest.TestCase):
+    """Owner's rule, 2026-12-10: a quote must be a sentence the paper wrote."""
+
+    def snippet(self, abstract):
+        import ast
+        import re as _re
+        source = (ROOT / "gen_script.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "evidence_snippet")
+        ns = {"re": _re}
+        exec(compile(ast.Module(body=[fn], type_ignores=[]), "<t>", "exec"), ns)
+        return ns["evidence_snippet"](abstract)
+
+    def test_a_long_abstract_is_cut_on_sentence_boundaries(self):
+        filler = " ".join(
+            "The literature on this subject has grown considerably over the past two decades "
+            "and many trials have addressed it in different populations." for _ in range(8)
+        )
+        abstract = (
+            "The present paper endeavored to elucidate the topic on the effects of morning "
+            "versus evening resistance training on muscle strength and hypertrophy by "
+            "conducting a systematic review and a meta-analysis of the literature that "
+            "has been published on this subject over the past two decades. "
+            + filler + " "
+            "The primary findings are that strength gains are similar in both groups and "
+            "that muscle size increases are similar irrespective of the time of day at "
+            "which the training is performed by the participants in these trials."
+        )
+        opening, closing = self.snippet(abstract).split(" [...] ")
+        self.assertTrue(opening.endswith("."), opening)
+        self.assertTrue(closing[0].isupper(), closing)
+
+    def test_index_lines_are_not_part_of_the_quote_material(self):
+        filler = " ".join(
+            "Sentence one of the abstract is long enough to fill the opening of the prompt "
+            "so that the split actually happens in this test case and not somewhere else."
+            for _ in range(8)
+        )
+        abstract = (
+            filler + " "
+            "Sentence two carries the finding that matters for the episode being written. "
+            "DOI: 10.1080/07420528.2019.1567524 PMID: 30704301 [Indexed for MEDLINE]"
+        )
+        _, closing = self.snippet(abstract).split(" [...] ")
+        self.assertNotIn("PMID", closing)
