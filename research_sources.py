@@ -84,6 +84,41 @@ def fetch_pubmed(topic, limit=5):
         print("[research] PubMed unavailable:",str(exc)[:180])
         return []
 
+def fetch_by_pmids(pmids, limit=5):
+    """Verified records for PMIDs we already chose, in the order given.
+
+    A comparison pair names its papers in comparison_topics.json, so the research
+    step fetches those exact records instead of searching and hoping.
+    """
+    wanted = [str(p).strip() for p in pmids or [] if str(p).strip()][:limit]
+    if not wanted:
+        return []
+    try:
+        r = requests.get(BASE + "/efetch.fcgi", params={"db": "pubmed", "id": ",".join(wanted), "retmode": "xml"}, headers=HEADERS, timeout=30)
+        r.raise_for_status()
+        import xml.etree.ElementTree as ET
+        root = ET.fromstring(r.text)
+        found = {}
+        for article in root.findall(".//PubmedArticle"):
+            pmid = clean(article.findtext(".//PMID"))
+            title = clean("".join(article.find(".//ArticleTitle").itertext())) if article.find(".//ArticleTitle") is not None else ""
+            journal = clean(article.findtext(".//Journal/Title"))
+            year = clean(article.findtext(".//PubDate/Year") or article.findtext(".//PubDate/MedlineDate"))[:4]
+            abstract = " ".join(clean("".join(x.itertext())) for x in article.findall(".//Abstract/AbstractText"))
+            doi = ""
+            for aid in article.findall(".//ArticleId"):
+                if aid.attrib.get("IdType") == "doi":
+                    doi = clean(aid.text)
+                    break
+            if pmid and title:
+                found[pmid] = {"pmid": pmid, "title": title, "journal": journal, "year": year, "doi": doi,
+                               "abstract": with_conclusion(abstract), "url": "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/"}
+        return [found[pmid] for pmid in wanted if pmid in found]
+    except Exception as exc:
+        print("[research] PubMed fetch by PMID failed:", str(exc)[:180])
+        return []
+
+
 def queries_for_topic(topic):
     """Every evidence query the angle points at, in priority order.
 

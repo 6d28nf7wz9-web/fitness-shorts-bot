@@ -50,6 +50,42 @@ def _same_text(haystack, needle):
     return bool(norm(needle)) and norm(needle) in norm(haystack)
 
 
+def comparison_problems(script):
+    """A comparison needs two sides, and both of them cited.
+
+    The owner's rule of 2026-12-10: each side of a comparison needs its own cited
+    evidence, and a pair with one empty side is not an episode. This is the check
+    that keeps a one-sided comparison out of the review queue.
+    """
+    sides = script.get("sides")
+    if not isinstance(sides, dict):
+        return ["This episode is not a comparison: no sides object in the script record."]
+    problems = []
+    sources = {str(pmid) for pmid in (script.get("sources") or [])}
+    for key in ("a", "b"):
+        side = sides.get(key)
+        if not isinstance(side, dict):
+            problems.append("Side %s is missing." % key.upper())
+            continue
+        if not str(side.get("label") or "").strip():
+            problems.append("Side %s has no label." % key.upper())
+        pmids = [str(p) for p in (side.get("pmids") or []) if str(p).strip()]
+        if not pmids:
+            problems.append("Side %s has no cited paper of its own." % key.upper())
+        for pmid in pmids:
+            if pmid not in sources:
+                problems.append("Side %s cites PMID %s, which the script does not list in sources." % (key.upper(), pmid))
+    verdict = str(sides.get("verdict") or "").strip()
+    if verdict not in {"a", "b", "no_difference", "not_enough_evidence"}:
+        problems.append("Verdict must be a, b, no_difference or not_enough_evidence; it is %r." % verdict)
+    if not str(sides.get("action") or "").strip():
+        problems.append("No action line: the episode has to say what a person should do.")
+    scenes = script.get("scenes") or []
+    if scenes and "?" not in str(scenes[0].get("narration") or ""):
+        problems.append("The first line does not ask which one wins.")
+    return problems
+
+
 def evidence_problems(script):
     """Every line traced to a sentence the cited paper actually wrote.
 

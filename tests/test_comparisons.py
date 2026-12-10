@@ -1,0 +1,96 @@
+"""Comparisons are the format from 2026-12-10, and both sides must be cited."""
+
+import json
+import os
+import tempfile
+import unittest
+
+import comparisons
+import quality_check
+
+
+PAIRS = {
+    "pairs": [
+        {"rank": 2, "topic": "Free Weights vs Machines", "a": "free weights", "b": "machines", "pmids": ["37582807"]},
+        {"rank": 1, "topic": "Morning vs Evening Training", "a": "morning training", "b": "evening training", "pmids": ["30704301"]},
+    ]
+}
+
+
+def side_script(**overrides):
+    script = {
+        "title": "Morning or evening?",
+        "scenes": [{"narration": "Morning or evening: which one builds more muscle?"},
+                   {"narration": "One side."}, {"narration": "The other side."},
+                   {"narration": "What to do."}],
+        "sources": ["30704301"],
+        "references": [{"pmid": "30704301", "abstract": "A. CONCLUSIONS: size gains were similar.",
+                        "conclusion": "size gains were similar."}],
+        "claims": [{"scene": 1, "pmid": "30704301", "quote": "size gains were similar."}],
+        "sides": {"a": {"label": "morning", "pmids": ["30704301"]},
+                  "b": {"label": "evening", "pmids": ["30704301"]},
+                  "verdict": "no_difference",
+                  "action": "train when you will turn up"},
+    }
+    script.update(overrides)
+    return script
+
+
+class ComparisonRules(unittest.TestCase):
+    def test_a_two_sided_comparison_passes(self):
+        self.assertEqual(quality_check.comparison_problems(side_script()), [])
+
+    def test_a_missing_side_is_refused(self):
+        script = side_script()
+        del script["sides"]["b"]
+        problems = quality_check.comparison_problems(script)
+        self.assertTrue(any("Side B is missing" in p for p in problems), problems)
+
+    def test_a_side_without_a_paper_is_refused(self):
+        script = side_script()
+        script["sides"]["b"]["pmids"] = []
+        problems = quality_check.comparison_problems(script)
+        self.assertTrue(any("no cited paper" in p for p in problems), problems)
+
+    def test_a_side_citing_an_unlisted_paper_is_refused(self):
+        script = side_script()
+        script["sides"]["a"]["pmids"] = ["99999999"]
+        problems = quality_check.comparison_problems(script)
+        self.assertTrue(any("does not list in sources" in p for p in problems), problems)
+
+    def test_a_hook_that_does_not_ask_is_refused(self):
+        script = side_script()
+        script["scenes"][0]["narration"] = "Morning training is better for size."
+        problems = quality_check.comparison_problems(script)
+        self.assertTrue(any("does not ask" in p for p in problems), problems)
+
+    def test_a_script_that_is_not_a_comparison_is_refused(self):
+        problems = quality_check.comparison_problems({"scenes": [{"narration": "x?"}]})
+        self.assertTrue(problems)
+
+
+class PairList(unittest.TestCase):
+    def _write(self, directory):
+        path = os.path.join(directory, "pairs.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(PAIRS, f)
+        return path
+
+    def test_the_best_evidenced_pair_comes_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(tmp)
+            self.assertEqual(comparisons.load_topics(path)[0]["topic"], "Morning vs Evening Training")
+
+    def test_a_used_pair_is_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(tmp)
+            pair = comparisons.next_comparison(["Morning vs Evening Training"], path=path)
+        self.assertEqual(pair["topic"], "Free Weights vs Machines")
+
+    def test_every_pair_on_the_real_list_cites_a_paper(self):
+        for pair in comparisons.load_topics():
+            self.assertTrue(pair["pmids"], pair["topic"])
+
+
+if __name__ == "__main__":
+    unittest.main()

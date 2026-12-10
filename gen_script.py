@@ -597,7 +597,7 @@ def performance_context(memory):
         return baseline_text + chr(10) + "Performance evidence (soft guidance only):" + chr(10) + chr(10).join(lines)
     return baseline_text
 
-def build_prompt(content_type, used, trends, memory, research, series=None, recent_subject_list=None):
+def build_prompt(content_type, used, trends, memory, research, series=None, recent_subject_list=None, pair=None):
     series = series or SERIES[len(used) % len(SERIES)]
     recent_subject_text = ", ".join(sorted(recent_subject_list)) if recent_subject_list else "none"
     recent = (
@@ -626,6 +626,19 @@ def build_prompt(content_type, used, trends, memory, research, series=None, rece
         for p in research[:4]
     ) or "No PubMed records retrieved. Never fabricate a citation and never write the episode without one: if the source list above is empty, keep every claim general and uncontested."
 
+    comparison_block = ""
+    if pair:
+        comparison_block = (
+            "THIS EPISODE IS A COMPARISON: %s versus %s.\n"
+            "- The first line asks which one wins, as one spoken question.\n"
+            "- The middle lines give what the evidence says for each side, one side at a time.\n"
+            "- The last line says what a person should actually do.\n"
+            "- Each side needs its own cited PMID in the sides object. A side with no paper is not a side.\n"
+            "- If one side has no evidence in the supplied papers, say that instead of picking a winner.\n"
+            "- verdict is exactly one of: a, b, no_difference, not_enough_evidence.\n"
+            % (pair["a"], pair["b"])
+        )
+
     return f'''
 You are the short-form video scriptwriter for FitFuel,
 a practical fitness channel about building muscle and losing fat.
@@ -637,7 +650,8 @@ and stay until the payoff.
 TODAY'S SERIES: {series}
 Approved series names: {', '.join(SERIES)}. Use the assigned series exactly.
 TODAY'S ANGLE: {content_type}
-SUBJECTS ALREADY COVERED IN THE LAST SEVEN DAYS: {recent_subject_text}
+
+{comparison_block}SUBJECTS ALREADY COVERED IN THE LAST SEVEN DAYS: {recent_subject_text}
 Do not build this episode on any subject in that list. Pick a different subject.
 
 CHANNEL PERFORMANCE LEARNING:
@@ -668,6 +682,7 @@ Return ONLY valid JSON with exactly these keys:
   "description": "one or two concise sentences",
   "hashtags": ["4 to 6 relevant hashtags without #"],\n  "sources": ["PubMed PMID from supplied list"],
   "claims": [{{"scene": 1, "pmid": "a PMID from the supplied list", "quote": "one sentence copied exactly, character for character, from that paper's abstract that supports this scene's line"}}],
+  "sides": {{"a": {{"label": "the first side in the comparison", "pmids": ["a PMID for this side"]}}, "b": {{"label": "the second side", "pmids": ["a PMID for this side"]}}, "verdict": "a, b, no_difference or not_enough_evidence", "action": "what a person should actually do"}},
   "scenes": [
     {{"narration": "one complete spoken sentence", "visual_title": "short slide headline", "visual_subtitle": "3-6 word takeaway", "visual_type": "one supported science visual type", "visual_instruction": "specific anatomical or physiological scene with objects, movement, and labels", "anatomy_focus": "optional anatomy focus from the vocabulary below, or null", "keyword": "filmable search 1 | filmable search 2 | filmable search 3", "hook_contrast": ["first thing", "second thing"] (first scene only; omit on later scenes)}}
   ]
@@ -847,6 +862,8 @@ def validate(data):
         "description",
         "hashtags",
         "scenes",
+        # Every episode is a comparison from 2026-12-10: two sides, both cited.
+        "sides",
     )
 
     for key in required:
@@ -1099,15 +1116,30 @@ def generate_script():
     memory = load_performance_memory()
 
     series, episode_number, episode_topic = choose_series(used)
+
+    # From 2026-12-10 every episode is a comparison: A versus B, each side with
+    # its own cited evidence. The pair comes from comparison_topics.json in rank
+    # order, and its papers are fetched by PMID rather than searched for.
+    import comparisons
+
+    pair = comparisons.next_comparison(all_used())
     content_type = episode_topic
     print(f"Video series: {series} | Episode {episode_number}", flush=True)
     print(f"Episode topic: {episode_topic}", flush=True)
+    if pair:
+        content_type = comparisons.angle_for(pair)
+        print("Comparison: %s versus %s (rank %s)" % (pair["a"], pair["b"], pair.get("rank")), flush=True)
     print("Using channel performance memory:", MEMORY_FILE, flush=True)
 
-    from research_sources import research_for_topic
+    from research_sources import fetch_by_pmids, research_for_topic
     print("Starting PubMed research...", flush=True)
     research_started = time.monotonic()
-    research = research_for_topic(content_type)
+    research = fetch_by_pmids(pair["pmids"]) if pair else []
+    if pair and not research:
+        print("Pair papers did not come back; falling back to a search.", flush=True)
+        research = research_for_topic(content_type)
+    elif not pair:
+        research = research_for_topic(content_type)
     print(
         f"PubMed research finished in {time.monotonic() - research_started:.1f}s",
         flush=True,
@@ -1126,6 +1158,7 @@ def generate_script():
         research,
         series,
         recent_subjects(),
+        pair=pair,
     )
 
     print(

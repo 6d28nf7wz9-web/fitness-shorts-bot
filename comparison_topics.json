@@ -1,0 +1,65 @@
+{
+  "_note": "Comparison episodes, A versus B. Ordered by how well the evidence supports both sides. Every pair has at least one study that compares the two sides directly, which is what makes each side citable. A pair where one side has no evidence is not on this list.",
+  "pairs": [
+    {
+      "rank": 1,
+      "id": "morning-vs-evening",
+      "topic": "Morning vs Evening Training",
+      "a": "morning training",
+      "b": "evening training",
+      "pmids": ["30704301"],
+      "evidence": "Systematic review with meta-analysis of time-of-day-specific resistance training. Muscle size gains were similar whatever the time of day; strength was greater in the evening and morning training raised morning strength to a similar level.",
+      "action": "Train at the hour you will be tested at, or the hour you will actually turn up; size does not care."
+    },
+    {
+      "rank": 2,
+      "id": "free-weights-vs-machines",
+      "topic": "Free Weights vs Machines",
+      "a": "free weights",
+      "b": "machines",
+      "pmids": ["37582807"],
+      "evidence": "Systematic review with meta-analysis, 13 studies, maximal strength and jump performance. No differences detected in the direct comparison.",
+      "action": "The tool is not the variable; use whichever you can load and progress."
+    },
+    {
+      "rank": 3,
+      "id": "cold-vs-hot-immersion",
+      "topic": "Cold vs Hot Water After Training",
+      "a": "cold water immersion",
+      "b": "hot water immersion",
+      "pmids": ["36284024", "34852731"],
+      "evidence": "Randomised crossover, 12 weeks, academy rugby players: repeated post-training whole-body cold or hot immersion changed neither body composition nor performance. A second randomised crossover found no separation in short-term recovery of contractile properties.",
+      "action": "Neither one buys adaptation; use the one that helps you feel ready to train again."
+    },
+    {
+      "rank": 4,
+      "id": "whey-vs-plant-protein",
+      "topic": "Whey vs Plant Protein",
+      "a": "whey protein",
+      "b": "plant protein",
+      "pmids": ["42954267"],
+      "evidence": "Systematic review with meta-analysis in untrained adults doing resistance training: both supported favourable body composition with no significant between-group difference, but some outcomes rest on a single study and the confidence intervals preclude firm conclusions.",
+      "action": "Pick the one you will take consistently, and keep total protein where it should be; the caveat has to be said out loud."
+    },
+    {
+      "rank": 5,
+      "id": "stretching-vs-foam-rolling",
+      "topic": "Stretching vs Foam Rolling",
+      "a": "static stretching",
+      "b": "foam rolling",
+      "pmids": ["38760635"],
+      "evidence": "Systematic review with meta-analysis: both raised range of motion, similarly, against control. Range of motion only; nothing here about performance or injury.",
+      "action": "Either one raises range of motion; pick the one you will do, and do not expect more than that."
+    },
+    {
+      "rank": 6,
+      "id": "fasted-vs-fed-training",
+      "topic": "Fasted vs Fed Training",
+      "a": "fasted training",
+      "b": "fed training",
+      "pmids": ["41316673"],
+      "evidence": "Systematic review with meta-analysis of four studies, three rated high risk of bias: similar effects on body composition, hypertrophy and strength. Both sides have evidence, the evidence is weak, and the episode has to say so.",
+      "action": "Eat or do not eat by how you train best; the pooled evidence does not separate them."
+    }
+  ]
+}

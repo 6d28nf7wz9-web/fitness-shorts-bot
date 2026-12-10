@@ -98,6 +98,12 @@ def main() -> int:
         for problem in problems:
             print("  %s" % problem)
         return 1
+    comparison = quality_check.comparison_problems(script)
+    if comparison:
+        print("STAGE FAIL: a comparison needs two cited sides:")
+        for problem in comparison:
+            print("  %s" % problem)
+        return 1
     evidence = quality_check.evidence_problems(script)
     if evidence:
         print("STAGE FAIL: every line must be traced to its paper's own sentence:")
@@ -169,6 +175,15 @@ def main() -> int:
         md.append("")
     # What the cited paper says it found. A claim is cleared against its source,
     # so the source's own conclusion belongs on the card next to the line.
+    sides = script.get("sides")
+    if isinstance(sides, dict):
+        md.append("## Comparison")
+        for key in ("a", "b"):
+            side = sides.get(key) or {}
+            md.append("- %s: %s, cites %s" % (key.upper(), side.get("label", ""), ", ".join(str(p) for p in (side.get("pmids") or [])) or "nothing"))
+        md.append("- verdict: %s" % sides.get("verdict", ""))
+        md.append("- action: %s" % sides.get("action", ""))
+        md.append("")
     sources = script.get("references") or []
     if sources:
         md.append("## Sources")

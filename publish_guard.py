@@ -149,6 +149,13 @@ def main():
             if evidence:
                 allowed = False
                 reason = "EVIDENCE GATE: " + evidence[0]
+            if script.get("sides"):
+                from quality_check import comparison_problems
+
+                sides_problem = comparison_problems(script)
+                if sides_problem:
+                    allowed = False
+                    reason = "COMPARISON GATE: " + sides_problem[0]
             from upload_guards import already_published
 
             repeat = already_published(script)
