@@ -16,15 +16,18 @@ from unittest import mock
 
 # gen_script imports the Gemini SDK at module load; the citation checks below
 # never call it, so a stub keeps the test runnable without the package.
-if "google.genai" not in sys.modules:
+try:  # the SDK is installed in CI and may be missing locally
+    import gen_script  # noqa: F401
+except ImportError:
     google = types.ModuleType("google")
+    google.__path__ = []  # keep it usable as a package for other modules
     genai = types.ModuleType("google.genai")
     genai_types = types.ModuleType("google.genai.types")
     google.genai = genai
     genai.types = genai_types
-    sys.modules.setdefault("google", google)
-    sys.modules.setdefault("google.genai", genai)
-    sys.modules.setdefault("google.genai.types", genai_types)
+    sys.modules["google"] = google
+    sys.modules["google.genai"] = genai
+    sys.modules["google.genai.types"] = genai_types
 
 import gen_script
 import research_sources

@@ -92,34 +92,38 @@ class SeriesEngineTests(unittest.TestCase):
         self.assertEqual(cycle[0], list(SERIES)[0])
 
     def test_better_performing_series_get_more_slots(self):
-        weights = {"Steroid Reality Check": 44.5, "Gym Myth Court": 40.3,
-                   "Natural vs Enhanced": 22.3, "Hormone Lab": 14.1}
+        weights = {"Steroid Reality Check": 44.5, "Head to Head": 22.3,
+                   "Hormone Lab": 0.0, "Diet Basics": 0.0}
         cycle = series_cycle(weights)
         counts = {name: cycle.count(name) for name in SERIES}
         self.assertEqual(sum(counts.values()), CYCLE_SLOTS)
-        self.assertEqual(counts["Hormone Lab"], 1)
+        self.assertEqual(counts["Hormone Lab"], 0)
+        self.assertEqual(counts["Diet Basics"], 0)
         self.assertGreaterEqual(counts["Steroid Reality Check"], 3)
-        self.assertGreater(counts["Gym Myth Court"], counts["Natural vs Enhanced"])
-        for first, second in zip(cycle, cycle[1:]):
+        self.assertGreater(counts["Steroid Reality Check"], counts["Head to Head"])
+        # Two series are active while Diet Basics and Hormone Lab are paused, so
+        # the cycle interleaves them and can only repeat once the smaller one runs
+        # out of slots.
+        for first, second in zip(cycle[:6], cycle[1:6]):
             self.assertNotEqual(first, second)
 
     def test_series_with_too_few_videos_is_not_judged(self):
         with open("performance_memory.json", "w", encoding="utf-8") as f:
             json.dump({"series_insights": [
-                {"series": "Natural vs Enhanced", "videos": 2, "avg_views_per_video": 10,
+                {"series": "Head to Head", "videos": 2, "avg_views_per_video": 10,
                  "avg_view_percentage": 40},
-                {"series": "Gym Myth Court", "videos": 12, "avg_views_per_video": 60,
+                {"series": "Steroid Reality Check", "videos": 12, "avg_views_per_video": 60,
                  "avg_view_percentage": 70},
             ]}, f)
         weights = _series_weights()
-        self.assertEqual(weights["Natural vs Enhanced"], weights["Gym Myth Court"])
+        self.assertEqual(weights["Head to Head"], weights["Steroid Reality Check"])
 
     def test_paused_series_takes_no_slot(self):
         with open("performance_memory.json", "w", encoding="utf-8") as f:
             json.dump({"series_insights": [
                 {"series": "Hormone Lab", "videos": 12, "avg_views_per_video": 60,
                  "avg_view_percentage": 70},
-                {"series": "Gym Myth Court", "videos": 12, "avg_views_per_video": 60,
+                {"series": "Head to Head", "videos": 12, "avg_views_per_video": 60,
                  "avg_view_percentage": 70},
             ]}, f)
         weights = _series_weights()

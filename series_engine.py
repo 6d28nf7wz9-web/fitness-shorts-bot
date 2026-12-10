@@ -28,22 +28,6 @@ SERIES = {
         "What sleep loss can do to hormone regulation",
         "Why hormone symptoms need medical testing—not guesses",
     ],
-    "Gym Myth Court": [
-        "Does training to failure build more muscle every time?",
-        "Is soreness proof that a workout worked?",
-        "Can fasted cardio burn more body fat overall?",
-        "Does eating late automatically cause fat gain?",
-        "Are high reps and low reps both useful for growth?",
-        "Is sweating more a sign of a better workout?",
-    ],
-    "Natural vs Enhanced": [
-        "What does natural muscle growth really depend on?",
-        "Why do enhanced physiques change the comparison?",
-        "Can supplements replace progressive overload?",
-        "What realistic progress looks like without shortcuts",
-        "Why genetics change the pace of muscle growth",
-        "How to judge fitness claims without comparing physiques",
-    ],
     "Diet Basics": [
         "Protein first: how much you need a day and why it comes before everything else",
         "Calories decide weight: the one number behind fat loss and gain",
@@ -67,6 +51,10 @@ SERIES = {
 # Once every planned episode has been published, keep the series format but
 # ask the writer for a genuinely new subtopic instead of wrapping to episode 1.
 RENEWAL_ANGLES = {
+    "Head to Head": (
+        "a new comparison between two ways of doing the same thing, with a "
+        "cited paper on each side and a verdict the evidence supports"
+    ),
     "Steroid Reality Check": (
         "a new evidence-based question about steroid health risks, fertility, "
         "recovery, or medical supervision"
@@ -74,13 +62,6 @@ RENEWAL_ANGLES = {
     "Hormone Lab": (
         "a new evidence-based hormone question about metabolism, sleep, "
         "recovery, fertility, or clinical testing"
-    ),
-    "Gym Myth Court": (
-        "a new evidence-based training or nutrition myth with a practical verdict"
-    ),
-    "Natural vs Enhanced": (
-        "a new evidence-based question about natural progress, training, "
-        "recovery, genetics, or supplement claims"
     ),
     "Diet Basics": "a new evidence-based everyday eating tip, no fad diets",
 }
@@ -124,6 +105,12 @@ CYCLE_SLOTS = 10
 # no slot in the cycle until a measured video earns one back. It stays a valid
 # series name, so an approved script can still name it.
 PAUSED_SERIES = {"Hormone Lab", "Diet Basics"}  # Diet Basics waits for the owner's start date
+
+# Owner's instruction, 2026-12-10: comparisons are the format from today, and the
+# series line on every video reads "Head to Head". These names are gone from the
+# rotation and refused by the script gate, because a retired name in the template
+# kept reaching published descriptions.
+RETIRED_SERIES = {"Gym Myth Court", "Natural vs Enhanced"}
 
 
 def _series_weights():
@@ -192,12 +179,18 @@ def series_cycle(weights=None):
 # one until all 15 episodes are out; then the normal rotation resumes.
 DIET_SERIES = "Diet Basics"
 DIET_START_UTC = "2026-12-10T05:00:00+00:00"
+# Owner's instruction, 2026-12-10: Diet Basics is paused and comparisons take
+# every slot, so the diet window no longer claims one. Its episodes stay in the
+# catalog for when he starts it.
+DIET_ENABLED = False
 DIET_CINEMATIC_HOUR = 11  # UTC, same slot choose_look.py keeps for the cinematic test
 
 
 def _diet_episode(uploads, now=None):
     """(series, episode, topic) when this slot belongs to Diet Basics, else None."""
     from datetime import datetime, timezone
+    if not DIET_ENABLED:
+        return None
     now = now or datetime.now(timezone.utc)
     if now < datetime.fromisoformat(DIET_START_UTC):
         return None

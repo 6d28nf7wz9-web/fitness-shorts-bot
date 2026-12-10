@@ -130,7 +130,7 @@ GEMINI_MAX_GENERATION_ATTEMPTS = _positive_int_env("GEMINI_MAX_GENERATION_ATTEMP
 
 from script_quality import narration_problems, dose_problems, source_problems
 from topics import subject_tokens
-from series_engine import next_episode, SERIES as SERIES_PLAN
+from series_engine import next_episode, SERIES as SERIES_PLAN, RETIRED_SERIES
 from topic_intelligence import recommend_topics, hook_learning
 
 SERIES = list(SERIES_PLAN)
@@ -853,6 +853,17 @@ def validate_packaging(title, topic, description):
     return None
 
 
+def assign_series(data, series):
+    """The slot's series is what the description prints, not the model's echo.
+
+    The writer is told the series for today and usually repeats it, but a stray
+    name from the prompt's history once reached a published description. The
+    assigned series is authoritative, and validate() then refuses a retired one.
+    """
+    data["series"] = series
+    return data
+
+
 def validate(data):
     required = (
         "series",
@@ -869,6 +880,9 @@ def validate(data):
     for key in required:
         if key not in data:
             return f"missing key: {key}"
+
+    if data.get("series") in RETIRED_SERIES:
+        return f"series is retired: {data.get('series')}"
 
     if data.get("series") not in SERIES:
         return "series must be one of the approved FitFuel series"
@@ -1222,7 +1236,9 @@ def generate_script():
                     flush=True,
                 )
 
-                data = repair_keywords(parse_json(response_text))
+                data = assign_series(
+                    repair_keywords(parse_json(response_text)), series
+                )
                 problem = validate(data)
                 if problem:
                     last_problem = problem

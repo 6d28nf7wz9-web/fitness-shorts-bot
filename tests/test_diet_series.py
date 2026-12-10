@@ -11,9 +11,12 @@ class DietSeries(unittest.TestCase):
     def test_waits_for_the_start_date(self):
         self.assertIsNone(self.at(9, 5))
 
-    def test_takes_the_normal_slots_from_the_start(self):
-        self.assertEqual(self.at(10, 5)[:2], ("Diet Basics", 1))
-        self.assertEqual(self.at(10, 17)[:2], ("Diet Basics", 1))
+    def test_claims_no_slot_while_paused(self):
+        # Owner's instruction, 2026-12-10: Diet Basics is paused and comparisons
+        # take every slot, so the window that used to start today claims nothing.
+        self.assertFalse(s.DIET_ENABLED)
+        self.assertIsNone(self.at(10, 5))
+        self.assertIsNone(self.at(10, 17))
 
     def test_leaves_the_cinematic_slot_alone(self):
         self.assertIsNone(self.at(10, 11))
