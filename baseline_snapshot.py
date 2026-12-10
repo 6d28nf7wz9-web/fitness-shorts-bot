@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parent
 UPLOADS = ROOT / "output" / "uploaded_videos.json"
 OUT = ROOT / "output" / "baseline_showman.json"
 CAIRO = timezone(timedelta(hours=2))
-SLOTS = {5: "07:17", 11: "13:17", 17: "19:17"}
+SLOTS = ("07:17", "13:17", "19:17")
+SLOT_TOLERANCE_MINUTES = 90
 
 
 def analytics():
@@ -40,11 +41,25 @@ def analytics():
 
 
 def slot_of(uploaded_at: str) -> str:
+    """Which of the three current slots a publish belongs to.
+
+    The schedule moved during the baseline week (an older rotation ran at other
+    times), so a publish is assigned to the nearest current slot when it lands
+    within the tolerance, and reported as off-schedule otherwise instead of being
+    forced into a slot it does not belong to.
+    """
     try:
         when = datetime.fromisoformat(uploaded_at.replace("Z", "+00:00")).astimezone(CAIRO)
     except ValueError:
         return "unknown"
-    return SLOTS.get(when.hour, when.strftime("%H:%M"))
+    best, best_gap = "off-schedule", None
+    for label in SLOTS:
+        hour, minute = (int(part) for part in label.split(":"))
+        target = when.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        gap = abs((when - target).total_seconds()) / 60.0
+        if best_gap is None or gap < best_gap:
+            best, best_gap = label, gap
+    return best if best_gap is not None and best_gap <= SLOT_TOLERANCE_MINUTES else "off-schedule"
 
 
 def metrics_for(api, video_id: str, start: date, end: date):
@@ -70,7 +85,8 @@ def metrics_for(api, video_id: str, start: date, end: date):
 
 def main() -> int:
     today = date.today()
-    window_start = today - timedelta(days=7)
+    window_end = today - timedelta(days=1)   # last fully counted day
+    window_start = window_end - timedelta(days=6)
     uploads = json.loads(UPLOADS.read_text(encoding="utf-8"))
     api = analytics()
     rows = []
@@ -80,9 +96,11 @@ def main() -> int:
             day = date.fromisoformat(uploaded_at[:10])
         except ValueError:
             continue
-        if day < window_start:
+        if day < window_start or day > window_end:
             continue
-        metrics = metrics_for(api, str(item["video_id"]), day, today) or {}
+        # Same fixed window for every video, so the views figure is comparable
+        # across the week rather than larger for whatever was uploaded earliest.
+        metrics = metrics_for(api, str(item["video_id"]), window_start, window_end) or {}
         rows.append({
             "video_id": item["video_id"],
             "uploaded_at": uploaded_at,
@@ -109,12 +127,13 @@ def main() -> int:
         )
         bucket.pop("_weighted", None)
 
+    counted = [row for row in rows if row.get("views")]
     total_views = sum(row["views"] or 0 for row in rows)
     weighted = sum((row["avg_view_percentage"] or 0) * (row["views"] or 0) for row in rows)
     snapshot = {
         "frozen_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "window_start": window_start.isoformat(),
-        "window_end": today.isoformat(),
+        "window_end": window_end.isoformat(),
         "note": (
             "The seven days before the first showman publish. The look was not "
             "constant across them: the 13:17 slot ran the cinematic character from "
@@ -125,6 +144,7 @@ def main() -> int:
         "per_slot": per_slot,
         "all": {
             "videos": len(rows),
+            "videos_with_data": len(counted),
             "views": total_views,
             "avg_view_percentage": round(weighted / total_views, 1) if total_views else None,
         },
