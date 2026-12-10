@@ -1134,7 +1134,7 @@ def generate_script():
         print("Comparison: %s versus %s (rank %s)" % (pair["a"], pair["b"], pair.get("rank")), flush=True)
     print("Using channel performance memory:", MEMORY_FILE, flush=True)
 
-    from research_sources import fetch_by_pmids, research_for_topic
+    from research_sources import fetch_by_pmids, research_for_topic, save_papers
     print("Starting PubMed research...", flush=True)
     research_started = time.monotonic()
     research = fetch_by_pmids(pair["pmids"]) if pair else []
@@ -1152,6 +1152,10 @@ def generate_script():
             "No PubMed records retrieved for this angle, so there is nothing to "
             "cite. Refusing to write an episode with no evidence behind it."
         )
+
+    # The citation gate reads output/research_sources.json, so the pair fetched
+    # by PMID above has to be written there too, not only the searched path.
+    save_papers(research)
 
     prompt = build_prompt(
         content_type,

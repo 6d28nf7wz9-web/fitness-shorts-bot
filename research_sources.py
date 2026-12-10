@@ -146,6 +146,20 @@ def queries_for_topic(topic):
     return queries[:3]
 
 
+def save_papers(papers):
+    """Persist the records this run retrieved, for the citation checks downstream.
+
+    Every citation the writer makes is checked against this file, so whichever
+    path fetched the papers has to write it. Comparisons fetch their pair by
+    PMID and never went through research_for_topic, which left the file holding
+    the previous run's papers and made every legitimate citation look invented.
+    """
+    os.makedirs("output", exist_ok=True)
+    with open("output/research_sources.json", "w", encoding="utf-8") as f:
+        json.dump(papers, f, ensure_ascii=False, indent=2)
+    return papers
+
+
 def research_for_topic(topic, limit=5):
     papers=[]; seen=set()
     for query in queries_for_topic(topic):
@@ -155,8 +169,7 @@ def research_for_topic(topic, limit=5):
             seen.add(pmid); papers.append(paper)
         if len(papers)>=limit:break
     papers=papers[:limit]
-    os.makedirs("output",exist_ok=True)
-    with open("output/research_sources.json","w",encoding="utf-8") as f:json.dump(papers,f,ensure_ascii=False,indent=2)
+    save_papers(papers)
     print(f"[research] Retrieved {len(papers)} PubMed records for: {topic}")
     return papers
 
