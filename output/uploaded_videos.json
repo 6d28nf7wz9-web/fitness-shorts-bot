@@ -1306,5 +1306,21 @@
     "uploaded_at": "2026-12-10T17:20:58.862603+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "3-wFj_7QIlM",
+    "script_hash": "42bc9874bf71b00a",
+    "built_script_hash": "c41e2a92a5ae4d5b",
+    "title": "Drinking After Training Cuts Muscle Building",
+    "topic": "Alcohol Against Dry Training Nights",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Does drinking cut muscle building by 24 percent?",
+    "script_word_count": 49,
+    "scene_count": 4,
+    "uploaded_at": "2026-12-11T05:20:54.544005+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
