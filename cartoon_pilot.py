@@ -429,15 +429,23 @@ DIAGRAMS.update(_library.DIAGRAMS)
 
 # ---------------------------------------------------------------- mascot
 
+# The bare drawing has no jacket, so at the same 690 pixels its shoulders read
+# narrower and lighter than the suit that has been on screen. The owner asked
+# for it about six percent up so the mass matches what viewers already know
+# (2026-12-11). Feet stay on MASCOT_BOTTOM, so the figure grows upward.
+POSE_UPSCALE = {"bare": 1.06}
+
+
 def load_poses():
     poses = {}
+    height = int(round(MASCOT_HEIGHT * POSE_UPSCALE.get(POSE_SET, 1.0)))
     for i in range(1, 9):
         path = POSES / f"mascot_pose_{i}.png"
         if not path.exists():
             continue
         im = Image.open(path).convert("RGBA")
-        scale = MASCOT_HEIGHT / im.height
-        sized = im.resize((int(im.width * scale), MASCOT_HEIGHT), Image.LANCZOS)
+        scale = height / im.height
+        sized = im.resize((int(im.width * scale), height), Image.LANCZOS)
         poses[(i, False)] = sized
         poses[(i, True)] = sized.transpose(Image.FLIP_LEFT_RIGHT)
     return poses
