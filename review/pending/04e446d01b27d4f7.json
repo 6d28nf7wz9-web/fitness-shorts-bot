@@ -1,0 +1,200 @@
+{
+ "hash": "04e446d01b27d4f7",
+ "staged_at": "2026-12-11T13:58:45+00:00",
+ "title": "Cold vs Hot Water After Training: Which Wins?",
+ "series": "Head to Head",
+ "topic": "Cold Versus Hot Water Immersion",
+ "scenes": 4,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Cold Versus Hot Water Immersion",
+  "title": "Cold vs Hot Water After Training: Which Wins?",
+  "description": "Series: Head to Head\nCold and hot water after lifting changed nothing for lean mass in rugby players, and hot water moved short-term muscle properties more in a second trial.\n\n#Recovery #ColdWater #HotWater #MuscleGrowth #EvidenceBased #Shorts\n\nGeneral fitness information, not medical advice. Consult a qualified professional if you have a health concern.\n\n\n\nSCIENTIFIC REFERENCES (PubMed):\n1. No effect of repeated post-resistance exercise cold or hot water immersion on in-season body composition and performance responses in academy rugby players: a randomised controlled cross-over design. (European journal of applied physiology, 2023). PMID: 36284024. DOI: 10.1007/s00421-022-05075-2. https://pubmed.ncbi.nlm.nih.gov/36284024/\n2. Short-term effects of two different recovery strategies on muscle contractile properties in healthy active men: A randomised cross-over study. (Journal of sports sciences, 2022). PMID: 34852731. DOI: 10.1080/02640414.2021.2010978. https://pubmed.ncbi.nlm.nih.gov/34852731/\n\nEducational illustrations; not medical advice.",
+  "hashtags": [
+   "Recovery",
+   "ColdWater",
+   "HotWater",
+   "MuscleGrowth",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "36284024",
+   "34852731"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "36284024",
+    "quote": "The effects of repeated post-resistance exercise cold versus hot water immersion on body composition and neuromuscular jump performance responses in athletes were investigated."
+   },
+   {
+    "scene": 2,
+    "pmid": "36284024",
+    "quote": "During an in-season competition phase, our data support the continued use of post-resistance exercise whole-body CWI by athletes as a recovery strategy which does not attenuate body composition increases in lean muscle mass, while promoting trivial increases in neuromuscular concentric-only squat jump performance."
+   },
+   {
+    "scene": 3,
+    "pmid": "34852731",
+    "quote": "Compared to CWI, HWI increased Dmr post-application and Vdr both post-application as well as 15 and 45' thereafter."
+   },
+   {
+    "scene": 4,
+    "pmid": "34852731",
+    "quote": "These findings suggest that applying HWI could be a valid alternative to CWI to promote muscle recovery."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "cold water immersion",
+    "pmids": [
+     "36284024"
+    ]
+   },
+   "b": {
+    "label": "hot water immersion",
+    "pmids": [
+     "34852731"
+    ]
+   },
+   "verdict": "no_difference",
+   "action": "Pick whichever you prefer after training: neither changed lean mass gains, and hot water only moved short-term muscle properties."
+  },
+  "scenes": [
+   {
+    "narration": "Cold or hot water immersion, which one wins?",
+    "visual_title": "Cold or Hot",
+    "visual_subtitle": "after the session",
+    "visual_type": "recovery_sleep",
+    "visual_instruction": "Two baths side by side, one steaming and one with ice, seen from the front.",
+    "anatomy_focus": null,
+    "keyword": "ice bath recovery | hot tub recovery | gym recovery",
+    "hook_contrast": [
+     "a bath full of ice",
+     "a bath full of steam"
+    ],
+    "drawing": "lib100_050",
+    "drawing_text": "A stickman filling a glass from a kitchen tap."
+   },
+   {
+    "narration": "Cold water after lifting did not hold back lean mass in rugby players.",
+    "visual_title": "Lean Mass Held",
+    "visual_subtitle": "twelve weeks, no loss",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "A muscle cross-section beside a set of scales, both steady.",
+    "anatomy_focus": "muscle_fiber",
+    "keyword": "muscle anatomy | gym scales | rugby training",
+    "drawing": "blk_myth_fact_split",
+    "drawing_text": "Two halves: what people say, and what the data says."
+   },
+   {
+    "narration": "Hot water beat cold on short-term muscle properties at 15 and 45 minutes.",
+    "visual_title": "Hot Moved More",
+    "visual_subtitle": "15 and 45 minutes",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "A thigh muscle with a measuring probe, two readings taken after each bath.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "quadriceps muscle anatomy | muscle measurement | gym recovery",
+    "drawing": "blk_muscle",
+    "drawing_text": "A muscle cross-section, fascicles of fibres."
+   },
+   {
+    "narration": "So pick whichever you prefer, because growth came out even either way.",
+    "visual_title": "Either Way",
+    "visual_subtitle": "growth came out even",
+    "visual_type": "recovery_sleep",
+    "visual_instruction": "A person choosing between two doors on a gym wall, both open.",
+    "anatomy_focus": null,
+    "keyword": "gym locker room | recovery routine | gym choice",
+    "drawing": "lib100_095",
+    "drawing_text": "A stickman writing a plan in a notebook with a tick."
+   }
+  ],
+  "references": [
+   {
+    "pmid": "36284024",
+    "title": "No effect of repeated post-resistance exercise cold or hot water immersion on in-season body composition and performance responses in academy rugby players: a randomised controlled cross-over design.",
+    "journal": "European journal of applied physiology",
+    "year": "2023",
+    "doi": "10.1007/s00421-022-05075-2",
+    "abstract": "Following resistance exercise, uncertainty exists as to whether the regular application of cold water immersion attenuates lean muscle mass increases in athletes. The effects of repeated post-resistance exercise cold versus hot water immersion on body composition and neuromuscular jump performance responses in athletes were investigated. Male, academy Super Rugby players (n = 18, 19.9 ± 1.5 y, 1.85 ± 0.06 m, 98.3 ± 10.7 kg) participated in a 12-week (4-week × 3-intervention, i.e., control [CON], cold [CWI] or hot [HWI] water immersion) resistance exercise programme, utilising a randomised cross-over pre-post-design. Body composition measures were collected using dual-energy X-ray absorptiometry prior to commencement and every fourth week thereafter. Neuromuscular squat (SJ) and counter-movement jump (CMJ) performance were measured weekly. Linear mixed-effects models were used to analyse main (treatment, time) and interaction effects. There were no changes in lean (p = 0.960) nor fat mass (p = 0.801) between interventions. CON (p = 0.004) and CWI (p = 0.003) increased (g = 0.08-0.19) SJ height, compared to HWI. There were no changes in CMJ height (p = 0.482) between interventions. Repeated post-resistance exercise whole-body CWI or HWI does not attenuate (nor promote) increases in lean muscle mass in athletes. Post-resistance exercise CON or CWI results in trivial increases in SJ height, compared to HWI. During an in-season competition phase, our data support the continued use of post-resistance exercise whole-body CWI by athletes as a recovery strategy which does not attenuate body composition increases in lean muscle mass, while promoting trivial increases in neuromuscular concentric-only squat jump performance.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36284024/",
+    "conclusion": "Post-resistance exercise CON or CWI results in trivial increases in SJ height, compared to HWI. During an in-season competition phase, our data support the continued use of post-resistance exercise whole-body CWI by athletes as a recovery strategy which does not attenuate body composition increases in lean muscle mass, while promoting trivial increases in neuromuscular concentric-only squat jump performance."
+   },
+   {
+    "pmid": "34852731",
+    "title": "Short-term effects of two different recovery strategies on muscle contractile properties in healthy active men: A randomised cross-over study.",
+    "journal": "Journal of sports sciences",
+    "year": "2022",
+    "doi": "10.1080/02640414.2021.2010978",
+    "abstract": "The aim of this study was to compare the immediate effects of cold-water immersion (CWI) and hot-water immersion (HWI) versus passive resting after a fatigue-induced bout of exercise on the muscle contractile properties of the Vastus Medialis (VM). We conducted a randomised cross-over study involving 28 healthy active men where muscle contractile properties of the VM wer recorded using Tensiomyography (TMG) before and after CWI, HWI or passive resting and up to one-hour post-application. The main outcomes obtained were muscle displacement and velocity of deformation according to limb size (Dmr and Vdr). Our results showed a significant effect of time (F(3.9,405) =32.439; p <0.001; η2p =0.29) and the interaction between time and temperature (F(7.9,405) =5.814; p <0.001; η2p=0.13) on Dmr but no for temperature alone (F(2,81) =2.013; p =0.14; η2p=0.04) while for Vdr, both time (F(5.2,486) =23.068; p <0.001 η2p = 0.22) and temperature (F(2,81) =4.219; p = 0.018; η2p= 0.09) as well as the interaction (F(10.4,486) =7.784; p <0.001; η2p =0.16) were found significant. Compared to CWI, HWI increased Dmr post-application and Vdr both post-application as well as 15 and 45' thereafter. These findings suggest that applying HWI could be a valid alternative to CWI to promote muscle recovery.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34852731/",
+    "conclusion": "Compared to CWI, HWI increased Dmr post-application and Vdr both post-application as well as 15 and 45' thereafter. These findings suggest that applying HWI could be a valid alternative to CWI to promote muscle recovery."
+   }
+  ]
+ },
+ "card": {
+  "hash": "04e446d01b27d4f7",
+  "title": "Cold vs Hot Water After Training: Which Wins?",
+  "series": "Head to Head",
+  "topic": "Cold Versus Hot Water Immersion",
+  "slots": "07:17, 13:17, 19:17 Cairo",
+  "hook": {
+   "device": "split",
+   "claim": "Cold vs Hot Water After Training: Which Wins?"
+  },
+  "scenes": [
+   {
+    "scene": 1,
+    "narration": "Cold or hot water immersion, which one wins?",
+    "visual_title": "Cold or Hot",
+    "visual_subtitle": "after the session",
+    "drawing": "lib100_050",
+    "drawing_text": "stickman filling a glass from a kitchen tap, red drops",
+    "flags": [],
+    "lines": [
+     "Cold or hot water immersion, which one wins?"
+    ]
+   },
+   {
+    "scene": 2,
+    "narration": "Cold water after lifting did not hold back lean mass in rugby players.",
+    "visual_title": "Lean Mass Held",
+    "visual_subtitle": "twelve weeks, no loss",
+    "drawing": "blk_myth_fact_split",
+    "drawing_text": "Two halves: what people say, and what the data says.",
+    "flags": [],
+    "lines": [
+     "Cold water after lifting did not hold back lean mass",
+     "in rugby players."
+    ]
+   },
+   {
+    "scene": 3,
+    "narration": "Hot water beat cold on short-term muscle properties at 15 and 45 minutes.",
+    "visual_title": "Hot Moved More",
+    "visual_subtitle": "15 and 45 minutes",
+    "drawing": "blk_muscle",
+    "drawing_text": "A muscle cross-section: fascicles of fibres, one of them called out.",
+    "flags": [],
+    "lines": [
+     "Hot water beat cold on short-term muscle properties",
+     "at 15 and 45 minutes."
+    ]
+   },
+   {
+    "scene": 4,
+    "narration": "So pick whichever you prefer, because growth came out even either way.",
+    "visual_title": "Either Way",
+    "visual_subtitle": "growth came out even",
+    "drawing": "lib100_095",
+    "drawing_text": "stickman writing in a notebook with a pen, red tick",
+    "flags": [],
+    "lines": [
+     "So pick whichever you prefer, because growth came",
+     "out even either way."
+    ]
+   }
+  ],
+  "flagged": 0
+ }
+}
