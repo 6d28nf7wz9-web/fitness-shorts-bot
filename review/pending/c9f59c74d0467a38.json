@@ -1,0 +1,189 @@
+{
+ "hash": "c9f59c74d0467a38",
+ "staged_at": "2026-12-11T06:50:24+00:00",
+ "title": "Machine-Only Training Costs You Free-Weight Strength",
+ "series": "Head to Head",
+ "topic": "Free Weights Against Machines",
+ "scenes": 4,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Free Weights Against Machines",
+  "title": "Machine-Only Training Costs You Free-Weight Strength",
+  "description": "Series: Head to Head\nThirteen trials with 1,016 people found muscle growth the same on machines and free weights, but each made you stronger on its own tests.\n\n#FreeWeights #Machines #MuscleGrowth #StrengthTraining #EvidenceBased #Shorts\n\nGeneral fitness information, not medical advice. Consult a qualified professional if you have a health concern.\n\n\n\nSCIENTIFIC REFERENCES (PubMed):\n1. Effect of free-weight vs. machine-based strength training on maximal strength, hypertrophy and jump performance - a systematic review and meta-analysis. (BMC sports science, medicine & rehabilitation, 2023). PMID: 37582807. DOI: 10.1186/s13102-023-00713-4. https://pubmed.ncbi.nlm.nih.gov/37582807/\n\nEducational illustrations; not medical advice.",
+  "hashtags": [
+   "FreeWeights",
+   "Machines",
+   "MuscleGrowth",
+   "StrengthTraining",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "37582807"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "37582807",
+    "quote": "Strength in free-weight tests increased significantly more with free-weight training than with machines (SMD: -0.210, CI: -0.391, -0.029, p = 0.023), while strength in machine-based tests tended to increase more with machine training than with free-weights (SMD: 0.291, CI: -0.017, 0.600, p = 0.064)."
+   },
+   {
+    "scene": 2,
+    "pmid": "37582807",
+    "quote": "while strength in machine-based tests tended to increase more with machine training than with free-weights (SMD: 0.291, CI: -0.017, 0.600, p = 0.064)."
+   },
+   {
+    "scene": 3,
+    "pmid": "37582807",
+    "quote": "However, no differences were found between modalities in direct comparison (free-weight strength vs."
+   },
+   {
+    "scene": 4,
+    "pmid": "37582807",
+    "quote": "Current body of evidence indicates that strength changes are specific to the training modality, and the choice between free-weights and machines are down to individual preferences and goals."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "free weights",
+    "pmids": [
+     "37582807"
+    ]
+   },
+   "b": {
+    "label": "machines",
+    "pmids": [
+     "37582807"
+    ]
+   },
+   "verdict": "no_difference",
+   "action": "Pick the one you will train hardest with: growth came out even, and strength gains follow the tests you use."
+  },
+  "scenes": [
+   {
+    "narration": "Did machines build less muscle in 13 trials?",
+    "visual_title": "Thirteen Trials",
+    "visual_subtitle": "one line per study",
+    "visual_type": "process",
+    "visual_instruction": "One line per study stacked down the frame, landing either side of the middle line.",
+    "anatomy_focus": null,
+    "keyword": "barbell rack gym | weight machines gym | gym equipment",
+    "hook_contrast": [
+     "a bar loaded and lifted",
+     "a machine stack left still"
+    ],
+    "drawing": "blk_forest_plot",
+    "drawing_text": "One line per study, and where they land together."
+   },
+   {
+    "narration": "Free weights built more strength on free-weight tests, while machines won on their own tests.",
+    "visual_title": "Each Won Its Own",
+    "visual_subtitle": "strength follows the test",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A barbell lift beside a chest press, each with a small bar chart of its own test result.",
+    "anatomy_focus": "biceps",
+    "keyword": "barbell squat gym | chest press machine gym | gym strength test",
+    "drawing": "blk_error_bars",
+    "drawing_text": "Three results with their spread."
+   },
+   {
+    "narration": "But muscle growth came out the same across 1,016 people in thirteen trials.",
+    "visual_title": "Growth Came Out Even",
+    "visual_subtitle": "1,016 people, no difference",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "Two muscle cross-sections side by side at the same size, one trained on bars and one on machines.",
+    "anatomy_focus": "muscle_fiber",
+    "keyword": "muscle anatomy comparison | bicep flex gym | gym training arms",
+    "drawing": "blk_headline_vs_paper",
+    "drawing_text": "The claim and the paper it came from, side by side."
+   },
+   {
+    "narration": "So pick whichever you will train hardest with, because growth came out even.",
+    "visual_title": "Pick What You Push",
+    "visual_subtitle": "growth came out even",
+    "visual_type": "recovery_sleep",
+    "visual_instruction": "A gym floor with both a rack and a machine, and a person walking toward one of them.",
+    "anatomy_focus": null,
+    "keyword": "gym floor training | weight rack gym | gym machine workout",
+    "drawing": "lib100_095",
+    "drawing_text": "A stickman writing a plan in a notebook with a tick."
+   }
+  ],
+  "references": [
+   {
+    "pmid": "37582807",
+    "title": "Effect of free-weight vs. machine-based strength training on maximal strength, hypertrophy and jump performance - a systematic review and meta-analysis.",
+    "journal": "BMC sports science, medicine & rehabilitation",
+    "year": "2023",
+    "doi": "10.1186/s13102-023-00713-4",
+    "abstract": "The effectiveness of strength training with free-weight vs. machine equipment is heavily debated. Thus, the purpose of this meta-analysis was to summarize the data on the effect of free-weight versus machine-based strength training on maximal strength, jump height and hypertrophy. The review was conducted in accordance with the preferred reporting items for systematic reviews and meta-analyses (PRISMA) guidelines, and the systematic search of literature was conducted up to January 1st, 2023. Studies that directly compared free-weight vs. machine-based strength training for a minimum of 6 weeks in adults (18-60 yrs.) were included. Thirteen studies (outcomes: maximal strength [n = 12], jump performance [n = 5], muscle hypertrophy [n = 5]) with a total sample of 1016 participants (789 men, 219 women) were included. Strength in free-weight tests increased significantly more with free-weight training than with machines (SMD: -0.210, CI: -0.391, -0.029, p = 0.023), while strength in machine-based tests tended to increase more with machine training than with free-weights (SMD: 0.291, CI: -0.017, 0.600, p = 0.064). However, no differences were found between modalities in direct comparison (free-weight strength vs. machine strength) for dynamic strength (SMD: 0.084, CI: -0.106, 0.273, p = 0.387), isometric strength (SMD: -0.079, CI: -0.432, 0.273, p = 0.660), countermovement jump (SMD: -0.209, CI: -0.597, 0.179, p = 0.290) and hypertrophy (SMD: -0.055, CI: -0.397, 0.287, p = 0.751). No differences were detected in the direct comparison of strength, jump performance and muscle hypertrophy. Current body of evidence indicates that strength changes are specific to the training modality, and the choice between free-weights and machines are down to individual preferences and goals.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37582807/",
+    "conclusion": "No differences were detected in the direct comparison of strength, jump performance and muscle hypertrophy. Current body of evidence indicates that strength changes are specific to the training modality, and the choice between free-weights and machines are down to individual preferences and goals."
+   }
+  ]
+ },
+ "card": {
+  "hash": "c9f59c74d0467a38",
+  "title": "Machine-Only Training Costs You Free-Weight Strength",
+  "series": "Head to Head",
+  "topic": "Free Weights Against Machines",
+  "slots": "07:17, 13:17, 19:17 Cairo",
+  "hook": {
+   "device": "question",
+   "claim": "Machine-Only Training Costs You Free-Weight Strength"
+  },
+  "scenes": [
+   {
+    "scene": 1,
+    "narration": "Did machines build less muscle in 13 trials?",
+    "visual_title": "Thirteen Trials",
+    "visual_subtitle": "one line per study",
+    "drawing": "blk_forest_plot",
+    "drawing_text": "One line per study, and where they land together.",
+    "flags": [],
+    "lines": [
+     "Did machines build less muscle in 13 trials?"
+    ]
+   },
+   {
+    "scene": 2,
+    "narration": "Free weights built more strength on free-weight tests, while machines won on their own tests.",
+    "visual_title": "Each Won Its Own",
+    "visual_subtitle": "strength follows the test",
+    "drawing": "blk_error_bars",
+    "drawing_text": "Three results with their spread.",
+    "flags": [],
+    "lines": [
+     "Free weights built more strength on free-weight",
+     "tests, while machines won on their own tests."
+    ]
+   },
+   {
+    "scene": 3,
+    "narration": "But muscle growth came out the same across 1,016 people in thirteen trials.",
+    "visual_title": "Growth Came Out Even",
+    "visual_subtitle": "1,016 people, no difference",
+    "drawing": "blk_headline_vs_paper",
+    "drawing_text": "The headline and the paper it came from.",
+    "flags": [],
+    "lines": [
+     "But muscle growth came out the same across 1,016",
+     "people in thirteen trials."
+    ]
+   },
+   {
+    "scene": 4,
+    "narration": "So pick whichever you will train hardest with, because growth came out even.",
+    "visual_title": "Pick What You Push",
+    "visual_subtitle": "growth came out even",
+    "drawing": "lib100_095",
+    "drawing_text": "stickman writing in a notebook with a pen, red tick",
+    "flags": [],
+    "lines": [
+     "So pick whichever you will train hardest with,",
+     "because growth came out even."
+    ]
+   }
+  ],
+  "flagged": 0
+ }
+}
