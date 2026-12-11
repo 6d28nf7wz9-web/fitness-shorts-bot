@@ -212,3 +212,32 @@ class SubjectSearchWidensTest(unittest.TestCase):
             )
         self.assertEqual([p["pmid"] for p in kept], ["333"])
         self.assertGreater(len(calls), 1)
+
+class AcceptanceChecksTest(unittest.TestCase):
+    """A provider response is checked here against what staging will check."""
+
+    def test_a_missing_side_is_caught_before_staging(self):
+        import gen_script
+
+        script = {
+            "scenes": [{"narration": "Do machines build less muscle?"}],
+            "sides": {"a": {"label": "free weights", "pmids": ["37582807"]}},
+            "sources": ["37582807"],
+        }
+        with mock.patch.object(gen_script, "validate", lambda data: ""):
+            problems = gen_script.response_problems(script)
+        self.assertIn("Side B is missing", problems)
+
+    def test_the_caption_shape_is_named_in_the_prompt(self):
+        import gen_script
+
+        prompt = gen_script.build_prompt("training", [], [], {}, [], "Head to Head")
+        self.assertIn('Never open a line with "A" or "An"', prompt)
+
+    def test_a_single_subject_episode_is_not_asked_for_two_sides(self):
+        import gen_script
+
+        script = {"scenes": [{"narration": "Do machines build less muscle?"}]}
+        with mock.patch.object(gen_script, "validate", lambda data: ""):
+            problems = gen_script.response_problems(script, comparison=False)
+        self.assertEqual(problems, "")

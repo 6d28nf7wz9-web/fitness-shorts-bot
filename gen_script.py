@@ -769,6 +769,9 @@ STRICT SCRIPT RULES:
 - No long intro, greeting, recap, generic like-and-subscribe,
   or spoken disclaimer. The final scene ends on the claim itself: no follow
   invitation, no call to action, no question asking for comments.
+- Never open a line with "A" or "An" and a noun phrase: that is a slide caption,
+  not speech. "A comparison of two training times" is a caption; "Training twice
+  a week grew more muscle" is a line. Say who does what to whom.
 - Every spoken line must be something a person says out loud. Never describe
   the picture ("beside", "next to", "on the left", "on the right", "shows",
   "we see", "you see", "diagram", "graphic", "on screen", "label"), and never
@@ -928,6 +931,32 @@ def repeated_subject_problem(data):
     )
 
 
+def response_problems(data, override_topic="", comparison=True):
+    """Everything wrong with one provider's script, in one string.
+
+    The acceptance loop used to run validate() only. A comparison that cited
+    one side was accepted there and refused later by the staging gate, so the
+    run ended with "a comparison needs two cited sides" after every provider had
+    already been used (2026-12-11). Every check the staging gate runs is run
+    here first, so a bad response costs a retry instead of the whole run.
+    """
+    problems = []
+    problem = validate(data)
+    if problem:
+        problems.append(problem)
+    if comparison:
+        try:
+            import quality_check
+            problems.extend(quality_check.comparison_problems(data))
+        except Exception as error:  # never let the extra check break generation
+            print("comparison check unavailable:", str(error)[:160], flush=True)
+    if override_topic:
+        conflict = subject_conflict(data, override_topic)
+        if conflict:
+            problems.append(conflict)
+    return "; ".join(problems)
+
+
 def validate(data):
     required = (
         "series",
@@ -1040,7 +1069,10 @@ def validate(data):
 
     narration = narration_problems(data["scenes"])
     if narration:
-        return narration[0]
+        # Every fault at once: one fault per attempt meant a script with two
+        # caption-shaped lines burned two provider attempts to fix both
+        # (2026-12-11).
+        return "; ".join(narration)
 
     for problem in dose_problems(str(data.get("description", ""))):
         return f"description {problem}"
@@ -1324,9 +1356,9 @@ def generate_script():
                 data = assign_series(
                     repair_keywords(parse_json(response_text)), series
                 )
-                problem = validate(data)
-                if not problem and override:
-                    problem = subject_conflict(data, override["topic"])
+                problem = response_problems(
+                    data, override["topic"] if override else "", comparison=bool(pair)
+                )
                 if problem:
                     last_problem = problem
                     print(
