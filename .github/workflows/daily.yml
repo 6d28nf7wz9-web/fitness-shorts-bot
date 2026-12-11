@@ -73,6 +73,12 @@ on:
         type: string
         default: ""
 
+      showman_poses:
+        description: "Manual previews only: suit or bare, empty uses the repo default (suit)"
+        required: false
+        type: string
+        default: ""
+
       thumbnail_file:
         description: "Optional path in the repo to a designed 1280x720 thumbnail to set on the upload"
         required: false
@@ -167,6 +173,9 @@ jobs:
       # every published episode uses. Empty falls back to voice.py.
       SHOWMAN_VOICE: ${{ inputs.showman_voice }}
       SHOWMAN_SPEED: ${{ inputs.showman_speed }}
+      # Which drawing set of the showman this run uses. Empty is the suit set,
+      # so the scheduled slots stay on the look the owner has been seeing.
+      SHOWMAN_POSES: ${{ inputs.showman_poses }}
       KOKORO_MODEL_DIR: ${{ github.workspace }}/.kokoro-model
     steps:
       - uses: actions/checkout@v4
