@@ -30,25 +30,20 @@ def conclusion_of(abstract, tail_chars=420):
 
 
 def with_conclusion(abstract, limit=1800):
-    """Keep the paper's own conclusion when the abstract has to be cut.
+    """The whole abstract, kept so a quoted sentence can be checked against it.
 
-    A blind cut at 1800 characters dropped the one sentence that says what the
-    paper found. The starch review ends "Sufficient evidence was not found to
-    suggest how these structural factors influence appetite"; the writer never
-    saw that, and staged an episode titled Why Whole Starches Control Your
-    Hunger. The head keeps the design, the conclusion keeps the claim honest.
+    This used to cut the middle out and join the ends with " [...] " so the
+    writer saw the conclusion. The cut ran inside the stored record, which is
+    the text the trace gate checks quotes against, so a sentence that crossed
+    the cut could never be verified: on 2026-12-11 the writer quoted the
+    meta-analysis sentence across that marker and the whole script was refused.
+    The prompt is shortened where it is built (gen_script.evidence_snippet cuts
+    on sentence boundaries and keeps the conclusion), so nothing needs cutting
+    here.
+
+    The limit argument stays for callers that pass it; the record is never cut.
     """
-    text = clean(abstract)
-    if len(text) <= limit:
-        return text
-    marker = -1
-    for name in ("CONCLUSIONS:", "CONCLUSION:", "INTERPRETATION:"):
-        marker = text.upper().rfind(name)
-        if marker != -1:
-            break
-    tail = text[marker:] if marker != -1 else text[-600:]
-    head = text[: max(0, limit - len(tail) - 6)]
-    return head + " [...] " + tail
+    return clean(abstract)
 
 def fetch_pubmed(topic, limit=5):
     """Search PubMed and return verified PMID/title/year/DOI/abstract records."""

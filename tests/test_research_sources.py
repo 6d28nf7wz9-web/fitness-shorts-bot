@@ -28,13 +28,17 @@ class PubMedReferenceTests(unittest.TestCase):
 class ConclusionPreservationTests(unittest.TestCase):
     """A cut abstract must keep the sentence that says what the paper found."""
 
-    def test_a_long_abstract_keeps_its_conclusion(self):
+    def test_a_long_abstract_is_stored_whole(self):
+        # The stored record is what quoted sentences are checked against, so it
+        # must not be cut: a quote that crossed an old "[...]" marker could never
+        # be verified and the whole script was refused (2026-12-11).
         abstract = ("RESULTS: " + "glucose fell in the pooled trials. " * 80
                     + "CONCLUSIONS: The manipulation of microstructures may improve glycemia, "
                       "and sufficient evidence was not found for appetite.")
         kept = with_conclusion(abstract)
-        self.assertLessEqual(len(kept), 1900)
+        self.assertEqual(kept, abstract)
         self.assertIn("sufficient evidence was not found for appetite", kept)
+        self.assertNotIn("[...]", kept)
 
     def test_a_short_abstract_is_untouched(self):
         abstract = "CONCLUSIONS: Protein at breakfast did not change total intake."

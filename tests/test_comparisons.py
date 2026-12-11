@@ -110,3 +110,20 @@ class PairList(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class SpentPairTest(unittest.TestCase):
+    """A pair whose subject already aired is not handed back to the writer."""
+
+    def test_a_pair_is_spent_when_its_subject_words_are_covered(self):
+        import comparisons
+
+        pairs = comparisons.load_topics()
+        morning = [p for p in pairs if p["topic"] == "Morning vs Evening Training"][0]
+        self.assertTrue(comparisons.is_used(morning, ["Morning vs Evening Training Timing"]))
+
+    def test_another_pair_is_still_available(self):
+        import comparisons
+
+        pairs = comparisons.load_topics()
+        machines = [p for p in pairs if p["topic"] == "Free Weights vs Machines"][0]
+        self.assertFalse(comparisons.is_used(machines, ["Morning vs Evening Training Timing"]))

@@ -38,13 +38,36 @@ def load_topics(path=TOPICS):
     return sorted(pairs, key=lambda entry: int(entry.get("rank", 999)))
 
 
+# Words that say nothing about which subjects a pair covers, so two episodes
+# about the same subject still match when one label spells them out differently.
+SUBJECT_STOPWORDS = {
+    "vs", "versus", "against", "and", "or", "the", "for", "with", "from", "into",
+    "training", "muscle", "day", "days", "time", "timing", "one", "two", "your",
+}
+
+
+def _subject_words(text):
+    words = re.findall(r"[a-z0-9]+", str(text or "").lower())
+    return {w for w in words if len(w) > 2 and w not in SUBJECT_STOPWORDS}
+
+
 def is_used(pair, used):
-    """Whether this pair already had its episode."""
+    """Whether this pair already had its episode.
+
+    An exact label match is not enough: the morning-against-evening episode
+    published on 2026-12-11 under the label "Morning vs Evening Training
+    Timing", and the pair called "Morning vs Evening Training" was handed
+    straight back to the writer that same morning. A pair counts as spent when
+    every subject word in its own label is already in a used topic's label.
+    """
     label = normalise(pair.get("topic") or "")
     if not label:
         return False
+    pair_words = _subject_words(pair.get("topic"))
     for topic in used or []:
         if normalise(topic) == label:
+            return True
+        if pair_words and pair_words <= _subject_words(topic):
             return True
     # A pair is also spent when both of its sides are already the subject of a
     # recent episode, even under a different label.
