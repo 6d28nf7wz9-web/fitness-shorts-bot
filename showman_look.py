@@ -287,8 +287,11 @@ def _verdict_plate(words: str):
             lines.append(buf)
         top = y0 + 268 - (len(lines[:4]) - 1) * 34
         for i, line in enumerate(lines[:4]):
+            # The words fade in with the card, not after it. They used to start
+            # 0.4s late, so the scene opened on a labelled dark rectangle with
+            # nothing in it (owner, 2026-12-11).
             d.text((cx - d.textlength(line, font=body) / 2, top + i * 66), line,
-                   font=body, fill=lerp(BG, INK, ease((t - 0.4) / 0.5)))
+                   font=body, fill=lerp(BG, INK, p))
         q = ease((t - 1.0) / 0.4)
         if q > 0:
             d.line([cx - 44, y0 + 352, cx - 12, y0 + 386], fill=lerp(BG, (120, 210, 140), q), width=11)
