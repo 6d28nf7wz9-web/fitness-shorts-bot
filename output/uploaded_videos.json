@@ -1322,5 +1322,21 @@
     "uploaded_at": "2026-12-11T05:20:54.544005+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "RwbuPJdNNnQ",
+    "script_hash": "c9f59c74d0467a38",
+    "built_script_hash": "f5b8a518f2e8ffb8",
+    "title": "Machine-Only Training Costs You Free-Weight Strength",
+    "topic": "Free Weights Against Machines",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Did machines build less muscle in 13 trials?",
+    "script_word_count": 49,
+    "scene_count": 4,
+    "uploaded_at": "2026-12-11T11:20:22.727866+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
