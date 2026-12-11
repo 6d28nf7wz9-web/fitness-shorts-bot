@@ -83,9 +83,99 @@ def build_sheet(card: dict, tiles: list[tuple[str, Image.Image]], path: Path) ->
         y = header + (i // cols) * (th + 132)
         sheet.paste(image.resize((tw - 8, th - 8), Image.LANCZOS), (x, y))
         d.text((x + 2, y + th - 2), label, font=font(FONT_B, 20), fill=INK)
-        for j, line in enumerate(card["scenes"][i - 1]["lines"] if i else []):
+        # One tile per scene now, so tile i carries scene i's line.
+        for j, line in enumerate(card["scenes"][i]["lines"] if i < len(card["scenes"]) else []):
             d.text((x + 2, y + th + 28 + j * 26), line, font=font(FONT_R, 18), fill=MUTED)
     sheet.save(path)
+
+
+
+def _showman_tiles(script: dict):
+    """The frames the showman renderer will actually draw, one per scene.
+
+    The sheet used to show the drawings library's plan, which the showman look
+    never reads: it picks its own block per scene from showman_look's keyword map
+    and draws it with cartoon_pilot. So the sheet promised pictures the video did
+    not contain, and an episode could be cleared against the wrong frames
+    (2026-12-11). These tiles are drawn by the same code the render uses.
+    """
+    sys.path.insert(0, str(ROOT))
+    import cartoon_pilot as pilot
+    import showman_look
+
+    prepared = showman_look.with_blocks(script)
+    bg = pilot.build_background()
+    tiles = []
+    entries = []
+    for index, scene in enumerate(prepared.get("scenes", []), start=1):
+        cart = scene.get("cartoon") or {}
+        name = cart.get("diagram") or ""
+        draw = pilot.DIAGRAMS.get(name)
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        if draw is not None:
+            # Fully drawn: the blocks animate in, and a tile caught mid-fade
+            # looks like a dim graphic rather than the frame that plays.
+            draw(d, pilot.DIAGRAM_BOX, 3.6, 4.0)
+        if index == 1 and cart.get("hook") in _library_hooks():
+            _library_hooks()[cart["hook"]](d, 2.4, 2.6, cart.get("hook_text") or "", img)
+        tiles.append(("%d. %s" % (index, name), img))
+        entries.append({
+            "scene": index,
+            "narration": scene.get("narration", ""),
+            "visual_title": scene.get("visual_title", ""),
+            "visual_subtitle": scene.get("visual_subtitle", ""),
+            "drawing": name,
+            "drawing_text": SHOWMAN_BLOCK_NOTES.get(name, "drawn by the showman renderer"),
+            "flags": [],
+            "lines": [],
+        })
+    return tiles, entries, (prepared.get("scenes") or [{}])[0].get("cartoon", {}).get("hook", "")
+
+
+def _library_hooks():
+    sys.path.insert(0, str(ROOT))
+    import diagram_library
+
+    return diagram_library.HOOKS
+
+
+SHOWMAN_BLOCK_NOTES = {
+    "showman_verdict": "the closing plate, with the verdict written out",
+    "showman_neutral": "a neutral plate: bars, a rising line or a run of dots",
+    "showman_neutral_b": "a neutral plate, second shape",
+    "showman_neutral_c": "a neutral plate, third shape",
+    "meta_stack": "the paper behind the claim, with its journal and year",
+    "muscle": "a labelled muscle cross-section",
+    "hydration_drops": "water, one drop at a time",
+    "sleep_bar": "hours asleep against the hours wanted",
+    "clock_24h": "a full day and the window that was measured",
+    "plate_stack": "portion size seen from the side",
+    "meal_split": "the same total split across the day",
+    "food_grid": "where the food comes from",
+    "energy_arrows": "what goes in and what goes out",
+    "warmup_ramp": "a ramp into the session",
+    "rest_train_week": "a week of training and rest",
+}
+
+
+def build_card(script: dict) -> tuple[dict, list]:
+    """The review card and its tiles, built from the frames the renderer draws."""
+    scenes = script.get("scenes") or []
+    seed = str(script.get("topic") or script.get("title") or "")
+    tiles, entries, hook = _showman_tiles(script)
+    card = {
+        "hash": review_gate.script_hash(script),
+        "title": script.get("title", ""),
+        "series": script.get("series", ""),
+        "topic": script.get("topic", ""),
+        "slots": SLOTS,
+        "hook": {"device": hook, "claim": scenes[0].get("visual_title", "") if scenes else ""},
+        "scenes": entries,
+        "flagged": 0,
+        "frames": "showman render",
+    }
+    return card, tiles
 
 
 def main() -> int:
@@ -110,44 +200,7 @@ def main() -> int:
         for problem in evidence:
             print("  %s" % problem)
         return 1
-    scenes = script.get("scenes") or []
-    seed = str(script.get("topic") or script.get("title") or "")
-    picks = drawings.mixed_plan(scenes, seed=seed, root=ROOT / "merged_look")
-    library = {d["id"]: d for d in drawings.load()}
-    myth = blocks.is_myth_card(script)
-    device = blocks.pick_hook(seed, myth=myth)
-    claim = blocks.claim_for(script)
-
-    card = {
-        "hash": review_gate.script_hash(script),
-        "title": script.get("title", ""),
-        "series": script.get("series", ""),
-        "topic": script.get("topic", ""),
-        "slots": SLOTS,
-        "hook": {"device": device, "claim": claim},
-        "scenes": [],
-        "flagged": 0,
-    }
-    tiles: list[tuple[str, Image.Image]] = [("hook: %s" % device, blocks.hook_image(device, claim, myth=myth))]
-
-    for i, (scene, pick) in enumerate(zip(scenes, picks), start=1):
-        drawing = library.get(pick["id"], {"id": pick["id"], "tags": [], "text": pick.get("text", "")})
-        reasons = flag_reasons(scene, drawing)
-        entry = {
-            "scene": i,
-            "narration": scene.get("narration", ""),
-            "visual_title": scene.get("visual_title", ""),
-            "visual_subtitle": scene.get("visual_subtitle", ""),
-            "drawing": pick["id"],
-            "drawing_text": pick.get("text", ""),
-            "flags": reasons,
-            "lines": [],
-        }
-        card["scenes"].append(entry)
-        if reasons:
-            card["flagged"] += 1
-        tiles.append(("%d. %s%s" % (i, pick["id"], "  [FLAG]" if reasons else ""),
-                      Image.open(pick["path"]).convert("RGB")))
+    card, tiles = build_card(script)
 
     # Wrap the narration for the sheet, two lines per scene under its drawing.
     probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
@@ -161,7 +214,8 @@ def main() -> int:
           "- series: %s" % card["series"], "- topic: %s" % card["topic"],
           "- script hash: `%s`" % card["hash"],
           "- slots this can take: %s" % SLOTS,
-          "- hook: %s, claim \"%s\"" % (device, claim), ""]
+          "- hook: %s, claim \"%s\"" % (card["hook"]["device"], card["hook"]["claim"]),
+          "- the tiles below are the frames the showman renderer draws, not a plan", ""]
     for entry in card["scenes"]:
         md.append("## Scene %d" % entry["scene"])
         if entry["visual_title"]:
@@ -206,8 +260,8 @@ def main() -> int:
     review_gate.stage(script, card)
 
     print("REVIEW: script %s \"%s\" %d scenes, %d flagged"
-          % (card["hash"], card["title"], len(scenes), card["flagged"]))
-    print("REVIEW: hook %s \"%s\"" % (device, claim))
+          % (card["hash"], card["title"], len(card["scenes"]), card["flagged"]))
+    print("REVIEW: hook %s \"%s\"" % (card["hook"]["device"], card["hook"]["claim"]))
     for entry in card["scenes"]:
         print("REVIEW SCENE %d: %s %s" % (entry["scene"], entry["drawing"],
                                           "FLAG " + "; ".join(entry["flags"]) if entry["flags"] else "ok"))

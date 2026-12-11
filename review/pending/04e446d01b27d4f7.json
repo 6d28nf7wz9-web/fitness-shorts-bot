@@ -1,6 +1,6 @@
 {
  "hash": "04e446d01b27d4f7",
- "staged_at": "2026-12-11T13:58:45+00:00",
+ "staged_at": "2026-12-11T14:43:44+00:00",
  "title": "Cold vs Hot Water After Training: Which Wins?",
  "series": "Head to Head",
  "topic": "Cold Versus Hot Water Immersion",
@@ -139,8 +139,8 @@
   "topic": "Cold Versus Hot Water Immersion",
   "slots": "07:17, 13:17, 19:17 Cairo",
   "hook": {
-   "device": "split",
-   "claim": "Cold vs Hot Water After Training: Which Wins?"
+   "device": "slam",
+   "claim": "Cold or Hot"
   },
   "scenes": [
    {
@@ -148,8 +148,8 @@
     "narration": "Cold or hot water immersion, which one wins?",
     "visual_title": "Cold or Hot",
     "visual_subtitle": "after the session",
-    "drawing": "lib100_050",
-    "drawing_text": "stickman filling a glass from a kitchen tap, red drops",
+    "drawing": "hydration_drops",
+    "drawing_text": "water, one drop at a time",
     "flags": [],
     "lines": [
      "Cold or hot water immersion, which one wins?"
@@ -160,8 +160,8 @@
     "narration": "Cold water after lifting did not hold back lean mass in rugby players.",
     "visual_title": "Lean Mass Held",
     "visual_subtitle": "twelve weeks, no loss",
-    "drawing": "blk_myth_fact_split",
-    "drawing_text": "Two halves: what people say, and what the data says.",
+    "drawing": "muscle",
+    "drawing_text": "a labelled muscle cross-section",
     "flags": [],
     "lines": [
      "Cold water after lifting did not hold back lean mass",
@@ -173,8 +173,8 @@
     "narration": "Hot water beat cold on short-term muscle properties at 15 and 45 minutes.",
     "visual_title": "Hot Moved More",
     "visual_subtitle": "15 and 45 minutes",
-    "drawing": "blk_muscle",
-    "drawing_text": "A muscle cross-section: fascicles of fibres, one of them called out.",
+    "drawing": "meta_stack",
+    "drawing_text": "the paper behind the claim, with its journal and year",
     "flags": [],
     "lines": [
      "Hot water beat cold on short-term muscle properties",
@@ -186,8 +186,8 @@
     "narration": "So pick whichever you prefer, because growth came out even either way.",
     "visual_title": "Either Way",
     "visual_subtitle": "growth came out even",
-    "drawing": "lib100_095",
-    "drawing_text": "stickman writing in a notebook with a pen, red tick",
+    "drawing": "showman_verdict",
+    "drawing_text": "the closing plate, with the verdict written out",
     "flags": [],
     "lines": [
      "So pick whichever you prefer, because growth came",
@@ -195,6 +195,7 @@
     ]
    }
   ],
-  "flagged": 0
+  "flagged": 0,
+  "frames": "showman render"
  }
 }

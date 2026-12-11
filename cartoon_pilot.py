@@ -689,8 +689,12 @@ def render(script, audio, out_path: Path, stills=None, timings=None):
             draw_caption(d, words, entry["chunks"], idx)
 
         remaining = total - t
-        if remaining < 2.6:
-            return Image.blend(img, endcard, ease((2.6 - remaining) / 0.45))
+        # The end card used to fade in over the last 2.6 seconds, which on a
+        # sixteen second Short is the whole verdict scene: the "what to do
+        # instead" words were washed out before anyone could read them (owner,
+        # 2026-12-11). It now takes the last second, after the closing line.
+        if remaining < 1.1:
+            return Image.blend(img, endcard, ease((1.1 - remaining) / 0.45))
         return img
 
     if stills:

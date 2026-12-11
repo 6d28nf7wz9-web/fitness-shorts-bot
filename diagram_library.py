@@ -665,7 +665,10 @@ def hook_slam(d, t, dur, text, img=None):
     if slash > 0:
         ex = cx - 300 + 600 * slash
         d.line([cx - 300, yy + 110, ex, yy - 110], fill=RED, width=14)
-    stamp = ease((t - 1.5) / 0.35)
+    # The stamp lands with the slash. It used to arrive 0.6s later, so for that
+    # window the card read as struck out with no word on it: "comparing cold and
+    # hot is wrong" rather than "this is a myth" (owner, 2026-12-11).
+    stamp = ease((t - 0.9) / 0.35)
     if stamp > 0:
         lay = Image.new("RGBA", (520, 200), (0, 0, 0, 0))
         ld = ImageDraw.Draw(lay)

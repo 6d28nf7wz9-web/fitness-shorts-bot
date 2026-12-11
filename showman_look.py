@@ -32,13 +32,19 @@ BLOCK_HINTS = (
     (("breakfast", "morning meal"), "plate_stack"),
     (("fasting", "eating window", "meal timing", "meals"), "meal_split"),
     (("food", "diet", "calories in"), "food_grid"),
-    (("muscle", "hypertrophy", "size gains"), "fat_vs_muscle"),
+    # fat_vs_muscle is out: an orange line stack and a grid of circles with only
+    # the words MUSCLE and FAT on them, which tells a viewer nothing (owner,
+    # 2026-12-11). The labelled cross-section carries the same idea and says
+    # something.
+    (("muscle", "hypertrophy", "size gains"), "muscle"),
     (("cardio", "hiit", "steady state", "aerobic", "running", "walking"), "energy_arrows"),
     (("stretch", "mobility", "warm up", "warmup"), "warmup_ramp"),
     (("review", "pooled", "meta-analysis", "meta analysis"), "meta_stack"),
     # participants_grid is out of the hints too: its chip prints "36 YOUNG MEN",
     # a number about one study, which is wrong on any other episode.
-    (("randomised", "randomized", "placebo"), "headline_vs_paper"),
+    # headline_vs_paper is out of the pool entirely: it draws two boxes of blank
+    # placeholder lines, so a viewer sees an empty graphic (owner, 2026-12-11).
+
     (("rest", "recovery days", "days off"), "rest_train_week"),
     (("water", "hydration"), "hydration_drops"),
 )
@@ -62,7 +68,7 @@ MIDDLE_SCENE_BLOCK = "two_arms"      # one side against the other
 # a study, and one of them landed on a line it contradicted.
 # question_card is out as well: its third chip sits where the mascot's head is
 # drawn and the words were hidden behind him.
-SPARE_BLOCKS = ("headline_vs_paper", "meta_stack")
+SPARE_BLOCKS = ("meta_stack",)
 
 
 def _seed(script: dict) -> int:
