@@ -127,3 +127,17 @@ class SpentPairTest(unittest.TestCase):
         pairs = comparisons.load_topics()
         machines = [p for p in pairs if p["topic"] == "Free Weights vs Machines"][0]
         self.assertFalse(comparisons.is_used(machines, ["Morning vs Evening Training Timing"]))
+
+class RecentSubjectTest(unittest.TestCase):
+    """A pair whose subject aired this week is not handed to the writer."""
+
+    def test_a_pair_in_the_recent_subject_window_is_skipped(self):
+        import comparisons
+        from topics import subject_tokens
+
+        pairs = comparisons.load_topics()
+        fasting = [p for p in pairs if "Fasting" in p["topic"]][0]
+        self.assertTrue(subject_tokens(fasting["topic"]) & {"fasting"})
+        chosen = comparisons.next_comparison([], recent_subjects={"fasting"})
+        self.assertIsNotNone(chosen)
+        self.assertFalse(subject_tokens(chosen["topic"]) & {"fasting"})

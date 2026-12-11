@@ -85,15 +85,29 @@ def recent_family(used, pairs):
     return None
 
 
-def next_comparison(used, path=TOPICS):
+def next_comparison(used, recent_subjects=None, path=TOPICS):
     """The best pair not yet used, spaced away from the last one's subject.
 
     Three comparisons a day on one channel can look repetitive even when the
     topics differ, so a pair from the same family as the most recent episode is
     passed over when another family is available.
+
+    A pair whose subject aired inside the owner's seven-day window is not a
+    candidate either. On 2026-12-11 the rotation handed the writer intermittent
+    fasting versus calorie restriction while fasting had aired that week, and the
+    generator's own subject rule then refused every script for it: three
+    attempts, three refusals, and the run died with the pair still at the front
+    of the queue (2026-12-11 staging run).
     """
+    from topics import subject_tokens
+
     pairs = load_topics(path)
-    candidates = [pair for pair in pairs if not is_used(pair, used)]
+    recent = set(recent_subjects or ())
+    candidates = [
+        pair for pair in pairs
+        if not is_used(pair, used)
+        and not (recent & subject_tokens("%s %s" % (pair.get("topic", ""), pair.get("a", ""))))
+    ]
     if not candidates:
         return None
     last_family = recent_family(used, pairs)

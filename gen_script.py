@@ -1233,7 +1233,7 @@ def generate_script():
     # here, so two staging runs wrote a morning against evening episode while the
     # request asked for alcohol against dry weeks.
     override = requested_override()
-    pair = None if override else comparisons.next_comparison(all_used())
+    pair = None if override else comparisons.next_comparison(all_used(), recent_subjects())
     content_type = episode_topic
     print(f"Video series: {series} | Episode {episode_number}", flush=True)
     print(f"Episode topic: {episode_topic}", flush=True)
