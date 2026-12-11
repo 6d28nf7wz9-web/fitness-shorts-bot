@@ -14,13 +14,15 @@ ENGINE = os.getenv("TTS_ENGINE", "kokoro").strip().lower()
 KOKORO_VOICE = os.getenv("KOKORO_VOICE") or "am_michael"
 KOKORO_SPEED = float(os.getenv("KOKORO_SPEED") or 1.08)
 
-# The showman narration is the voice the owner approved with the character on
-# 2026-12-09 13:21: Kokoro am_onyx, slowed, chosen for the deep theatrical
-# delivery, and pilot v5 was rendered with it (median pitch 87 Hz against 115 Hz
-# for the channel's am_michael). The voice follows the look, so a showman slot
-# does not silently fall back to the channel narrator.
-SHOWMAN_VOICE = os.getenv("SHOWMAN_VOICE") or "am_onyx"
-SHOWMAN_SPEED = float(os.getenv("SHOWMAN_SPEED") or 0.88)
+# The showman narration. The owner picked this voice on 2026-12-11 after hearing
+# six samples of the same two lines: am_onyx at 0.88, the voice approved with the
+# character on 2026-12-09, read as flat (median pitch 86 Hz moving about 12 Hz
+# across the read) and he called it boring. am_fenrir at 1.05 sits at 138 Hz and
+# moves about 55 Hz, which is where the energy comes from, and speeding the old
+# voice up did not add any movement. The voice follows the look, so a showman
+# slot does not silently fall back to the channel narrator.
+SHOWMAN_VOICE = os.getenv("SHOWMAN_VOICE") or "am_fenrir"
+SHOWMAN_SPEED = float(os.getenv("SHOWMAN_SPEED") or 1.05)
 
 
 def narration_settings() -> tuple[str, float]:
