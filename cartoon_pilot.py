@@ -25,13 +25,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent
-# Two drawing sets of the same character: the purple suit he has always worn, and
-# the bare muscular version with the forearm rings and the chest star the owner
-# picked on 2026-12-11. SHOWMAN_POSES=bare renders from the bare set for one run
-# (a preview dispatch); empty keeps the suit, so a scheduled slot cannot change
-# look by accident. The switch becomes the default in this line, deliberately.
+# Two drawing sets of the same character: the bare muscular version with the
+# forearm rings and the chest star, which the owner picked as the character from
+# frame one on 2026-12-11 and cleared as the default the same day, and the purple
+# suit he wore before, kept in the repo and one word away. SHOWMAN_POSES=suit
+# renders a suit run; empty means bare, which is what every scheduled slot uses.
 POSE_SETS = {"suit": "poses", "bare": "poses_bare"}
-POSE_SET = os.getenv("SHOWMAN_POSES", "").strip().lower()
+POSE_SET = (os.getenv("SHOWMAN_POSES") or "bare").strip().lower()
 POSES = Path(os.getenv("PILOT_POSES", str(ROOT / "cartoon_look" / POSE_SETS.get(POSE_SET, "poses"))))
 OUT = ROOT / "output"
 W, H, FPS = 1080, 1920, 30
