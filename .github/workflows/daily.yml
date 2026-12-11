@@ -61,6 +61,18 @@ on:
         type: string
         default: ""
 
+      showman_voice:
+        description: "Optional showman narration voice for a preview build; empty uses the repo default"
+        required: false
+        type: string
+        default: ""
+
+      showman_speed:
+        description: "Optional showman narration speed for a preview build; empty uses the repo default"
+        required: false
+        type: string
+        default: ""
+
       thumbnail_file:
         description: "Optional path in the repo to a designed 1280x720 thumbnail to set on the upload"
         required: false
@@ -151,6 +163,10 @@ jobs:
       # TTS_ENGINE=edge to fall back to edge-tts without any other change.
       TTS_ENGINE: kokoro
       KOKORO_VOICE: am_michael
+      # A preview can try a different showman voice without changing the default
+      # every published episode uses. Empty falls back to voice.py.
+      SHOWMAN_VOICE: ${{ inputs.showman_voice }}
+      SHOWMAN_SPEED: ${{ inputs.showman_speed }}
       KOKORO_MODEL_DIR: ${{ github.workspace }}/.kokoro-model
     steps:
       - uses: actions/checkout@v4

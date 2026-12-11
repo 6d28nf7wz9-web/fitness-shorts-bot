@@ -14,15 +14,19 @@ ENGINE = os.getenv("TTS_ENGINE", "kokoro").strip().lower()
 KOKORO_VOICE = os.getenv("KOKORO_VOICE") or "am_michael"
 KOKORO_SPEED = float(os.getenv("KOKORO_SPEED") or 1.08)
 
-# The showman narration. The owner picked this voice on 2026-12-11 after hearing
-# six samples of the same two lines: am_onyx at 0.88, the voice approved with the
-# character on 2026-12-09, read as flat (median pitch 86 Hz moving about 12 Hz
-# across the read) and he called it boring. am_fenrir at 1.05 sits at 138 Hz and
-# moves about 55 Hz, which is where the energy comes from, and speeding the old
-# voice up did not add any movement. The voice follows the look, so a showman
-# slot does not silently fall back to the channel narrator.
-SHOWMAN_VOICE = os.getenv("SHOWMAN_VOICE") or "am_fenrir"
-SHOWMAN_SPEED = float(os.getenv("SHOWMAN_SPEED") or 1.05)
+# The showman narration. am_onyx at 0.88 is the voice approved with the character
+# on 2026-12-09, and it is still the default until the replacement is cleared.
+#
+# The owner picked am_fenrir at 1.05 on 2026-12-11 after hearing six samples of
+# the same two lines: the old voice read as flat (median pitch 86 Hz moving about
+# 12 Hz across the read) and he called it boring, while am_fenrir sits at 138 Hz
+# and moves about 55 Hz. It is not the default yet on purpose. The faster voice
+# shortens the audio by about 17 percent, and the opening hook has a tenth of a
+# second of headroom at the new pace, so it renders as a preview through the
+# showman_voice workflow input first and becomes the default only once the owner
+# has cleared that preview. A build with no input uses the old voice.
+SHOWMAN_VOICE = os.getenv("SHOWMAN_VOICE") or "am_onyx"
+SHOWMAN_SPEED = float(os.getenv("SHOWMAN_SPEED") or 0.88)
 
 
 def narration_settings() -> tuple[str, float]:
