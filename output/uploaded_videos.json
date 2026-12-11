@@ -1338,5 +1338,21 @@
     "uploaded_at": "2026-12-11T11:20:22.727866+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "3903yJkrPQ4",
+    "script_hash": "04e446d01b27d4f7",
+    "built_script_hash": "5710615f80a6b365",
+    "title": "Cold vs Hot Water After Training: Which Wins?",
+    "topic": "Cold Versus Hot Water Immersion",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Cold or hot water immersion, which one wins?",
+    "script_word_count": 46,
+    "scene_count": 4,
+    "uploaded_at": "2026-12-11T17:20:31.085661+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
