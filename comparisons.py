@@ -70,7 +70,17 @@ def is_used(pair, used):
         if pair_words and pair_words <= _subject_words(topic):
             return True
     # A pair is also spent when both of its sides are already the subject of a
-    # recent episode, even under a different label.
+    # recent episode, even under a different label. Compare subject words, not
+    # substrings: the cold-versus-hot episode published on 2026-12-11 was
+    # recorded as "Cold Versus Hot Water Immersion", so neither "cold water
+    # immersion" nor "hot water immersion" appears in it as a substring and the
+    # same pair came straight back on 2026-12-12.
+    sides = [_subject_words(pair.get("a")), _subject_words(pair.get("b"))]
+    if all(sides):
+        for topic in used or []:
+            words = _subject_words(topic)
+            if all(side <= words for side in sides):
+                return True
     text = " ".join(normalise(topic) for topic in used or [])
     return normalise(pair["a"]) in text and normalise(pair["b"]) in text
 

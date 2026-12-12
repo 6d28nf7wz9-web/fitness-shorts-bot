@@ -128,6 +128,21 @@ class SpentPairTest(unittest.TestCase):
         machines = [p for p in pairs if p["topic"] == "Free Weights vs Machines"][0]
         self.assertFalse(comparisons.is_used(machines, ["Morning vs Evening Training Timing"]))
 
+    def test_a_pair_is_spent_when_both_sides_appear_under_another_label(self):
+        import comparisons
+
+        pairs = comparisons.load_topics()
+        cold_hot = [
+            p for p in pairs
+            if p["a"] == "cold water immersion" and p["b"] == "hot water immersion"
+        ][0]
+
+        # The episode aired on 2026-12-11 under a label that inserts "versus"
+        # between the two sides, so neither side is a substring of it. The pair
+        # came straight back on 2026-12-12 until the sides were compared as
+        # subject words instead of substrings.
+        self.assertTrue(comparisons.is_used(cold_hot, ["Cold Versus Hot Water Immersion"]))
+
 class RecentSubjectTest(unittest.TestCase):
     """A pair whose subject aired this week is not handed to the writer."""
 
