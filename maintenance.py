@@ -40,6 +40,9 @@ def client():
 
 SERIES_LINE = re.compile(r"(?i)(series:\s*)([^.\n]*)")
 
+from endcard import funnel_description  # noqa: E402
+
+
 
 def set_series_line(description, name):
     """Rewrite the Series label in a description, keeping every other line as it is.
@@ -96,6 +99,32 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, indent=2)
     print(f"wrote {OUT} with {len(records)} records")
+
+
+    if action == "funnel":
+        changed = 0
+        for rec in records:
+            before = rec.get("description") or ""
+            after = funnel_description(before, rec["id"])
+            if after == before:
+                print(f"unchanged {rec['id']}: funnel link already at the top")
+                continue
+            snippet = {
+                "title": rec.get("title") or "",
+                "description": after,
+                "categoryId": rec.get("categoryId") or "22",
+            }
+            if rec.get("tags"):
+                snippet["tags"] = rec["tags"]
+            if rec.get("defaultLanguage"):
+                snippet["defaultLanguage"] = rec["defaultLanguage"]
+            if rec.get("defaultAudioLanguage"):
+                snippet["defaultAudioLanguage"] = rec["defaultAudioLanguage"]
+            yt.videos().update(part="snippet", body={"id": rec["id"], "snippet": snippet}).execute()
+            changed += 1
+            print(f"funnel {rec['id']}: tracked link now https://...exec?ref=desc&src={rec['id']}")
+        print(f"funnel done: {changed} descriptions changed")
+        return 0
 
     if action == "set_series":
         name = (os.environ.get("SERIES_NAME") or "").strip()

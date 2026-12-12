@@ -21,6 +21,34 @@ SECONDS = 1.6
 # English only: the channel and the app are English.
 DESCRIPTION_LINES = f"Free training program and weekly check-ins: {LINK}"
 
+# The owner's funnel, 2026-12-12. The tracked link is per video: every load is
+# logged by the redirect, so a wrong video id shows up as a bad row rather than
+# a lost click. The free-program link stays below it because the paid profile
+# has no reviews yet, so it is not the only door.
+TRACKED = ("https://script.google.com/macros/s/"
+           "AKfycbzVKvc9bARfmX7elWTEQ_AxC6Xhoi9KIBJAltbVUiscEgAtP3RUEd9a0QCWo5tKeXQXNA/exec")
+KOCHI_PROFILE = "https://www.kochi.fit/trainers/mohannad-tarek-hosny-abdelrahman"
+
+
+def tracked_link(ref, video_id):
+    return "%s?ref=%s&src=%s" % (TRACKED, ref, video_id)
+
+
+def funnel_description(text, video_id):
+    """Tracked offer line, then the free-program line, then the rest.
+
+    Idempotent: existing tracked and free lines are dropped before the two are
+    put back at the top, so running it twice changes nothing.
+    """
+    kept = [
+        line for line in str(text or "").splitlines()
+        if TRACKED not in line and LINK not in line
+    ]
+    body = "\n".join(kept).strip()
+    head = "Train with me: %s\nFree training program and weekly check-ins: %s" % (
+        tracked_link("desc", video_id), LINK)
+    return head + ("\n\n" + body if body else "")
+
 
 def enabled():
     return os.getenv("CTA_ENDCARD", "1").strip().lower() not in {"0", "false", "no", "off"}

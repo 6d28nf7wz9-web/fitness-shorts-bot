@@ -155,6 +155,52 @@ def log_publish(video_id):
     print(f"Recorded publish in {PUBLISH_LOG}")
 
 
+
+def apply_funnel(youtube, video_id, script):
+    """Put the tracked offer link into the description and the pinned comment.
+
+    The link carries the video's own id, which only exists after the insert, so
+    the description is written once at upload and patched here. A comment needs
+    the force-ssl scope, which the token does not have yet, so a failure here is
+    logged and the description change stands: the link still gets into the
+    description either way.
+    """
+    import endcard
+
+    current = script.get("description") or ""
+    wanted = endcard.funnel_description(current, video_id)
+    if wanted != current:
+        youtube.videos().update(
+            part="snippet",
+            body={
+                "id": video_id,
+                "snippet": {
+                    "title": script["title"],
+                    "description": wanted,
+                    "categoryId": "17",
+                    "defaultLanguage": "en",
+                    "defaultAudioLanguage": "en",
+                },
+            },
+        ).execute()
+        print("Description now carries the tracked link for %s" % video_id)
+
+    comment = "Train with me: %s" % endcard.tracked_link("pinned", video_id)
+    try:
+        youtube.commentThreads().insert(
+            part="snippet",
+            body={
+                "snippet": {
+                    "videoId": video_id,
+                    "topLevelComment": {"snippet": {"textOriginal": comment}},
+                }
+            },
+        ).execute()
+        print("Pinned-comment text posted for %s (pin it in Studio: the API cannot pin)" % video_id)
+    except Exception as exc:  # noqa: BLE001 - never fail an upload over a comment
+        print("Comment not posted for %s: %s" % (video_id, str(exc)[:200]))
+
+
 def main():
     with open("output/script.json", encoding="utf-8") as f:
         script = json.load(f)
@@ -310,6 +356,7 @@ def main():
     video_id = response["id"]
 
     set_thumbnail(youtube, video_id)
+    apply_funnel(youtube, video_id, script)
 
     save_upload(video_id, script, digest)
     log_publish(video_id)
