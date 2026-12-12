@@ -100,6 +100,20 @@ class RequestedEpisodeTest(unittest.TestCase):
         self.assertIn(ALCOHOL_BRIEF, prompt)
         self.assertIn("Do not replace it", prompt)
 
+    def test_a_comparison_prompt_asks_for_a_question_with_stakes(self):
+        import gen_script
+
+        pair = {"a": "high-intensity intervals", "b": "steady moderate cardio"}
+        prompt = gen_script.build_prompt(
+            "an angle", [], [], {}, [], "Head to Head", [], pair=pair
+        )
+        # The owner's rule, 2026-12-12: a pair is only worth making if the
+        # answer is surprising or the stake is personal, so the opening question
+        # must carry one of those. "Which one wins" alone is not enough.
+        self.assertIn("cannot leave half-answered", prompt)
+        self.assertIn("Retention is the first job", prompt)
+        self.assertNotIn("The first line asks which one wins, as one spoken question.", prompt)
+
     def test_the_prompt_without_a_request_keeps_the_normal_shortlist(self):
         import gen_script
 

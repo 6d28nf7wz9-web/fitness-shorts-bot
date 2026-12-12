@@ -655,7 +655,9 @@ def build_prompt(content_type, used, trends, memory, research, series=None, rece
     if pair:
         comparison_block = (
             "THIS EPISODE IS A COMPARISON: %s versus %s.\n"
-            "- The first line asks which one wins, as one spoken question.\n"
+            "- The first line asks one spoken question the viewer cannot leave half-answered: "
+            "name the stake for them or the surprise in the answer. \"Which one wins\" on its own "
+            "is not enough; the question has to make the answer feel personal or unexpected.\n"
             "- The middle lines give what the evidence says for each side, one side at a time.\n"
             "- The last line says what a person should actually do.\n"
             "- Each side needs its own cited PMID in the sides object. A side with no paper is not a side.\n"
@@ -736,6 +738,11 @@ No greeting, channel name, setup, or generic openings.
 2) PAYOFF PROMISE:
 Tell viewers exactly what they will learn or fix.
 Do not say "watch until the end".
+Retention is the first job, not a polish step. Every line must give the viewer a
+reason to stay for the next one. The question the opening raises has to be one
+they cannot leave half-answered: a stake that is personal to them, or an answer
+that would surprise them. A line that only summarises the subject is dead weight
+and should be cut, not kept to reach the scene count.
 
 3) VALUE:
 Explain one main idea with a concrete example
