@@ -5,9 +5,18 @@ OpenRouter is hard-restricted to its free router or explicit :free model IDs.
 """
 from dataclasses import dataclass
 import os
+import threading
 import time
 
 import requests
+
+
+def _positive_int_env(name, default):
+    try:
+        value = int(os.getenv(name, "").strip())
+    except (TypeError, ValueError):
+        return default
+    return value if value > 0 else default
 
 
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
@@ -16,6 +25,15 @@ REQUEST_TIMEOUT_SECONDS = 45
 MAX_TRANSIENT_RETRIES = 1
 # Free tiers answer 429 in bursts; waiting a little is cheaper than losing the slot.
 QUOTA_RETRY_DELAYS = (10, 30)
+# requests' timeout is per socket read, not for the whole call: a provider that
+# accepts the request and then trickles bytes can hold one call open far longer.
+# On 2026-12-12 OpenRouter sat on a single request for 900s with a 45s timeout
+# set, and the 11:54 staging run spent its last 30 minutes waiting on it while
+# Gemini and Groq never got another turn. Bound each provider by wall clock so
+# one slow provider cannot eat the step: 150s still allows one 45s call plus a
+# retry and a 429 wait, and three attempts of two providers stay inside the
+# 45 minute Write script step.
+PROVIDER_BUDGET_SECONDS = _positive_int_env("PROVIDER_BUDGET_SECONDS", 150)
 
 
 @dataclass
@@ -30,14 +48,42 @@ class ProviderError(RuntimeError):
 
 
 class OpenAICompatibleProvider:
-    def __init__(self, name, api_key, endpoint, model, timeout=REQUEST_TIMEOUT_SECONDS):
+    def __init__(self, name, api_key, endpoint, model, timeout=REQUEST_TIMEOUT_SECONDS,
+                 budget=PROVIDER_BUDGET_SECONDS):
         self.name = name
         self.api_key = api_key
         self.endpoint = endpoint
         self.model = model
         self.timeout = timeout
+        self.budget = budget
 
     def generate(self, prompt):
+        """Run one provider call under a wall-clock budget.
+
+        The call runs in a daemon thread so a provider that stalls past its
+        budget is abandoned instead of blocking the failover chain.
+        """
+        result = {}
+        failure = {}
+
+        def run():
+            try:
+                result["value"] = self._generate_once(prompt)
+            except BaseException as exc:  # re-raised on the calling thread
+                failure["exc"] = exc
+
+        worker = threading.Thread(target=run, daemon=True)
+        worker.start()
+        worker.join(self.budget)
+        if worker.is_alive():
+            raise ProviderError(
+                f"{self.name} exceeded its {self.budget}s budget"
+            )
+        if "exc" in failure:
+            raise failure["exc"]
+        return result["value"]
+
+    def _generate_once(self, prompt):
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",

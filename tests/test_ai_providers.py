@@ -1,3 +1,4 @@
+import time
 import unittest
 from unittest.mock import Mock, patch
 
@@ -122,3 +123,27 @@ class MultiProviderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProviderBudgetTests(unittest.TestCase):
+    def test_a_stalled_provider_is_abandoned_at_its_budget(self):
+        provider = OpenAICompatibleProvider(
+            "OpenRouter", "key", "https://example.invalid", "openrouter/free", budget=1
+        )
+        provider._generate_once = lambda prompt: (time.sleep(5) or "late")
+
+        started = time.monotonic()
+        with self.assertRaisesRegex(ProviderError, "exceeded its 1s budget"):
+            provider.generate("prompt")
+        self.assertLess(time.monotonic() - started, 4)
+
+    def test_budget_default_is_bounded_and_configurable(self):
+        self.assertEqual(OpenAICompatibleProvider("Groq", "k", "u", "m").budget, 150)
+        with patch.dict("os.environ", {"PROVIDER_BUDGET_SECONDS": "90"}):
+            import importlib
+            import ai_providers
+            reloaded = importlib.reload(ai_providers)
+            self.assertEqual(reloaded.PROVIDER_BUDGET_SECONDS, 90)
+        import importlib
+        import ai_providers
+        importlib.reload(ai_providers)
