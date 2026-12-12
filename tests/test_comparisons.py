@@ -143,6 +143,48 @@ class SpentPairTest(unittest.TestCase):
         # subject words instead of substrings.
         self.assertTrue(comparisons.is_used(cold_hot, ["Cold Versus Hot Water Immersion"]))
 
+class PairSubjectCoverageTest(unittest.TestCase):
+    """Every pair must be recognisable as a subject when it airs.
+
+    Nine of the nineteen pairs matched no subject group before 2026-12-12, so
+    the seven-day rule could not see them at all. The check is per pair, not
+    per theme, so adding a pair without its words fails here instead of
+    restaging the episode a day later.
+    """
+
+    def test_every_pair_has_at_least_one_subject_group(self):
+        import comparisons
+        import topics
+
+        missing = []
+        for pair in comparisons.load_topics(comparisons.TOPICS):
+            text = "%s %s %s" % (pair.get("topic", ""), pair.get("a", ""), pair.get("b", ""))
+            if not topics.subject_tokens(text):
+                missing.append(pair.get("topic"))
+        self.assertEqual(missing, [], f"pairs with no subject group: {missing}")
+
+    def test_a_published_label_maps_to_its_pair_group(self):
+        import topics
+
+        self.assertIn(
+            "cold_vs_hot_water",
+            topics.subject_tokens("Cold Versus Hot Water Immersion"),
+        )
+        self.assertIn(
+            "free_weights_vs_machines",
+            topics.subject_tokens("Machine-Only Training Costs You Free-Weight Strength"),
+        )
+
+    def test_pair_groups_stay_narrow(self):
+        import topics
+
+        # "cardio" alone would tie HIIT to the weights-and-cardio ordering pair,
+        # and a plain hypertrophy title must not look like a rep-speed episode.
+        self.assertNotIn("weights_vs_cardio_order", topics.subject_tokens("HIIT vs Steady Cardio"))
+        self.assertNotIn("hiit_vs_steady_cardio", topics.subject_tokens("Weights Before vs After Cardio"))
+        self.assertNotIn("rep_speed", topics.subject_tokens("Progressive Overload Explained"))
+
+
 class RecentSubjectTest(unittest.TestCase):
     """A pair whose subject aired this week is not handed to the writer."""
 

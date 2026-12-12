@@ -65,6 +65,44 @@ SUBJECT_GROUPS = {
     "supplements": ("supplement", "ashwagandha", "beta-alanine", "bcaa", "multivitamin"),
     "hydration": ("hydration", "electrolyte", "sodium", "water intake"),
     "fasting": ("fasting", "intermittent", "meal timing", "breakfast"),
+
+    # One group per comparison pair. The groups above are broad themes and two
+    # thirds of the pairs matched none of them, so a pair could air and come
+    # back the next day: cold against hot water was published on 2026-12-11 and
+    # handed to the writer again on 2026-12-12 because "cold water" was not a
+    # subject in this table at all. These groups are the pair's own distinguishing
+    # words, not the theme, so they stay narrow enough not to skip unrelated
+    # pairs: "cardio" alone would tie HIIT to the weights-and-cardio ordering.
+    "morning_vs_evening": ("morning training", "evening training", "time of day"),
+    "free_weights_vs_machines": ("free weight", "barbell", "dumbbell", "machine"),
+    "cold_vs_hot_water": (
+        "cold water", "hot water", "ice bath", "cold bath", "hot bath",
+        "cold plunge", "water immersion", "sauna",
+    ),
+    "hiit_vs_steady_cardio": (
+        "hiit", "high-intensity interval", "interval training", "steady cardio",
+        "steady-state cardio", "moderate cardio",
+    ),
+    "weights_vs_cardio_order": (
+        "weights before cardio", "cardio before weights", "cardio and weights",
+        "weights and cardio",
+    ),
+    "heavy_vs_light_bfr": (
+        "blood-flow restriction", "blood flow restriction", "occlusion training", "bfr",
+    ),
+    "low_fat_vs_low_carb": ("low-fat", "low fat", "low-carb", "low carb"),
+    "whey_vs_plant_protein": ("whey", "plant protein", "pea protein", "soy protein"),
+    "protein_spread": (
+        "protein spread", "protein distribution", "protein per meal", "protein timing",
+    ),
+    "rep_speed": ("fast rep", "slow rep", "rep tempo", "lifting tempo"),
+    "training_to_failure": ("to failure", "stopping short", "reps in reserve"),
+    "supersets_vs_straight_sets": ("superset", "straight set"),
+    "set_count": ("one set", "single set", "three sets", "set volume"),
+    "heavy_vs_light_loads": ("heavy load", "light load", "heavy weight", "light weight"),
+    "sleep_extension": ("sleep extension", "sleeping more", "six hours", "sleep duration"),
+    "stretching_vs_foam_rolling": ("stretching", "foam roll", "mobility work"),
+    "fasted_vs_fed": ("fasted", "fed training", "fed state"),
 }
 
 
