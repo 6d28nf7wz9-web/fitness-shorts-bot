@@ -1,0 +1,131 @@
+{
+ "hash": "41ecfb42365685b3",
+ "staged_at": "2026-12-13T08:10:00+00:00",
+ "title": "Those Last Two Reps Cost You the Next Set",
+ "series": "Head to Head",
+ "topic": "Training to Failure vs Stopping Short",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Training to Failure vs Stopping Short",
+  "title": "Those Last Two Reps Cost You the Next Set",
+  "description": "Series: Head to Head\nEight weeks of leg training to failure or two reps short built the same quadriceps thickness, while the failure group lost more lifting speed and reps.\n\n#TrainingToFailure #MuscleGrowth #RIR #StrengthTraining #EvidenceBased",
+  "hashtags": [
+   "TrainingToFailure",
+   "MuscleGrowth",
+   "RIR",
+   "StrengthTraining",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "38393985"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "38393985",
+    "quote": "Increases in quadriceps thickness (average of RF and VL) from pre- to post-intervention were similar for FAIL [0.181 cm (HDI: 0.119 to 0.243)] and RIR [0.182 cm (HDI: 0.115 to 0.247)]."
+   },
+   {
+    "scene": 2,
+    "pmid": "38393985",
+    "quote": "Increases in quadriceps thickness (average of RF and VL) from pre- to post-intervention were similar for FAIL [0.181 cm (HDI: 0.119 to 0.243)] and RIR [0.182 cm (HDI: 0.115 to 0.247)]."
+   },
+   {
+    "scene": 3,
+    "pmid": "38393985",
+    "quote": "Lifting velocity and repetition loss were consistently greater for FAIL versus RIR, with the magnitude of difference influenced by the exercise and the stage of the RT intervention."
+   },
+   {
+    "scene": 4,
+    "pmid": "38393985",
+    "quote": "Mean volume was similar across the RT intervention between FAIL and RIR."
+   },
+   {
+    "scene": 5,
+    "pmid": "38393985",
+    "quote": "Increases in quadriceps thickness (average of RF and VL) from pre- to post-intervention were similar for FAIL [0.181 cm (HDI: 0.119 to 0.243)] and RIR [0.182 cm (HDI: 0.115 to 0.247)]."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "training to failure",
+    "pmids": [
+     "38393985"
+    ]
+   },
+   "b": {
+    "label": "stopping one to two reps short",
+    "pmids": [
+     "38393985"
+    ]
+   },
+   "verdict": "no_difference",
+   "action": "Leave one or two reps in reserve on most sets and take only the last set of an exercise to failure."
+  },
+  "scenes": [
+   {
+    "narration": "Those last two reps cost you the next set.",
+    "visual_title": "The Cost",
+    "visual_subtitle": "two reps, one set",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter failing mid-rep on a leg press with the next set's plates already loaded and untouched.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "failed rep gym | leg press gym | gym plates loaded",
+    "hook_contrast": [
+     "a rep forced out and the next set lost",
+     "a rep left and the next set made"
+    ]
+   },
+   {
+    "narration": "Eight weeks of leg training to failure or two reps short built the same quadriceps thickness.",
+    "visual_title": "Same Thickness",
+    "visual_subtitle": "0.18 cm either way",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "A quadriceps cross-section with two callipers measuring the same thickness on each side.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "quadriceps muscle anatomy | leg extension gym | leg press machine"
+   },
+   {
+    "narration": "Failure sets lost more lifting speed and reps, which is fatigue you pay for.",
+    "visual_title": "Speed Dropped",
+    "visual_subtitle": "more reps lost",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A leg press rep slowing down, the bar path shortening with each repetition.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "leg press gym | slow rep gym | tired athlete gym"
+   },
+   {
+    "narration": "The volume was matched, so the extra grind bought no growth.",
+    "visual_title": "Volume Matched",
+    "visual_subtitle": "same work, more fatigue",
+    "visual_type": "process",
+    "visual_instruction": "Two identical stacks of set markers side by side, one stack with a fatigue weight dragging it down.",
+    "anatomy_focus": null,
+    "keyword": "gym sets notebook | training log gym | barbell plates gym"
+   },
+   {
+    "narration": "Leave one or two reps in reserve and save failure for the last set.",
+    "visual_title": "Stop Two Short",
+    "visual_subtitle": "failure for the last set",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter racking a bar with two reps clearly left, then a single final set taken to failure.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "racking barbell gym | squat rack gym | lifter resting gym"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "38393985",
+    "title": "Similar muscle hypertrophy following eight weeks of resistance training to momentary muscular failure or with repetitions-in-reserve in resistance-trained individuals.",
+    "journal": "Journal of sports sciences",
+    "year": "2024",
+    "doi": "10.1080/02640414.2024.2321021",
+    "abstract": "This study examined the influence of resistance training (RT) proximity-to-failure, determined by repetitions-in-reserve (RIR), on quadriceps hypertrophy and neuromuscular fatigue. Resistance-trained males (n = 12) and females (n = 6) completed an 8-week intervention involving two RT sessions per week. Lower limbs were randomised to perform the leg press and leg extension exercises either to i) momentary muscular failure (FAIL), or ii) a perceived 2-RIR and 1-RIR, respectively (RIR). Muscle thickness of the quadriceps [rectus femoris (RF) and vastus lateralis (VL)] and acute neuromuscular fatigue (i.e., repetition and lifting velocity loss) were assessed. Data was analysed with Bayesian linear mixed-effect models. Increases in quadriceps thickness (average of RF and VL) from pre- to post-intervention were similar for FAIL [0.181 cm (HDI: 0.119 to 0.243)] and RIR [0.182 cm (HDI: 0.115 to 0.247)]. Between-protocol differences in RF thickness slightly favoured RIR [-0.036 cm (HDI: -0.113 to 0.047)], but VL thickness slightly favoured FAIL [0.033 cm (HDI: -0.046 to 0.116)]. Mean volume was similar across the RT intervention between FAIL and RIR. Lifting velocity and repetition loss were consistently greater for FAIL versus RIR, with the magnitude of difference influenced by the exercise and the stage of the RT intervention.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38393985/",
+    "conclusion": "Increases in quadriceps thickness (average of RF and VL) from pre- to post-intervention were similar for FAIL [0.181 cm (HDI: 0.119 to 0.243)] and RIR [0.182 cm (HDI: 0.115 to 0.247)]."
+   }
+  ]
+ },
+ "batch": "issue 86 retention test, opening-only variant C"
+}
