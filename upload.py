@@ -170,20 +170,26 @@ def apply_funnel(youtube, video_id, script):
     current = script.get("description") or ""
     wanted = endcard.funnel_description(current, video_id)
     if wanted != current:
-        youtube.videos().update(
-            part="snippet",
-            body={
-                "id": video_id,
-                "snippet": {
-                    "title": script["title"],
-                    "description": wanted,
-                    "categoryId": "17",
-                    "defaultLanguage": "en",
-                    "defaultAudioLanguage": "en",
+        try:
+            youtube.videos().update(
+                part="snippet",
+                body={
+                    "id": video_id,
+                    "snippet": {
+                        "title": script["title"],
+                        "description": wanted,
+                        "categoryId": "17",
+                        "defaultLanguage": "en",
+                        "defaultAudioLanguage": "en",
+                    },
                 },
-            },
-        ).execute()
-        print("Description now carries the tracked link for %s" % video_id)
+            ).execute()
+            print("Description now carries the tracked link for %s" % video_id)
+        except Exception as exc:  # noqa: BLE001 - the upload must not fail here
+            # The token carries upload but not videos.update (403 insufficient
+            # scopes on 2026-12-12), so this edit falls to Studio until the
+            # token is re-consented with the youtube scope.
+            print("Description not patched for %s: %s" % (video_id, str(exc)[:160]))
 
     comment = "Train with me: %s" % endcard.tracked_link("pinned", video_id)
     try:
