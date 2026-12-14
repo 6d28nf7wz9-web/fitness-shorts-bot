@@ -1354,5 +1354,21 @@
     "uploaded_at": "2026-12-11T17:20:31.085661+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "w-PfmOcR5lE",
+    "script_hash": "9efc5f6024cf0729",
+    "built_script_hash": "6664a000f11a0048",
+    "title": "One-Minute Rest vs Three-Minute Rest: What Grows More Muscle",
+    "topic": "One-Minute Rest Against Three-Minute Rest",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Is a one-minute rest costing you muscle?",
+    "script_word_count": 59,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-14T07:19:46.617043+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
