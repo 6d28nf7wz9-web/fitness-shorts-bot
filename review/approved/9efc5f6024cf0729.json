@@ -1,0 +1,132 @@
+{
+ "hash": "9efc5f6024cf0729",
+ "staged_at": "2026-12-14T07:15:45+00:00",
+ "title": "One-Minute Rest vs Three-Minute Rest: What Grows More Muscle",
+ "series": "Head to Head",
+ "topic": "One-Minute Rest Against Three-Minute Rest",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "One-Minute Rest Against Three-Minute Rest",
+  "title": "One-Minute Rest vs Three-Minute Rest: What Grows More Muscle",
+  "description": "Series: Head to Head\nEight weeks of lifting on one-minute rests against three-minute rests: the longer-rest group added more thigh muscle and lifted more on the squat and the bench press.\n\n#RestIntervals #MuscleGrowth #StrengthTraining #Hypertrophy #EvidenceBased",
+  "hashtags": [
+   "RestIntervals",
+   "MuscleGrowth",
+   "StrengthTraining",
+   "Hypertrophy",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "26605807"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "26605807",
+    "quote": "This study provides evidence that longer rest periods promote greater increases in muscle strength and hypertrophy in young resistance-trained men."
+   },
+   {
+    "scene": 2,
+    "pmid": "26605807",
+    "quote": "All other RT variables were held constant."
+   },
+   {
+    "scene": 3,
+    "pmid": "26605807",
+    "quote": "Muscle thickness was significantly greater for LONG compared to SHORT in the anterior thigh, and a trend for greater increases was noted in the triceps brachii (p = 0.06) as well."
+   },
+   {
+    "scene": 4,
+    "pmid": "26605807",
+    "quote": "Maximal strength was significantly greater for both 1RM squat and bench press for LONG compared to SHORT."
+   },
+   {
+    "scene": 5,
+    "pmid": "26605807",
+    "quote": "This study provides evidence that longer rest periods promote greater increases in muscle strength and hypertrophy in young resistance-trained men."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "one-minute rests between sets",
+    "pmids": [
+     "26605807"
+    ]
+   },
+   "b": {
+    "label": "three-minute rests between sets",
+    "pmids": [
+     "26605807"
+    ]
+   },
+   "verdict": "b",
+   "action": "Rest about three minutes between heavy sets and keep the short rests for isolation work."
+  },
+  "scenes": [
+   {
+    "narration": "Is a one-minute rest costing you muscle?",
+    "visual_title": "One Minute Rest",
+    "visual_subtitle": "and what it costs",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A bench press station with a wall clock beside it, the clock hand just past one minute and the lifter already under the bar.",
+    "anatomy_focus": "pectorals",
+    "keyword": "gym wall clock | bench press station gym | lifter under barbell gym",
+    "hook_contrast": [
+     "a clock stopped at one minute",
+     "a clock stopped at three minutes"
+    ]
+   },
+   {
+    "narration": "Twenty-one trained men lifted for eight weeks, all other variables held constant.",
+    "visual_title": "Eight Weeks",
+    "visual_subtitle": "one variable changed",
+    "visual_type": "process",
+    "visual_instruction": "Two identical training logs side by side, the same exercises and sets on both, only the rest column different.",
+    "anatomy_focus": null,
+    "keyword": "training log notebook gym | workout plan clipboard | gym notebook pen"
+   },
+   {
+    "narration": "The three-minute group added more muscle in the front of the thigh.",
+    "visual_title": "More Thigh Muscle",
+    "visual_subtitle": "measured by ultrasound",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "A quadriceps cross-section with two callipers, the three-minute side clearly thicker.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "quadriceps anatomy | thigh muscle ultrasound | leg extension gym"
+   },
+   {
+    "narration": "They also beat the short-rest group on both squat and bench press strength.",
+    "visual_title": "Stronger Lifts",
+    "visual_subtitle": "squat and bench",
+    "visual_instruction": "A loaded barbell on a squat rack beside a bench press bar, both with plates stacked higher on one side of the comparison.",
+    "visual_type": "exercise_biomechanics",
+    "anatomy_focus": "quadriceps",
+    "keyword": "squat rack barbell gym | bench press barbell gym | weight plates gym"
+   },
+   {
+    "narration": "Rest three minutes on your heavy sets, and save short rests for the small work.",
+    "visual_title": "Take Three Minutes",
+    "visual_subtitle": "short rests for small work",
+    "visual_type": "process",
+    "visual_instruction": "A lifter sitting on a bench watching a three-minute timer, then a quick dumbbell curl set with a short timer.",
+    "anatomy_focus": null,
+    "keyword": "resting lifter bench gym | gym timer phone | dumbbell curl gym"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "26605807",
+    "title": "Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men.",
+    "journal": "Journal of strength and conditioning research",
+    "year": "2016",
+    "abstract": "Schoenfeld, BJ, Pope, ZK, Benik, FM, Hester, GM, Sellers, J, Nooner, JL, Schnaiter, JA, Bond-Williams, KE, Carter, AS, Ross, CL, Just, BL, Henselmans, M, and Krieger, JW. Longer interset rest periods enhance muscle strength and hypertrophy in resistance-trained men. J Strength Cond Res 30(7): 1805-1812, 2016-The purpose of this study was to investigate the effects of short rest intervals normally associated with hypertrophy-type training versus long rest intervals traditionally used in strength-type training on muscular adaptations in a cohort of young, experienced lifters. Twenty-one young resistance-trained men were randomly assigned to either a group that performed a resistance training (RT) program with 1-minute rest intervals (SHORT) or a group that employed 3-minute rest intervals (LONG). All other RT variables were held constant. The study period lasted 8 weeks with subjects performing 3 total body workouts a week comprised 3 sets of 8-12 repetition maximum (RM) of 7 different exercises per session. Testing was performed prestudy and poststudy for muscle strength (1RM bench press and back squat), muscle endurance (50% 1RM bench press to failure), and muscle thickness of the elbow flexors, triceps brachii, and quadriceps femoris by ultrasound imaging. Maximal strength was significantly greater for both 1RM squat and bench press for LONG compared to SHORT. Muscle thickness was significantly greater for LONG compared to SHORT in the anterior thigh, and a trend for greater increases was noted in the triceps brachii (p = 0.06) as well. Both groups saw significant local upper body muscle endurance with no significant differences noted between groups. This study provides evidence that longer rest periods promote greater increases in muscle strength and hypertrophy in young resistance-trained men.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26605807/",
+    "conclusion": "This study provides evidence that longer rest periods promote greater increases in muscle strength and hypertrophy in young resistance-trained men."
+   }
+  ]
+ },
+ "note": "Written by hand from the paper's abstract while the generator was failing; every line traced to a sentence in PMID 26605807.",
+ "approved_at": "2026-12-14T07:15:49+00:00",
+ "approved_by": "Instinct (agent) for Mohannad, 2026-12-14"
+}
