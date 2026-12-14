@@ -174,6 +174,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("hash")
     sub.add_parser("check")
+    sub.add_parser("has-cleared")
     sub.add_parser("queue")
     sub.add_parser("list")
     ap = sub.add_parser("approve")
@@ -192,6 +193,12 @@ def main() -> int:
             return 0
         print("REVIEW GATE: not cleared - %s" % script_hash(script))
         return 1
+
+    if args.command == "has-cleared":
+        # Used by the workflow preflight: "yes" when a cleared script is waiting,
+        # so a fire with nothing to publish stops before it renders anything.
+        print("yes" if next_cleared() is not None else "no")
+        return 0
 
     if args.command == "queue":
         record = next_cleared()

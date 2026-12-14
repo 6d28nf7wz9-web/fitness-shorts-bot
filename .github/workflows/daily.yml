@@ -139,8 +139,39 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  make-and-upload:
+  preflight:
+    # A publish dispatch used to render a whole video and only then have
+    # publish_guard refuse the upload, because no script had been cleared: about
+    # fifteen minutes of runner time per fire for a video nobody could publish.
+    # This job answers "is there a cleared script to build?" before the build
+    # starts, so an empty review gate costs seconds instead of a render.
     if: ${{ (github.event_name != 'workflow_dispatch' || inputs.video_ids == '') && !inputs.stage_only }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      proceed: ${{ steps.gate.outputs.proceed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Is there a cleared script to publish?
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          PREVIEW: ${{ inputs.preview_only }}
+          PINNED: ${{ inputs.script_json }}
+        run: |
+          proceed=yes
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$PREVIEW" != "true" ] && [ -z "$PINNED" ]; then
+            proceed=$(python review_gate.py has-cleared)
+          fi
+          echo "REVIEW GATE: cleared script available: $proceed"
+          echo "proceed=$proceed" >> "$GITHUB_OUTPUT"
+
+  make-and-upload:
+    needs: preflight
+    if: ${{ needs.preflight.outputs.proceed == 'yes' && (github.event_name != 'workflow_dispatch' || inputs.video_ids == '') && !inputs.stage_only }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
