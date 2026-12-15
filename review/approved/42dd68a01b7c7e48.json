@@ -1,0 +1,123 @@
+{
+ "hash": "42dd68a01b7c7e48",
+ "staged_at": "2026-12-15T12:03:33+00:00",
+ "title": "Intervals vs Steady Cardio: Which Burns More Fat?",
+ "series": "Head to Head",
+ "topic": "Intervals Versus Steady Cardio",
+ "scenes": 4,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Intervals Versus Steady Cardio",
+  "title": "Intervals vs Steady Cardio: Which Burns More Fat?",
+  "description": "Series: Head to Head\nWe compare high-intensity interval training against steady moderate cardio for fat loss based on clinical research. Find out which cardio method yields better body composition results.\n\n#cardio #fatloss #hiit #fitness #workout #Shorts\n\nGeneral fitness information, not medical advice. Consult a qualified professional if you have a health concern.\n\n\n\nSCIENTIFIC REFERENCES (PubMed):\n1. A systematic review and meta-analysis of interval training versus moderate-intensity continuous training on body adiposity. (Obesity reviews : an official journal of the International Association for the Study of Obesity, 2017). PMID: 28513103. DOI: 10.1111/obr.12536. https://pubmed.ncbi.nlm.nih.gov/28513103/\n\nEducational illustrations; not medical advice.",
+  "hashtags": [
+   "cardio",
+   "fatloss",
+   "hiit",
+   "fitness",
+   "workout"
+  ],
+  "sources": [
+   "28513103"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "28513103",
+    "quote": "Interval training (including high-intensity interval training [HIIT] and sprint interval training [SIT]) is promoted in both scientific and lay media as being a superior and time-efficient method for fat loss compared with traditional moderate-intensity continuous training (MICT)."
+   },
+   {
+    "scene": 2,
+    "pmid": "28513103",
+    "quote": "Interval training (including high-intensity interval training [HIIT] and sprint interval training [SIT]) is promoted in both scientific and lay media as being a superior and time-efficient method for fat loss compared with traditional moderate-intensity continuous training (MICT)."
+   },
+   {
+    "scene": 3,
+    "pmid": "28513103",
+    "quote": "There were no differences between HIIT/SIT and MICT for any body fat outcome."
+   },
+   {
+    "scene": 4,
+    "pmid": "28513103",
+    "quote": "HIIT/SIT appears to provide similar benefits to MICT for body fat reduction, although not necessarily in a more time-efficient manner."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "High-Intensity Interval Training",
+    "pmids": [
+     "28513103"
+    ]
+   },
+   "b": {
+    "label": "Moderate-Intensity Continuous Training",
+    "pmids": [
+     "28513103"
+    ]
+   },
+   "verdict": "no_difference",
+   "action": "Choose whichever cardio style you enjoy and can maintain consistently."
+  },
+  "scenes": [
+   {
+    "narration": "Are your intervals really burning more fat?",
+    "visual_title": "More Fat Burned?",
+    "visual_subtitle": "intervals vs steady",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A runner mid-sprint on a treadmill beside someone holding a steady jog pace on the next machine.",
+    "anatomy_focus": null,
+    "keyword": "treadmill sprint gym | interval training gym | athlete on treadmill",
+    "hook_contrast": [
+     "a sprinter stopping to breathe",
+     "a steady runner still moving"
+    ]
+   },
+   {
+    "narration": "High intensity intervals claim to melt fat faster than steady moderate cardio.",
+    "visual_title": "Interval Training Claim",
+    "visual_subtitle": "High intensity fat loss",
+    "visual_type": "energy_metabolism",
+    "visual_instruction": "An athlete sprinting on a treadmill while energy metabolism pathways show ATP consumption.",
+    "anatomy_focus": "heart",
+    "keyword": "man running treadmill gym | woman cycling stationary bike | athlete interval training gym"
+   },
+   {
+    "narration": "A comprehensive review found 0 differences in total body fat reduction between sprints and steady exercise.",
+    "visual_title": "Fat Loss Comparison",
+    "visual_subtitle": "Zero difference in fat loss",
+    "visual_type": "energy_metabolism",
+    "visual_instruction": "A split view showing subcutaneous fat cells shrinking equally during sprinting versus steady cycling.",
+    "anatomy_focus": "blood_flow",
+    "keyword": "people jogging park | treadmill running gym | stationary bike workout"
+   },
+   {
+    "narration": "Pick 1 cardio method you truly enjoy, because long term adherence determines your body fat results.",
+    "visual_title": "Choose Your Style",
+    "visual_subtitle": "Consistency beats interval hype",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A runner jogging comfortably along a path with steady heart rate and muscle activity indicators.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "person jogging outdoors | gym cardio machines | runner stretching gym"
+   }
+  ],
+  "episode_number": 6,
+  "episode_topic": "Pick a side only after you have seen both numbers",
+  "ai_provider": "Gemini",
+  "ai_model": "gemini-3.6-flash",
+  "references": [
+   {
+    "pmid": "28513103",
+    "title": "A systematic review and meta-analysis of interval training versus moderate-intensity continuous training on body adiposity.",
+    "journal": "Obesity reviews : an official journal of the International Association for the Study of Obesity",
+    "year": "2017",
+    "doi": "10.1111/obr.12536",
+    "abstract": "Interval training (including high-intensity interval training [HIIT] and sprint interval training [SIT]) is promoted in both scientific and lay media as being a superior and time-efficient method for fat loss compared with traditional moderate-intensity continuous training (MICT). We evaluated the efficacy of HIIT/SIT when directly compared with MICT for the modulation of body adiposity. Databases were searched to 31 August 2016 for studies with exercise training interventions with minimum 4-week duration. Meta-analyses were conducted for within-group and between-group comparisons for total body fat percentage (%) and fat mass (kg). To investigate heterogeneity, we conducted sensitivity and meta-regression analyses. Of the 6,074 studies netted, 31 were included. Within-group analyses demonstrated reductions in total body fat (%) (HIIT/SIT: -1.26 [95% CI: -1.80; -0.72] and MICT: -1.48 [95% CI: -1.89; -1.06]) and fat mass (kg) (HIIT/SIT: -1.38 [95% CI: -1.99; -0.77] and MICT: -0.91 [95% CI: -1.45; -0.37]). There were no differences between HIIT/SIT and MICT for any body fat outcome. Analyses comparing MICT with HIIT/SIT protocols of lower time commitment and/or energy expenditure tended to favour MICT for total body fat reduction (p = 0.09). HIIT/SIT appears to provide similar benefits to MICT for body fat reduction, although not necessarily in a more time-efficient manner. However, neither short-term HIIT/SIT nor MICT produced clinically meaningful reductions in body fat.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28513103/",
+    "conclusion": "Analyses comparing MICT with HIIT/SIT protocols of lower time commitment and/or energy expenditure tended to favour MICT for total body fat reduction (p = 0.09). HIIT/SIT appears to provide similar benefits to MICT for body fat reduction, although not necessarily in a more time-efficient manner. However, neither short-term HIIT/SIT nor MICT produced clinically meaningful reductions in body fat."
+   }
+  ]
+ },
+ "note": "Staged this morning by the generator; hook rewritten to name the stake and every scene's keywords pointed at real gym footage for the restored format.",
+ "approved_at": "2026-12-15T12:03:38+00:00",
+ "approved_by": "Instinct (agent) for Mohannad, 2026-12-15"
+}
