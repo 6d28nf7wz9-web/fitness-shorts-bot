@@ -309,9 +309,11 @@ jobs:
         run: python voice.py
 
       - name: Anatomy loops
+        # ANATOMY_ENABLED is set by choose_look.py for this slot's look: the drawn
+        # looks render anatomy plates, the footage format does not. Hardcoding it
+        # here overrode that and put a drawn plate in the first footage episode.
         env:
           ANATOMY_RENDER_MODE: library
-          ANATOMY_ENABLED: "1"
         run: python anatomy_render.py
 
       - name: Fetch relevant free stock footage (Pixabay + Coverr + Pexels + NASA + local Mixkit/Videvo)
