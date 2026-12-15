@@ -198,6 +198,12 @@ def main():
             # generic one.
             threshold = 1 if (os.getenv("LOOK") or "").strip().lower() == "footage" else 2
             for part in parts:
+                # A clip the footage path chose as its explicit fallback has no
+                # scored tags to check: it was picked because it is the right kind
+                # of footage and nothing scored higher. The drawn looks never set
+                # this flag.
+                if part.get("fallback") and (os.getenv("LOOK") or "").strip().lower() == "footage":
+                    continue
                 hit = {"tags": part.get("tags", ""), "pageURL": part.get("page", "")}
                 score = relevance(hit, part.get("keyword", ""), narration)
                 if score < threshold:

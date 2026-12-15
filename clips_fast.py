@@ -267,6 +267,7 @@ def main():
             for part_index in range(parts):
                 keyword = "|".join(keywords)
 
+                fallback_used = False
                 try:
                     query, hit, url, portrait = choose_clip(
                         keyword,
@@ -309,6 +310,7 @@ def main():
                             break
                         if hit is None:
                             raise
+                        fallback_used = True
                         print(f"  fallback footage: {query}")
 
                 clip_id = hit.get("id")
@@ -356,6 +358,7 @@ def main():
 
                 scene_clips.append({
                     "source": clip_source,
+                    "fallback": fallback_used,
                     "query": query,
                     "keyword": keyword,
                     "pixabay_id": clip_id,
