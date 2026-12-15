@@ -29,20 +29,22 @@ LIBA = "lib_a"
 PAPER = "paper"
 CINEMATIC = "cinematic"
 SHOWMAN = "showman"
+FOOTAGE = "footage"
 
 
 def look_for(now: datetime | None = None, forced: str = "") -> str:
-    """The look this slot builds: an explicit override, else the showman.
+    """The look this slot builds: an explicit override, else real footage.
 
-    Owner's instruction, 2026-12-10: the approved showman mascot is the base
-    look for every slot from the next one onward, replacing the stickman and the
-    cinematic character. The slot no longer picks the look; FORCE_LOOK still
-    overrides it for manual previews.
+    Owner's instruction, 2026-12-15: bring FitFuel back to the original format -
+    real clips of people training and preparing food - because views fell after
+    the drawn look took over. FOOTAGE is the base look again: assemble.py's
+    stock-footage cut is what publishes, and the drawn rebuild is skipped.
+    FORCE_LOOK still overrides it for manual previews of the other looks.
     """
     forced = (forced or "").strip().lower()
-    if forced in {LIBA, PAPER, CINEMATIC, SHOWMAN}:
+    if forced in {LIBA, PAPER, CINEMATIC, SHOWMAN, FOOTAGE}:
         return forced
-    return SHOWMAN
+    return FOOTAGE
 
 
 def env_lines(look: str) -> list[str]:
@@ -52,7 +54,9 @@ def env_lines(look: str) -> list[str]:
     the video, and the cinematic and showman builds run inside it.
     """
     return [
-        "MERGED_LOOK=1",
+        # The drawn rebuild only runs for the drawn looks. FOOTAGE publishes the
+        # stock-footage assembly from assemble.py, which is the original format.
+        "MERGED_LOOK=%s" % ("0" if look == FOOTAGE else "1"),
         f"CINEMATIC_LOOK={'1' if look == CINEMATIC else '0'}",
         f"LOOK={look}",
     ]

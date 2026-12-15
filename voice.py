@@ -25,10 +25,14 @@ SHOWMAN_SPEED = float(os.getenv("SHOWMAN_SPEED") or 1.05)
 
 
 def narration_settings() -> tuple[str, float]:
-    """The Kokoro voice and speed for this slot's look."""
-    if (os.getenv("LOOK") or "").strip().lower() == "showman":
-        return SHOWMAN_VOICE, SHOWMAN_SPEED
-    return KOKORO_VOICE, KOKORO_SPEED
+    """The Kokoro voice and speed for every slot, whatever the look.
+
+    The owner approved am_fenrir at 1.05 on 2026-12-11 and it is the channel's
+    voice. It used to be tied to the showman look, which would have silently
+    reverted the narration to the old flat am_michael when the look went back to
+    real footage on 2026-12-15. The voice is not a property of the look.
+    """
+    return SHOWMAN_VOICE, SHOWMAN_SPEED
 
 RATE = "+8%"
 OUT_DIR = "output/audio"
