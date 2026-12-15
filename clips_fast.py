@@ -1,6 +1,7 @@
 import json
 import os
 import subprocess
+import time
 
 from card import make_card_clip
 from relevance import is_literal_scene
@@ -264,12 +265,29 @@ def main():
             for part_index in range(parts):
                 keyword = "|".join(keywords)
 
-                query, hit, url, portrait = choose_clip(
-                    keyword,
-                    each,
-                    used_ids,
-                    context=narration,
-                )
+                try:
+                    query, hit, url, portrait = choose_clip(
+                        keyword,
+                        each,
+                        used_ids,
+                        context=narration,
+                    )
+                except RuntimeError:
+                    # The first search of a run can come back empty when the stock
+                    # APIs throttle the opening queries, which is what sent the hook
+                    # of the first footage episode to a drawn card while the later
+                    # scenes found footage seconds later. One short retry, footage
+                    # format only, before falling back.
+                    if (os.getenv("LOOK") or "").strip().lower() != "footage":
+                        raise
+                    print("  stock search empty; retrying once after 4s")
+                    time.sleep(4)
+                    query, hit, url, portrait = choose_clip(
+                        keyword,
+                        each,
+                        used_ids,
+                        context=narration,
+                    )
 
                 clip_id = hit.get("id")
 
