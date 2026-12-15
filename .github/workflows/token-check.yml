@@ -1,0 +1,30 @@
+name: Token check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh and read the channel
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request, datetime
+          d = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"], "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+          r = json.load(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=d, headers={"Content-Type": "application/x-www-form-urlencoded"})))
+          print("REFRESH_OK scope:", r.get("scope"))
+          print("REFRESH_TOKEN_EXPIRES_IN:", r.get("refresh_token_expires_in"))
+          print("NOW_UTC:", datetime.datetime.now(datetime.timezone.utc).isoformat())
+          q = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", headers={"Authorization": "Bearer " + r["access_token"]})
+          print("CHANNEL:", [i["snippet"]["title"] for i in json.load(urllib.request.urlopen(q))["items"]])
+          PY
