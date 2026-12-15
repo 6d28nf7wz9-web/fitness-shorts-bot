@@ -223,7 +223,10 @@ def main():
             if str(item).strip()
         ]
 
-        if scene_index == 1 and len(contrast) == 2:
+        # The drawn hook card belongs to the drawn looks. In the footage format
+        # (owner's instruction, 2026-12-15) the opening has to be real footage of
+        # people training, so the card is skipped and scene 1 goes to stock.
+        if scene_index == 1 and len(contrast) == 2 and (os.getenv("LOOK") or "").strip().lower() != "footage":
             try:
                 hook_clip(contrast[0], contrast[1], seconds, output_file)
                 print(
