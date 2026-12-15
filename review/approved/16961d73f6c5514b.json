@@ -1,6 +1,6 @@
 {
- "hash": "42dd68a01b7c7e48",
- "staged_at": "2026-12-15T12:03:33+00:00",
+ "hash": "16961d73f6c5514b",
+ "staged_at": "2026-12-15T12:24:52+00:00",
  "title": "Intervals vs Steady Cardio: Which Burns More Fat?",
  "series": "Head to Head",
  "topic": "Intervals Versus Steady Cardio",
@@ -66,7 +66,7 @@
     "visual_type": "exercise_biomechanics",
     "visual_instruction": "A runner mid-sprint on a treadmill beside someone holding a steady jog pace on the next machine.",
     "anatomy_focus": null,
-    "keyword": "treadmill sprint gym | interval training gym | athlete on treadmill",
+    "keyword": "man sprinting on treadmill gym | athlete interval training gym | person running treadmill gym",
     "hook_contrast": [
      "a sprinter stopping to breathe",
      "a steady runner still moving"
@@ -79,7 +79,7 @@
     "visual_type": "energy_metabolism",
     "visual_instruction": "An athlete sprinting on a treadmill while energy metabolism pathways show ATP consumption.",
     "anatomy_focus": "heart",
-    "keyword": "man running treadmill gym | woman cycling stationary bike | athlete interval training gym"
+    "keyword": "woman cycling on stationary bike gym | man pedaling spin bike gym | indoor cycling class"
    },
    {
     "narration": "A comprehensive review found 0 differences in total body fat reduction between sprints and steady exercise.",
@@ -88,7 +88,7 @@
     "visual_type": "energy_metabolism",
     "visual_instruction": "A split view showing subcutaneous fat cells shrinking equally during sprinting versus steady cycling.",
     "anatomy_focus": "blood_flow",
-    "keyword": "people jogging park | treadmill running gym | stationary bike workout"
+    "keyword": "person jogging on treadmill gym | man using elliptical machine gym | gym cardio machines"
    },
    {
     "narration": "Pick 1 cardio method you truly enjoy, because long term adherence determines your body fat results.",
@@ -97,7 +97,7 @@
     "visual_type": "exercise_biomechanics",
     "visual_instruction": "A runner jogging comfortably along a path with steady heart rate and muscle activity indicators.",
     "anatomy_focus": "quadriceps",
-    "keyword": "person jogging outdoors | gym cardio machines | runner stretching gym"
+    "keyword": "athlete drinking water bottle gym | man on treadmill gym | woman training cardio gym"
    }
   ],
   "episode_number": 6,
@@ -117,7 +117,7 @@
    }
   ]
  },
- "note": "Staged this morning by the generator; hook rewritten to name the stake and every scene's keywords pointed at real gym footage for the restored format.",
- "approved_at": "2026-12-15T12:03:38+00:00",
+ "note": "Footage-format episode: keywords point at gym cardio footage for every scene so the search cannot drift to parks.",
+ "approved_at": "2026-12-15T12:24:58+00:00",
  "approved_by": "Instinct (agent) for Mohannad, 2026-12-15"
 }
