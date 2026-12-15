@@ -192,10 +192,15 @@ def main():
                 errors.append(f"Scene {i}: no clip metadata")
                 continue
             weak = []
+            # The footage format publishes real clips and accepts a category-level
+            # match (a gym clip for a gym line); the drawn looks still demand the
+            # stricter specific match, because a wrong drawing is worse than a
+            # generic one.
+            threshold = 1 if (os.getenv("LOOK") or "").strip().lower() == "footage" else 2
             for part in parts:
                 hit = {"tags": part.get("tags", ""), "pageURL": part.get("page", "")}
                 score = relevance(hit, part.get("keyword", ""), narration)
-                if score < 2:
+                if score < threshold:
                     weak.append(str(part.get("pixabay_id")))
             if weak:
                 errors.append(
