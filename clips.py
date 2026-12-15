@@ -310,10 +310,15 @@ def process(raw, out, seconds, portrait):
             temp_out
         ]
 
-        # Cover-crop every clip to fill 9:16 (no letterbox bars); wide clips lose their sides.
+        # Cover-crop every clip to fill 9:16 (no letterbox bars); wide clips lose
+        # their sides. Then trim a further 6% off the top and bottom: some stock
+        # files arrive with black bars baked into the picture, which survive the
+        # cover-crop, and the zoom hides them without touching the subject.
         vf = (
             f"scale={W}:{H}:force_original_aspect_ratio=increase,"
-            f"crop={W}:{H},fps={FPS},setsar=1"
+            f"crop={W}:{H},"
+            f"crop={W}:trunc({H}*0.88/2)*2,scale={W}:{H},"
+            f"fps={FPS},setsar=1"
         )
         cmd = base + ["-vf", vf] + encode
 
