@@ -300,11 +300,11 @@ def main():
                         query = keywords[0] if keywords else "gym workout"
                         hit = url = portrait = None
                         for candidate in search(query):
-                            info = pick_file(candidate)
-                            if not info:
+                            file_info = pick_file(candidate)
+                            if not file_info:
                                 continue
                             hit = candidate
-                            url, width, height = info
+                            url, width, height = file_info
                             portrait = height > width
                             break
                         if hit is None:
