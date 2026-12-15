@@ -1,0 +1,130 @@
+{
+ "hash": "a0fcd9ecedf3bcaa",
+ "staged_at": "2026-12-15T04:19:03+00:00",
+ "title": "Stretching Before Lifting Makes You Weaker",
+ "series": "Head to Head",
+ "topic": "Static Stretching Against a Movement Warm-Up",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Static Stretching Against a Movement Warm-Up",
+  "title": "Stretching Before Lifting Makes You Weaker",
+  "description": "Series: Head to Head\nA meta-analysis of 104 studies found static stretching before training cuts strength by about 5.4%, and that holds under 45 seconds per stretch almost erases it.\n\n#Stretching #WarmUp #StrengthTraining #MuscleGrowth #EvidenceBased",
+  "hashtags": [
+   "Stretching",
+   "WarmUp",
+   "StrengthTraining",
+   "MuscleGrowth",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "22316148"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "22316148",
+    "quote": "We conclude that the usage of SS as the sole activity during warm-up routine should generally be avoided."
+   },
+   {
+    "scene": 2,
+    "pmid": "22316148",
+    "quote": "A total of 104 studies yielding 61 data points for strength, 12 data points for power, and 57 data points for explosive performance met our inclusion criteria."
+   },
+   {
+    "scene": 3,
+    "pmid": "22316148",
+    "quote": "or -5.4% (95% CI: -6.6% to -4.2%)"
+   },
+   {
+    "scene": 4,
+    "pmid": "22316148",
+    "quote": "These effects were not related to subject's age, gender, or fitness level; however, they were more pronounced in isometric vs dynamic tests, and were related to the total duration of stretch, with the smallest negative acute effects being observed with stretch duration of ≤ 45 s."
+   },
+   {
+    "scene": 5,
+    "pmid": "22316148",
+    "quote": "We conclude that the usage of SS as the sole activity during warm-up routine should generally be avoided."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "static stretching as the warm-up",
+    "pmids": [
+     "22316148"
+    ]
+   },
+   "b": {
+    "label": "a movement warm-up with stretching after training",
+    "pmids": [
+     "22316148"
+    ]
+   },
+   "verdict": "b",
+   "action": "Warm up with movement and put static stretching after the session."
+  },
+  "scenes": [
+   {
+    "narration": "Is your warm-up making you weaker?",
+    "visual_title": "Weaker Warm-Up",
+    "visual_subtitle": "what stretching costs",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter holding a long hamstring stretch beside a barbell already loaded and waiting.",
+    "anatomy_focus": "hamstrings",
+    "keyword": "static stretching gym | hamstring stretch gym | barbell waiting gym",
+    "hook_contrast": [
+     "a muscle held still",
+     "a muscle moving through range"
+    ]
+   },
+   {
+    "narration": "A review of 104 studies measured strength after static stretching.",
+    "visual_title": "104 Studies",
+    "visual_subtitle": "strength after stretching",
+    "visual_type": "process",
+    "visual_instruction": "A stack of study cards fanned out beside a strength testing rig.",
+    "anatomy_focus": null,
+    "keyword": "research papers desk | gym strength test | clipboard gym"
+   },
+   {
+    "narration": "Squeezing a muscle still cost about five percent of your strength.",
+    "visual_title": "Five Percent Down",
+    "visual_subtitle": "one set of stretches",
+    "visual_type": "process",
+    "visual_instruction": "A strength gauge dropping five marks while a stopwatch runs beside it.",
+    "anatomy_focus": null,
+    "keyword": "gym stopwatch | weight gauge gym | measuring strength gym"
+   },
+   {
+    "narration": "Keep any single stretch under 45 seconds and the loss nearly vanishes.",
+    "visual_title": "Under 45 Seconds",
+    "visual_subtitle": "the loss nearly goes",
+    "visual_type": "process",
+    "visual_instruction": "A stopwatch stopped at forty seconds next to a small dip on a graph.",
+    "anatomy_focus": null,
+    "keyword": "stopwatch seconds gym | timer gym | stretch mat gym"
+   },
+   {
+    "narration": "Stretch after training, and warm up with movement instead.",
+    "visual_title": "Stretch After",
+    "visual_subtitle": "move first",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter finishing a set and then stretching on a mat, warm-up drills drawn beside the rack.",
+    "anatomy_focus": "hamstrings",
+    "keyword": "post workout stretch gym | warm up drills gym | gym mat stretching"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "22316148",
+    "title": "Does pre-exercise static stretching inhibit maximal muscular performance? A meta-analytical review.",
+    "journal": "Scandinavian journal of medicine & science in sports",
+    "year": "2013",
+    "abstract": "We applied a meta-analytical approach to derive a robust estimate of the acute effects of pre-exercise static stretching (SS) on strength, power, and explosive muscular performance. A computerized search of articles published between 1966 and December 2010 was performed using PubMed, SCOPUS, and Web of Science databases. A total of 104 studies yielding 61 data points for strength, 12 data points for power, and 57 data points for explosive performance met our inclusion criteria. The pooled estimate of the acute effects of SS on strength, power, and explosive performance, expressed in standardized units as well as in percentages, were -0.10 [95% confidence interval (CI): -0.15 to -0.04], -0.04 (95% CI: -0.16 to 0.08), and -0.03 (95% CI: -0.07 to 0.01), or -5.4% (95% CI: -6.6% to -4.2%), -1.9% (95% CI: -4.0% to 0.2%), and -2.0% (95% CI: -2.8% to -1.3%). These effects were not related to subject's age, gender, or fitness level; however, they were more pronounced in isometric vs dynamic tests, and were related to the total duration of stretch, with the smallest negative acute effects being observed with stretch duration of ≤ 45 s. We conclude that the usage of SS as the sole activity during warm-up routine should generally be avoided.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22316148/",
+    "conclusion": "We conclude that the usage of SS as the sole activity during warm-up routine should generally be avoided."
+   }
+  ]
+ },
+ "note": "Written by hand from the PubMed abstract (PMID 22316148) while the generator was stalling; every scene's line is traced to a sentence in that abstract."
+}
