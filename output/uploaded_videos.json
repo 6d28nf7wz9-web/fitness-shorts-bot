@@ -1370,5 +1370,21 @@
     "uploaded_at": "2026-12-14T07:19:46.617043+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "7ktbfeCAsfY",
+    "script_hash": "a0fcd9ecedf3bcaa",
+    "built_script_hash": "40b6a1cdbfa50c5b",
+    "title": "Stretching Before Lifting Makes You Weaker",
+    "topic": "Static Stretching Against a Movement Warm-Up",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Is your warm-up making you weaker?",
+    "script_word_count": 48,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-15T04:22:54.231441+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
