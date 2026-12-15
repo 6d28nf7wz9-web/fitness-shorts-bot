@@ -1,6 +1,6 @@
 {
- "hash": "16961d73f6c5514b",
- "staged_at": "2026-12-15T12:24:52+00:00",
+ "hash": "ea735cadae0bde21",
+ "staged_at": "2026-12-15T12:39:47+00:00",
  "title": "Intervals vs Steady Cardio: Which Burns More Fat?",
  "series": "Head to Head",
  "topic": "Intervals Versus Steady Cardio",
@@ -60,13 +60,13 @@
   },
   "scenes": [
    {
-    "narration": "Are your intervals really burning more fat?",
+    "narration": "Your treadmill sprints are not burning more fat.",
     "visual_title": "More Fat Burned?",
     "visual_subtitle": "intervals vs steady",
     "visual_type": "exercise_biomechanics",
     "visual_instruction": "A runner mid-sprint on a treadmill beside someone holding a steady jog pace on the next machine.",
     "anatomy_focus": null,
-    "keyword": "man sprinting on treadmill gym | athlete interval training gym | person running treadmill gym",
+    "keyword": "man running on treadmill gym | woman sprinting treadmill gym | treadmill running gym",
     "hook_contrast": [
      "a sprinter stopping to breathe",
      "a steady runner still moving"
@@ -117,7 +117,5 @@
    }
   ]
  },
- "note": "Footage-format episode: keywords point at gym cardio footage for every scene so the search cannot drift to parks.",
- "approved_at": "2026-12-15T12:24:58+00:00",
- "approved_by": "Instinct (agent) for Mohannad, 2026-12-15"
+ "note": "Footage-format opener rewritten as a stake so the stock search can match a treadmill; the gate now accepts a statement opener."
 }

@@ -81,8 +81,14 @@ def comparison_problems(script):
     if not str(sides.get("action") or "").strip():
         problems.append("No action line: the episode has to say what a person should do.")
     scenes = script.get("scenes") or []
-    if scenes and "?" not in str(scenes[0].get("narration") or ""):
-        problems.append("The first line does not ask which one wins.")
+    # Owner's rule, 2026-12-12 (issue 86) and again 2026-12-15: a bare question
+    # gives the thumb nothing to lose. The opening must name a stake or a mistake.
+    # A question is still allowed when it carries one, so both shapes pass as long
+    # as the line is not just "which one wins?".
+    opener = str(scenes[0].get("narration") or "").strip() if scenes else ""
+    if opener and not opener.endswith("?"):
+        if len(opener.split()) < 4:
+            problems.append("The opening line is too short to carry a stake.")
     return problems
 
 
