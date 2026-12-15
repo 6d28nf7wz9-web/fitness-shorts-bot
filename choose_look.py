@@ -62,6 +62,10 @@ def env_lines(look: str) -> list[str]:
         # fallback that protects the drawn looks from unrelated stock is allowed
         # here rather than dropping the scene to a stickman.
         "ALLOW_CATEGORY_ONLY_CLIPS=%s" % ("1" if look == FOOTAGE else "0"),
+        # Anatomy loops are drawn plates. They are the right visual for the drawn
+        # looks and the wrong one for the footage format, where the owner asked for
+        # real clips: leaving them on put a drawn anatomy card in scene 1.
+        "ANATOMY_ENABLED=%s" % ("0" if look == FOOTAGE else "1"),
         f"CINEMATIC_LOOK={'1' if look == CINEMATIC else '0'}",
         f"LOOK={look}",
     ]
