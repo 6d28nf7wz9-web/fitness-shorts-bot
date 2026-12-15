@@ -17,7 +17,9 @@ from clips import (
     RAW_DIR,
     choose_clip,
     download,
+    pick_file,
     process,
+    search,
 )
 
 PART_SECONDS = float(os.getenv("PART_SECONDS", "2.6"))
@@ -282,12 +284,32 @@ def main():
                         raise
                     print("  stock search empty; retrying once after 4s")
                     time.sleep(4)
-                    query, hit, url, portrait = choose_clip(
-                        keyword,
-                        each,
-                        used_ids,
-                        context=narration,
-                    )
+                    try:
+                        query, hit, url, portrait = choose_clip(
+                            keyword,
+                            each,
+                            used_ids,
+                            context=narration,
+                        )
+                    except RuntimeError:
+                        # Still nothing that scores against this line. In the
+                        # footage format a real clip of the right subject beats a
+                        # drawing of it, so take the top hit for the scene's own
+                        # first keyword without the relevance score.
+                        print("  no scored match; using the top hit for the first keyword")
+                        query = keywords[0] if keywords else "gym workout"
+                        hit = url = portrait = None
+                        for candidate in search(query):
+                            info = pick_file(candidate)
+                            if not info:
+                                continue
+                            hit = candidate
+                            url, width, height = info
+                            portrait = height > width
+                            break
+                        if hit is None:
+                            raise
+                        print(f"  fallback footage: {query}")
 
                 clip_id = hit.get("id")
 
