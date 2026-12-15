@@ -57,6 +57,11 @@ def env_lines(look: str) -> list[str]:
         # The drawn rebuild only runs for the drawn looks. FOOTAGE publishes the
         # stock-footage assembly from assemble.py, which is the original format.
         "MERGED_LOOK=%s" % ("0" if look == FOOTAGE else "1"),
+        # In the footage format a generic gym clip beats a drawing of one: the
+        # owner asked for real clips of people training, so the category-only
+        # fallback that protects the drawn looks from unrelated stock is allowed
+        # here rather than dropping the scene to a stickman.
+        "ALLOW_CATEGORY_ONLY_CLIPS=%s" % ("1" if look == FOOTAGE else "0"),
         f"CINEMATIC_LOOK={'1' if look == CINEMATIC else '0'}",
         f"LOOK={look}",
     ]
