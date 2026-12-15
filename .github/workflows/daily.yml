@@ -245,6 +245,11 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Offline anatomy regression checks
+        # This is a test of the anatomy renderer, not a use of it: it must run even
+        # when the slot's look switches the anatomy loops off (the footage format
+        # does), otherwise the fixture renders nothing and the check fails.
+        env:
+          ANATOMY_ENABLED: "1"
         run: |
           python -m compileall -q .
           python -m unittest discover -s tests -p "test_anatomy_render.py" -v
