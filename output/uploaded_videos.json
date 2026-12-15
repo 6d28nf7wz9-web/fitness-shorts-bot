@@ -1386,5 +1386,21 @@
     "uploaded_at": "2026-12-15T04:22:54.231441+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "RXRw3JjbZh4",
+    "script_hash": "ea735cadae0bde21",
+    "built_script_hash": "a14c3400d1519224",
+    "title": "Intervals vs Steady Cardio: Which Burns More Fat?",
+    "topic": "Intervals Versus Steady Cardio",
+    "series": "Head to Head",
+    "episode_number": 6,
+    "episode_topic": "Pick a side only after you have seen both numbers",
+    "hook": "Your treadmill sprints are not burning more fat.",
+    "script_word_count": 52,
+    "scene_count": 4,
+    "uploaded_at": "2026-12-15T13:47:50.892880+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
