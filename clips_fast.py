@@ -253,7 +253,11 @@ def main():
                 )
 
         try:
-            if not is_literal_scene(keywords, narration):
+            # In the footage format a scene always tries stock first: the hook
+            # line is a question by design, so the literal-subject test would send
+            # the opening to a drawn card every time. The footage relevance gate in
+            # quality_check still refuses a clip that does not match the line.
+            if (os.getenv("LOOK") or "").strip().lower() != "footage" and not is_literal_scene(keywords, narration):
                 raise RuntimeError("abstract or unclear subject: stickman by default")
             stock_sources.begin_scene()
 
