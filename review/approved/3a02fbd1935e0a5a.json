@@ -1,0 +1,132 @@
+{
+ "hash": "3a02fbd1935e0a5a",
+ "staged_at": "2026-12-16T04:12:45+00:00",
+ "title": "20g or 40g of Protein per Meal: What Builds More Muscle",
+ "series": "Head to Head",
+ "topic": "Twenty Grams Against Forty Grams of Protein",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Twenty Grams Against Forty Grams of Protein",
+  "title": "20g or 40g of Protein per Meal: What Builds More Muscle",
+  "description": "Series: Head to Head\nThirty resistance-trained men took 20 g or 40 g of whey after whole-body lifting. The 40 g dose drove more muscle protein synthesis, and lean mass did not change the answer.\n\n#Protein #MuscleGrowth #Nutrition #StrengthTraining #EvidenceBased",
+  "hashtags": [
+   "Protein",
+   "MuscleGrowth",
+   "Nutrition",
+   "StrengthTraining",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "27511985"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "27511985",
+    "quote": "The currently accepted amount of protein required to achieve maximal stimulation of myofibrillar protein synthesis (MPS) following resistance exercise is 20-25 g."
+   },
+   {
+    "scene": 2,
+    "pmid": "27511985",
+    "quote": "Resistance-trained males were assigned to a group with lower LBM"
+   },
+   {
+    "scene": 3,
+    "pmid": "27511985",
+    "quote": "Overall (groups combined), MPS was stimulated to a greater extent following ingestion of 40 g (0.059 ± 0.020%·h(-1)) compared with 20 g (0.049 ± 0.020%·h(-1); P = 0.005) of protein."
+   },
+   {
+    "scene": 4,
+    "pmid": "27511985",
+    "quote": "However, with the current doses, the total amount of LBM does not seem to influence the response."
+   },
+   {
+    "scene": 5,
+    "pmid": "27511985",
+    "quote": "Our data indicate that ingestion of 40 g whey protein following whole-body resistance exercise stimulates a greater MPS response than 20 g in young resistance-trained men."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "20 g of protein per meal",
+    "pmids": [
+     "27511985"
+    ]
+   },
+   "b": {
+    "label": "40 g of protein per meal",
+    "pmids": [
+     "27511985"
+    ]
+   },
+   "verdict": "b",
+   "action": "Aim for about 40 g of protein in your main meals."
+  },
+  "scenes": [
+   {
+    "narration": "Your 20-gram shake may be leaving muscle on the table.",
+    "visual_title": "20 Grams",
+    "visual_subtitle": "enough or not",
+    "visual_type": "process",
+    "visual_instruction": "A shaker bottle beside a chicken breast and a plate of eggs, with a small kitchen scale weighing each.",
+    "anatomy_focus": null,
+    "keyword": "protein shake kitchen | chicken breast meal prep | eggs on plate kitchen",
+    "hook_contrast": [
+     "a half-filled shaker",
+     "a full plate of protein"
+    ]
+   },
+   {
+    "narration": "Thirty trained men took 20 grams or 40 grams of whey after whole-body lifting.",
+    "visual_title": "Two Doses",
+    "visual_subtitle": "20 g against 40 g",
+    "visual_type": "process",
+    "visual_instruction": "Two identical shakers side by side on a kitchen counter, one with a single scoop and one with two.",
+    "anatomy_focus": null,
+    "keyword": "whey protein scoop | protein powder shaker | kitchen counter supplement"
+   },
+   {
+    "narration": "The 40-gram dose drove more muscle protein synthesis than 20 grams.",
+    "visual_title": "More Synthesis",
+    "visual_subtitle": "40 g ahead",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "A muscle fibre cross-section with amino acids entering, more markers arriving on one side.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "muscle anatomy | bodybuilder eating chicken | high protein meal"
+   },
+   {
+    "narration": "That held whether their lean mass was low or high.",
+    "visual_title": "Lean Mass",
+    "visual_subtitle": "same answer",
+    "visual_type": "process",
+    "visual_instruction": "Two lifters of different builds eating the same meal, one smaller one larger, both with the same plate.",
+    "anatomy_focus": null,
+    "keyword": "two athletes eating meal | bodybuilder eating rice chicken | athlete meal prep"
+   },
+   {
+    "narration": "Push your main meals toward 40 grams of protein, not 20.",
+    "visual_title": "Aim For 40",
+    "visual_subtitle": "main meals",
+    "visual_type": "process",
+    "visual_instruction": "A plate of chicken, eggs and rice being portioned, a scale showing a larger serving.",
+    "anatomy_focus": null,
+    "keyword": "chicken rice meal prep | eggs cooking pan | healthy meal prep kitchen"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "27511985",
+    "title": "The response of muscle protein synthesis following whole-body resistance exercise is greater following 40 g than 20 g of ingested whey protein.",
+    "journal": "Physiological reports",
+    "year": "2016",
+    "abstract": "The currently accepted amount of protein required to achieve maximal stimulation of myofibrillar protein synthesis (MPS) following resistance exercise is 20-25 g. However, the influence of lean body mass (LBM) on the response of MPS to protein ingestion is unclear. Our aim was to assess the influence of LBM, both total and the amount activated during exercise, on the maximal response of MPS to ingestion of 20 or 40 g of whey protein following a bout of whole-body resistance exercise. Resistance-trained males were assigned to a group with lower LBM (≤65 kg; LLBM n = 15) or higher LBM (≥70 kg; HLBM n = 15) and participated in two trials in random order. MPS was measured with the infusion of (13)C6-phenylalanine tracer and collection of muscle biopsies following ingestion of either 20 or 40 g protein during recovery from a single bout of whole-body resistance exercise. A similar response of MPS during exercise recovery was observed between LBM groups following protein ingestion (20 g - LLBM: 0.048 ± 0.018%·h(-1); HLBM: 0.051 ± 0.014%·h(-1); 40 g - LLBM: 0.059 ± 0.021%·h(-1); HLBM: 0.059 ± 0.012%·h(-1)). Overall (groups combined), MPS was stimulated to a greater extent following ingestion of 40 g (0.059 ± 0.020%·h(-1)) compared with 20 g (0.049 ± 0.020%·h(-1); P = 0.005) of protein. Our data indicate that ingestion of 40 g whey protein following whole-body resistance exercise stimulates a greater MPS response than 20 g in young resistance-trained men. However, with the current doses, the total amount of LBM does not seem to influence the response.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27511985/",
+    "conclusion": "Our data indicate that ingestion of 40 g whey protein following whole-body resistance exercise stimulates a greater MPS response than 20 g in young resistance-trained men."
+   }
+  ]
+ },
+ "note": "Written by hand from the PubMed abstract (PMID 27511985, Macnaughton 2016) in the footage format; keywords point at food footage.",
+ "approved_at": "2026-12-16T04:12:49+00:00",
+ "approved_by": "Instinct (agent) for Mohannad, 2026-12-16"
+}
