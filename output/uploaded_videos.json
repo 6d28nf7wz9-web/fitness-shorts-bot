@@ -1402,5 +1402,21 @@
     "uploaded_at": "2026-12-15T13:47:50.892880+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "VUPkYQaVZyk",
+    "script_hash": "3a02fbd1935e0a5a",
+    "built_script_hash": "8a304d165e9e4b58",
+    "title": "20g or 40g of Protein per Meal: What Builds More Muscle",
+    "topic": "Twenty Grams Against Forty Grams of Protein",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Your 20-gram shake may be leaving muscle on the table.",
+    "script_word_count": 56,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-16T05:20:37.189595+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
