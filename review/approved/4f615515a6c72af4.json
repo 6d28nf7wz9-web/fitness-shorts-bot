@@ -1,0 +1,132 @@
+{
+ "hash": "4f615515a6c72af4",
+ "staged_at": "2026-12-17T04:15:24+00:00",
+ "title": "More Weekly Sets Build More Muscle: How Many You Need",
+ "series": "Head to Head",
+ "topic": "Weekly Sets Against Muscle Growth",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Weekly Sets Against Muscle Growth",
+  "title": "More Weekly Sets Build More Muscle: How Many You Need",
+  "description": "Series: Head to Head\nA meta-analysis of 34 groups from 15 studies found a graded dose-response: each extra weekly set added a small measurable gain, and higher volume beat lower by about 4% more growth.\n\n#TrainingVolume #MuscleGrowth #Hypertrophy #StrengthTraining #EvidenceBased",
+  "hashtags": [
+   "TrainingVolume",
+   "MuscleGrowth",
+   "Hypertrophy",
+   "StrengthTraining",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "27433992"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "27433992",
+    "quote": "The findings indicate a graded dose-response relationship whereby increases in RT volume produce greater gains in muscle hypertrophy."
+   },
+   {
+    "scene": 2,
+    "pmid": "27433992",
+    "quote": "The final analysis comprised 34 treatment groups from 15 studies."
+   },
+   {
+    "scene": 3,
+    "pmid": "27433992",
+    "quote": "Each additional set was associated with an increase in effect size (ES) of 0.023 corresponding to an increase in the percentage gain by 0.37%."
+   },
+   {
+    "scene": 4,
+    "pmid": "27433992",
+    "quote": "Outcomes for weekly sets categorised as lower or higher within each study showed a significant effect of volume on changes in muscle size (P = 0.03); the ES difference between higher and lower volumes was 0.241, which equated to a percentage gain difference of 3.9%."
+   },
+   {
+    "scene": 5,
+    "pmid": "27433992",
+    "quote": "The findings indicate a graded dose-response relationship whereby increases in RT volume produce greater gains in muscle hypertrophy."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "fewer weekly sets per muscle",
+    "pmids": [
+     "27433992"
+    ]
+   },
+   "b": {
+    "label": "more weekly sets per muscle",
+    "pmids": [
+     "27433992"
+    ]
+   },
+   "verdict": "b",
+   "action": "Add weekly sets to the muscles you want bigger, a few at a time."
+  },
+  "scenes": [
+   {
+    "narration": "Your three sets a week are leaving growth on the table.",
+    "visual_title": "Three Sets",
+    "visual_subtitle": "is it enough",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter racking a barbell after a short session, a training log beside the rack with only three lines filled.",
+    "anatomy_focus": null,
+    "keyword": "barbell squat rack gym | lifter racking barbell gym | training log gym",
+    "hook_contrast": [
+     "a short session logged",
+     "a full session logged"
+    ]
+   },
+   {
+    "narration": "A meta-analysis of 34 groups from 15 studies tracked weekly sets against muscle growth.",
+    "visual_title": "34 Groups",
+    "visual_subtitle": "weekly sets tracked",
+    "visual_type": "process",
+    "visual_instruction": "A chart of weekly set counts beside a stack of study cards on a gym bench.",
+    "anatomy_focus": null,
+    "keyword": "gym notebook chart | weight plates stack gym | clipboard gym bench"
+   },
+   {
+    "narration": "Each extra set added a small but measurable gain in muscle size.",
+    "visual_title": "Each Set Counts",
+    "visual_subtitle": "small but real",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "A biceps cross-section with one more growth ring added beside the previous one.",
+    "anatomy_focus": "biceps",
+    "keyword": "biceps muscle anatomy | dumbbell curl gym | man lifting dumbbells gym"
+   },
+   {
+    "narration": "Training more weekly sets beat training fewer by about four percent of growth.",
+    "visual_title": "Four Percent",
+    "visual_subtitle": "higher against lower",
+    "visual_type": "process",
+    "visual_instruction": "Two identical lifters side by side, one with more plates loaded and more sets marked on the board.",
+    "anatomy_focus": null,
+    "keyword": "barbell deadlift gym | weight plates loading gym | two athletes training gym"
+   },
+   {
+    "narration": "Add sets to the muscles you want bigger, one block at a time.",
+    "visual_title": "Add Sets",
+    "visual_subtitle": "a few at a time",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter writing extra sets into a log between sets of rows, plates waiting beside the bench.",
+    "anatomy_focus": "back",
+    "keyword": "dumbbell row gym | man writing gym log | gym bench dumbbells"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "27433992",
+    "title": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis.",
+    "journal": "Journal of sports sciences",
+    "year": "2017",
+    "abstract": "The purpose of this paper was to systematically review the current literature and elucidate the effects of total weekly resistance training (RT) volume on changes in measures of muscle mass via meta-regression. The final analysis comprised 34 treatment groups from 15 studies. Outcomes for weekly sets as a continuous variable showed a significant effect of volume on changes in muscle size (P = 0.002). Each additional set was associated with an increase in effect size (ES) of 0.023 corresponding to an increase in the percentage gain by 0.37%. Outcomes for weekly sets categorised as lower or higher within each study showed a significant effect of volume on changes in muscle size (P = 0.03); the ES difference between higher and lower volumes was 0.241, which equated to a percentage gain difference of 3.9%. Outcomes for weekly sets as a three-level categorical variable (<5, 5-9 and 10+ per muscle) showed a trend for an effect of weekly sets (P = 0.074). The findings indicate a graded dose-response relationship whereby increases in RT volume produce greater gains in muscle hypertrophy.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27433992/",
+    "conclusion": "The findings indicate a graded dose-response relationship whereby increases in RT volume produce greater gains in muscle hypertrophy."
+   }
+  ]
+ },
+ "note": "Written by hand from PMID 27433992 (Schoenfeld 2017) in the footage format; the abstract reports a graded relationship, so the script claims a graded gain, not a threshold.",
+ "approved_at": "2026-12-17T04:15:29+00:00",
+ "approved_by": "Instinct (agent) for Mohannad, 2026-12-17"
+}
