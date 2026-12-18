@@ -20,3 +20,4 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python3 look_compare_report.py
+      - run: python3 probe_retention.py
