@@ -1434,5 +1434,21 @@
     "uploaded_at": "2026-12-17T05:20:53.901773+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "Uz-36RU-BZ4",
+    "script_hash": "eb5461de1720b618",
+    "built_script_hash": "fcebe96202372a11",
+    "title": "Half Reps at the Bottom: Cheating or Better Growth?",
+    "topic": "Full Range Against Partial Range Training",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Half reps at the bottom are not cheating.",
+    "script_word_count": 57,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-18T05:20:49.416342+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
