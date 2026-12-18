@@ -5,6 +5,7 @@ Prints one JSON object. No writes, no uploads, no pipeline side effects.
 import json
 import os
 import re
+from datetime import date, timedelta
 
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
@@ -51,8 +52,6 @@ def iso_duration_seconds(text):
 
 
 def add_days(date_str, days):
-    from datetime import date, timedelta
-
     y, m, d = (int(x) for x in date_str.split("-"))
     return (date(y, m, d) + timedelta(days=days)).isoformat()
 
@@ -62,8 +61,9 @@ def main():
     yt = build("youtube", "v3", credentials=credentials, cache_discovery=False)
     ya = build("youtubeAnalytics", "v2", credentials=credentials, cache_discovery=False)
 
-    ids = list(VIDEOS)
-    listed = yt.videos().list(part="contentDetails,status,snippet", id=",".join(ids)).execute()
+    listed = yt.videos().list(
+        part="contentDetails,status,snippet", id=",".join(VIDEOS)
+    ).execute()
     live = {}
     for item in listed.get("items", []):
         live[item["id"]] = {
@@ -98,40 +98,60 @@ def main():
             vals = (r.get("rows") or [[None] * len(headers)])[0]
             row["totals"] = dict(zip(headers, vals))
         except Exception as exc:  # noqa: BLE001
-            row["totals_error"] = str(exc)[:300]
+            body = getattr(exc, "content", b"")
+            row["totals_error"] = (
+                body.decode("utf-8", "replace")[:400] if body else str(exc)[:400]
+            )
 
-        try:
-            r = ya.reports().query(
+        variants = [
+            {"metrics": "audienceWatchRatio"},
+            {"metrics": "audienceWatchRatio,relativeRetentionPerformance"},
+            {"metrics": "audienceWatchRatio,startedWatching"},
+            {"metrics": "audienceWatchRatio", "maxResults": 200},
+        ]
+        for v in variants:
+            params = dict(
                 ids="channel==MINE",
                 startDate=start,
                 endDate=end,
                 dimensions="elapsedVideoTimeRatio",
-                metrics="audienceWatchRatio,relativeRetentionPerformance,startedWatching",
                 filters="video==%s" % vid,
-                maxResults=200,
-            ).execute()
+            )
+            params.update(v)
+            try:
+                r = ya.reports().query(**params).execute()
+            except Exception as exc:  # noqa: BLE001
+                body = getattr(exc, "content", b"")
+                row.setdefault("retention_errors", []).append(
+                    {
+                        "variant": v,
+                        "error": body.decode("utf-8", "replace")[:400]
+                        if body
+                        else str(exc)[:400],
+                    }
+                )
+                continue
             headers = [h["name"] for h in r.get("columnHeaders", [])]
             curve = [dict(zip(headers, x)) for x in (r.get("rows") or [])]
+            row["retention_variant"] = v
             row["retention_buckets"] = len(curve)
             dur = row.get("duration_seconds")
             picks = {}
-            if dur:
+            if dur and curve:
                 for sec in (1, 3, 5):
                     target = sec / dur
                     best = min(
                         curve,
                         key=lambda x: abs(float(x["elapsedVideoTimeRatio"]) - target),
-                    ) if curve else None
-                    if best:
-                        picks["%ds" % sec] = {
-                            "bucket_ratio": best["elapsedVideoTimeRatio"],
-                            "watch_ratio": best["audienceWatchRatio"],
-                            "relative": best["relativeRetentionPerformance"],
-                        }
+                    )
+                    picks["%ds" % sec] = {
+                        "bucket_ratio": best["elapsedVideoTimeRatio"],
+                        "watch_ratio": best["audienceWatchRatio"],
+                        "relative": best.get("relativeRetentionPerformance"),
+                    }
             row["retention_at"] = picks
-            row["curve_head"] = curve[:12]
-        except Exception as exc:  # noqa: BLE001
-            row["retention_error"] = str(exc)[:300]
+            row["curve_head"] = curve[:14]
+            break
 
         out["videos"][vid] = row
 
