@@ -1,0 +1,132 @@
+{
+ "hash": "eb5461de1720b618",
+ "staged_at": "2026-12-18T04:13:24+00:00",
+ "title": "Half Reps at the Bottom: Cheating or Better Growth?",
+ "series": "Head to Head",
+ "topic": "Full Range Against Partial Range Training",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Full Range Against Partial Range Training",
+  "title": "Half Reps at the Bottom: Cheating or Better Growth?",
+  "description": "Series: Head to Head\nForty-five women trained knee extensions in four different ranges. Working the stretched half built more muscle in parts of the thigh, and varying the range matched everything on strength.\n\n#RangeOfMotion #MuscleGrowth #Hypertrophy #LegTraining #EvidenceBased",
+  "hashtags": [
+   "RangeOfMotion",
+   "MuscleGrowth",
+   "Hypertrophy",
+   "LegTraining",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "33977835"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "33977835",
+    "quote": "In conclusion, partial ROM training in the initial phase of the knee extension exercise promoted greater relative hypertrophy in certain muscle regions than training in other ROM configurations, and no group promoted a greater 1RM increase than VARROM group, which showed similar 1RM increases in the different ROMs tested."
+   },
+   {
+    "scene": 2,
+    "pmid": "33977835",
+    "quote": "Forty-five untrained women were randomized to either a control group or to perform the exercise in one of the following 4 groups (0°=extended knee): Full ROM (FULLROM: 100°-30° of knee flexion); Initial Partial ROM (INITIALROM: 100°-65°); Final Partial ROM (FINALROM: 65°-30°); Varied ROM (VARROM: daily alternation between the ROM of INITIALROM and FINALROM)."
+   },
+   {
+    "scene": 3,
+    "pmid": "33977835",
+    "quote": "Results showed that the INITIALROM group presented a greater relative increase than all groups at 70%, and at 50% and 60% the increases were greater than FINALROM, FULLROM, and non-training control (CON) groups."
+   },
+   {
+    "scene": 4,
+    "pmid": "33977835",
+    "quote": "In regard to 1RM, FINALROM and INITIALROM groups presented greater relative increases at the ROM trained, and no group showed greater increases than VARROM or INITIALROM, regardless the ROM tested."
+   },
+   {
+    "scene": 5,
+    "pmid": "33977835",
+    "quote": "In conclusion, partial ROM training in the initial phase of the knee extension exercise promoted greater relative hypertrophy in certain muscle regions than training in other ROM configurations, and no group promoted a greater 1RM increase than VARROM group, which showed similar 1RM increases in the different ROMs tested."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "full range of motion on every rep",
+    "pmids": [
+     "33977835"
+    ]
+   },
+   "b": {
+    "label": "partial reps in the stretched position",
+    "pmids": [
+     "33977835"
+    ]
+   },
+   "verdict": "b",
+   "action": "Work the stretched half of the range and vary your ranges across a block."
+  },
+  "scenes": [
+   {
+    "narration": "Half reps at the bottom are not cheating.",
+    "visual_title": "Half Reps",
+    "visual_subtitle": "cheating or not",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter at the bottom of a leg extension, knees bent under load, a coach watching beside the machine.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "leg extension machine gym | seated leg extension gym | gym coach watching lifter",
+    "hook_contrast": [
+     "a rep cut short at the top",
+     "a rep worked at the bottom"
+    ]
+   },
+   {
+    "narration": "Forty-five untrained women trained knee extensions in four different ranges.",
+    "visual_title": "Four Ranges",
+    "visual_subtitle": "45 women trained",
+    "visual_type": "process",
+    "visual_instruction": "Four identical leg extension machines in a row, each with a different range marked on the pad.",
+    "anatomy_focus": null,
+    "keyword": "leg extension machines gym | gym equipment row | weight machine gym"
+   },
+   {
+    "narration": "The group working the stretched half gained more muscle in parts of the thigh.",
+    "visual_title": "Stretched Half",
+    "visual_subtitle": "more thigh muscle",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "A thigh cross-section with the upper region highlighted more on one side.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "quadriceps anatomy | thigh muscle gym | leg press gym"
+   },
+   {
+    "narration": "Full range still built strength, and the group that varied ranges matched it everywhere.",
+    "visual_title": "Varied Ranges",
+    "visual_subtitle": "matched on strength",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter alternating between a deep and a short leg extension, a training log with two ranges written.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "leg extension reps gym | gym training log | man training legs gym"
+   },
+   {
+    "narration": "Train the stretched half, and vary your ranges over the block.",
+    "visual_title": "Work The Bottom",
+    "visual_subtitle": "vary the ranges",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter holding the bottom of a squat, then a shorter range set, plates beside the rack.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "deep squat gym | barbell squat rack | weight plates gym"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "33977835",
+    "title": "Partial range of motion training elicits favorable improvements in muscular adaptations when carried out at long muscle lengths.",
+    "journal": "European journal of sport science",
+    "year": "2022",
+    "abstract": "The study compared changes in strength and regional muscle hypertrophy between different ranges of motion (ROM) in the knee extension exercise. Forty-five untrained women were randomized to either a control group or to perform the exercise in one of the following 4 groups (0°=extended knee): Full ROM (FULLROM: 100°-30° of knee flexion); Initial Partial ROM (INITIALROM: 100°-65°); Final Partial ROM (FINALROM: 65°-30°); Varied ROM (VARROM: daily alternation between the ROM of INITIALROM and FINALROM). Pre- and post-training assessments included one repetition maximum (1RM) testing in the ROM corresponding to the initial, final and full ROM, and measurement of cross-sectional areas of the rectus femoris and vastus lateralis muscles at 40%, 50%, 60% and 70% of femur length in regard to regional muscle hypertrophy. Results showed that the INITIALROM group presented a greater relative increase than all groups at 70%, and at 50% and 60% the increases were greater than FINALROM, FULLROM, and non-training control (CON) groups. Moreover, FINALROM group presented similar changes compared to the CON group at 60% and 70%. In regard to 1RM, FINALROM and INITIALROM groups presented greater relative increases at the ROM trained, and no group showed greater increases than VARROM or INITIALROM, regardless the ROM tested. In conclusion, partial ROM training in the initial phase of the knee extension exercise promoted greater relative hypertrophy in certain muscle regions than training in other ROM configurations, and no group promoted a greater 1RM increase than VARROM group, which showed similar 1RM increases in the different ROMs tested.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33977835/",
+    "conclusion": "In conclusion, partial ROM training in the initial phase of the knee extension exercise promoted greater relative hypertrophy in certain muscle regions than training in other ROM configurations, and no group promoted a greater 1RM increase than VARROM group, which showed similar 1RM increases in the different ROMs tested."
+   }
+  ]
+ },
+ "note": "Written by hand from PMID 33977835 in the footage format; the script keeps the study's own qualifiers (certain muscle regions, untrained women).",
+ "approved_at": "2026-12-18T04:13:29+00:00",
+ "approved_by": "Instinct (agent) for Mohannad, 2026-12-18"
+}
