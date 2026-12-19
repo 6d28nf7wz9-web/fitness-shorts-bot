@@ -1450,5 +1450,21 @@
     "uploaded_at": "2026-12-18T05:20:49.416342+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "QxbCQ65fBwo",
+    "script_hash": "b34b52067bc2b4b1",
+    "built_script_hash": "7e693aeaf5af6e97",
+    "title": "Plant Protein vs Whey: Same Muscle Gains?",
+    "topic": "Plant Protein Against Whey Protein",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Skipping whey is supposed to cost you muscle. It may not.",
+    "script_word_count": 59,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-19T05:20:38.637634+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
