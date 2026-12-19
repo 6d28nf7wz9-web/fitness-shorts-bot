@@ -149,7 +149,11 @@ def hook_word_count():
 
 
 def repeated_clips():
-    """Any stock clip used more than once inside one Short (FF-7)."""
+    """Any stock clip used more than once inside one Short (FF-7).
+
+    A clip is identified by its library id (pixabay_id or the Coverr page), not
+    by the generic source label every stock part carries.
+    """
     path = "output/clips_info.json"
     if not os.path.exists(path):
         return None
@@ -160,12 +164,18 @@ def repeated_clips():
     seen, repeats = {}, []
     for scene in info:
         for part in scene.get("clips") or []:
-            name = str(part.get("file") or part.get("source") or part.get("id") or "")
-            if not name:
+            ident = (
+                part.get("pixabay_id")
+                or part.get("page")
+                or part.get("url")
+                or part.get("file")
+            )
+            if ident in (None, ""):
                 continue
-            seen[name] = seen.get(name, 0) + 1
-            if seen[name] == 2:
-                repeats.append(name)
+            key = str(ident)
+            seen[key] = seen.get(key, 0) + 1
+            if seen[key] == 2:
+                repeats.append(key)
     return repeats
 
 
