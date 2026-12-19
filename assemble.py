@@ -26,7 +26,7 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT},{BASE_SIZE},&H00FFFFFF,&H000000FF,&H00101828,&H90101828,-1,0,0,0,100,100,0,0,3,2,1,2,90,90,300,1
+Style: Cap,{FONT},{BASE_SIZE},&H00FFFFFF,&H000000FF,&H00101828,&H90101828,-1,0,0,0,100,100,0,0,3,3,1,5,90,90,300,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -53,7 +53,7 @@ def _dangling_word(word):
 _CONJ = {"and", "but", "or", "so", "because", "while", "which", "that", "when", "if", "then", "yet"}
 _PREP = {"to", "for", "in", "on", "at", "with", "from", "by", "into", "during", "after", "before",
          "without", "through", "over", "under", "about", "than", "of"}
-MAX_WORDS = 6
+MAX_WORDS = 3
 PHRASE_CHARS = 30
 
 
@@ -138,6 +138,70 @@ def fit_size(chunk):
     return max(MIN_SIZE, min(BASE_SIZE, size))
 
 
+CAPTION_MAX_SECONDS = 0.55
+CAPTION_POSITION = r"{\an5\pos(540,1150)}"
+KEY_COLOUR = r"{\c&H00FFFF&}"
+BASE_COLOUR = r"{\c&HFFFFFF&}"
+
+
+def _key_word(chunk):
+    """The word that carries the point: a number if there is one, else the longest."""
+    words = chunk.split()
+    for word in words:
+        if re.search(r"\d", word):
+            return word
+    return max(words, key=len) if words else ""
+
+
+def _timed_chunks(chunks, duration):
+    """1-3 word chunks, none on screen longer than the cap.
+
+    A three-word chunk at normal speech runs about a second, so any chunk that
+    would exceed the cap is split into its words and the time shared out. This
+    is the stylesheet's 0.30-0.55 s rule (FF-5) applied to real speech lengths.
+    """
+    weights = [len(c) + 2 for c in chunks]
+    total_w = sum(weights) or 1
+    timed = []
+    for chunk, weight in zip(chunks, weights):
+        d = duration * weight / total_w
+        if d <= CAPTION_MAX_SECONDS or len(chunk.split()) == 1:
+            timed.append((chunk, d))
+            continue
+        words = chunk.split()
+        word_weights = [max(len(w), 1) for w in words]
+        total_ww = sum(word_weights) or 1
+        for word, ww in zip(words, word_weights):
+            timed.append((word, d * ww / total_ww))
+    return _cap_durations(timed)
+
+
+def _cap_durations(timed, cap=CAPTION_MAX_SECONDS):
+    """Keep every chunk under the cap without losing sync.
+
+    A long single word can take more than the cap on its own. The excess is
+    handed to the shorter neighbours rather than dropped, so the caption track
+    still ends where the speech does.
+    """
+    timed = list(timed)
+    for _ in range(60):
+        excess = 0.0
+        for i, (_, d) in enumerate(timed):
+            if d > cap:
+                excess += d - cap
+                timed[i] = (timed[i][0], cap)
+        if excess <= 1e-6:
+            break
+        slack = [i for i, (_, d) in enumerate(timed) if d < cap - 1e-9]
+        if not slack:
+            break
+        share = excess / len(slack)
+        for i in slack:
+            text, d = timed[i]
+            timed[i] = (text, min(cap, d + share))
+    return timed
+
+
 def build_captions(script, audio):
     lines = [HEADER]
     pop = "{\\fscx85\\fscy85\\t(0,90,\\fscx100\\fscy100)}"
@@ -153,19 +217,20 @@ def build_captions(script, audio):
             scene_start += duration
             continue
         chunks = chunk_words(clean(scene["narration"]))
-        weights = [len(c) + 2 for c in chunks]
-        total_w = sum(weights)
         t = scene_start
-        for c, w in zip(chunks, weights):
-            d = duration * w / total_w
-            color = yellow if k % 3 == 2 else ""
+        for c, d in _timed_chunks(chunks, duration):
             fs = "{\\fs%d}" % fit_size(c)
+            key = _key_word(c)
             karaoke = ""
             word_weights = [max(len(word), 1) for word in c.split()]
             word_total = sum(word_weights) or 1
             for word, word_weight in zip(c.split(), word_weights):
-                karaoke += "{\\k%d}%s " % (max(1, int(round(d * 100 * word_weight / word_total))), word)
-            lines.append(f"Dialogue: 0,{ass_time(t)},{ass_time(min(t + d, total))},Cap,,0,0,0,,{pop}{color}{fs}{karaoke.strip()}")
+                mark = KEY_COLOUR if word == key else ""
+                karaoke += "{\\k%d}%s%s%s " % (
+                    max(1, int(round(d * 100 * word_weight / word_total))),
+                    mark, word, BASE_COLOUR if mark else "",
+                )
+            lines.append(f"Dialogue: 0,{ass_time(t)},{ass_time(min(t + d, total))},Cap,,0,0,0,,{CAPTION_POSITION}{pop}{fs}{karaoke.strip()}")
             t += d
             k += 1
         scene_start += duration
@@ -193,7 +258,9 @@ def main():
     n = len(audio)
     secs = [float(a["seconds"]) for a in audio]
     total = round(sum(secs), 3)
-    card = endcard.build()
+    # Stylesheet FF-9: end on the verdict, never on a card. The footage look
+    # publishes without the end card; the sign-up line stays in the description.
+    card = None if (os.getenv("LOOK") or "").strip().lower() == "footage" else endcard.build()
     extra = endcard.SECONDS if card else 0.0
     final_total = round(total + extra, 3)
     if card:

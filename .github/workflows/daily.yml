@@ -344,6 +344,14 @@ jobs:
         continue-on-error: true
         run: python merged_look.py
 
+      # The measured stylesheet (20 Dec 2026): shot rhythm, caption chunks, first
+      # on-screen text, side labels, audio gaps and the ending are all measured
+      # from the built files here and printed before anything uploads. It does
+      # not block yet: run it a few episodes, then add --block to the command.
+      - name: Style checks (measured stylesheet)
+        continue-on-error: true
+        run: python style_checks.py
+
       # Quota guard: on a day with a cap in publish_guard.py, a scheduled run
       # stops here instead of starting an upload it cannot finish.
       - name: Daily publish cap check

@@ -142,6 +142,55 @@ def hook_html(text, top=False):
     return f'<div class="hookbox{" top" if top else ""}"><div class="hook" style="font-size:{size}px">{body}</div></div>'
 
 
+
+# Stylesheet FF-4/FF-7: median shot at or under 2.0 s, hard ceiling 3.0 s, and a
+# visible change every shot. Each scene is cut into equal parts no longer than
+# MAX_SHOT, and consecutive parts are framed differently so the cut is visible.
+MAX_SHOT = 2.0
+_CROP_VARIANTS = (
+    "",
+    "crop=trunc(iw*0.86/2)*2:trunc(ih*0.86/2)*2,scale=%d:%d,setsar=1" % (W, H),
+    "crop=trunc(iw*0.86/2)*2:trunc(ih*0.86/2)*2:trunc(iw*0.07/2)*2:trunc(ih*0.07/2)*2,scale=%d:%d,setsar=1" % (W, H),
+)
+
+
+def split_shots(src, assets, index, dur):
+    """Cut one scene clip into shots of <=MAX_SHOT seconds with alternating framing."""
+    count = max(1, int(-(-dur // MAX_SHOT)))
+    shot = dur / count
+    if count == 1:
+        return [(src, shot)]
+    parts = []
+    for j in range(count):
+        dst = assets / f"scene_{index}_shot{j + 1}.mp4"
+        variant = _CROP_VARIANTS[j % len(_CROP_VARIANTS)]
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{j * shot:.3f}", "-t", f"{shot:.3f}",
+               "-i", str(src), "-an"]
+        if variant:
+            cmd += ["-vf", variant]
+        cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                "-pix_fmt", "yuv420p", "-r", str(FPS), str(dst)]
+        subprocess.run(cmd, check=True)
+        parts.append((dst, shot))
+    return parts
+
+
+def sides_html(sides):
+    """Both sides of the comparison labelled on screen at the same moment (FF-6)."""
+    if not isinstance(sides, dict):
+        return ""
+    a = str((sides.get("a") or {}).get("label") or "").strip()
+    b = str((sides.get("b") or {}).get("label") or "").strip()
+    if not a or not b:
+        return ""
+    return (
+        '<div class="plates">'
+        f'<div class="plate left">{html.escape(a.upper())}</div>'
+        f'<div class="plate right">{html.escape(b.upper())}</div>'
+        "</div>"
+    )
+
+
 def main():
     with open("output/script.json", encoding="utf-8") as f:
         script = json.load(f)
@@ -177,6 +226,8 @@ def main():
 .title{font-weight:900;letter-spacing:-2px;line-height:1.06;color:#fff;text-shadow:0 5px 28px #000;max-width:900px;overflow-wrap:anywhere}
 .subbox{position:absolute;left:130px;right:130px;top:790px;height:150px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
 .sub{font-weight:700;line-height:1.22;color:#72e6c2;text-shadow:0 3px 18px #000;max-width:820px;overflow-wrap:anywhere}
+.plates{position:absolute;left:60px;right:60px;bottom:520px;display:flex;justify-content:space-between;gap:24px}
+.plate{flex:1;padding:16px 12px;border:3px solid #72e6c2;background:rgba(4,10,18,.72);color:#fff;font-weight:900;font-size:34px;text-align:center;letter-spacing:1px}
 
 """
     css += visual_css()
@@ -203,7 +254,11 @@ def main():
         is_anatomy = clip_meta.get(i, {}).get("source") == "anatomy"
         is_stick = clip_meta.get(i, {}).get("source") == "stickman"
         bg_class = "bg anatomy" if is_anatomy else ("bg stick" if is_stick else "bg")
-        blocks.append(f'<video id="bg{i}" class="{bg_class}" data-start="{start}" data-duration="{enddur}" data-track-index="0" data-volume="0" muted src="assets/scene_{i}.mp4"></video>')
+        shots = split_shots(assets / f"scene_{i}.mp4", assets, i, dur)
+        shot_cursor = cursor
+        for j, (shot_path, shot_len) in enumerate(shots, 1):
+            blocks.append(f'<video id="bg{i}_{j}" class="{bg_class}" data-start="{shot_cursor:.3f}" data-duration="{shot_len:.3f}" data-track-index="0" data-volume="0" muted src="assets/{shot_path.name}"></video>')
+            shot_cursor += shot_len
         science_panel = ""  # no science panel on any scene
         if i == 1 and hook:
             # Frame 0 carries the promise: huge hook text, visible from t=0,
@@ -212,6 +267,7 @@ def main():
 <div id="overlay{i}" class="clip" data-start="{start}" data-duration="{enddur}" data-track-index="2">
  {"" if is_stick else '<div class="shade"></div>'}
  {hook_html(hook, top=is_stick)}
+ {sides_html(script.get("sides"))}
 </div>""")
             cursor += dur
             continue
