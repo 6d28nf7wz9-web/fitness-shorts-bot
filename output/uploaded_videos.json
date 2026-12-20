@@ -1466,5 +1466,21 @@
     "uploaded_at": "2026-12-19T05:20:38.637634+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "VoB7Hc_5vLA",
+    "script_hash": "ef3102e4ebfb69d6",
+    "built_script_hash": "1db671760f91c711",
+    "title": "Lift Before Cardio: Does Order Matter?",
+    "topic": "Cardio Before or After Weights",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Cardio first may be costing you leg strength.",
+    "script_word_count": 47,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-20T05:20:11.102881+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
