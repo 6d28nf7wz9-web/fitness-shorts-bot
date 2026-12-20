@@ -118,6 +118,7 @@ def audio_gaps():
 
 
 def sides_labelled():
+    """Both sides named on screen: the comparison board's two cells."""
     script = json.loads(Path(SCRIPT).read_text(encoding="utf-8")) if os.path.exists(SCRIPT) else {}
     sides = script.get("sides")
     if not isinstance(sides, dict):
@@ -125,7 +126,20 @@ def sides_labelled():
     if not os.path.exists(HTML):
         return False
     html = Path(HTML).read_text(encoding="utf-8")
-    return html.count('class="plate ') >= 2 or html.count("plate left") >= 1 and html.count("plate right") >= 1
+    if html.count('class="cell') >= 2:
+        return True
+    return html.count('class="plate ') >= 2
+
+
+def counter_present():
+    """The open counter is on screen (its first frame shows the point count)."""
+    script = json.loads(Path(SCRIPT).read_text(encoding="utf-8")) if os.path.exists(SCRIPT) else {}
+    if not isinstance(script.get("sides"), dict):
+        return None
+    if not os.path.exists(HTML):
+        return False
+    html = Path(HTML).read_text(encoding="utf-8")
+    return html.count('class="counter"') >= 2
 
 
 def end_card_in_last_seconds(duration=2.0):
@@ -287,6 +301,14 @@ def main() -> int:
             "check": "both sides labelled on screen",
             "ok": labelled,
             "detail": "plates present" if labelled else "no side labels",
+        })
+
+    counter = counter_present()
+    if counter is not None:
+        checks.append({
+            "check": "open counter on screen",
+            "ok": counter,
+            "detail": "counting down the points" if counter else "no counter",
         })
 
     end_card = end_card_in_last_seconds()

@@ -191,6 +191,49 @@ def sides_html(sides):
     )
 
 
+
+def _side_labels(script):
+    sides = script.get("sides")
+    if not isinstance(sides, dict):
+        return None
+    a = str((sides.get("a") or {}).get("label") or "").strip()
+    b = str((sides.get("b") or {}).get("label") or "").strip()
+    if not a or not b:
+        return None
+    return a, b, str(sides.get("verdict") or "").strip().lower()
+
+
+def devices_html(script, scene_no, scene_count, points_total, points_done, is_last):
+    """The open counter and the fixed comparison board.
+
+    Counter: how many points the Short makes, then how many are done, visible
+    from the first frame. Board: both sides named, fixed in place for the whole
+    Short, filling its progress bar as the Short runs and marking the winning
+    side on the verdict. Both sit below the caption band and above the very
+    bottom edge, so they never cover captions or the subject.
+    """
+    labels = _side_labels(script)
+    if labels is None:
+        return ""
+    a, b, verdict = labels
+    both = verdict in ("no_difference", "not_enough_evidence")
+    win_a = " win" if is_last and (both or verdict == "a") else ""
+    win_b = " win" if is_last and (both or verdict == "b") else ""
+    counter = ""
+    if points_total > 0:
+        if scene_no == 1:
+            counter = '<div class="counter">%d POINTS</div>' % points_total
+        elif 2 <= scene_no <= 1 + points_total:
+            counter = '<div class="counter">%d/%d</div>' % (points_done, points_total)
+    progress = 100.0 * scene_no / max(scene_count, 1)
+    return (
+        counter
+        + '<div class="board"><div class="cell%s">%s</div><div class="cell%s">%s</div></div>'
+        % (win_a, html.escape(a.upper()), win_b, html.escape(b.upper()))
+        + '<div class="boardbar"><i style="width:%.0f%%"></i></div>' % progress
+    )
+
+
 def main():
     with open("output/script.json", encoding="utf-8") as f:
         script = json.load(f)
@@ -226,12 +269,20 @@ def main():
 .title{font-weight:900;letter-spacing:-2px;line-height:1.06;color:#fff;text-shadow:0 5px 28px #000;max-width:900px;overflow-wrap:anywhere}
 .subbox{position:absolute;left:130px;right:130px;top:790px;height:150px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
 .sub{font-weight:700;line-height:1.22;color:#72e6c2;text-shadow:0 3px 18px #000;max-width:820px;overflow-wrap:anywhere}
+.counter{position:absolute;right:64px;top:140px;padding:10px 22px;border:3px solid #72e6c2;background:rgba(4,10,18,.82);color:#fff;font-weight:900;font-size:42px;letter-spacing:2px}
+.board{position:absolute;left:64px;right:64px;bottom:430px;display:flex;gap:18px}
+.cell{flex:1;padding:14px 10px;border:3px solid rgba(114,230,194,.45);background:rgba(4,10,18,.80);color:#eaf6ff;font-weight:900;font-size:30px;text-align:center;letter-spacing:1px}
+.cell.win{border-color:#72e6c2;background:rgba(17,74,62,.90);color:#fff}
+.boardbar{position:absolute;left:64px;right:64px;bottom:392px;height:9px;background:rgba(255,255,255,.16)}
+.boardbar i{display:block;height:100%;background:#72e6c2}
 .plates{position:absolute;left:60px;right:60px;bottom:520px;display:flex;justify-content:space-between;gap:24px}
 .plate{flex:1;padding:16px 12px;border:3px solid #72e6c2;background:rgba(4,10,18,.72);color:#fff;font-weight:900;font-size:34px;text-align:center;letter-spacing:1px}
 
 """
     css += visual_css()
     hook = hook_text(script, scenes)
+    scene_count = len(scenes)
+    points_total = max(scene_count - 2, 0)
     blocks = []
     cursor = 0.0
     for i, (scene, meta) in enumerate(zip(scenes, audio), 1):
@@ -267,7 +318,7 @@ def main():
 <div id="overlay{i}" class="clip" data-start="{start}" data-duration="{enddur}" data-track-index="2">
  {"" if is_stick else '<div class="shade"></div>'}
  {hook_html(hook, top=is_stick)}
- {sides_html(script.get("sides"))}
+ {devices_html(script, i, scene_count, points_total, 0, i == scene_count)}
 </div>""")
             cursor += dur
             continue
@@ -280,6 +331,7 @@ def main():
  <div class="shade{" anatomy-shade" if is_anatomy else ""}"></div>
  <div class="titlebox"><div class="title" style="font-size:{title_size}px">{title_html}</div></div>
  <div class="subbox"><div class="sub" style="font-size:{sub_size}px">{sub_html}</div></div>
+ {devices_html(script, i, scene_count, points_total, max(0, min(i - 1, points_total)), i == scene_count)}
  {science_panel}
 </div>""")
         cursor += dur
