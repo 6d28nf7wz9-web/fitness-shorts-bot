@@ -1482,5 +1482,21 @@
     "uploaded_at": "2026-12-20T05:20:11.102881+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "Tg37628toFU",
+    "script_hash": "0b91b923410a338f",
+    "built_script_hash": "71f26befcf4a9eaf",
+    "title": "Rest-Pause vs Normal Sets: Which Works?",
+    "topic": "Rest-Pause Against Traditional Sets",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Rest-pause may beat normal sets on strength.",
+    "script_word_count": 60,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-20T17:20:59.045202+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
