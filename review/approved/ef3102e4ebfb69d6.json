@@ -1,0 +1,128 @@
+{
+ "hash": "ef3102e4ebfb69d6",
+ "staged_at": "2026-12-20T04:25:44+00:00",
+ "title": "Lift Before Cardio: Does Order Matter?",
+ "series": "Head to Head",
+ "topic": "Cardio Before or After Weights",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Cardio Before or After Weights",
+  "title": "Lift Before Cardio: Does Order Matter?",
+  "description": "Series: Head to Head\nTen studies compared lifting before cardio with cardio before lifting inside the same programme: lifting first came out about 7% better on lower-body strength, and muscle size was the same either way.\n\n#Cardio #StrengthTraining #MuscleGrowth #Hypertrophy #EvidenceBased",
+  "hashtags": [
+   "Cardio",
+   "StrengthTraining",
+   "MuscleGrowth",
+   "Hypertrophy",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "28917030"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "28917030",
+    "quote": "resistance-endurance exercise sequence had a positive effect for lower-body dynamic strength"
+   },
+   {
+    "scene": 2,
+    "pmid": "28917030",
+    "quote": "Ten studies were identified from a systematic review of the literature"
+   },
+   {
+    "scene": 3,
+    "pmid": "28917030",
+    "quote": "weighted mean difference, 6.91% change; 95% confidence interval 1.96, 11.87 change; p = 0.006"
+   },
+   {
+    "scene": 4,
+    "pmid": "28917030",
+    "quote": "with no effect of exercise sequence for lower-body muscle hypertrophy"
+   },
+   {
+    "scene": 5,
+    "pmid": "28917030",
+    "quote": "the practice of concurrent training with a resistance followed by an endurance exercise order is beneficial for the outcome of lower-body dynamic strength"
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "lift before cardio",
+    "pmids": [
+     "28917030"
+    ]
+   },
+   "b": {
+    "label": "cardio before lifting",
+    "pmids": [
+     "28917030"
+    ]
+   },
+   "verdict": "a",
+   "action": "Lift first, then do your cardio."
+  },
+  "scenes": [
+   {
+    "narration": "Cardio first may be costing you leg strength.",
+    "visual_title": "Cardio First",
+    "visual_subtitle": "what it costs your legs",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter stepping off a treadmill and walking to a loaded barbell, already tired.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "treadmill gym running | tired lifter gym | barbell waiting gym"
+   },
+   {
+    "narration": "Ten studies ran both orders inside the same training programme.",
+    "visual_title": "Ten Studies",
+    "visual_subtitle": "same programme, two orders",
+    "visual_type": "process",
+    "visual_instruction": "Two training logs side by side with the same sessions written in opposite order.",
+    "anatomy_focus": null,
+    "keyword": "training log notebook | gym clipboard | workout plan"
+   },
+   {
+    "narration": "Lifting before cardio beat the reverse by about seven percent on leg strength.",
+    "visual_title": "About Seven Percent",
+    "visual_subtitle": "leg strength difference",
+    "visual_type": "process",
+    "visual_instruction": "A strength readout with one bar clearly taller, labelled by order of training.",
+    "anatomy_focus": null,
+    "keyword": "strength test gym | leg press machine | gym weights rack"
+   },
+   {
+    "narration": "Muscle size did not differ either way.",
+    "visual_title": "Same Muscle Size",
+    "visual_subtitle": "hypertrophy unchanged",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "Two identical thigh cross-sections side by side with matching calliper measurements.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "thigh muscle anatomy | leg training gym | measuring tape thigh"
+   },
+   {
+    "narration": "Lift first, then do your cardio at the end.",
+    "visual_title": "Lift First",
+    "visual_subtitle": "then cardio",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter finishing a barbell set and then heading to the treadmill.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "barbell squat gym | walking to treadmill gym | gym floor"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "28917030",
+    "title": "The Role of Intra-Session Exercise Sequence in the Interference Effect: A Systematic Review with Meta-Analysis.",
+    "journal": "Sports medicine (Auckland, N.Z.)",
+    "year": "2018",
+    "abstract": "There is a necessity for numerous sports to develop strength and aerobic capacity simultaneously, placing a significant demand upon the practice of effective concurrent training methods. Concurrent training requires the athlete to perform both resistance and endurance exercise within a training plan. This training paradigm has been associated with an 'interference effect', with attenuated strength adaptation in comparison to that following isolated resistance training. The effectiveness of the training programme rests on the intricacies of manipulating acute training variables, such as exercise sequence. The research, in the most part, does not provide a clarity of message as to whether intra-session exercise sequence has the potential to exacerbate or mitigate the interference effect associated with concurrent training methods. The aim of the systematic review and meta-analysis was to assess whether intra-session concurrent exercise sequence modifies strength-based outcomes associated with the interference effect. Ten studies were identified from a systematic review of the literature for the outcomes of lower-body dynamic and static strength, lower-body hypertrophy, maximal aerobic capacity and body fat percentage. Each study examined the effect of intra-session exercise sequence on the specified outcomes, across a prolonged (≥5 weeks) concurrent training programme in healthy adults. Analysis of pooled data indicated that resistance-endurance exercise sequence had a positive effect for lower-body dynamic strength, in comparison to the alternate sequence (weighted mean difference, 6.91% change; 95% confidence interval 1.96, 11.87 change; p = 0.006), with no effect of exercise sequence for lower-body muscle hypertrophy (weighted mean difference, 1.15% change; 95% confidence interval -1.56, 3.87 change; p = 0.40), lower-body static strength (weighted mean difference, -0.04% change; 95% confidence interval -3.19, 3.11 change; p = 0.98), or the remaining outcomes of maximal aerobic capacity and body fat percentage (p > 0.05). These results indicate that the practice of concurrent training with a resistance followed by an endurance exercise order is beneficial for the outcome of lower-body dynamic strength, while alternating the order of stimuli offers no benefit for training outcomes associated with the interference effect.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28917030/",
+    "conclusion": "These results indicate that the practice of concurrent training with a resistance followed by an endurance exercise order is beneficial for the outcome of lower-body dynamic strength, while alternating the order of stimuli offers no benefit for training outcomes associated with the interference effect."
+   }
+  ]
+ },
+ "note": "Written by hand from the abstract of PMID 28917030 (Eddens 2018 meta-analysis) while the generator was still running. Every scene quotes a sentence from that abstract, the 6.91% figure is the paper's own, and the hook is 8 words to meet the new stylesheet's claim limit.",
+ "approved_at": "2026-12-20T04:25:44+00:00",
+ "approved_by": "Instinct (agent) for Mohannad, 2026-12-20"
+}
