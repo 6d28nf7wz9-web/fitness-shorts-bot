@@ -301,6 +301,9 @@ def main():
                         query = keywords[0] if keywords else "gym workout"
                         hit = url = portrait = None
                         for candidate in search(query):
+                            # Never fall back onto a clip this Short already uses.
+                            if candidate.get("id") in used_ids:
+                                continue
                             file_info = pick_file(candidate)
                             if not file_info:
                                 continue
