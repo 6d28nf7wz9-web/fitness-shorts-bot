@@ -346,11 +346,11 @@ jobs:
 
       # The measured stylesheet (20 Dec 2026): shot rhythm, caption chunks, first
       # on-screen text, side labels, audio gaps and the ending are all measured
-      # from the built files here and printed before anything uploads. It does
-      # not block yet: run it a few episodes, then add --block to the command.
+      # from the built files here and printed before anything uploads. It blocks
+      # since 20 Dec: the first real build under the new rules passed all 11
+      # checks, so a failure now means the episode does not meet the stylesheet.
       - name: Style checks (measured stylesheet)
-        continue-on-error: true
-        run: python style_checks.py
+        run: python style_checks.py --block
 
       # Quota guard: on a day with a cap in publish_guard.py, a scheduled run
       # stops here instead of starting an upload it cannot finish.
