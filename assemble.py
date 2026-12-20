@@ -216,6 +216,11 @@ def build_captions(script, audio):
             # Scene 1 shows the hook as large on-screen text; word captions would repeat it.
             scene_start += duration
             continue
+        if idx == len(script["scenes"]) - 1 and str(scene.get("visual_title") or "").strip():
+            # The verdict scene carries its line as the big on-screen text. Printing
+            # the same words again as a caption reads as a mistake (owner, 20 Dec).
+            scene_start += duration
+            continue
         chunks = chunk_words(clean(scene["narration"]))
         t = scene_start
         for c, d in _timed_chunks(chunks, duration):
