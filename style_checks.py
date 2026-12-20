@@ -36,6 +36,8 @@ MAX_SHOT = 3.0                # FF-4: hard ceiling
 MAX_MEDIAN_SHOT = 2.0         # FF-4: median shot at or under 2 s
 MAX_AUDIO_GAP = 0.4           # FF-8: no audio gap longer than 0.4 s
 SPOKEN_BY = 0.5               # pre-upload check: spoken word in the first 0.5 s
+MIN_LENGTH = 20.0             # FF-1: 20-45 s for a single comparison
+MAX_LENGTH = 45.0
 
 
 def _strip_tags(text):
@@ -179,6 +181,22 @@ def repeated_clips():
     return repeats
 
 
+
+def final_duration():
+    """Length of the finished file in seconds (FF-1)."""
+    if not os.path.exists(FINAL):
+        return None
+    proc = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=nw=1:nk=1", FINAL],
+        capture_output=True, text=True,
+    )
+    try:
+        return float(proc.stdout.strip())
+    except ValueError:
+        return None
+
+
 def main() -> int:
     checks = []
 
@@ -198,6 +216,14 @@ def main() -> int:
             "check": "no shot > %.1fs" % MAX_SHOT,
             "ok": longest <= MAX_SHOT,
             "detail": "longest %.2fs" % longest,
+        })
+
+    duration = final_duration()
+    if duration is not None:
+        checks.append({
+            "check": "length %.0f-%.0fs" % (MIN_LENGTH, MAX_LENGTH),
+            "ok": MIN_LENGTH <= duration <= MAX_LENGTH,
+            "detail": "%.1fs" % duration,
         })
 
     first = first_text_seconds()
