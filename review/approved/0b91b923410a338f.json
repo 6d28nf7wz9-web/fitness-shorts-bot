@@ -1,0 +1,128 @@
+{
+ "hash": "0b91b923410a338f",
+ "staged_at": "2026-12-20T16:36:48+00:00",
+ "title": "Rest-Pause vs Normal Sets: Which Works?",
+ "series": "Head to Head",
+ "topic": "Rest-Pause Against Traditional Sets",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Rest-Pause Against Traditional Sets",
+  "title": "Rest-Pause vs Normal Sets: Which Works?",
+  "description": "Series: Head to Head\nEight weeks, volume matched: rest-pause sets beat normal sets on squat strength, and thigh muscle grew the same in both.\n\n#RestPause #StrengthTraining #MuscleGrowth #Hypertrophy #EvidenceBased",
+  "hashtags": [
+   "RestPause",
+   "StrengthTraining",
+   "MuscleGrowth",
+   "Hypertrophy",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "34260860"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "34260860",
+    "quote": "Post hoc comparisons revealed that RP promoted higher 1RM than TRT"
+   },
+   {
+    "scene": 2,
+    "pmid": "34260860",
+    "quote": "with equalized total training volume"
+   },
+   {
+    "scene": 3,
+    "pmid": "34260860",
+    "quote": "RP promoted higher 1RM than TRT (P = 0.001)"
+   },
+   {
+    "scene": 4,
+    "pmid": "34260860",
+    "quote": "There were no between-group interactions for MT."
+   },
+   {
+    "scene": 5,
+    "pmid": "34260860",
+    "quote": "Our findings suggest that RP promotes slightly superior strength-related improvements compared with TRT, but hypertrophic adaptations are similar between conditions."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "rest-pause sets",
+    "pmids": [
+     "34260860"
+    ]
+   },
+   "b": {
+    "label": "normal sets",
+    "pmids": [
+     "34260860"
+    ]
+   },
+   "verdict": "a",
+   "action": "Use rest-pause for strength; normal sets are still fine for size."
+  },
+  "scenes": [
+   {
+    "narration": "Rest-pause may beat normal sets on strength.",
+    "visual_title": "Rest-Pause",
+    "visual_subtitle": "against normal sets",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter racking a barbell for a few breaths before the next set, plates still loaded.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "barbell squat rack gym | resting lifter barbell | weight plates gym"
+   },
+   {
+    "narration": "Twenty-eight resistance-trained men trained twice a week for eight weeks, and every group did the same total work.",
+    "visual_title": "Eight Weeks",
+    "visual_subtitle": "volume matched",
+    "visual_type": "process",
+    "visual_instruction": "Two training logs side by side with the same weekly volume written in both.",
+    "anatomy_focus": null,
+    "keyword": "training log notebook | gym clipboard | workout plan"
+   },
+   {
+    "narration": "The rest-pause group added more squat strength than the normal-set group did.",
+    "visual_title": "More Squat Strength",
+    "visual_subtitle": "rest-pause ahead",
+    "visual_type": "process",
+    "visual_instruction": "A strength readout with the rest-pause bar ahead on the squat test.",
+    "anatomy_focus": null,
+    "keyword": "squat strength test gym | barbell squat gym | gym weights"
+   },
+   {
+    "narration": "Thigh muscle thickness grew the same in every group.",
+    "visual_title": "Same Thickness",
+    "visual_subtitle": "muscle size unchanged",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "A thigh cross-section with matching measurements beside a second identical section.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "thigh muscle anatomy | leg training gym | measuring tape"
+   },
+   {
+    "narration": "Use rest-pause when you want strength, and normal sets are still fine for size.",
+    "visual_title": "Use It For Strength",
+    "visual_subtitle": "size is the same",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter finishing a heavy squat set, then moving calmly to a second exercise.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "heavy squat gym | gym floor training | barbell plates"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "34260860",
+    "title": "Rest-pause and drop-set training elicit similar strength and hypertrophy adaptations compared with traditional sets in resistance-trained males.",
+    "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+    "year": "2022",
+    "abstract": "This paper aimed to compare the effect of drop-set (DS) and rest-pause (RP) systems versus traditional resistance training (TRT) with equalized total training volume on maximum dynamic strength (1RM) and thigh muscle thickness (MT). Twenty-eight resistance-trained males were randomly assigned to either RP (n = 10), DS (n = 9) or TRT (n = 9) protocols performed twice a week for 8 weeks. 1RM and MT of the proximal, middle and distal portions of the lateral thigh were assessed at baseline and post-intervention. A significant time × group interaction was observed for 1RM (P = 0.001) in the barbell back squat after 8-weeks. Post hoc comparisons revealed that RP promoted higher 1RM than TRT (P = 0.001); no statistical differences in strength were observed between the other conditions. A significant main effect of time was revealed for MT at the proximal (P = 0.0001) and middle (P = 0.0001) aspects of the lateral thigh for all training groups; however, the distal portion did not show a time effect (P = 0.190). There were no between-group interactions for MT. Our findings suggest that RP promotes slightly superior strength-related improvements compared with TRT, but hypertrophic adaptations are similar between conditions. Novelty: Rest-pause elicited a slightly superior benefit for strength adaptations compared with traditional resistance training. Resistance training systems do not promote superior hypertrophic adaptations when total training volume is equalized. Muscle thickness in distal portion of thigh is similar to baseline. Although modest, effect sizes tended to favor rest-pause.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34260860/",
+    "conclusion": "Our findings suggest that RP promotes slightly superior strength-related improvements compared with TRT, but hypertrophic adaptations are similar between conditions."
+   }
+  ]
+ },
+ "note": "Written by hand from the abstract of PMID 34260860 (rest-pause against traditional sets) while the generator's providers were failing. Every scene quotes a sentence from that abstract; the strength edge is the paper's own wording and the size result is stated as unchanged.",
+ "approved_at": "2026-12-20T16:36:48+00:00",
+ "approved_by": "Instinct (agent) for Mohannad, 2026-12-20"
+}

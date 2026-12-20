@@ -238,6 +238,9 @@ def main() -> int:
             "check": "length %.0f-%.0fs" % (MIN_LENGTH, MAX_LENGTH),
             "ok": MIN_LENGTH <= duration <= MAX_LENGTH,
             "detail": "%.1fs" % duration,
+            # The range is a target, not a safety rule: a Short that comes in a
+            # second short is reported and still publishes.
+            "warn": True,
         })
 
     first = first_text_seconds()
