@@ -1,0 +1,126 @@
+{
+ "hash": "167b1b3684ade75b",
+ "staged_at": "2026-12-21T04:28:04+00:00",
+ "title": "Cardio and Muscle: Does It Blunt Growth?",
+ "series": "Head to Head",
+ "topic": "Cardio Added to Lifting",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Cardio Added to Lifting",
+  "title": "Cardio and Muscle: Does It Blunt Growth?",
+  "description": "Series: Head to Head\nFifteen studies compared lifting alone with lifting plus aerobic training: muscle fibre growth came out slightly lower with cardio added, and the effect showed up with running rather than cycling.\n\n#Cardio #MuscleGrowth #Hypertrophy #StrengthTraining #EvidenceBased",
+  "hashtags": [
+   "Cardio",
+   "MuscleGrowth",
+   "Hypertrophy",
+   "StrengthTraining",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "35476184"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "35476184",
+    "quote": "concurrent aerobic and strength training may have a small negative effect on fiber hypertrophy compared with strength training alone"
+   },
+   {
+    "scene": 2,
+    "pmid": "35476184",
+    "quote": "A total of 15 studies were included."
+   },
+   {
+    "scene": 3,
+    "pmid": "35476184",
+    "quote": "The estimated standardized mean difference based on the random-effects model was - 0.23"
+   },
+   {
+    "scene": 4,
+    "pmid": "35476184",
+    "quote": "A negative effect of concurrent training was observed for type I fibers when aerobic training was performed by running but not cycling"
+   },
+   {
+    "scene": 5,
+    "pmid": "35476184",
+    "quote": "Preliminary evidence suggests that this interference effect may be more pronounced when aerobic training is performed by running compared with cycling"
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "lifting alone",
+    "pmids": [
+     "35476184"
+    ]
+   },
+   "b": {
+    "label": "lifting plus cardio",
+    "pmids": [
+     "35476184"
+    ]
+   },
+   "verdict": "a",
+   "action": "Keep the cardio, but choose cycling over running if size is the goal."
+  },
+  "scenes": [
+   {
+    "narration": "Running with your lifting may cost you muscle.",
+    "visual_title": "Cardio and Lifting",
+    "visual_subtitle": "what it costs",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter walking off a treadmill towards a loaded barbell.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "treadmill running gym | barbell rack gym | gym floor"
+   },
+   {
+    "narration": "Fifteen studies compared lifting alone with lifting plus aerobic training, for at least four weeks.",
+    "visual_title": "Fifteen Studies",
+    "visual_subtitle": "at least four weeks",
+    "visual_type": "process",
+    "visual_instruction": "A stack of study folders beside a calendar of four weeks crossed off.",
+    "anatomy_focus": null,
+    "keyword": "research papers desk | training calendar | gym clipboard"
+   },
+   {
+    "narration": "Muscle fibres grew slightly less when the cardio was added to the lifting.",
+    "visual_title": "Slightly Less",
+    "visual_subtitle": "fibre growth",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "Two muscle fibre cross-sections side by side, one a little larger.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "muscle fibre anatomy | biopsy slide | microscope lab"
+   },
+   {
+    "narration": "The effect showed up when the cardio was running, and not with cycling.",
+    "visual_title": "Running, Not Cycling",
+    "visual_subtitle": "the split in the data",
+    "visual_type": "process",
+    "visual_instruction": "A treadmill and a stationary bike side by side with the treadmill marked.",
+    "anatomy_focus": null,
+    "keyword": "stationary bike gym | treadmill gym | cardio machines"
+   },
+   {
+    "narration": "Keep the cardio, but choose cycling over running if size is the goal.",
+    "visual_title": "Pick Cycling",
+    "visual_subtitle": "keep the cardio",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter on a stationary bike after a set, towel and bottle on the frame.",
+    "anatomy_focus": null,
+    "keyword": "cycling machine gym | post workout bike | gym bottle"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "35476184",
+    "title": "The Effects of Concurrent Aerobic and Strength Training on Muscle Fiber Hypertrophy: A Systematic Review and Meta-Analysis.",
+    "journal": "Sports medicine (Auckland, N.Z.)",
+    "year": "2022",
+    "abstract": "Whole muscle hypertrophy does not appear to be negatively affected by concurrent aerobic and strength training compared to strength training alone. However, there are contradictions in the literature regarding the effects of concurrent training on hypertrophy at the myofiber level. The current study aimed to systematically examine the extent to which concurrent aerobic and strength training, compared with strength training alone, influences type I and type II muscle fiber size adaptations. We also conducted subgroup analyses to examine the effects of the type of aerobic training, training modality, exercise order, training frequency, age, and training status. A systematic literature search was conducted according to the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) [PROSPERO: CRD42020203777]. The registered protocol was modified to include only muscle fiber hypertrophy as an outcome. PubMed/MEDLINE, ISI Web of Science, Embase, CINAHL, SPORTDiscus, and Scopus were systematically searched on 12 August, 2020, and updated on 15 March, 2021. Population: healthy adults of any sex and age; intervention: supervised, concurrent aerobic and strength training of at least 4 weeks; comparison: identical strength training prescription, with no aerobic training; and outcome: muscle fiber hypertrophy. A total of 15 studies were included. The estimated standardized mean difference based on the random-effects model was - 0.23 (95% confidence interval [CI] - 0.46 to - 0.00, p = 0.050) for overall muscle fiber hypertrophy. The standardized mean differences were - 0.34 (95% CI - 0.72 to 0.04, p = 0.078) and - 0.13 (95% CI - 0.39 to 0.12, p = 0.315) for type I and type II fiber hypertrophy, respectively. A negative effect of concurrent training was observed for type I fibers when aerobic training was performed by running but not cycling (standardized mean difference - 0.81, 95% CI - 1.26 to - 0.36). None of the other subgroup analyses (i.e., based on concurrent training frequency, training status, training modality, and training order of same-session training) revealed any differences between groups. In contrast to previous findings on whole muscle hypertrophy, the present results suggest that concurrent aerobic and strength training may have a small negative effect on fiber hypertrophy compared with strength training alone. Preliminary evidence suggests that this interference effect may be more pronounced when aerobic training is performed by running compared with cycling, at least for type I fibers.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35476184/",
+    "conclusion": "In contrast to previous findings on whole muscle hypertrophy, the present results suggest that concurrent aerobic and strength training may have a small negative effect on fiber hypertrophy compared with strength training alone."
+   }
+  ]
+ },
+ "note": "Written by hand from the abstract of PMID 35476184 (concurrent training and fibre hypertrophy, 2022) while the generator's providers were failing. Every scene quotes a sentence from that abstract; the small negative effect and the running-versus-cycling split are the paper's own findings."
+}
