@@ -1498,5 +1498,21 @@
     "uploaded_at": "2026-12-20T17:20:59.045202+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "QHdXOWI1m3Q",
+    "script_hash": "167b1b3684ade75b",
+    "built_script_hash": "f4ebc3f5d99c8db5",
+    "title": "Cardio and Muscle: Does It Blunt Growth?",
+    "topic": "Cardio Added to Lifting",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Running with your lifting may cost you muscle.",
+    "script_word_count": 62,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-21T05:20:30.817586+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
