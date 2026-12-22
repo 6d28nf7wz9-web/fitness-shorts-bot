@@ -1,0 +1,126 @@
+{
+ "hash": "e53f5cb89a088b19",
+ "staged_at": "2026-12-22T04:07:32+00:00",
+ "title": "Creatine: Does It Add Muscle on Top of Lifting?",
+ "series": "Head to Head",
+ "topic": "Creatine Added to Resistance Training",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Creatine Added to Resistance Training",
+  "title": "Creatine: Does It Add Muscle on Top of Lifting?",
+  "description": "Series: Head to Head\nEight placebo-controlled trials in older adults: creatine added to resistance training gave more lean mass and more leg strength than training alone, with no upper-body strength effect. The edge is small and the evidence is in older adults, not young lifters.\n\n#Creatine #MuscleGrowth #StrengthTraining #Hypertrophy #EvidenceBased",
+  "hashtags": [
+   "Creatine",
+   "MuscleGrowth",
+   "StrengthTraining",
+   "Hypertrophy",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "41388441"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "41388441",
+    "quote": "Cr + RT can significantly increase muscle strength and lean tissue mass in older adults"
+   },
+   {
+    "scene": 2,
+    "pmid": "41388441",
+    "quote": "After screening, 8 RCTs (n = 482 participants) were included"
+   },
+   {
+    "scene": 3,
+    "pmid": "41388441",
+    "quote": "Cr + RT significantly improved lower limb strength"
+   },
+   {
+    "scene": 4,
+    "pmid": "41388441",
+    "quote": "did not show significant improvements in upper extremity muscle strength"
+   },
+   {
+    "scene": 5,
+    "pmid": "41388441",
+    "quote": "particularly in interventions lasting up to 32 weeks"
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "creatine plus lifting",
+    "pmids": [
+     "41388441"
+    ]
+   },
+   "b": {
+    "label": "lifting alone",
+    "pmids": [
+     "41388441"
+    ]
+   },
+   "verdict": "a",
+   "action": "Take creatine with your training; the edge is small but real."
+  },
+  "scenes": [
+   {
+    "narration": "Creatine may add muscle on top of lifting.",
+    "visual_title": "Creatine",
+    "visual_subtitle": "on top of lifting",
+    "visual_type": "process",
+    "visual_instruction": "A tub of creatine and a shaker on a gym bench beside a loaded barbell.",
+    "anatomy_focus": null,
+    "keyword": "supplement tub gym | protein shaker gym | barbell bench gym"
+   },
+   {
+    "narration": "Eight trials in older adults compared creatine with a placebo, both alongside the same resistance training.",
+    "visual_title": "Eight Trials",
+    "visual_subtitle": "placebo controlled",
+    "visual_type": "process",
+    "visual_instruction": "Two identical training logs, one with a supplement tub beside it and one with an empty marked cup.",
+    "anatomy_focus": null,
+    "keyword": "training log notebook | gym clipboard | supplement scoop"
+   },
+   {
+    "narration": "Lean mass and leg strength came out higher with the creatine.",
+    "visual_title": "More Lean Mass",
+    "visual_subtitle": "and leg strength",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "A thigh cross-section and a leg press readout, both slightly ahead on the creatine side.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "thigh muscle anatomy | leg press machine gym | gym strength test"
+   },
+   {
+    "narration": "Upper body strength did not improve, and the trials ran from eight weeks to two years.",
+    "visual_title": "Not Upper Body",
+    "visual_subtitle": "eight weeks to two years",
+    "visual_type": "process",
+    "visual_instruction": "A bench press station beside a long calendar strip of trial weeks.",
+    "anatomy_focus": null,
+    "keyword": "bench press gym | calendar planner | gym equipment"
+   },
+   {
+    "narration": "Take creatine with your training; the edge is small but it is real.",
+    "visual_title": "Small But Real",
+    "visual_subtitle": "take it with training",
+    "visual_type": "process",
+    "visual_instruction": "A lifter measuring a scoop into a shaker before a set.",
+    "anatomy_focus": null,
+    "keyword": "creatine scoop | shaker bottle gym | pre workout gym bag"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "41388441",
+    "title": "The impact of creatine supplementation associated with resistance training on muscular strength and lean tissue mass in the aged: a systematic review and meta-analysis.",
+    "journal": "European review of aging and physical activity : official journal of the European Group for Research into Elderly and Physical Activity",
+    "year": "2026",
+    "abstract": "BACKGROUND: Sarcopenia is an age-related decline in muscle strength and mass, which significantly impacts the quality of life for older adults. Resistance training (RT) is well established as an effective intervention for sarcopenia. Some studies suggest that additional benefits may be obtained when RT is combined with creatine supplement (Cr). However, critical confounding factors, such as age and intervention duration, have not been systematically controlled in previous investigations. This systematic review and meta-analysis aims to quantify the efficacy of Cr + RT on appendicular muscle strength and lean tissue mass in older adults, with a particular emphasis on temporal effect modification through duration-stratified subgroup analyses. METHODS: We conducted a systematic review and meta-analysis of randomized controlled trials (RCTs) through searches across eight databases. Eligible studies involved aged individuals undergoing resistance training (2–3 sessions/week) with Cr or placebo (PL) for 8-104 weeks. After screening, 8 RCTs (n = 482 participants) were included, assessing outcomes of lean tissue mass, chest press, and leg press strength. RESULTS: Compared to PL + RT, Cr + RT significantly improved lower limb strength (SMD = 0.29 [95% CI 0.00-0.57]; p = 0.05) and lean tissue mass (SMD = 0.27 [95% CI 0.02–0.53]; p = 0.03), but did not show significant improvements in upper extremity muscle strength. Subgroup analysis revealed intervention duration effects: interventions lasting ≤ 32 weeks (5 studies) showed better upper limb strength gains (SMD = 0.45 [95% CI 0.14–0.77]; p = 0.005) and increases in lean tissue mass (SMD = 0.57 [95% CI 0.19–0.96]; p = 0.004). CONCLUSIONS: Cr + RT can significantly increase muscle strength and lean tissue mass in older adults, particularly in interventions lasting up to 32 weeks. These time-dependent effects highlight the importance of intervention duration in nutritional ergogenic strategies for sarcopenia management. TRIAL REGISTRATION: This systematic review has the registration number CRD420251018405 on PROSPERO.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41388441/",
+    "conclusion": "Cr + RT can significantly increase muscle strength and lean tissue mass in older adults, particularly in interventions lasting up to 32 weeks."
+   }
+  ]
+ },
+ "note": "Written by hand from the abstract of PMID 41388441 (creatine added to resistance training in older adults) while the generator's providers were failing. Every scene quotes a sentence from that abstract; the upper-body null result and the older-adult population are both stated, not smoothed over."
+}
