@@ -1,0 +1,128 @@
+{
+ "hash": "518e7318f15356ea",
+ "staged_at": "2026-12-23T04:18:40+00:00",
+ "title": "Slow Reps vs Normal Reps: Does Tempo Matter?",
+ "series": "Head to Head",
+ "topic": "Slow Reps Against Normal Tempo",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Slow Reps Against Normal Tempo",
+  "title": "Slow Reps vs Normal Reps: Does Tempo Matter?",
+  "description": "Series: Head to Head\nEight trials, all training to failure: muscle growth came out similar whether a rep took half a second or eight. Only very slow reps, past about ten seconds, looked worse.\n\n#Tempo #MuscleGrowth #Hypertrophy #StrengthTraining #EvidenceBased",
+  "hashtags": [
+   "Tempo",
+   "MuscleGrowth",
+   "Hypertrophy",
+   "StrengthTraining",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "25601394"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "25601394",
+    "quote": "hypertrophic outcomes are similar when training with repetition durations ranging from 0.5 to 8 s"
+   },
+   {
+    "scene": 2,
+    "pmid": "25601394",
+    "quote": "A total of eight studies were identified"
+   },
+   {
+    "scene": 3,
+    "pmid": "25601394",
+    "quote": "Results indicate that hypertrophic outcomes are similar when training with repetition durations ranging from 0.5 to 8 s."
+   },
+   {
+    "scene": 4,
+    "pmid": "25601394",
+    "quote": "Findings suggest that training at volitionally very slow durations (>10s per repetition) is inferior from a hypertrophy standpoint"
+   },
+   {
+    "scene": 5,
+    "pmid": "25601394",
+    "quote": "a fairly wide range of repetition durations can be employed if the primary goal is to maximize muscle growth"
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "slow reps",
+    "pmids": [
+     "25601394"
+    ]
+   },
+   "b": {
+    "label": "normal-speed reps",
+    "pmids": [
+     "25601394"
+    ]
+   },
+   "verdict": "no_difference",
+   "action": "Pick a speed you can control and take the set close to failure."
+  },
+  "scenes": [
+   {
+    "narration": "Slow reps may not build more muscle.",
+    "visual_title": "Slow Reps",
+    "visual_subtitle": "what the tempo buys",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter lowering a dumbbell slowly, counting the seconds in their head.",
+    "anatomy_focus": "biceps",
+    "keyword": "dumbbell curl slow gym | tempo lifting gym | gym clock"
+   },
+   {
+    "narration": "Eight trials compared different repetition speeds, and every group in them trained to failure.",
+    "visual_title": "Eight Trials",
+    "visual_subtitle": "all to failure",
+    "visual_type": "process",
+    "visual_instruction": "A stack of study folders beside a training log with failure sets marked.",
+    "anatomy_focus": null,
+    "keyword": "research papers desk | training log notebook | gym clipboard"
+   },
+   {
+    "narration": "Muscle growth came out similar whether a rep took half a second or eight seconds.",
+    "visual_title": "Half to Eight",
+    "visual_subtitle": "growth unchanged",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "Two identical muscle cross-sections side by side with matching measurements.",
+    "anatomy_focus": "biceps",
+    "keyword": "muscle anatomy | biceps training gym | measuring tape"
+   },
+   {
+    "narration": "Going slower than about ten seconds per rep looked worse for growth.",
+    "visual_title": "Ten Seconds",
+    "visual_subtitle": "too slow",
+    "visual_type": "process",
+    "visual_instruction": "A stopwatch running past ten seconds beside a lifter stuck mid-rep.",
+    "anatomy_focus": null,
+    "keyword": "stopwatch gym | slow lift gym | timer gym"
+   },
+   {
+    "narration": "Pick a speed you can control, and take the set close to failure every time.",
+    "visual_title": "Control the Speed",
+    "visual_subtitle": "close to failure",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter finishing a controlled set with the bar slowing on the last rep.",
+    "anatomy_focus": "biceps",
+    "keyword": "controlled rep gym | barbell set gym | gym rack"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "25601394",
+    "title": "Effect of repetition duration during resistance training on muscle hypertrophy: a systematic review and meta-analysis.",
+    "journal": "Sports medicine (Auckland, N.Z.)",
+    "year": "2015",
+    "abstract": "Maximizing the hypertrophic response to resistance training (RT) is thought to be best achieved by proper manipulation of exercise program variables including exercise selection, exercise order, length of rest intervals, intensity of maximal load, and training volume. An often overlooked variable that also may impact muscle growth is repetition duration. Duration amounts to the sum total of the concentric, eccentric, and isometric components of a repetition, and is predicated on the tempo at which the repetition is performed.We conducted a systematic review and meta-analysis to determine whether alterations in repetition duration can amplify the hypertrophic response to RT.Studies were deemed eligible for inclusion if they met the following criteria: (1) were an experimental trial published in an English-language refereed journal; (2) directly compared different training tempos in dynamic exercise using both concentric and eccentric repetitions; (3) measured morphologic changes via biopsy, imaging, and/or densitometry; (4) had a minimum duration of 6 weeks; (5) carried out training to muscle failure, defined as the inability to complete another concentric repetition while maintaining proper form; and (6) used human subjects who did not have a chronic disease or injury. A total of eight studies were identified that investigated repetition duration in accordance with the criteria outlined.Results indicate that hypertrophic outcomes are similar when training with repetition durations ranging from 0.5 to 8 s.From a practical standpoint it would seem that a fairly wide range of repetition durations can be employed if the primary goal is to maximize muscle growth. Findings suggest that training at volitionally very slow durations (>10s per repetition) is inferior from a hypertrophy standpoint, although a lack of controlled studies on the topic makes it difficult to draw definitive conclusions.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25601394/",
+    "conclusion": "Results indicate that hypertrophic outcomes are similar when training with repetition durations ranging from 0.5 to 8 s."
+   }
+  ]
+ },
+ "note": "Written by hand from the abstract of PMID 25601394 (repetition duration and hypertrophy, Schoenfeld 2015) while the generator's providers were failing. Every scene quotes a sentence from that abstract; the very-slow-rep caveat is the paper's own.",
+ "approved_at": "2026-12-23T04:18:40+00:00",
+ "approved_by": "Instinct (agent) for Mohannad, 2026-12-23"
+}
