@@ -1530,5 +1530,21 @@
     "uploaded_at": "2026-12-22T05:21:25.606775+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "VepRL1xpyHg",
+    "script_hash": "518e7318f15356ea",
+    "built_script_hash": "c04c715efd0876e3",
+    "title": "Slow Reps vs Normal Reps: Does Tempo Matter?",
+    "topic": "Slow Reps Against Normal Tempo",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Slow reps may not build more muscle.",
+    "script_word_count": 63,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-23T05:20:12.384945+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
