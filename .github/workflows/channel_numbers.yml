@@ -1,0 +1,22 @@
+name: Channel numbers (read only)
+
+# The standing daily line for the FitFuel report: last Short's views, the
+# seven-video median, total subscribers. Dispatch-only, read-only, no upload.
+on:
+  workflow_dispatch:
+
+jobs:
+  numbers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python3 channel_numbers.py
