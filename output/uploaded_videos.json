@@ -1546,5 +1546,21 @@
     "uploaded_at": "2026-12-23T05:20:12.384945+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "bfjsyh5GDKM",
+    "script_hash": "3aae8206f18ed1ac",
+    "built_script_hash": "550c7b43f17529a8",
+    "title": "Foam Rolling: Does It Actually Help?",
+    "topic": "Foam Rolling Against Doing Nothing",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Foam rolling may not make you stronger.",
+    "script_word_count": 64,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-24T05:21:22.008383+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
