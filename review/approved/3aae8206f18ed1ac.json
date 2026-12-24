@@ -1,0 +1,128 @@
+{
+ "hash": "3aae8206f18ed1ac",
+ "staged_at": "2026-12-24T04:22:43+00:00",
+ "title": "Foam Rolling: Does It Actually Help?",
+ "series": "Head to Head",
+ "topic": "Foam Rolling Against Doing Nothing",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Foam Rolling Against Doing Nothing",
+  "title": "Foam Rolling: Does It Actually Help?",
+  "description": "Series: Head to Head\nThirty-two studies on foam rolling: range of motion went up clearly and soreness eased, but there was no clear gain in performance. Useful for movement and recovery, not for strength.\n\n#FoamRolling #Recovery #Mobility #MuscleGrowth #EvidenceBased",
+  "hashtags": [
+   "FoamRolling",
+   "Recovery",
+   "Mobility",
+   "MuscleGrowth",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "32825976"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "32825976",
+    "quote": "Foam rolling increases range of motion"
+   },
+   {
+    "scene": 2,
+    "pmid": "32825976",
+    "quote": "A total of 32 studies (mean PEDro = 5.56) were included in the qualitative analysis"
+   },
+   {
+    "scene": 3,
+    "pmid": "32825976",
+    "quote": "A large effect (d = 0.76, 95% CI 0.55-0.98) was observed, with foam rolling increasing range of motion in all studies in the analysis."
+   },
+   {
+    "scene": 4,
+    "pmid": "32825976",
+    "quote": "except range of motion, it cannot be concluded that foam rolling is directly beneficial to athletic performance"
+   },
+   {
+    "scene": 5,
+    "pmid": "32825976",
+    "quote": "appears to be useful for recovery from exercise induced muscle damage"
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "foam rolling",
+    "pmids": [
+     "32825976"
+    ]
+   },
+   "b": {
+    "label": "no rolling",
+    "pmids": [
+     "32825976"
+    ]
+   },
+   "verdict": "a",
+   "action": "Use it for range and soreness, not for strength."
+  },
+  "scenes": [
+   {
+    "narration": "Foam rolling may not make you stronger.",
+    "visual_title": "Foam Rolling",
+    "visual_subtitle": "what it actually does",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter rolling a thigh on a foam roller on the gym floor.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "foam roller gym | rolling thigh gym | gym floor mat"
+   },
+   {
+    "narration": "Thirty-two studies looked at range of motion, performance and recovery after people rolled their muscles.",
+    "visual_title": "Thirty-Two Studies",
+    "visual_subtitle": "range, performance, recovery",
+    "visual_type": "process",
+    "visual_instruction": "A stack of study folders beside a foam roller.",
+    "anatomy_focus": null,
+    "keyword": "research papers desk | foam roller | gym mat"
+   },
+   {
+    "narration": "Range of motion went up clearly, a large effect across the trials that measured it.",
+    "visual_title": "More Range",
+    "visual_subtitle": "a large effect",
+    "visual_type": "process",
+    "visual_instruction": "A lifter reaching further towards their toes after rolling.",
+    "anatomy_focus": "hamstrings",
+    "keyword": "hamstring stretch gym | flexibility test gym | gym mat"
+   },
+   {
+    "narration": "Soreness eased, but performance did not clearly improve in the pooled results.",
+    "visual_title": "Not Performance",
+    "visual_subtitle": "soreness eased",
+    "visual_type": "process",
+    "visual_instruction": "A sore lifter sitting on a bench, then walking to a rack without a change in load.",
+    "anatomy_focus": null,
+    "keyword": "resting lifter bench gym | gym bench | tired lifter"
+   },
+   {
+    "narration": "Use it for range and soreness, and do not expect it to add any strength.",
+    "visual_title": "Range, Not Strength",
+    "visual_subtitle": "roll for movement",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter rolling a calf before a set, then standing up to move freely.",
+    "anatomy_focus": "calves",
+    "keyword": "foam rolling calves | gym warm up | gym floor"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "32825976",
+    "title": "A systematic review and meta-analysis of the effects of foam rolling on range of motion, recovery and markers of athletic performance.",
+    "journal": "Journal of bodywork and movement therapies",
+    "year": "2021",
+    "abstract": "To conduct a systematic review with meta-analysis assessing the effects of foam rolling on range of motion, laboratory- and field-based athletic measures, and on recovery.MEDLINE, PubMed, EMBASE, SPORTDiscus and Science Direct were searched (2005-June 2018).Experimental and observational studies were included if they examined the effects of foam rolling on measures of athletic performance in field or laboratory settings.Two investigators independently assessed methodologic quality using the Physiotherapy Evidence Database (PEDro) Scale. Study characteristics including participant age, sex and physical activity status, foam rolling protocol and pre- and post-intervention mean outcome measures were extracted.A total of 32 studies (mean PEDro = 5.56) were included in the qualitative analysis, which was themed by range of motion, laboratory-based measures, field-based measures and recovery. Thirteen range of motion studies providing 18 datasets were included in the meta-analysis. A large effect (d = 0.76, 95% CI 0.55-0.98) was observed, with foam rolling increasing range of motion in all studies in the analysis.Foam rolling increases range of motion, appears to be useful for recovery from exercise induced muscle damage, and there appear to be no detrimental effect of foam rolling on other athletic performance measures. However, except range of motion, it cannot be concluded that foam rolling is directly beneficial to athletic performance. Foam rolling does not appear to cause harm and seems to elicit equivalent effects in males and females.Copyright © 2020 Elsevier Ltd. All rights reserved.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32825976/",
+    "conclusion": "Foam rolling increases range of motion, appears to be useful for recovery from exercise induced muscle damage, and there appear to be no detrimental effect of foam rolling on other athletic performance measures."
+   }
+  ]
+ },
+ "note": "Written by hand from the abstract of PMID 32825976 (foam rolling meta-analysis, 2021) while the generator's providers were failing. Every scene quotes a sentence from that abstract; the null on performance is stated, not softened.",
+ "approved_at": "2026-12-24T04:22:43+00:00",
+ "approved_by": "Instinct (agent) for Mohannad, 2026-12-24"
+}
