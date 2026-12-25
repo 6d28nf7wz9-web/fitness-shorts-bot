@@ -1,4 +1,4 @@
-"""Temporary read-only: per-day figures for the five overlay-test Shorts."""
+"""Temporary read-only: runtime and the retention curve for the overlay-test Shorts."""
 import json, os
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
@@ -6,8 +6,11 @@ from googleapiclient.discovery import build
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.readonly",
           "https://www.googleapis.com/auth/yt-analytics.readonly"]
-VIDS = ["QxbCQ65fBwo", "VoB7Hc_5vLA", "Tg37628toFU", "QHdXOWI1m3Q", "nbhgxitIC0g", "VepRL1xpyHg"]
-METRICS = "views,engagedViews,averageViewDuration,averageViewPercentage,subscribersGained,subscribersLost"
+VIDS = {"QxbCQ65fBwo": ("2026-12-18", "2026-12-19"),
+        "VoB7Hc_5vLA": ("2026-12-19", "2026-12-20"),
+        "QHdXOWI1m3Q": ("2026-12-20", "2026-12-21"),
+        "nbhgxitIC0g": ("2026-12-21", "2026-12-22"),
+        "VepRL1xpyHg": ("2026-12-22", "2026-12-23")}
 
 
 def main():
@@ -18,33 +21,27 @@ def main():
     c.refresh(Request())
     yt = build("youtube", "v3", credentials=c, cache_discovery=False)
     ya = build("youtubeAnalytics", "v2", credentials=c, cache_discovery=False)
-    out = {"videos": {}}
-    resp = yt.videos().list(part="snippet,statistics", id=",".join(VIDS)).execute()
+    out = {}
+    resp = yt.videos().list(part="snippet,contentDetails", id=",".join(VIDS)).execute()
     for it in resp.get("items", []):
-        out["videos"][it["id"]] = {"title": it["snippet"]["title"][:60],
-                                   "published": it["snippet"].get("publishedAt"),
-                                   "lifetime_views": int(it["statistics"].get("viewCount", 0))}
-    try:
-        r = ya.reports().query(ids="channel==MINE", startDate="2026-12-18", endDate="2026-12-25",
-                               metrics=METRICS, dimensions="day", sort="day").execute()
-        heads = [h["name"] for h in r.get("columnHeaders", [])]
-        out["channel_days"] = [dict(zip(heads, v)) for v in (r.get("rows") or [])]
-    except Exception as ex:  # noqa: BLE001
-        out["channel_days_error"] = str(ex)[:200]
-    for vid in VIDS:
-        row = {}
+        out[it["id"]] = {"title": it["snippet"]["title"][:55],
+                         "duration": it["contentDetails"].get("duration"),
+                         "published": it["snippet"].get("publishedAt")}
+    for vid, (s, e) in VIDS.items():
+        row = out.setdefault(vid, {})
         try:
-            r = ya.reports().query(ids="channel==MINE", startDate="2026-12-18", endDate="2026-12-25",
-                                   metrics=METRICS, dimensions="day", filters="video==%s" % vid,
-                                   sort="day").execute()
+            r = ya.reports().query(ids="channel==MINE", startDate=s, endDate=e, filters="video==%s" % vid,
+                                   metrics="audienceWatchRatio,relativeRetentionPerformance",
+                                   dimensions="elapsedVideoTimeRatio", sort="elapsedVideoTimeRatio").execute()
             heads = [h["name"] for h in r.get("columnHeaders", [])]
-            row["days"] = [dict(zip(heads, v)) for v in (r.get("rows") or [])]
+            rows = [dict(zip(heads, v)) for v in (r.get("rows") or [])]
+            row["n"] = len(rows)
+            row["points"] = [x for x in rows if round(float(x["elapsedVideoTimeRatio"]), 2) in (0.01, 0.05, 0.13, 0.25, 0.5, 1.0)]
         except Exception as ex:  # noqa: BLE001
-            row["days_error"] = str(ex)[:200]
-        out["videos"][vid].update(row)
-    print("OV_JSON_START")
+            row["error"] = str(ex)[:150]
+    print("OV2_JSON_START")
     print(json.dumps(out, indent=1))
-    print("OV_JSON_END")
+    print("OV2_JSON_END")
 
 
 if __name__ == "__main__":
