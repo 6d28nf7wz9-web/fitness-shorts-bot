@@ -25,7 +25,7 @@ def main():
                                    "published": it["snippet"].get("publishedAt"),
                                    "lifetime_views": int(it["statistics"].get("viewCount", 0))}
     try:
-        r = ya.reports().query(ids="channel==MINE", startDate="2026-12-19", endDate="2026-12-25",
+        r = ya.reports().query(ids="channel==MINE", startDate="2026-12-18", endDate="2026-12-25",
                                metrics=METRICS, dimensions="day", sort="day").execute()
         heads = [h["name"] for h in r.get("columnHeaders", [])]
         out["channel_days"] = [dict(zip(heads, v)) for v in (r.get("rows") or [])]
@@ -34,7 +34,7 @@ def main():
     for vid in VIDS:
         row = {}
         try:
-            r = ya.reports().query(ids="channel==MINE", startDate="2026-12-19", endDate="2026-12-25",
+            r = ya.reports().query(ids="channel==MINE", startDate="2026-12-18", endDate="2026-12-25",
                                    metrics=METRICS, dimensions="day", filters="video==%s" % vid,
                                    sort="day").execute()
             heads = [h["name"] for h in r.get("columnHeaders", [])]
