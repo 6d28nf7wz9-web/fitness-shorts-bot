@@ -59,11 +59,21 @@ class ComparisonRules(unittest.TestCase):
         problems = quality_check.comparison_problems(script)
         self.assertTrue(any("does not list in sources" in p for p in problems), problems)
 
-    def test_a_hook_that_does_not_ask_is_refused(self):
+    def test_a_hook_naming_a_stake_is_accepted(self):
+        # Owner's rule, 2026-12-12 and again 2026-12-15: the opening has to name a
+        # stake or a mistake. A question is no longer required, so a statement
+        # that carries the stake passes. This replaces the older
+        # "does not ask" rule, which was dropped when the owner changed it.
         script = side_script()
         script["scenes"][0]["narration"] = "Morning training is better for size."
         problems = quality_check.comparison_problems(script)
-        self.assertTrue(any("does not ask" in p for p in problems), problems)
+        self.assertFalse(any("stake" in p for p in problems), problems)
+
+    def test_a_hook_too_short_to_carry_a_stake_is_refused(self):
+        script = side_script()
+        script["scenes"][0]["narration"] = "Morning wins."
+        problems = quality_check.comparison_problems(script)
+        self.assertTrue(any("too short" in p for p in problems), problems)
 
     def test_a_script_that_is_not_a_comparison_is_refused(self):
         problems = quality_check.comparison_problems({"scenes": [{"narration": "x?"}]})
