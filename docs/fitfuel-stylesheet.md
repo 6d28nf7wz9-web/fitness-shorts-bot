@@ -86,3 +86,15 @@ Reject or flag a Short when any of these fail:
 - An audio gap longer than 0.4 s.
 - A comparison Short with no on-screen label for both sides.
 - Any end card or "follow" block in the final 2 s.
+
+## Length and payoff placement (owner's decision, 2026-12-25)
+
+Shorts run **15-18 seconds**, and the payoff has to land **before the 8-second
+mark**. The reason is the retention curves measured on 24-25 Dec: the opening
+holds (audienceWatchRatio 1.16 at 2 s, flat to about 4 s) and the loss is in the
+second half (0.76 at 7.5 s, 0.36 at the last frame). So the answer is stated in
+the first two scenes, inside roughly the first 23 spoken words, and the closing
+scene restates the verdict rather than delivering it for the first time.
+
+At the measured speaking rate of about 2.95 words per second, 15-18 s is 45-52
+spoken words. The overlays stay exactly as they are.

@@ -36,8 +36,13 @@ MAX_SHOT = 3.0                # FF-4: hard ceiling
 MAX_MEDIAN_SHOT = 2.0         # FF-4: median shot at or under 2 s
 MAX_AUDIO_GAP = 0.4           # FF-8: no audio gap longer than 0.4 s
 SPOKEN_BY = 0.5               # pre-upload check: spoken word in the first 0.5 s
-MIN_LENGTH = 20.0             # FF-1: 20-45 s for a single comparison
-MAX_LENGTH = 45.0
+# FF-1: the owner changed the target on 2026-12-25. Shorts run 15-18 s, and the
+# payoff has to land before the 8-second mark: the retention curves showed the
+# opening held (1.16 at 2 s, flat to ~4 s) and the drop came in the second half
+# (0.76 at 7.5 s, 0.36 at the last frame). The range is a target, not a safety
+# rule: a Short a second outside it is reported and still publishes.
+MIN_LENGTH = 15.0
+MAX_LENGTH = 18.0
 
 
 def _strip_tags(text):
