@@ -40,7 +40,7 @@ def main():
     subs = chan.get("subscriberCount", "hidden")
 
     print("CHANNEL NUMBERS: last \"%s\" %s views | %d-video median %s | subscribers %s" % (
-        (titles.get(last["video_id"]) or last.get("title") or "")[:40],
+        short_title(titles.get(last["video_id"]) or last.get("title") or ""),
         "unavailable" if last_views is None else last_views,
         len(counts),
         "unavailable" if median is None else (int(median) if float(median).is_integer() else median),
@@ -50,3 +50,12 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def short_title(title: str, limit: int = 40) -> str:
+    """Trim a long title at a word boundary so the daily line never cuts mid-word."""
+    title = str(title or "").strip()
+    if len(title) <= limit:
+        return title
+    cut = title[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
+    return (cut or title[:limit].rstrip()) + "..."
