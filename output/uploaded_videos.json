@@ -1562,5 +1562,21 @@
     "uploaded_at": "2026-12-24T05:21:22.008383+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "ctGYxtWsNzo",
+    "script_hash": "f9c85f11c8ec84d8",
+    "built_script_hash": "d62985c8b781a74b",
+    "title": "Blood Flow Restriction: Light Weights, Real Muscle?",
+    "topic": "Blood Flow Restriction Against Heavy Loads",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Light weights with a cuff can build muscle.",
+    "script_word_count": 64,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-25T05:21:14.920351+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
