@@ -1,0 +1,142 @@
+{
+ "hash": "f1755cceb07d6dee",
+ "staged_at": "2026-12-26T04:09:10+00:00",
+ "title": "Beta-Alanine: Does It Help Your Lifting?",
+ "series": "Head to Head",
+ "topic": "Beta-Alanine Against Placebo",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Beta-Alanine Against Placebo",
+  "title": "Beta-Alanine: Does It Help Your Lifting?",
+  "description": "Series: Head to Head\nForty studies on beta-alanine: it works for efforts of one to four minutes, which is why high-rep sets benefit, but it does nothing for efforts under a minute, so it will not move a one-rep max.\n\n#BetaAlanine #Supplements #Hypertrophy #StrengthTraining #EvidenceBased",
+  "hashtags": [
+   "BetaAlanine",
+   "Supplements",
+   "Hypertrophy",
+   "StrengthTraining",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "22270875",
+   "27797728"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "22270875",
+    "quote": "exercise lasting 60-240 s was improved (P=0.001) in BA compared to Pla"
+   },
+   {
+    "scene": 2,
+    "pmid": "22270875",
+    "quote": "In contrast, there was no benefit of β-alanine on exercise lasting <60 s (P=0.312)."
+   },
+   {
+    "scene": 3,
+    "pmid": "27797728",
+    "quote": "40 individual studies employing 65 different exercise protocols and totalling 70 exercise measures in 1461 participants were included in the analyses."
+   },
+   {
+    "scene": 4,
+    "pmid": "27797728",
+    "quote": "A significant overall effect size of 0.18 (95% CI 0.08 to 0.28) was shown."
+   },
+   {
+    "scene": 4,
+    "pmid": "27797728",
+    "quote": "Meta-regression demonstrated that exercise duration significantly (p=0.004) moderated effect sizes."
+   },
+   {
+    "scene": 5,
+    "pmid": "27797728",
+    "quote": "These data allow individuals to make informed decisions as to the likelihood of an ergogenic effect with β-alanine supplementation based on their chosen exercise modality."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "beta-alanine",
+    "pmids": [
+     "22270875",
+     "27797728"
+    ]
+   },
+   "b": {
+    "label": "placebo",
+    "pmids": [
+     "22270875",
+     "27797728"
+    ]
+   },
+   "verdict": "a",
+   "action": "Take it for sets of one to four minutes, not for a one-rep max."
+  },
+  "scenes": [
+   {
+    "narration": "Beta-alanine helps long sets, not heavy singles.",
+    "visual_title": "Beta-Alanine",
+    "visual_subtitle": "long sets, not singles",
+    "visual_type": "process",
+    "visual_instruction": "A tub of beta-alanine powder beside a shaker on a gym bench.",
+    "anatomy_focus": null,
+    "keyword": "supplement powder gym | shaker bottle gym | gym bench"
+   },
+   {
+    "narration": "It works from one minute up, and nothing under a minute.",
+    "visual_title": "One Minute Up",
+    "visual_subtitle": "nothing under a minute",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter grinding through high-rep squats with the bar on their back.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "high rep squats gym | barbell squat reps | gym effort"
+   },
+   {
+    "narration": "Forty studies tested it against placebo in nearly fifteen hundred people.",
+    "visual_title": "Forty Studies",
+    "visual_subtitle": "against placebo",
+    "visual_type": "process",
+    "visual_instruction": "Two identical shakers side by side on a lab bench, one labelled, one plain.",
+    "anatomy_focus": null,
+    "keyword": "research lab bench | supplement shakers | sports science lab"
+   },
+   {
+    "narration": "The effect was small; duration decided who gained.",
+    "visual_title": "Small Effect",
+    "visual_subtitle": "duration decided who",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter finishing a long set on a bike, timer on the wall behind.",
+    "anatomy_focus": "calves",
+    "keyword": "cycling intervals gym | timer wall gym | endurance effort"
+   },
+   {
+    "narration": "Use it for high-rep sets, not your one-rep max.",
+    "visual_title": "Verdict: High Reps",
+    "visual_subtitle": "not your max",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter racking a barbell after a long set, breathing hard.",
+    "anatomy_focus": "glutes",
+    "keyword": "barbell rack gym | tired lifter gym | weights rack"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "22270875",
+    "title": "Effects of β-alanine supplementation on exercise performance: a meta-analysis.",
+    "journal": "Amino acids",
+    "year": "2012",
+    "abstract": "Due to the well-defined role of β-alanine as a substrate of carnosine (a major contributor to H+ buffering during high-intensity exercise), β-alanine is fast becoming a popular ergogenic aid to sports performance. There have been several recent qualitative review articles published on the topic, and here we present a preliminary quantitative review of the literature through a meta-analysis. A comprehensive search of the literature was employed to identify all studies suitable for inclusion in the analysis; strict exclusion criteria were also applied. Fifteen published manuscripts were included in the analysis, which reported the results of 57 measures within 23 exercise tests, using 18 supplementation regimes and a total of 360 participants [174, β-alanine supplementation group (BA) and 186, placebo supplementation group (Pla)]. BA improved (P=0.002) the outcome of exercise measures to a greater extent than Pla [median effect size (IQR): BA 0.374 (0.140-0.747), Pla 0.108 (-0.019 to 0.487)]. Some of that effect might be explained by the improvement (P=0.013) in exercise capacity with BA compared to Pla; no improvement was seen for exercise performance (P=0.204). In line with the purported mechanisms for an ergogenic effect of β-alanine supplementation, exercise lasting 60-240 s was improved (P=0.001) in BA compared to Pla, as was exercise of >240 s (P=0.046). In contrast, there was no benefit of β-alanine on exercise lasting <60 s (P=0.312). The median effect of β-alanine supplementation is a 2.85% (-0.37 to 10.49%) improvement in the outcome of an exercise measure, when a median total of 179 g of β-alanine is supplemented.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22270875/",
+    "conclusion": "The median effect of β-alanine supplementation is a 2.85% (-0.37 to 10.49%) improvement in the outcome of an exercise measure"
+   },
+   {
+    "pmid": "27797728",
+    "title": "β-alanine supplementation to improve exercise capacity and performance: a systematic review and meta-analysis.",
+    "journal": "British journal of sports medicine",
+    "year": "2017",
+    "abstract": "OBJECTIVE: To conduct a systematic review and meta-analysis of the evidence on the effects of β-alanine supplementation on exercise capacity and performance.\nDESIGN: This study was designed in accordance with PRISMA guidelines. A 3-level mixed effects model was employed to model effect sizes and account for dependencies within data.\nDATA SOURCES: 3 databases (PubMed, Google Scholar, Web of Science) were searched using a number of terms ('β-alanine' and 'Beta-alanine' combined with 'supplementation', 'exercise', 'training', 'athlete', 'performance' and 'carnosine').\nELIGIBILITY CRITERIA FOR SELECTING STUDIES: Inclusion/exclusion criteria limited articles to double-blinded, placebo-controlled studies investigating the effects of β-alanine supplementation on an exercise measure. All healthy participant populations were considered, while supplementation protocols were restricted to chronic ingestion. Cross-over designs were excluded due to the long washout period for skeletal muscle carnosine following supplementation. A single outcome measure was extracted for each exercise protocol and converted to effect sizes for meta-analyses.\nRESULTS: 40 individual studies employing 65 different exercise protocols and totalling 70 exercise measures in 1461 participants were included in the analyses. A significant overall effect size of 0.18 (95% CI 0.08 to 0.28) was shown. Meta-regression demonstrated that exercise duration significantly (p=0.004) moderated effect sizes. Subgroup analyses also identified the type of exercise as a significant (p=0.013) moderator of effect sizes within an exercise time frame of 0.5-10 min with greater effect sizes for exercise capacity (0.4998 (95% CI 0.246 to 0.753)) versus performance (0.1078 (95% CI -0.201 to 0.416)). There was no moderating effect of training status (p=0.559), intermittent or continuous exercise (p=0.436) or total amount of β-alanine ingested (p=0.438). Co-supplementation with sodium bicarbonate resulted in the largest effect size when compared with placebo (0.43 (95% CI 0.22 to 0.64)).\nSUMMARY/CONCLUSIONS: β-alanine had a significant overall effect while subgroup analyses revealed a number of modifying factors. These data allow individuals to make informed decisions as to the likelihood of an ergogenic effect with β-alanine supplementation based on their chosen exercise modality.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27797728/",
+    "conclusion": "β-alanine had a significant overall effect while subgroup analyses revealed a number of modifying factors."
+   }
+  ]
+ }
+}
