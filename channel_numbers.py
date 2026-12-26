@@ -16,6 +16,15 @@ from googleapiclient.discovery import build
 SCOPES = ["https://www.googleapis.com/auth/youtube.readonly"]
 
 
+def short_title(title: str, limit: int = 40) -> str:
+    """Trim a long title at a word boundary so the daily line never cuts mid-word."""
+    title = str(title or "").strip()
+    if len(title) <= limit:
+        return title
+    cut = title[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
+    return (cut or title[:limit].rstrip()) + "..."
+
+
 def main():
     uploads = json.load(open("output/uploaded_videos.json", encoding="utf-8"))
     recent = uploads[-7:]
@@ -50,12 +59,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-def short_title(title: str, limit: int = 40) -> str:
-    """Trim a long title at a word boundary so the daily line never cuts mid-word."""
-    title = str(title or "").strip()
-    if len(title) <= limit:
-        return title
-    cut = title[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
-    return (cut or title[:limit].rstrip()) + "..."
