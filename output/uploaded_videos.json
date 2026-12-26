@@ -1578,5 +1578,21 @@
     "uploaded_at": "2026-12-25T05:21:14.920351+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "S_Gc_dz2Nuk",
+    "script_hash": "f1755cceb07d6dee",
+    "built_script_hash": "e96933fa233d2aac",
+    "title": "Beta-Alanine: Does It Help Your Lifting?",
+    "topic": "Beta-Alanine Against Placebo",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Beta-alanine helps long sets, not heavy singles.",
+    "script_word_count": 46,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-26T05:20:20.941830+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
