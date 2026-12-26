@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-26T14:20:46.874264+00:00",
+  "generated_at": "2026-12-26T19:03:44.014631+00:00",
   "data_through": "2026-12-24",
   "channel": {
     "identity_verified": true,
     "channel_id": "UC9t30aJ_9gSxrNaBhFvRnEg",
     "channel_title": "Fit Fuel",
     "subscribers": 10,
-    "total_channel_views_lifetime": 20704,
+    "total_channel_views_lifetime": 20724,
     "owner_provided_baseline_subscribers": 60,
     "subscriber_count_difference_vs_owner_baseline": -50
   },
