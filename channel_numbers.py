@@ -48,7 +48,7 @@ def main():
     chan = yt.channels().list(part="statistics", mine=True).execute()["items"][0]["statistics"]
     subs = chan.get("subscriberCount", "hidden")
 
-    print("CHANNEL NUMBERS: last \"%s\" %s views | %d-video median %s | subscribers %s" % (
+    print("CHANNEL NUMBERS: last \"%s\" %s views lifetime | %d-video lifetime median %s | subscribers %s" % (
         short_title(titles.get(last["video_id"]) or last.get("title") or ""),
         "unavailable" if last_views is None else last_views,
         len(counts),
