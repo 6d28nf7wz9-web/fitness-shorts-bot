@@ -1594,5 +1594,21 @@
     "uploaded_at": "2026-12-26T05:20:20.941830+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "2AD6d68ku-E",
+    "script_hash": "8c571652517c6e14",
+    "built_script_hash": "ecb095e968a147f2",
+    "title": "Beetroot Juice: Does It Help You Lift?",
+    "topic": "Beetroot Juice Against Nothing",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Beetroot juice has thin evidence for lifting.",
+    "script_word_count": 47,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-26T14:18:33.366904+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
