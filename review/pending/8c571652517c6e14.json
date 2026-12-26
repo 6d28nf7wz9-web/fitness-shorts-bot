@@ -1,0 +1,137 @@
+{
+ "hash": "8c571652517c6e14",
+ "staged_at": "2026-12-26T13:08:09+00:00",
+ "title": "Beetroot Juice: Does It Help You Lift?",
+ "series": "Head to Head",
+ "topic": "Beetroot Juice Against Nothing",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Beetroot Juice Against Nothing",
+  "title": "Beetroot Juice: Does It Help You Lift?",
+  "description": "Series: Head to Head\nTwo reviews on beetroot juice for lifting: only four weightlifting studies met the bar, four of ten resistance studies found any gain, and both reviews call the effect promising but unproven.\n\n#Beetroot #Nitrate #Supplements #StrengthTraining #EvidenceBased",
+  "hashtags": [
+   "Beetroot",
+   "Nitrate",
+   "Supplements",
+   "StrengthTraining",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "32722588",
+   "35055584"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "32722588",
+    "quote": "limited data are available to evaluate the ergogenic potential of NO3- supplementation during other exercise modalities"
+   },
+   {
+    "scene": 2,
+    "pmid": "35055584",
+    "quote": "4 of the 10 resistance-based exercise studies observed improvements to power and velocity of free-weight bench press"
+   },
+   {
+    "scene": 3,
+    "pmid": "32722588",
+    "quote": "Four articles fulfilling the inclusion criteria were identified."
+   },
+   {
+    "scene": 4,
+    "pmid": "32722588",
+    "quote": "Although these preliminary observations are encouraging, further research is required"
+   },
+   {
+    "scene": 5,
+    "pmid": "32722588",
+    "quote": "further research is required for the ergogenic potential of NO3- supplementation on weightlifting exercise performance to be determined."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "beetroot juice",
+    "pmids": [
+     "32722588",
+     "35055584"
+    ]
+   },
+   "b": {
+    "label": "no supplement",
+    "pmids": [
+     "32722588",
+     "35055584"
+    ]
+   },
+   "verdict": "not_enough_evidence",
+   "action": "Skip it for lifting until the evidence is better."
+  },
+  "scenes": [
+   {
+    "narration": "Beetroot juice has thin evidence for lifting.",
+    "visual_title": "Beetroot Juice",
+    "visual_subtitle": "thin evidence",
+    "visual_type": "process",
+    "visual_instruction": "A glass of dark red beetroot juice on a gym bench beside a barbell.",
+    "anatomy_focus": null,
+    "keyword": "beetroot juice glass | gym bench barbell | red drink"
+   },
+   {
+    "narration": "Of ten studies on heavy lifting, four found any gain.",
+    "visual_title": "Four of Ten",
+    "visual_subtitle": "any gain at all",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter pressing a barbell on a bench, plates loaded.",
+    "anatomy_focus": "pectorals",
+    "keyword": "bench press gym | barbell bench press | chest press"
+   },
+   {
+    "narration": "One review found only four weightlifting studies worth including at all.",
+    "visual_title": "Four Studies",
+    "visual_subtitle": "that met the bar",
+    "visual_type": "process",
+    "visual_instruction": "A short stack of papers on a desk next to a lab notebook.",
+    "anatomy_focus": null,
+    "keyword": "research papers desk | lab notebook | study documents"
+   },
+   {
+    "narration": "Both reviews call the effect promising, but not established.",
+    "visual_title": "Promising, Not Proven",
+    "visual_subtitle": "unproven",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter squatting with a loaded bar while a coach watches.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "squat coach gym | barbell squat | gym training"
+   },
+   {
+    "narration": "Do not buy it for your one-rep max just yet.",
+    "visual_title": "Verdict: Not Yet",
+    "visual_subtitle": "wait for evidence",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter standing beside a loaded barbell, arms folded, deciding.",
+    "anatomy_focus": "glutes",
+    "keyword": "barbell loaded gym | lifter thinking gym | weights floor"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "32722588",
+    "title": "Effects of Dietary Nitrate Supplementation on Weightlifting Exercise Performance in Healthy Adults: A Systematic Review.",
+    "journal": "Nutrients",
+    "year": "2020",
+    "abstract": "Dietary nitrate (NO3-) supplementation has been evidenced to induce an ergogenic effect in endurance and sprint-type exercise, which may be underpinned by enhanced muscle contractility and perfusion, particularly in type II muscle fibers. However, limited data are available to evaluate the ergogenic potential of NO3- supplementation during other exercise modalities that mandate type II fiber recruitment, such as weightlifting exercise (i.e., resistance exercise). In this systematic review, we examine the existing evidence basis for NO3- supplementation to improve muscular power, velocity of contraction, and muscular endurance during weightlifting exercise in healthy adults. We also discuss the potential mechanistic bases for any positive effects of NO3- supplementation on resistance exercise performance. Dialnet, Directory of Open Access Journals, Medline, Pubmed, Scielo, Scopus and SPORT Discus databases were searched for articles using the keywords: nitrate or beetroot and supplement or nut*r or diet and strength or \"resistance exercise\" or \"resistance training\" or \"muscular power\". Four articles fulfilling the inclusion criteria were identified. Two of the four studies indicated that NO3- supplementation could increase aspects of upper body weightlifting exercise (i.e., bench press) performance (increases in mean power/velocity of contraction/number of repetitions to failure), whereas another study observed an increase in the number of repetitions to failure during lower limb weightlifting exercise (i.e., back squat). Although these preliminary observations are encouraging, further research is required for the ergogenic potential of NO3- supplementation on weightlifting exercise performance to be determined.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32722588/",
+    "conclusion": "Although these preliminary observations are encouraging, further research is required for the ergogenic potential of NO3- supplementation on weightlifting exercise performance to be determined."
+   },
+   {
+    "pmid": "35055584",
+    "title": "The Effects of Dietary Nitrate Supplementation on Explosive Exercise Performance: A Systematic Review.",
+    "journal": "International journal of environmental research and public health",
+    "year": "2022",
+    "abstract": "Dietary nitrate supplementation is evidenced to induce physiological effects on skeletal muscle function in fast-twitch muscle fibers and may enhance high-intensity exercise performance. An important component of sport-specific skills is the ability to perform explosive movements; however, it is unclear if nitrate supplementation can impact explosive efforts. We examined the existing evidence to determine whether nitrate supplementation improves explosive efforts lasting ≤ 6 s. PubMed, Scopus and Directory of Open Access Journals (DOAJ) were searched for articles using the following search strategy: (nitrate OR nitrite OR beetroot) AND (supplement OR supplementation) AND (explosive OR power OR high intensity OR high-intensity OR sprint* OR \"athletic performance\"). Out of 810 studies, 18 were eligible according to inclusion criteria. Results showed that 4 of the 10 sprint-type studies observed improved sprint time, power output, and total work in cycling or running, whereas 4 of the 10 resistance-based exercise studies observed improvements to power and velocity of free-weight bench press as well as isokinetic knee extension and flexion at certain angular velocities. These results suggest that nitrate potentially improves explosive exercise performance, but further work is required to clarify the factors influencing the efficacy of nitrate in different exercise modalities.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35055584/",
+    "conclusion": "These results suggest that nitrate potentially improves explosive exercise performance, but further work is required to clarify the factors influencing the efficacy of nitrate in different exercise modalities."
+   }
+  ]
+ }
+}
