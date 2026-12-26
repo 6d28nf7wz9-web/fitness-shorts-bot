@@ -36,7 +36,11 @@ def main():
         body["snippet"]["tags"] = item["tags"]
     if item.get("defaultLanguage"):
         body["snippet"]["defaultLanguage"] = item["defaultLanguage"]
-    yt.videos().update(part="snippet", body=body).execute()
+    resp = yt.videos().update(part="snippet", body=body).execute()
+    print("UPDATE RESPONSE snippet keys:", sorted((resp.get("snippet") or {}).keys()))
+    print("UPDATE RESPONSE description:", (resp.get("snippet") or {}).get("description", "")[:120])
+    import time
+    time.sleep(5)
     after = yt.videos().list(part="snippet", id=VID).execute()["items"][0]["snippet"]
     print("AFTER:\n" + after.get("description", ""))
     print("TITLE:", after.get("title"))
