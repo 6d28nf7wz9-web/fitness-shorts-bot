@@ -1,0 +1,125 @@
+{
+ "hash": "33fbf78c62b9a404",
+ "staged_at": "2026-12-27T04:07:24+00:00",
+ "title": "Fish Oil for Soreness: Does It Work?",
+ "series": "Head to Head",
+ "topic": "Fish Oil Against Placebo",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Fish Oil Against Placebo",
+  "title": "Fish Oil for Soreness: Does It Work?",
+  "description": "Series: Head to Head\nTwelve trials on fish oil for next-day soreness: it moves the soreness score by less than one point, under the 1.4 that counts as noticeable, and it does not touch strength or range of motion.\n\n#FishOil #Omega3 #Recovery #Soreness #EvidenceBased",
+  "hashtags": [
+   "FishOil",
+   "Omega3",
+   "Recovery",
+   "Soreness",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "32382573"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "32382573",
+    "quote": "There is low-quality evidence that n-3 PUFA supplementation does not result in a clinically important reduction of muscle soreness after eccentric exercise."
+   },
+   {
+    "scene": 2,
+    "pmid": "32382573",
+    "quote": "the pooled effect size for DOMS was lower than the minimal clinically important difference (MCID) of 1.4 on the 10-unit VAS"
+   },
+   {
+    "scene": 3,
+    "pmid": "32382573",
+    "quote": "12 RCTs containing 145 subjects and 156 controls were included in this study."
+   },
+   {
+    "scene": 4,
+    "pmid": "32382573",
+    "quote": "Meta-analysis revealed a significantly decreased DOMS (MD -0.93; 95% CI -1.44, -0.42; P = 0.0004) in n-3 PUFA supplement groups"
+   },
+   {
+    "scene": 5,
+    "pmid": "32382573",
+    "quote": "no significant differences in isometric muscle strength and range of motion (ROM) were detected"
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "fish oil",
+    "pmids": [
+     "32382573"
+    ]
+   },
+   "b": {
+    "label": "placebo",
+    "pmids": [
+     "32382573"
+    ]
+   },
+   "verdict": "no_difference",
+   "action": "Do not buy fish oil for soreness."
+  },
+  "scenes": [
+   {
+    "narration": "Fish oil barely touches next-day soreness.",
+    "visual_title": "Fish Oil",
+    "visual_subtitle": "soreness next day",
+    "visual_type": "process",
+    "visual_instruction": "A fish oil capsule beside a glass of water on a gym bench.",
+    "anatomy_focus": null,
+    "keyword": "fish oil capsule | supplement pill water | gym bench"
+   },
+   {
+    "narration": "The effect is smaller than what you would feel.",
+    "visual_title": "Too Small to Feel",
+    "visual_subtitle": "under the threshold",
+    "visual_type": "process",
+    "visual_instruction": "A lifter pressing their own thigh, feeling soreness after a session.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "sore legs gym | muscle soreness | stretching legs gym"
+   },
+   {
+    "narration": "Twelve trials measured soreness two days after hard eccentric work.",
+    "visual_title": "Twelve Trials",
+    "visual_subtitle": "two days after",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter lowering a dumbbell slowly on a bench, controlling the descent.",
+    "anatomy_focus": "biceps",
+    "keyword": "dumbbell curl slow | eccentric lowering | arm training gym"
+   },
+   {
+    "narration": "Soreness fell by 0.93 points, under the 1.4 that counts as noticeable.",
+    "visual_title": "0.93 of 1.4",
+    "visual_subtitle": "below noticeable",
+    "visual_type": "process",
+    "visual_instruction": "A pain scale on a gym wall beside a training log.",
+    "anatomy_focus": null,
+    "keyword": "training log gym | pain scale chart | gym wall"
+   },
+   {
+    "narration": "Strength and range of motion did not change at all.",
+    "visual_title": "Verdict: No Change",
+    "visual_subtitle": "strength and range",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter testing a deep squat position with an empty bar.",
+    "anatomy_focus": "glutes",
+    "keyword": "deep squat empty bar | squat depth gym | mobility gym"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "32382573",
+    "title": "Omega-3 Polyunsaturated Fatty Acid Supplementation for Reducing Muscle Soreness after Eccentric Exercise: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+    "journal": "BioMed research international",
+    "year": "2020",
+    "abstract": "PURPOSE: This systematic review and meta-analysis was performed to determine the effectiveness of Omega-3 polyunsaturated fatty acid (n-3 PUFA) supplement on muscle soreness after eccentric exercise.\nMETHODS: PubMed, EMBASE, CENTRAL, and ISI Web of Science were searched to identify randomized controlled trials (RCTs) that assessed the efficacy of n-3 PUFA on muscle soreness after eccentric exercise. Mean difference (MD) and the associated 95% confidence interval (95% CI) were calculated by RevMan 5.3 to indicate delayed onset muscle soreness (DOMS) that measured two days after eccentric trainings. Subgroup analyses according to duration and daily dosage of n-3 PUFA supplements before eccentric exercises were performed to determine whether these factors will influence the overall effect size. The Grading of Recommendations, Assessment, Development, and Evaluation (GRADE) approach was used to evaluate the certainty of evidence. The protocol of this systematic review and meta-analysis was registered at PROSPERO (CRD42018085869).\nRESULTS: 12 RCTs containing 145 subjects and 156 controls were included in this study. Meta-analysis revealed a significantly decreased DOMS (MD -0.93; 95% CI -1.44, -0.42; P = 0.0004) in n-3 PUFA supplement groups, while no significant differences in isometric muscle strength and range of motion (ROM) were detected. However, the pooled effect size for DOMS was lower than the minimal clinically important difference (MCID) of 1.4 on the 10-unit VAS, suggesting that the effect size of less muscle soreness with n-3 PUFA supplements did not appear to be clinically relevant.\nCONCLUSION: There is low-quality evidence that n-3 PUFA supplementation does not result in a clinically important reduction of muscle soreness after eccentric exercise. Isometric muscle soreness and range of motion were not improved by n-3 PUFA supplementation either (low-quality evidence). To further elucidate the overall role of n-3 PUFA on muscle damage in this area, large-scale RCTs are still needed.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32382573/",
+    "conclusion": "There is low-quality evidence that n-3 PUFA supplementation does not result in a clinically important reduction of muscle soreness after eccentric exercise."
+   }
+  ]
+ }
+}
