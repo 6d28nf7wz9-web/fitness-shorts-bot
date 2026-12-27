@@ -25,6 +25,12 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
     "https://www.googleapis.com/auth/yt-analytics.readonly",
+    # videos.update and commentThreads.insert need this. google-auth sends the
+    # scope list on every refresh, so leaving it out here narrows the access
+    # token even when the refresh token was consented with it: that is why the
+    # pinned comment and the tracked-link description patch failed with
+    # "insufficient authentication scopes" on 12, 26 and 27 Dec.
+    "https://www.googleapis.com/auth/youtube.force-ssl",
 ]
 
 # Network-level failures that are safe to retry on a resumable upload.
