@@ -1626,5 +1626,21 @@
     "uploaded_at": "2026-12-27T05:19:54.456934+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "wLg17jPpxw8",
+    "script_hash": "7c6c7bef5dadb9ff",
+    "built_script_hash": "a5deaf6bbdd58abc",
+    "title": "Stretching vs Massage for Soreness",
+    "topic": "Massage Against Stretching",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Stretching does nothing for next-day soreness.",
+    "script_word_count": 45,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-28T05:20:33.097378+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
