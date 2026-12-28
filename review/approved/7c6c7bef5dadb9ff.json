@@ -1,0 +1,142 @@
+{
+ "hash": "7c6c7bef5dadb9ff",
+ "staged_at": "2026-12-28T04:27:33+00:00",
+ "title": "Stretching vs Massage for Soreness",
+ "series": "Head to Head",
+ "topic": "Massage Against Stretching",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Massage Against Stretching",
+  "title": "Stretching vs Massage for Soreness",
+  "description": "Series: Head to Head\nA Cochrane review of stretching and a 99-study review of recovery methods, read together: stretching moved next-day soreness by one point in a hundred, while massage was the strongest method tested, with compression and cold water close behind.\n\n#Stretching #Massage #Recovery #Soreness #EvidenceBased",
+  "hashtags": [
+   "Stretching",
+   "Massage",
+   "Recovery",
+   "Soreness",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "17943822",
+   "29755363"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "17943822",
+    "quote": "muscle stretching does not reduce delayed-onset muscle soreness in young healthy adults"
+   },
+   {
+    "scene": 2,
+    "pmid": "17943822",
+    "quote": "Post-exercise stretching reduced soreness one day after exercise by, on average, 1.0 points on a 100-point scale"
+   },
+   {
+    "scene": 3,
+    "pmid": "29755363",
+    "quote": "Overall, 99 studies were included."
+   },
+   {
+    "scene": 3,
+    "pmid": "29755363",
+    "quote": "Massage was found to be the most powerful technique for recovering from DOMS and fatigue."
+   },
+   {
+    "scene": 4,
+    "pmid": "29755363",
+    "quote": "Active recovery, massage, compression garments, immersion, contrast water therapy, and cryotherapy induced a small to large decrease"
+   },
+   {
+    "scene": 5,
+    "pmid": "29755363",
+    "quote": "Massage seems to be the most effective method for reducing DOMS and perceived fatigue."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "massage",
+    "pmids": [
+     "29755363"
+    ]
+   },
+   "b": {
+    "label": "stretching",
+    "pmids": [
+     "17943822"
+    ]
+   },
+   "verdict": "a",
+   "action": "Use massage or compression; skip the stretch."
+  },
+  "scenes": [
+   {
+    "narration": "Stretching does nothing for next-day soreness.",
+    "visual_title": "Stretching",
+    "visual_subtitle": "no effect on soreness",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter reaching for their toes on a gym mat after training.",
+    "anatomy_focus": "hamstrings",
+    "keyword": "hamstring stretch gym | stretching mat | toe touch stretch"
+   },
+   {
+    "narration": "Post-workout stretching moved soreness by one point in a hundred.",
+    "visual_title": "One Point in 100",
+    "visual_subtitle": "the size of the effect",
+    "visual_type": "process",
+    "visual_instruction": "A training log open on a bench with a pen beside it.",
+    "anatomy_focus": null,
+    "keyword": "training log gym | notebook pen | gym bench"
+   },
+   {
+    "narration": "Massage, by contrast, was the strongest recovery method in ninety-nine studies.",
+    "visual_title": "Ninety-Nine Studies",
+    "visual_subtitle": "massage came first",
+    "visual_type": "process",
+    "visual_instruction": "A therapist working on a lifter's shoulder on a massage table in a gym.",
+    "anatomy_focus": "deltoids",
+    "keyword": "sports massage | massage table | shoulder massage"
+   },
+   {
+    "narration": "Compression, cold water and easy movement each helped a little too.",
+    "visual_title": "Also Small Wins",
+    "visual_subtitle": "compression, cold, movement",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter in compression sleeves walking on a treadmill to cool down.",
+    "anatomy_focus": "calves",
+    "keyword": "compression sleeves gym | treadmill walk | cool down gym"
+   },
+   {
+    "narration": "Get a massage instead, not a stretch.",
+    "visual_title": "Verdict: Massage",
+    "visual_subtitle": "skip the stretch",
+    "visual_type": "process",
+    "visual_instruction": "A lifter lying face down on a massage table with a towel over their back.",
+    "anatomy_focus": null,
+    "keyword": "massage table gym | sports therapy | recovery session"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "17943822",
+    "title": "Stretching to prevent or reduce muscle soreness after exercise.",
+    "journal": "The Cochrane database of systematic reviews",
+    "year": "2007",
+    "abstract": "BACKGROUND: Many people stretch before or after (or both) engaging in athletic activity. Usually the purpose is to reduce risk of injury, reduce soreness after exercise, or enhance athletic performance.\nOBJECTIVES: The aim of this review was to determine effects of stretching before or after exercise on the development of post-exercise muscle soreness.\nSEARCH STRATEGY: We searched the Cochrane Bone, Joint and Muscle Trauma Group Specialised Register (to April 2006), the Cochrane Central Register of Controlled Trials (The Cochrane Library 2006, Issue 2), MEDLINE (1966 to May 2006), EMBASE (1988 to May 2006), CINAHL (1982 to May 2006), SPORTDiscus (1949 to May 2006), PEDro (to May 2006) and reference lists of articles.\nSELECTION CRITERIA: Eligible studies were randomised or quasi-randomised studies of any pre-or post-exercise stretching technique designed to prevent or treat delayed-onset muscle soreness (DOMS), provided the stretching was conducted soon before or soon after exercise. To be eligible studies must have assessed muscle soreness or tenderness.\nDATA COLLECTION AND ANALYSIS: Methodological quality of the studies was assessed using the Cochrane Bone, Joint and Muscle Trauma Group's methodological quality assessment tool. Estimates of effects of stretching were converted to a common 100-point scale. Outcomes were pooled in a fixed-effect meta-analysis.\nMAIN RESULTS: Of the 10 included studies, nine were carried out in laboratory settings using standardised exercise protocols and one involved post-exercise stretching in footballers. All participants were young healthy adults. Three studies examined the effects of stretching before exercise and seven studies investigated the effects of stretching after exercise. Two studies, both of stretching after exercise, involved repeated stretching sessions at intervals of greater than two hours. The duration of stretching applied in a single session ranged from 40 to 600 seconds. All studies were small (between 10 and 30 participants received the stretch condition) and of questionable quality. The effects of stretching reported in individual studies were very small and there was a high degree of consistency of results across studies. The pooled estimate showed that pre-exercise stretching reduced soreness one day after exercise by, on average, 0.5 points on a 100-point scale (95% CI -11.3 to 10.3; 3 studies). Post-exercise stretching reduced soreness one day after exercise by, on average, 1.0 points on a 100-point scale (95% CI -6.9 to 4.8; 4 studies). Similar effects were evident between half a day and three days after exercise.\nAUTHORS' CONCLUSIONS: The evidence derived from mainly laboratory-based studies of stretching indicate that muscle stretching does not reduce delayed-onset muscle soreness in young healthy adults.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17943822/",
+    "conclusion": "The evidence derived from mainly laboratory-based studies of stretching indicate that muscle stretching does not reduce delayed-onset muscle soreness in young healthy adults."
+   },
+   {
+    "pmid": "29755363",
+    "title": "An Evidence-Based Approach for Choosing Post-exercise Recovery Techniques to Reduce Markers of Muscle Damage, Soreness, Fatigue, and Inflammation: A Systematic Review With Meta-Analysis.",
+    "journal": "Frontiers in physiology",
+    "year": "2018",
+    "abstract": "Introduction: The aim of the present work was to perform a meta-analysis evaluating the impact of recovery techniques on delayed onset muscle soreness (DOMS), perceived fatigue, muscle damage, and inflammatory markers after physical exercise. Method: Three databases including PubMed, Embase, and Web-of-Science were searched using the following terms: (\"recovery\" or \"active recovery\" or \"cooling\" or \"massage\" or \"compression garment\" or \"electrostimulation\" or \"stretching\" or \"immersion\" or \"cryotherapy\") and (\"DOMS\" or \"perceived fatigue\" or \"CK\" or \"CRP\" or \"IL-6\") and (\"after exercise\" or \"post-exercise\") for randomized controlled trials, crossover trials, and repeated-measure studies. Overall, 99 studies were included. Results: Active recovery, massage, compression garments, immersion, contrast water therapy, and cryotherapy induced a small to large decrease (-2.26 < g < -0.40) in the magnitude of DOMS, while there was no change for the other methods. Massage was found to be the most powerful technique for recovering from DOMS and fatigue. In terms of muscle damage and inflammatory markers, we observed an overall moderate decrease in creatine kinase [SMD (95% CI) = -0.37 (-0.58 to -0.16), I2 = 40.15%] and overall small decreases in interleukin-6 [SMD (95% CI) = -0.36 (-0.60 to -0.12), I2 = 0%] and C-reactive protein [SMD (95% CI) = -0.38 (-0.59 to-0.14), I2 = 39%]. The most powerful techniques for reducing inflammation were massage and cold exposure. Conclusion: Massage seems to be the most effective method for reducing DOMS and perceived fatigue. Perceived fatigue can be effectively managed using compression techniques, such as compression garments, massage, or water immersion.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29755363/",
+    "conclusion": "Massage seems to be the most effective method for reducing DOMS and perceived fatigue."
+   }
+  ]
+ },
+ "approved_at": "2026-12-28T04:27:33+00:00",
+ "approved_by": "Instinct review gate (owns approval for FitFuel per 14 Dec instruction)"
+}
