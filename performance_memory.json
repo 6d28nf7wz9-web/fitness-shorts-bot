@@ -57,9 +57,9 @@
   "analytics": {
     "source": "YouTube Analytics API",
     "window_days": 28,
-    "period_start": "2026-11-28",
-    "period_end": "2026-12-25",
-    "last_sync": "2026-12-27T19:04:37.733004+00:00",
+    "period_start": "2026-11-29",
+    "period_end": "2026-12-26",
+    "last_sync": "2026-12-28T23:56:23.962136+00:00",
     "videos": {
       "I7NbOBQfCO8": {
         "views": 930,
@@ -71,9 +71,9 @@
         "shares": 0,
         "subscribers_gained": 1,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736864+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243186+00:00"
       },
       "aL5OXRvTAvg": {
         "views": 740,
@@ -85,9 +85,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736883+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243205+00:00"
       },
       "TfzYH60hAwk": {
         "views": 682,
@@ -99,9 +99,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736891+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243214+00:00"
       },
       "mLWO2xqjlL0": {
         "views": 567,
@@ -113,9 +113,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736895+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243220+00:00"
       },
       "E-tOYCoBUuU": {
         "views": 532,
@@ -127,9 +127,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736899+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243226+00:00"
       },
       "kRI15Ly7WnI": {
         "views": 532,
@@ -141,9 +141,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736902+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243231+00:00"
       },
       "M5UfBjNnaaI": {
         "views": 438,
@@ -155,9 +155,9 @@
         "shares": 0,
         "subscribers_gained": 1,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736906+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243237+00:00"
       },
       "Uz-36RU-BZ4": {
         "views": 263,
@@ -169,12 +169,12 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736910+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243246+00:00"
       },
       "VepRL1xpyHg": {
-        "views": 250,
+        "views": 253,
         "engaged_views": 46,
         "average_view_duration_seconds": 14.0,
         "average_view_percentage": 70.91,
@@ -183,26 +183,26 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736914+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243252+00:00"
       },
       "glYBUjmslQs": {
-        "views": 183,
-        "engaged_views": 36,
+        "views": 186,
+        "engaged_views": 37,
         "average_view_duration_seconds": 7.0,
-        "average_view_percentage": 38.25,
+        "average_view_percentage": 39.48,
         "likes": 1,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736917+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243258+00:00"
       },
       "nbhgxitIC0g": {
-        "views": 158,
+        "views": 159,
         "engaged_views": 33,
         "average_view_duration_seconds": 35.0,
         "average_view_percentage": 163.38,
@@ -211,9 +211,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736920+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243265+00:00"
       },
       "VoB7Hc_5vLA": {
         "views": 147,
@@ -225,9 +225,23 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736925+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243271+00:00"
+      },
+      "g405EgEt3Ng": {
+        "views": 144,
+        "engaged_views": 135,
+        "average_view_duration_seconds": 23.0,
+        "average_view_percentage": 14.6,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243276+00:00"
       },
       "QxbCQ65fBwo": {
         "views": 138,
@@ -239,37 +253,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736929+00:00"
-      },
-      "g405EgEt3Ng": {
-        "views": 130,
-        "engaged_views": 122,
-        "average_view_duration_seconds": 23.0,
-        "average_view_percentage": 14.79,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736932+00:00"
-      },
-      "H-ADlqpZvUs": {
-        "views": 127,
-        "engaged_views": 36,
-        "average_view_duration_seconds": 13.0,
-        "average_view_percentage": 62.45,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736937+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243281+00:00"
       },
       "QHdXOWI1m3Q": {
         "views": 121,
@@ -281,12 +267,26 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736940+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243286+00:00"
+      },
+      "2AD6d68ku-E": {
+        "views": 110,
+        "engaged_views": 20,
+        "average_view_duration_seconds": 12.0,
+        "average_view_percentage": 76.75,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243292+00:00"
       },
       "Tg37628toFU": {
-        "views": 104,
+        "views": 105,
         "engaged_views": 19,
         "average_view_duration_seconds": 14.0,
         "average_view_percentage": 69.02,
@@ -295,9 +295,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736943+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243297+00:00"
       },
       "iv4bfhqUIHc": {
         "views": 99,
@@ -309,9 +309,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736947+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243302+00:00"
       },
       "7ktbfeCAsfY": {
         "views": 96,
@@ -323,9 +323,23 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736951+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243307+00:00"
+      },
+      "H-ADlqpZvUs": {
+        "views": 85,
+        "engaged_views": 28,
+        "average_view_duration_seconds": 12.0,
+        "average_view_percentage": 57.97,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243314+00:00"
       },
       "sPZfurM5omA": {
         "views": 83,
@@ -337,9 +351,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736955+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243319+00:00"
       },
       "YlfPEmomnuw": {
         "views": 73,
@@ -351,9 +365,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736958+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243324+00:00"
       },
       "ohBjYlE-L2s": {
         "views": 70,
@@ -365,9 +379,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736963+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243333+00:00"
       },
       "p9Yj9QSQpGE": {
         "views": 69,
@@ -379,9 +393,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736967+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243340+00:00"
       },
       "RXRw3JjbZh4": {
         "views": 65,
@@ -393,23 +407,23 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736971+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243345+00:00"
       },
-      "YaqqHtfZr4E": {
-        "views": 65,
-        "engaged_views": 21,
+      "ctGYxtWsNzo": {
+        "views": 64,
+        "engaged_views": 10,
         "average_view_duration_seconds": 14.0,
-        "average_view_percentage": 70.43,
+        "average_view_percentage": 67.67,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736974+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243350+00:00"
       },
       "w-PfmOcR5lE": {
         "views": 64,
@@ -421,9 +435,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736978+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243356+00:00"
       },
       "f_aaze-l0z0": {
         "views": 63,
@@ -435,9 +449,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736982+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243361+00:00"
       },
       "6A9XhdAgjIY": {
         "views": 62,
@@ -449,9 +463,23 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736985+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243366+00:00"
+      },
+      "S_Gc_dz2Nuk": {
+        "views": 61,
+        "engaged_views": 8,
+        "average_view_duration_seconds": 9.0,
+        "average_view_percentage": 60.67,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243371+00:00"
       },
       "y8un1sWTdIc": {
         "views": 61,
@@ -463,23 +491,37 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736989+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243378+00:00"
       },
       "3903yJkrPQ4": {
-        "views": 54,
-        "engaged_views": 10,
-        "average_view_duration_seconds": 12.0,
-        "average_view_percentage": 60.85,
+        "views": 55,
+        "engaged_views": 11,
+        "average_view_duration_seconds": 11.0,
+        "average_view_percentage": 57.09,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736992+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243383+00:00"
+      },
+      "uQ6w9lNLWek": {
+        "views": 55,
+        "engaged_views": 23,
+        "average_view_duration_seconds": 12.0,
+        "average_view_percentage": 61.98,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 1,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243388+00:00"
       },
       "bfjsyh5GDKM": {
         "views": 53,
@@ -491,23 +533,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736995+00:00"
-      },
-      "uQ6w9lNLWek": {
-        "views": 53,
-        "engaged_views": 22,
-        "average_view_duration_seconds": 12.0,
-        "average_view_percentage": 60.48,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 1,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736998+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243393+00:00"
       },
       "r-oseit1OZ4": {
         "views": 50,
@@ -519,37 +547,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737003+00:00"
-      },
-      "5SKMAjZwJIg": {
-        "views": 47,
-        "engaged_views": 8,
-        "average_view_duration_seconds": 10.0,
-        "average_view_percentage": 53.23,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737006+00:00"
-      },
-      "ctGYxtWsNzo": {
-        "views": 47,
-        "engaged_views": 5,
-        "average_view_duration_seconds": 14.0,
-        "average_view_percentage": 66.87,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737011+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243398+00:00"
       },
       "hmIo96CJLIg": {
         "views": 46,
@@ -561,9 +561,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737014+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243403+00:00"
       },
       "oDW85A2uFEo": {
         "views": 46,
@@ -575,9 +575,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737017+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243407+00:00"
       },
       "9u2SF_jVfvI": {
         "views": 44,
@@ -589,9 +589,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737020+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243412+00:00"
       },
       "eCIr6LBx5Xo": {
         "views": 39,
@@ -603,37 +603,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737023+00:00"
-      },
-      "5vdysgu15iU": {
-        "views": 38,
-        "engaged_views": 4,
-        "average_view_duration_seconds": 9.0,
-        "average_view_percentage": 51.56,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737027+00:00"
-      },
-      "ZumXysCqlJw": {
-        "views": 37,
-        "engaged_views": 5,
-        "average_view_duration_seconds": 11.0,
-        "average_view_percentage": 47.0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737030+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243417+00:00"
       },
       "3-wFj_7QIlM": {
         "views": 35,
@@ -645,9 +617,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737034+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243422+00:00"
       },
       "v_pXdBkVtsg": {
         "views": 35,
@@ -659,9 +631,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737038+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243431+00:00"
       },
       "_4twhwMZB1I": {
         "views": 33,
@@ -673,9 +645,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737042+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243436+00:00"
       },
       "BdCdood1kdE": {
         "views": 32,
@@ -687,9 +659,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737045+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243441+00:00"
       },
       "8s10VJVo0L4": {
         "views": 29,
@@ -701,9 +673,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737049+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243447+00:00"
       },
       "VUPkYQaVZyk": {
         "views": 29,
@@ -715,9 +687,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737052+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243452+00:00"
       },
       "RwbuPJdNNnQ": {
         "views": 27,
@@ -729,9 +701,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737056+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243457+00:00"
       },
       "U3lXD-uh1po": {
         "views": 22,
@@ -743,23 +715,23 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737059+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243462+00:00"
       },
-      "W0Krc7uZAmE": {
+      "YaqqHtfZr4E": {
         "views": 20,
-        "engaged_views": 5,
-        "average_view_duration_seconds": 15.0,
-        "average_view_percentage": 40.88,
+        "engaged_views": 8,
+        "average_view_duration_seconds": 20.0,
+        "average_view_percentage": 101.66,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737062+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243467+00:00"
       },
       "UHTBuDUWvtQ": {
         "views": 19,
@@ -771,23 +743,23 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737066+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243472+00:00"
       },
-      "UxyI1Q6VQb4": {
+      "5vdysgu15iU": {
         "views": 17,
         "engaged_views": 2,
         "average_view_duration_seconds": 11.0,
-        "average_view_percentage": 61.58,
+        "average_view_percentage": 64.92,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737070+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243477+00:00"
       },
       "ydCBGcvWGpM": {
         "views": 17,
@@ -799,23 +771,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737075+00:00"
-      },
-      "-tHs8Wm0PDg": {
-        "views": 16,
-        "engaged_views": 6,
-        "average_view_duration_seconds": 15.0,
-        "average_view_percentage": 86.32,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737078+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243484+00:00"
       },
       "OvHILoJg9FQ": {
         "views": 15,
@@ -827,26 +785,54 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737081+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243489+00:00"
       },
-      "ZVEY0hZHmyQ": {
-        "views": 7,
-        "engaged_views": 3,
-        "average_view_duration_seconds": 9.0,
-        "average_view_percentage": 41.6,
+      "ZumXysCqlJw": {
+        "views": 9,
+        "engaged_views": 1,
+        "average_view_duration_seconds": 1.0,
+        "average_view_percentage": 7.92,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737085+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243494+00:00"
+      },
+      "pAqCB_0VlcU": {
+        "views": 8,
+        "engaged_views": 1,
+        "average_view_duration_seconds": 11.0,
+        "average_view_percentage": 64.82,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243499+00:00"
+      },
+      "5SKMAjZwJIg": {
+        "views": 7,
+        "engaged_views": 3,
+        "average_view_duration_seconds": 5.0,
+        "average_view_percentage": 28.17,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243505+00:00"
       },
       "hfpygls4hBM": {
-        "views": 7,
+        "views": 6,
         "engaged_views": 2,
         "average_view_duration_seconds": 6.0,
         "average_view_percentage": 24.02,
@@ -855,9 +841,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737088+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243510+00:00"
       },
       "lE-kWVPnOek": {
         "views": 6,
@@ -869,23 +855,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737091+00:00"
-      },
-      "m7P_H67-dr0": {
-        "views": 6,
-        "engaged_views": 0,
-        "average_view_duration_seconds": 0.0,
-        "average_view_percentage": 0.0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737095+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243517+00:00"
       },
       "370Yp-jf6y8": {
         "views": 5,
@@ -897,9 +869,23 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737098+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243522+00:00"
+      },
+      "-tHs8Wm0PDg": {
+        "views": 4,
+        "engaged_views": 2,
+        "average_view_duration_seconds": 9.0,
+        "average_view_percentage": 52.58,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243529+00:00"
       },
       "9zU1hgEFkI8": {
         "views": 4,
@@ -911,9 +897,37 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737101+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243534+00:00"
+      },
+      "ZVEY0hZHmyQ": {
+        "views": 4,
+        "engaged_views": 1,
+        "average_view_duration_seconds": 6.0,
+        "average_view_percentage": 31.2,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243541+00:00"
+      },
+      "GBcimEEQ8Xo": {
+        "views": 3,
+        "engaged_views": 1,
+        "average_view_duration_seconds": 11.0,
+        "average_view_percentage": 59.0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243546+00:00"
       },
       "IhiwWfUHVNU": {
         "views": 3,
@@ -925,11 +939,11 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737104+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243552+00:00"
       },
-      "rrJMEjqQrfs": {
+      "X6N2aPtpUeY": {
         "views": 3,
         "engaged_views": 0,
         "average_view_duration_seconds": 0.0,
@@ -939,51 +953,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737109+00:00"
-      },
-      "1j9qzQGiiTw": {
-        "views": 2,
-        "engaged_views": 1,
-        "average_view_duration_seconds": 33.0,
-        "average_view_percentage": 23.63,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737112+00:00"
-      },
-      "DEHptVl1MLE": {
-        "views": 2,
-        "engaged_views": 0,
-        "average_view_duration_seconds": 0.0,
-        "average_view_percentage": 0.0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737116+00:00"
-      },
-      "GBcimEEQ8Xo": {
-        "views": 2,
-        "engaged_views": 1,
-        "average_view_duration_seconds": 11.0,
-        "average_view_percentage": 59.0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737120+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243557+00:00"
       },
       "QUTxwSrtKFs": {
         "views": 2,
@@ -995,23 +967,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737123+00:00"
-      },
-      "X6N2aPtpUeY": {
-        "views": 2,
-        "engaged_views": 0,
-        "average_view_duration_seconds": 0.0,
-        "average_view_percentage": 0.0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737127+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243563+00:00"
       },
       "eKksvXiMhj4": {
         "views": 2,
@@ -1023,11 +981,11 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737131+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243568+00:00"
       },
-      "-nNx4pGWbUA": {
+      "1j9qzQGiiTw": {
         "views": 1,
         "engaged_views": 0,
         "average_view_duration_seconds": 0.0,
@@ -1037,9 +995,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737134+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243573+00:00"
       },
       "4gUGFp9UhF4": {
         "views": 1,
@@ -1051,9 +1009,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737138+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243578+00:00"
       },
       "61Aad3V0TG0": {
         "views": 1,
@@ -1065,9 +1023,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737167+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243583+00:00"
       },
       "Aq4HSc0G_98": {
         "views": 1,
@@ -1079,9 +1037,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737172+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243588+00:00"
       },
       "NhlGMZM2_og": {
         "views": 1,
@@ -1093,9 +1051,51 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737175+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243595+00:00"
+      },
+      "TrKZgwVg7eE": {
+        "views": 1,
+        "engaged_views": 0,
+        "average_view_duration_seconds": 0.0,
+        "average_view_percentage": 0.0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243600+00:00"
+      },
+      "UxyI1Q6VQb4": {
+        "views": 1,
+        "engaged_views": 0,
+        "average_view_duration_seconds": 0.0,
+        "average_view_percentage": 0.0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243607+00:00"
+      },
+      "W0Krc7uZAmE": {
+        "views": 1,
+        "engaged_views": 0,
+        "average_view_duration_seconds": 0.0,
+        "average_view_percentage": 0.0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243612+00:00"
       },
       "gHl9vWJiinI": {
         "views": 1,
@@ -1107,9 +1107,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737178+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243632+00:00"
       },
       "hOnsuQF6BP8": {
         "views": 1,
@@ -1121,9 +1121,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737181+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243638+00:00"
       },
       "jAMNg9p2-Xs": {
         "views": 1,
@@ -1135,9 +1135,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737185+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243643+00:00"
       },
       "tJBzHcTT_Lc": {
         "views": 1,
@@ -1149,9 +1149,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737188+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243648+00:00"
       },
       "XwcpIJM1eqU": {
         "views": 0,
@@ -1163,9 +1163,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737191+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243653+00:00"
       }
     }
   },
@@ -1205,9 +1205,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737178+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243632+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 445,
@@ -1294,9 +1294,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737172+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243588+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 205,
@@ -1437,9 +1437,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737091+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243517+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 48,
@@ -1589,9 +1589,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737188+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243648+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 11,
@@ -1795,9 +1795,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737175+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243595+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 183,
@@ -2064,7 +2064,7 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 2,
+        "views": 3,
         "engaged_views": 0,
         "average_view_duration_seconds": 0.0,
         "average_view_percentage": 0.0,
@@ -2073,9 +2073,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737127+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243557+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 10,
@@ -2221,20 +2221,6 @@
       "uploaded_at": "2026-11-21T06:10:22.905938+00:00",
       "privacy": "public",
       "status": "uploaded",
-      "analytics": {
-        "views": 2,
-        "engaged_views": 0,
-        "average_view_duration_seconds": 0.0,
-        "average_view_percentage": 0.0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737116+00:00"
-      },
       "first_week_analytics": {
         "views_first_7_days": 11,
         "engaged_views_first_7_days": 3,
@@ -2331,20 +2317,6 @@
       "uploaded_at": "2026-11-23T16:08:25.380334+00:00",
       "privacy": "public",
       "status": "uploaded",
-      "analytics": {
-        "views": 3,
-        "engaged_views": 0,
-        "average_view_duration_seconds": 0.0,
-        "average_view_percentage": 0.0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737109+00:00"
-      },
       "first_week_analytics": {
         "views_first_7_days": 19,
         "engaged_views_first_7_days": 0,
@@ -2417,20 +2389,6 @@
       "uploaded_at": "2026-11-24T15:59:00.086252+00:00",
       "privacy": "public",
       "status": "uploaded",
-      "analytics": {
-        "views": 1,
-        "engaged_views": 0,
-        "average_view_duration_seconds": 0.0,
-        "average_view_percentage": 0.0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737134+00:00"
-      },
       "first_week_analytics": {
         "views_first_7_days": 33,
         "engaged_views_first_7_days": 4,
@@ -2456,7 +2414,7 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 2,
+        "views": 3,
         "engaged_views": 1,
         "average_view_duration_seconds": 11.0,
         "average_view_percentage": 59.0,
@@ -2465,9 +2423,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737120+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243546+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 27,
@@ -2493,6 +2451,20 @@
       "uploaded_at": "2026-11-25T01:30:41.515239+00:00",
       "privacy": "public",
       "status": "uploaded",
+      "analytics": {
+        "views": 1,
+        "engaged_views": 0,
+        "average_view_duration_seconds": 0.0,
+        "average_view_percentage": 0.0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243600+00:00"
+      },
       "first_week_analytics": {
         "views_first_7_days": 80,
         "engaged_views_first_7_days": 10,
@@ -2542,18 +2514,18 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 7,
-        "engaged_views": 3,
-        "average_view_duration_seconds": 9.0,
-        "average_view_percentage": 41.6,
+        "views": 4,
+        "engaged_views": 1,
+        "average_view_duration_seconds": 6.0,
+        "average_view_percentage": 31.2,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737085+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243541+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 36,
@@ -2579,20 +2551,6 @@
       "uploaded_at": "2026-11-26T20:14:36.198138+00:00",
       "privacy": "public",
       "status": "uploaded",
-      "analytics": {
-        "views": 6,
-        "engaged_views": 0,
-        "average_view_duration_seconds": 0.0,
-        "average_view_percentage": 0.0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737095+00:00"
-      },
       "first_week_analytics": {
         "views_first_7_days": 28,
         "engaged_views_first_7_days": 3,
@@ -2618,18 +2576,18 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 16,
-        "engaged_views": 6,
-        "average_view_duration_seconds": 15.0,
-        "average_view_percentage": 86.32,
+        "views": 4,
+        "engaged_views": 2,
+        "average_view_duration_seconds": 9.0,
+        "average_view_percentage": 52.58,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737078+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243529+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 40,
@@ -2656,18 +2614,18 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 65,
-        "engaged_views": 21,
-        "average_view_duration_seconds": 14.0,
-        "average_view_percentage": 70.43,
+        "views": 20,
+        "engaged_views": 8,
+        "average_view_duration_seconds": 20.0,
+        "average_view_percentage": 101.66,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736974+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243467+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 149,
@@ -2694,18 +2652,18 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 37,
-        "engaged_views": 5,
-        "average_view_duration_seconds": 11.0,
-        "average_view_percentage": 47.0,
+        "views": 9,
+        "engaged_views": 1,
+        "average_view_duration_seconds": 1.0,
+        "average_view_percentage": 7.92,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737030+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243494+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 76,
@@ -2732,18 +2690,18 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 17,
-        "engaged_views": 2,
-        "average_view_duration_seconds": 11.0,
-        "average_view_percentage": 61.58,
+        "views": 1,
+        "engaged_views": 0,
+        "average_view_duration_seconds": 0.0,
+        "average_view_percentage": 0.0,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737070+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243607+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 17,
@@ -2770,18 +2728,18 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 47,
-        "engaged_views": 8,
-        "average_view_duration_seconds": 10.0,
-        "average_view_percentage": 53.23,
+        "views": 7,
+        "engaged_views": 3,
+        "average_view_duration_seconds": 5.0,
+        "average_view_percentage": 28.17,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737006+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243505+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 47,
@@ -2808,18 +2766,18 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 38,
-        "engaged_views": 4,
-        "average_view_duration_seconds": 9.0,
-        "average_view_percentage": 51.56,
+        "views": 17,
+        "engaged_views": 2,
+        "average_view_duration_seconds": 11.0,
+        "average_view_percentage": 64.92,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737027+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243477+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 37,
@@ -2846,18 +2804,18 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 127,
-        "engaged_views": 36,
-        "average_view_duration_seconds": 13.0,
-        "average_view_percentage": 62.45,
+        "views": 85,
+        "engaged_views": 28,
+        "average_view_duration_seconds": 12.0,
+        "average_view_percentage": 57.97,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736937+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243314+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 127,
@@ -2893,9 +2851,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737038+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243431+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 35,
@@ -2931,9 +2889,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737023+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243417+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 38,
@@ -2969,9 +2927,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736963+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243333+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 69,
@@ -3007,9 +2965,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737049+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243447+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 29,
@@ -3045,9 +3003,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737020+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243412+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 44,
@@ -3083,9 +3041,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736958+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243324+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 57,
@@ -3121,9 +3079,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736902+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243231+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 531,
@@ -3150,18 +3108,18 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 53,
-        "engaged_views": 22,
+        "views": 55,
+        "engaged_views": 23,
         "average_view_duration_seconds": 12.0,
-        "average_view_percentage": 60.48,
+        "average_view_percentage": 61.98,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 1,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736998+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243388+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 41,
@@ -3188,18 +3146,18 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 183,
-        "engaged_views": 36,
+        "views": 186,
+        "engaged_views": 37,
         "average_view_duration_seconds": 7.0,
-        "average_view_percentage": 38.25,
+        "average_view_percentage": 39.48,
         "likes": 1,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736917+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243258+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 183,
@@ -3235,9 +3193,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736967+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243340+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 69,
@@ -3273,9 +3231,9 @@
         "shares": 0,
         "subscribers_gained": 1,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736906+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243237+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 386,
@@ -3311,9 +3269,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736899+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243226+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 530,
@@ -3349,9 +3307,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736891+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243214+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 682,
@@ -3387,9 +3345,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736895+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243220+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 567,
@@ -3425,9 +3383,9 @@
         "shares": 0,
         "subscribers_gained": 1,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736864+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243186+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 820,
@@ -3559,9 +3517,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736947+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243302+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 99,
@@ -3597,9 +3555,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736989+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243378+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 60,
@@ -3635,9 +3593,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737045+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243441+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 32,
@@ -3673,9 +3631,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737003+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243398+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 49,
@@ -3711,9 +3669,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736955+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243319+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 78,
@@ -3749,9 +3707,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736982+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243361+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 63,
@@ -3787,9 +3745,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737014+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243403+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 34,
@@ -3881,9 +3839,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737059+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243462+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 19,
@@ -3919,9 +3877,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737098+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243522+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 5,
@@ -3960,9 +3918,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737066+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243472+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 16,
@@ -4001,9 +3959,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737075+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243484+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 17,
@@ -4041,9 +3999,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737042+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243436+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 33,
@@ -4081,9 +4039,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737081+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243489+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 15,
@@ -4121,9 +4079,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737034+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243422+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 32,
@@ -4161,9 +4119,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737056+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243457+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 27,
@@ -4192,18 +4150,18 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 54,
-        "engaged_views": 10,
-        "average_view_duration_seconds": 12.0,
-        "average_view_percentage": 60.85,
+        "views": 55,
+        "engaged_views": 11,
+        "average_view_duration_seconds": 11.0,
+        "average_view_percentage": 57.09,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736992+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243383+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 53,
@@ -4241,9 +4199,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736978+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243356+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 62,
@@ -4281,9 +4239,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736951+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243307+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 63,
@@ -4321,9 +4279,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736971+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243345+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 65,
@@ -4361,9 +4319,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737052+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243452+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 23,
@@ -4401,9 +4359,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736985+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243366+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 56,
@@ -4441,9 +4399,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736910+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243246+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 209,
@@ -4481,9 +4439,9 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736929+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243281+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 114,
@@ -4521,19 +4479,19 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736925+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243271+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 118,
         "engaged_views_first_7_days": 17,
         "average_view_percentage_first_7_days": 90.86,
         "average_view_duration_seconds_first_7_days": 13.0,
-        "days_since_upload_in_report": 6,
-        "first_7_days_complete": false,
+        "days_since_upload_in_report": 7,
+        "first_7_days_complete": true,
         "period_start": "2026-12-20",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       }
     },
     {
@@ -4552,7 +4510,7 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 104,
+        "views": 105,
         "engaged_views": 19,
         "average_view_duration_seconds": 14.0,
         "average_view_percentage": 69.02,
@@ -4561,19 +4519,19 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736943+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243297+00:00"
       },
       "first_week_analytics": {
-        "views_first_7_days": 104,
+        "views_first_7_days": 105,
         "engaged_views_first_7_days": 19,
-        "average_view_percentage_first_7_days": 67.98,
-        "average_view_duration_seconds_first_7_days": 13.97,
-        "days_since_upload_in_report": 6,
-        "first_7_days_complete": false,
+        "average_view_percentage_first_7_days": 67.34,
+        "average_view_duration_seconds_first_7_days": 13.84,
+        "days_since_upload_in_report": 7,
+        "first_7_days_complete": true,
         "period_start": "2026-12-20",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       }
     },
     {
@@ -4601,19 +4559,19 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736940+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243286+00:00"
       },
       "first_week_analytics": {
         "views_first_7_days": 81,
         "engaged_views_first_7_days": 6,
         "average_view_percentage_first_7_days": 68.15,
         "average_view_duration_seconds_first_7_days": 12.96,
-        "days_since_upload_in_report": 5,
+        "days_since_upload_in_report": 6,
         "first_7_days_complete": false,
         "period_start": "2026-12-21",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       }
     },
     {
@@ -4632,7 +4590,7 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 158,
+        "views": 159,
         "engaged_views": 33,
         "average_view_duration_seconds": 35.0,
         "average_view_percentage": 163.38,
@@ -4641,19 +4599,19 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736920+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243265+00:00"
       },
       "first_week_analytics": {
-        "views_first_7_days": 127,
+        "views_first_7_days": 128,
         "engaged_views_first_7_days": 24,
-        "average_view_percentage_first_7_days": 146.48,
-        "average_view_duration_seconds_first_7_days": 31.83,
-        "days_since_upload_in_report": 4,
+        "average_view_percentage_first_7_days": 145.33,
+        "average_view_duration_seconds_first_7_days": 31.58,
+        "days_since_upload_in_report": 5,
         "first_7_days_complete": false,
         "period_start": "2026-12-22",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       }
     },
     {
@@ -4672,7 +4630,7 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 250,
+        "views": 253,
         "engaged_views": 46,
         "average_view_duration_seconds": 14.0,
         "average_view_percentage": 70.91,
@@ -4681,19 +4639,19 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736914+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243252+00:00"
       },
       "first_week_analytics": {
-        "views_first_7_days": 206,
+        "views_first_7_days": 209,
         "engaged_views_first_7_days": 35,
-        "average_view_percentage_first_7_days": 74.4,
-        "average_view_duration_seconds_first_7_days": 14.36,
-        "days_since_upload_in_report": 3,
+        "average_view_percentage_first_7_days": 74.08,
+        "average_view_duration_seconds_first_7_days": 14.3,
+        "days_since_upload_in_report": 4,
         "first_7_days_complete": false,
         "period_start": "2026-12-23",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       }
     },
     {
@@ -4721,19 +4679,19 @@
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.736995+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243393+00:00"
       },
       "first_week_analytics": {
-        "views_first_7_days": 27,
+        "views_first_7_days": 28,
         "engaged_views_first_7_days": 2,
-        "average_view_percentage_first_7_days": 62.58,
-        "average_view_duration_seconds_first_7_days": 13.0,
-        "days_since_upload_in_report": 2,
+        "average_view_percentage_first_7_days": 60.35,
+        "average_view_duration_seconds_first_7_days": 12.54,
+        "days_since_upload_in_report": 3,
         "first_7_days_complete": false,
         "period_start": "2026-12-24",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       }
     },
     {
@@ -4752,28 +4710,28 @@
       "privacy": "public",
       "status": "uploaded",
       "analytics": {
-        "views": 47,
-        "engaged_views": 5,
+        "views": 64,
+        "engaged_views": 10,
         "average_view_duration_seconds": 14.0,
-        "average_view_percentage": 66.87,
+        "average_view_percentage": 67.67,
         "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
-        "period_start": "2026-11-28",
-        "period_end": "2026-12-25",
-        "synced_at": "2026-12-27T19:04:27.737011+00:00"
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243350+00:00"
       },
       "first_week_analytics": {
-        "views_first_7_days": 0,
-        "engaged_views_first_7_days": 0,
-        "average_view_percentage_first_7_days": 0,
-        "average_view_duration_seconds_first_7_days": 0,
-        "days_since_upload_in_report": 1,
+        "views_first_7_days": 19,
+        "engaged_views_first_7_days": 5,
+        "average_view_percentage_first_7_days": 77.18,
+        "average_view_duration_seconds_first_7_days": 16.32,
+        "days_since_upload_in_report": 2,
         "first_7_days_complete": false,
         "period_start": "2026-12-25",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       }
     },
     {
@@ -4790,7 +4748,31 @@
       "scene_count": 5,
       "uploaded_at": "2026-12-26T05:20:20.941830+00:00",
       "privacy": "public",
-      "status": "uploaded"
+      "status": "uploaded",
+      "analytics": {
+        "views": 61,
+        "engaged_views": 8,
+        "average_view_duration_seconds": 9.0,
+        "average_view_percentage": 60.67,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243371+00:00"
+      },
+      "first_week_analytics": {
+        "views_first_7_days": 40,
+        "engaged_views_first_7_days": 5,
+        "average_view_percentage_first_7_days": 51.4,
+        "average_view_duration_seconds_first_7_days": 8.0,
+        "days_since_upload_in_report": 1,
+        "first_7_days_complete": false,
+        "period_start": "2026-12-26",
+        "period_end": "2026-12-26"
+      }
     },
     {
       "video_id": "2AD6d68ku-E",
@@ -4806,7 +4788,31 @@
       "scene_count": 5,
       "uploaded_at": "2026-12-26T14:18:33.366904+00:00",
       "privacy": "public",
-      "status": "uploaded"
+      "status": "uploaded",
+      "analytics": {
+        "views": 110,
+        "engaged_views": 20,
+        "average_view_duration_seconds": 12.0,
+        "average_view_percentage": 76.75,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243292+00:00"
+      },
+      "first_week_analytics": {
+        "views_first_7_days": 110,
+        "engaged_views_first_7_days": 20,
+        "average_view_percentage_first_7_days": 76.75,
+        "average_view_duration_seconds_first_7_days": 12.0,
+        "days_since_upload_in_report": 1,
+        "first_7_days_complete": false,
+        "period_start": "2026-12-26",
+        "period_end": "2026-12-26"
+      }
     },
     {
       "video_id": "pAqCB_0VlcU",
@@ -4822,6 +4828,36 @@
       "scene_count": 5,
       "uploaded_at": "2026-12-27T05:19:54.456934+00:00",
       "privacy": "public",
+      "status": "uploaded",
+      "analytics": {
+        "views": 8,
+        "engaged_views": 1,
+        "average_view_duration_seconds": 11.0,
+        "average_view_percentage": 64.82,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "period_start": "2026-11-29",
+        "period_end": "2026-12-26",
+        "synced_at": "2026-12-28T23:56:13.243499+00:00"
+      }
+    },
+    {
+      "video_id": "wLg17jPpxw8",
+      "script_hash": "7c6c7bef5dadb9ff",
+      "built_script_hash": "a5deaf6bbdd58abc",
+      "title": "Stretching vs Massage for Soreness",
+      "topic": "Massage Against Stretching",
+      "series": "Head to Head",
+      "episode_number": null,
+      "episode_topic": "",
+      "hook": "Stretching does nothing for next-day soreness.",
+      "script_word_count": 45,
+      "scene_count": 5,
+      "uploaded_at": "2026-12-28T05:20:33.097378+00:00",
+      "privacy": "public",
       "status": "uploaded"
     }
   ],
@@ -4829,9 +4865,9 @@
     {
       "topic": "Creatine Added to Resistance Training",
       "videos": 1,
-      "total_views": 158,
+      "total_views": 159,
       "total_engaged_views": 33,
-      "avg_views_per_video": 158,
+      "avg_views_per_video": 159,
       "avg_engaged_views_per_video": 33,
       "avg_view_percentage": 163.38,
       "avg_view_duration_seconds": 35.0,
@@ -4846,6 +4882,17 @@
       "avg_engaged_views_per_video": 4,
       "avg_view_percentage": 137.53,
       "avg_view_duration_seconds": 23.0,
+      "sample_note": "Small sample; descriptive only, not causal."
+    },
+    {
+      "topic": "Genetics Slowing Muscle Gains",
+      "videos": 1,
+      "total_views": 20,
+      "total_engaged_views": 8,
+      "avg_views_per_video": 20,
+      "avg_engaged_views_per_video": 8,
+      "avg_view_percentage": 101.66,
+      "avg_view_duration_seconds": 20.0,
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
@@ -4868,17 +4915,6 @@
       "avg_engaged_views_per_video": 162,
       "avg_view_percentage": 88.58,
       "avg_view_duration_seconds": 18.0,
-      "sample_note": "Small sample; descriptive only, not causal."
-    },
-    {
-      "topic": "High Reps Versus Low Reps",
-      "videos": 1,
-      "total_views": 16,
-      "total_engaged_views": 6,
-      "avg_views_per_video": 16,
-      "avg_engaged_views_per_video": 6,
-      "avg_view_percentage": 86.32,
-      "avg_view_duration_seconds": 15.0,
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
@@ -4970,6 +5006,17 @@
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
+      "topic": "Beetroot Juice Against Nothing",
+      "videos": 1,
+      "total_views": 110,
+      "total_engaged_views": 20,
+      "avg_views_per_video": 110,
+      "avg_engaged_views_per_video": 20,
+      "avg_view_percentage": 76.75,
+      "avg_view_duration_seconds": 12.0,
+      "sample_note": "Small sample; descriptive only, not causal."
+    },
+    {
       "topic": "Free Weights Against Machines",
       "videos": 1,
       "total_views": 27,
@@ -5016,31 +5063,20 @@
     {
       "topic": "Slow Reps Against Normal Tempo",
       "videos": 1,
-      "total_views": 250,
+      "total_views": 253,
       "total_engaged_views": 46,
-      "avg_views_per_video": 250,
+      "avg_views_per_video": 253,
       "avg_engaged_views_per_video": 46,
       "avg_view_percentage": 70.91,
       "avg_view_duration_seconds": 14.0,
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
-      "topic": "Genetics Slowing Muscle Gains",
-      "videos": 1,
-      "total_views": 65,
-      "total_engaged_views": 21,
-      "avg_views_per_video": 65,
-      "avg_engaged_views_per_video": 21,
-      "avg_view_percentage": 70.43,
-      "avg_view_duration_seconds": 14.0,
-      "sample_note": "Small sample; descriptive only, not causal."
-    },
-    {
       "topic": "Rest-Pause Against Traditional Sets",
       "videos": 1,
-      "total_views": 104,
+      "total_views": 105,
       "total_engaged_views": 19,
-      "avg_views_per_video": 104,
+      "avg_views_per_video": 105,
       "avg_engaged_views_per_video": 19,
       "avg_view_percentage": 69.02,
       "avg_view_duration_seconds": 14.0,
@@ -5049,12 +5085,34 @@
     {
       "topic": "Blood Flow Restriction Against Heavy Loads",
       "videos": 1,
-      "total_views": 47,
-      "total_engaged_views": 5,
-      "avg_views_per_video": 47,
-      "avg_engaged_views_per_video": 5,
-      "avg_view_percentage": 66.87,
+      "total_views": 64,
+      "total_engaged_views": 10,
+      "avg_views_per_video": 64,
+      "avg_engaged_views_per_video": 10,
+      "avg_view_percentage": 67.67,
       "avg_view_duration_seconds": 14.0,
+      "sample_note": "Small sample; descriptive only, not causal."
+    },
+    {
+      "topic": "Evaluate fitness claims without bodies",
+      "videos": 1,
+      "total_views": 17,
+      "total_engaged_views": 2,
+      "avg_views_per_video": 17,
+      "avg_engaged_views_per_video": 2,
+      "avg_view_percentage": 64.92,
+      "avg_view_duration_seconds": 11.0,
+      "sample_note": "Small sample; descriptive only, not causal."
+    },
+    {
+      "topic": "Fish Oil Against Placebo",
+      "videos": 1,
+      "total_views": 8,
+      "total_engaged_views": 1,
+      "avg_views_per_video": 8,
+      "avg_engaged_views_per_video": 1,
+      "avg_view_percentage": 64.82,
+      "avg_view_duration_seconds": 11.0,
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
@@ -5069,35 +5127,13 @@
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
-      "topic": "Steroid Gain Retention Reality",
+      "topic": "Alcohol Sabotages Steroid Recovery",
       "videos": 1,
-      "total_views": 127,
-      "total_engaged_views": 36,
-      "avg_views_per_video": 127,
-      "avg_engaged_views_per_video": 36,
-      "avg_view_percentage": 62.45,
-      "avg_view_duration_seconds": 13.0,
-      "sample_note": "Small sample; descriptive only, not causal."
-    },
-    {
-      "topic": "Sleep Debt Hunger Signals",
-      "videos": 1,
-      "total_views": 17,
-      "total_engaged_views": 2,
-      "avg_views_per_video": 17,
-      "avg_engaged_views_per_video": 2,
-      "avg_view_percentage": 61.58,
-      "avg_view_duration_seconds": 11.0,
-      "sample_note": "Small sample; descriptive only, not causal."
-    },
-    {
-      "topic": "Cold Versus Hot Water Immersion",
-      "videos": 1,
-      "total_views": 54,
-      "total_engaged_views": 10,
-      "avg_views_per_video": 54,
-      "avg_engaged_views_per_video": 10,
-      "avg_view_percentage": 60.85,
+      "total_views": 55,
+      "total_engaged_views": 23,
+      "avg_views_per_video": 55,
+      "avg_engaged_views_per_video": 23,
+      "avg_view_percentage": 61.98,
       "avg_view_duration_seconds": 12.0,
       "sample_note": "Small sample; descriptive only, not causal."
     },
@@ -5113,14 +5149,14 @@
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
-      "topic": "Alcohol Sabotages Steroid Recovery",
+      "topic": "Beta-Alanine Against Placebo",
       "videos": 1,
-      "total_views": 53,
-      "total_engaged_views": 22,
-      "avg_views_per_video": 53,
-      "avg_engaged_views_per_video": 22,
-      "avg_view_percentage": 60.48,
-      "avg_view_duration_seconds": 12.0,
+      "total_views": 61,
+      "total_engaged_views": 8,
+      "avg_views_per_video": 61,
+      "avg_engaged_views_per_video": 8,
+      "avg_view_percentage": 60.67,
+      "avg_view_duration_seconds": 9.0,
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
@@ -5148,9 +5184,9 @@
     {
       "topic": "Male Estrogen Body Composition Role",
       "videos": 1,
-      "total_views": 2,
+      "total_views": 3,
       "total_engaged_views": 1,
-      "avg_views_per_video": 2,
+      "avg_views_per_video": 3,
       "avg_engaged_views_per_video": 1,
       "avg_view_percentage": 59.0,
       "avg_view_duration_seconds": 11.0,
@@ -5168,6 +5204,17 @@
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
+      "topic": "Steroid Gain Retention Reality",
+      "videos": 1,
+      "total_views": 85,
+      "total_engaged_views": 28,
+      "avg_views_per_video": 85,
+      "avg_engaged_views_per_video": 28,
+      "avg_view_percentage": 57.97,
+      "avg_view_duration_seconds": 12.0,
+      "sample_note": "Small sample; descriptive only, not causal."
+    },
+    {
       "topic": "Caffeine Disrupts Sleep Maintenance",
       "videos": 1,
       "total_views": 682,
@@ -5176,6 +5223,17 @@
       "avg_engaged_views_per_video": 173,
       "avg_view_percentage": 57.83,
       "avg_view_duration_seconds": 15.0,
+      "sample_note": "Small sample; descriptive only, not causal."
+    },
+    {
+      "topic": "Cold Versus Hot Water Immersion",
+      "videos": 1,
+      "total_views": 55,
+      "total_engaged_views": 11,
+      "avg_views_per_video": 55,
+      "avg_engaged_views_per_video": 11,
+      "avg_view_percentage": 57.09,
+      "avg_view_duration_seconds": 11.0,
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
@@ -5201,17 +5259,6 @@
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
-      "topic": "Sweat Doesn’t Equal Better Workout",
-      "videos": 1,
-      "total_views": 47,
-      "total_engaged_views": 8,
-      "avg_views_per_video": 47,
-      "avg_engaged_views_per_video": 8,
-      "avg_view_percentage": 53.23,
-      "avg_view_duration_seconds": 10.0,
-      "sample_note": "Small sample; descriptive only, not causal."
-    },
-    {
       "topic": "Weekly Sets Against Muscle Growth",
       "videos": 1,
       "total_views": 62,
@@ -5223,6 +5270,17 @@
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
+      "topic": "High Reps Versus Low Reps",
+      "videos": 1,
+      "total_views": 4,
+      "total_engaged_views": 2,
+      "avg_views_per_video": 4,
+      "avg_engaged_views_per_video": 2,
+      "avg_view_percentage": 52.58,
+      "avg_view_duration_seconds": 9.0,
+      "sample_note": "Small sample; descriptive only, not causal."
+    },
+    {
       "topic": "Foam Rolling Against Doing Nothing",
       "videos": 1,
       "total_views": 53,
@@ -5231,17 +5289,6 @@
       "avg_engaged_views_per_video": 9,
       "avg_view_percentage": 51.79,
       "avg_view_duration_seconds": 11.0,
-      "sample_note": "Small sample; descriptive only, not causal."
-    },
-    {
-      "topic": "Evaluate fitness claims without bodies",
-      "videos": 1,
-      "total_views": 38,
-      "total_engaged_views": 4,
-      "avg_views_per_video": 38,
-      "avg_engaged_views_per_video": 4,
-      "avg_view_percentage": 51.56,
-      "avg_view_duration_seconds": 9.0,
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
@@ -5300,17 +5347,6 @@
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
-      "topic": "TRT Versus Steroid Cycles",
-      "videos": 1,
-      "total_views": 37,
-      "total_engaged_views": 5,
-      "avg_views_per_video": 37,
-      "avg_engaged_views_per_video": 5,
-      "avg_view_percentage": 47.0,
-      "avg_view_duration_seconds": 11.0,
-      "sample_note": "Small sample; descriptive only, not causal."
-    },
-    {
       "topic": "Caffeine Sleep Cutoff Time",
       "videos": 1,
       "total_views": 44,
@@ -5355,17 +5391,6 @@
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
-      "topic": "Post Cycle Testosterone Rebound",
-      "videos": 1,
-      "total_views": 7,
-      "total_engaged_views": 3,
-      "avg_views_per_video": 7,
-      "avg_engaged_views_per_video": 3,
-      "avg_view_percentage": 41.6,
-      "avg_view_duration_seconds": 9.0,
-      "sample_note": "Small sample; descriptive only, not causal."
-    },
-    {
       "topic": "Twenty Grams Against Forty Grams of Protein",
       "videos": 1,
       "total_views": 29,
@@ -5390,11 +5415,11 @@
     {
       "topic": "Sleep Extension Boosts Recovery",
       "videos": 1,
-      "total_views": 183,
-      "total_engaged_views": 36,
-      "avg_views_per_video": 183,
-      "avg_engaged_views_per_video": 36,
-      "avg_view_percentage": 38.25,
+      "total_views": 186,
+      "total_engaged_views": 37,
+      "avg_views_per_video": 186,
+      "avg_engaged_views_per_video": 37,
+      "avg_view_percentage": 39.48,
       "avg_view_duration_seconds": 7.0,
       "sample_note": "Small sample; descriptive only, not causal."
     },
@@ -5410,6 +5435,17 @@
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
+      "topic": "Post Cycle Testosterone Rebound",
+      "videos": 1,
+      "total_views": 4,
+      "total_engaged_views": 1,
+      "avg_views_per_video": 4,
+      "avg_engaged_views_per_video": 1,
+      "avg_view_percentage": 31.2,
+      "avg_view_duration_seconds": 6.0,
+      "sample_note": "Small sample; descriptive only, not causal."
+    },
+    {
       "topic": "Full Range Against Partial Range Training",
       "videos": 1,
       "total_views": 263,
@@ -5418,6 +5454,17 @@
       "avg_engaged_views_per_video": 29,
       "avg_view_percentage": 31.0,
       "avg_view_duration_seconds": 6.0,
+      "sample_note": "Small sample; descriptive only, not causal."
+    },
+    {
+      "topic": "Sweat Doesn’t Equal Better Workout",
+      "videos": 1,
+      "total_views": 7,
+      "total_engaged_views": 3,
+      "avg_views_per_video": 7,
+      "avg_engaged_views_per_video": 3,
+      "avg_view_percentage": 28.17,
+      "avg_view_duration_seconds": 5.0,
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
@@ -5443,44 +5490,22 @@
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
-      "topic": "Cortisol Misunderstood Villain",
+      "topic": "TRT Versus Steroid Cycles",
       "videos": 1,
-      "total_views": 6,
-      "total_engaged_views": 0,
-      "avg_views_per_video": 6,
-      "avg_engaged_views_per_video": 0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_seconds": 0.0,
-      "sample_note": "Small sample; descriptive only, not causal."
-    },
-    {
-      "topic": "Plateau Drivers Beyond Testosterone",
-      "videos": 1,
-      "total_views": 3,
-      "total_engaged_views": 0,
-      "avg_views_per_video": 3,
-      "avg_engaged_views_per_video": 0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_seconds": 0.0,
+      "total_views": 9,
+      "total_engaged_views": 1,
+      "avg_views_per_video": 9,
+      "avg_engaged_views_per_video": 1,
+      "avg_view_percentage": 7.92,
+      "avg_view_duration_seconds": 1.0,
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
       "topic": "Cortisol: stress hormone myth",
       "videos": 1,
-      "total_views": 2,
+      "total_views": 3,
       "total_engaged_views": 0,
-      "avg_views_per_video": 2,
-      "avg_engaged_views_per_video": 0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_seconds": 0.0,
-      "sample_note": "Small sample; descriptive only, not causal."
-    },
-    {
-      "topic": "How Testosterone Drives Growth",
-      "videos": 1,
-      "total_views": 2,
-      "total_engaged_views": 0,
-      "avg_views_per_video": 2,
+      "avg_views_per_video": 3,
       "avg_engaged_views_per_video": 0,
       "avg_view_percentage": 0.0,
       "avg_view_duration_seconds": 0.0,
@@ -5509,7 +5534,18 @@
       "sample_note": "Small sample; descriptive only, not causal."
     },
     {
-      "topic": "Testicular Hormone Feedback",
+      "topic": "Late Meals Fat Myth",
+      "videos": 1,
+      "total_views": 1,
+      "total_engaged_views": 0,
+      "avg_views_per_video": 1,
+      "avg_engaged_views_per_video": 0,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_seconds": 0.0,
+      "sample_note": "Small sample; descriptive only, not causal."
+    },
+    {
+      "topic": "Sleep Debt Hunger Signals",
       "videos": 1,
       "total_views": 1,
       "total_engaged_views": 0,
@@ -5522,21 +5558,21 @@
   ],
   "series_insights": [
     {
-      "series": "Head to Head",
-      "videos": 18,
-      "avg_views_per_video": 96,
-      "avg_engaged_views_per_video": 16,
-      "avg_view_percentage": 68.19,
-      "subscribers_gained": 0,
+      "series": "Natural vs Enhanced",
+      "videos": 10,
+      "avg_views_per_video": 216,
+      "avg_engaged_views_per_video": 70,
+      "avg_view_percentage": 69.33,
+      "subscribers_gained": 2,
       "sample_note": "Descriptive only; directional until at least 3 videos."
     },
     {
-      "series": "Natural vs Enhanced",
-      "videos": 10,
-      "avg_views_per_video": 222,
-      "avg_engaged_views_per_video": 72,
-      "avg_view_percentage": 64.88,
-      "subscribers_gained": 2,
+      "series": "Head to Head",
+      "videos": 21,
+      "avg_views_per_video": 92,
+      "avg_engaged_views_per_video": 16,
+      "avg_view_percentage": 67.94,
+      "subscribers_gained": 0,
       "sample_note": "Descriptive only; directional until at least 3 videos."
     },
     {
@@ -5549,30 +5585,30 @@
       "sample_note": "Descriptive only; directional until at least 3 videos."
     },
     {
+      "series": "Hormone Lab",
+      "videos": 7,
+      "avg_views_per_video": 136,
+      "avg_engaged_views_per_video": 31,
+      "avg_view_percentage": 48.67,
+      "subscribers_gained": 0,
+      "sample_note": "Descriptive only; directional until at least 3 videos."
+    },
+    {
       "series": "Gym Myth Court",
-      "videos": 11,
-      "avg_views_per_video": 88,
-      "avg_engaged_views_per_video": 22,
-      "avg_view_percentage": 53.55,
+      "videos": 12,
+      "avg_views_per_video": 76,
+      "avg_engaged_views_per_video": 19,
+      "avg_view_percentage": 44.19,
       "subscribers_gained": 0,
       "sample_note": "Descriptive only; directional until at least 3 videos."
     },
     {
       "series": "Steroid Reality Check",
-      "videos": 10,
-      "avg_views_per_video": 93,
-      "avg_engaged_views_per_video": 24,
-      "avg_view_percentage": 40.73,
+      "videos": 9,
+      "avg_views_per_video": 95,
+      "avg_engaged_views_per_video": 25,
+      "avg_view_percentage": 39.42,
       "subscribers_gained": 1,
-      "sample_note": "Descriptive only; directional until at least 3 videos."
-    },
-    {
-      "series": "Hormone Lab",
-      "videos": 10,
-      "avg_views_per_video": 98,
-      "avg_engaged_views_per_video": 22,
-      "avg_view_percentage": 40.1,
-      "subscribers_gained": 0,
       "sample_note": "Descriptive only; directional until at least 3 videos."
     }
   ],
@@ -5647,6 +5683,14 @@
       "avg_views_first_7_days": 183,
       "avg_engaged_views_first_7_days": 17,
       "avg_view_percentage_first_7_days": 93.32,
+      "sample_note": "Only complete first-seven-day windows; descriptive, not causal."
+    },
+    {
+      "topic": "Cardio Before or After Weights",
+      "videos": 1,
+      "avg_views_first_7_days": 118,
+      "avg_engaged_views_first_7_days": 17,
+      "avg_view_percentage_first_7_days": 90.86,
       "sample_note": "Only complete first-seven-day windows; descriptive, not causal."
     },
     {
@@ -5815,6 +5859,14 @@
       "avg_views_first_7_days": 46,
       "avg_engaged_views_first_7_days": 6,
       "avg_view_percentage_first_7_days": 67.48,
+      "sample_note": "Only complete first-seven-day windows; descriptive, not causal."
+    },
+    {
+      "topic": "Rest-Pause Against Traditional Sets",
+      "videos": 1,
+      "avg_views_first_7_days": 105,
+      "avg_engaged_views_first_7_days": 19,
+      "avg_view_percentage_first_7_days": 67.34,
       "sample_note": "Only complete first-seven-day windows; descriptive, not causal."
     },
     {
@@ -6414,7 +6466,7 @@
     "source": "YouTube Analytics API daily video report",
     "window_days": 7,
     "comparison_method": "First 7 calendar days after each video's upload date",
-    "complete_video_windows": 106,
+    "complete_video_windows": 108,
     "videos": {
       "_OiEiTu6NMA": {
         "views_first_7_days": 182,
@@ -7481,70 +7533,90 @@
         "engaged_views_first_7_days": 17,
         "average_view_percentage_first_7_days": 90.86,
         "average_view_duration_seconds_first_7_days": 13.0,
-        "days_since_upload_in_report": 6,
-        "first_7_days_complete": false,
+        "days_since_upload_in_report": 7,
+        "first_7_days_complete": true,
         "period_start": "2026-12-20",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       },
       "Tg37628toFU": {
-        "views_first_7_days": 104,
+        "views_first_7_days": 105,
         "engaged_views_first_7_days": 19,
-        "average_view_percentage_first_7_days": 67.98,
-        "average_view_duration_seconds_first_7_days": 13.97,
-        "days_since_upload_in_report": 6,
-        "first_7_days_complete": false,
+        "average_view_percentage_first_7_days": 67.34,
+        "average_view_duration_seconds_first_7_days": 13.84,
+        "days_since_upload_in_report": 7,
+        "first_7_days_complete": true,
         "period_start": "2026-12-20",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       },
       "QHdXOWI1m3Q": {
         "views_first_7_days": 81,
         "engaged_views_first_7_days": 6,
         "average_view_percentage_first_7_days": 68.15,
         "average_view_duration_seconds_first_7_days": 12.96,
-        "days_since_upload_in_report": 5,
+        "days_since_upload_in_report": 6,
         "first_7_days_complete": false,
         "period_start": "2026-12-21",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       },
       "nbhgxitIC0g": {
-        "views_first_7_days": 127,
+        "views_first_7_days": 128,
         "engaged_views_first_7_days": 24,
-        "average_view_percentage_first_7_days": 146.48,
-        "average_view_duration_seconds_first_7_days": 31.83,
-        "days_since_upload_in_report": 4,
+        "average_view_percentage_first_7_days": 145.33,
+        "average_view_duration_seconds_first_7_days": 31.58,
+        "days_since_upload_in_report": 5,
         "first_7_days_complete": false,
         "period_start": "2026-12-22",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       },
       "VepRL1xpyHg": {
-        "views_first_7_days": 206,
+        "views_first_7_days": 209,
         "engaged_views_first_7_days": 35,
-        "average_view_percentage_first_7_days": 74.4,
-        "average_view_duration_seconds_first_7_days": 14.36,
-        "days_since_upload_in_report": 3,
+        "average_view_percentage_first_7_days": 74.08,
+        "average_view_duration_seconds_first_7_days": 14.3,
+        "days_since_upload_in_report": 4,
         "first_7_days_complete": false,
         "period_start": "2026-12-23",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       },
       "bfjsyh5GDKM": {
-        "views_first_7_days": 27,
+        "views_first_7_days": 28,
         "engaged_views_first_7_days": 2,
-        "average_view_percentage_first_7_days": 62.58,
-        "average_view_duration_seconds_first_7_days": 13.0,
-        "days_since_upload_in_report": 2,
+        "average_view_percentage_first_7_days": 60.35,
+        "average_view_duration_seconds_first_7_days": 12.54,
+        "days_since_upload_in_report": 3,
         "first_7_days_complete": false,
         "period_start": "2026-12-24",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
       },
       "ctGYxtWsNzo": {
-        "views_first_7_days": 0,
-        "engaged_views_first_7_days": 0,
-        "average_view_percentage_first_7_days": 0,
-        "average_view_duration_seconds_first_7_days": 0,
-        "days_since_upload_in_report": 1,
+        "views_first_7_days": 19,
+        "engaged_views_first_7_days": 5,
+        "average_view_percentage_first_7_days": 77.18,
+        "average_view_duration_seconds_first_7_days": 16.32,
+        "days_since_upload_in_report": 2,
         "first_7_days_complete": false,
         "period_start": "2026-12-25",
-        "period_end": "2026-12-25"
+        "period_end": "2026-12-26"
+      },
+      "S_Gc_dz2Nuk": {
+        "views_first_7_days": 40,
+        "engaged_views_first_7_days": 5,
+        "average_view_percentage_first_7_days": 51.4,
+        "average_view_duration_seconds_first_7_days": 8.0,
+        "days_since_upload_in_report": 1,
+        "first_7_days_complete": false,
+        "period_start": "2026-12-26",
+        "period_end": "2026-12-26"
+      },
+      "2AD6d68ku-E": {
+        "views_first_7_days": 110,
+        "engaged_views_first_7_days": 20,
+        "average_view_percentage_first_7_days": 76.75,
+        "average_view_duration_seconds_first_7_days": 12.0,
+        "days_since_upload_in_report": 1,
+        "first_7_days_complete": false,
+        "period_start": "2026-12-26",
+        "period_end": "2026-12-26"
       }
     }
   }
