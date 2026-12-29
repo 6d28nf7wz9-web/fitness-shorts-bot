@@ -1642,5 +1642,21 @@
     "uploaded_at": "2026-12-28T05:20:33.097378+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "qPnBVX2aoDY",
+    "script_hash": "507034d96e1b3b6a",
+    "built_script_hash": "decaf2cb429fc450",
+    "title": "Stopping Training: How Fast Do You Lose Muscle?",
+    "topic": "Muscle Loss After Stopping",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Stopping the gym costs muscle, but not yet.",
+    "script_word_count": 50,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-29T05:54:02.339175+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
