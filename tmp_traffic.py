@@ -4,8 +4,7 @@ from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
-SCOPES = ["https://www.youtube.com/auth/youtube.readonly".replace("/auth/youtube", "/auth/youtube"),
-          "https://www.googleapis.com/auth/yt-analytics.readonly"]
+SCOPES = ["https://www.googleapis.com/auth/yt-analytics.readonly"]
 
 
 def main():
