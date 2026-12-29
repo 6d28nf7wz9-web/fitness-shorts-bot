@@ -16,21 +16,22 @@ def main():
                     client_secret=os.environ["YT_CLIENT_SECRET"], scopes=SCOPES)
     c.refresh(Request())
     ya = build("youtubeAnalytics", "v2", credentials=c, cache_discovery=False)
-    r = ya.reports().query(ids="channel==MINE", startDate="2026-12-01", endDate="2026-12-28",
-                           metrics="views", dimensions="video,insightTrafficSourceType",
-                           sort="-views", maxResults=200).execute()
-    heads = [h["name"] for h in r.get("columnHeaders", [])]
-    rows = [dict(zip(heads, v)) for v in (r.get("rows") or [])]
-    meta = {rec["video_id"]: {"date": rec["uploaded_at"][:10], "hook": rec.get("hook", ""),
-                              "words": rec.get("script_word_count"), "title": rec.get("title", "")}
-            for rec in dec}
     out = {}
-    for row in rows:
-        vid = row["video"]
-        if vid not in meta:
-            continue
-        d = out.setdefault(vid, dict(meta[vid], sources={}))
-        d["sources"][row["insightTrafficSourceType"]] = row["views"]
+    for rec in dec:
+        vid = rec["video_id"]
+        d = {"date": rec["uploaded_at"][:10], "hook": rec.get("hook", ""),
+             "words": rec.get("script_word_count"), "title": rec.get("title", ""), "sources": {}}
+        try:
+            r = ya.reports().query(ids="channel==MINE", startDate="2026-12-01", endDate="2026-12-28",
+                                   metrics="views", dimensions="insightTrafficSourceType",
+                                   filters="video==%s" % vid).execute()
+            heads = [h["name"] for h in r.get("columnHeaders", [])]
+            for v in (r.get("rows") or []):
+                row = dict(zip(heads, v))
+                d["sources"][row["insightTrafficSourceType"]] = row["views"]
+        except Exception as ex:  # noqa: BLE001
+            d["error"] = str(ex)[:120]
+        out[vid] = d
     for vid, d in out.items():
         d["feed"] = d["sources"].get("SHORTS", 0)
         d["search"] = d["sources"].get("YT_SEARCH", 0)
