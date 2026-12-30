@@ -1,0 +1,135 @@
+{
+ "hash": "d09891dde4c7d240",
+ "staged_at": "2026-12-30T04:26:07+00:00",
+ "title": "Music and Lifting: Does Tempo Matter?",
+ "series": "Head to Head",
+ "topic": "Music Against Silence",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Music Against Silence",
+  "title": "Music and Lifting: Does Tempo Matter?",
+  "description": "Series: Head to Head\nA meta-analysis of 139 studies and 3,599 people: music lifts performance a little, makes the effort feel easier, does nothing to heart rate, and works better when the tempo is fast.\n\n#Music #TrainingPerformance #GymMotivation #Lifting #EvidenceBased",
+  "hashtags": [
+   "Music",
+   "TrainingPerformance",
+   "GymMotivation",
+   "Lifting",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "31804098"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "31804098",
+    "quote": "Music was associated with significant beneficial effects on affective valence (g = 0.48, CI [0.39, 0.56]), physical performance (g = 0.31, CI [0.25, 0.36])"
+   },
+   {
+    "scene": 2,
+    "pmid": "31804098",
+    "quote": "No significant benefit of music was found for heart rate (g = 0.07, CI [-0.03, 0.16])."
+   },
+   {
+    "scene": 2,
+    "pmid": "31804098",
+    "quote": "reduce perceived exertion"
+   },
+   {
+    "scene": 3,
+    "pmid": "31804098",
+    "quote": "A multilevel meta-analysis of 139 studies was used to quantify the effects of music listening in exercise and sport domains."
+   },
+   {
+    "scene": 3,
+    "pmid": "31804098",
+    "quote": "based on 3,599 participants"
+   },
+   {
+    "scene": 4,
+    "pmid": "31804098",
+    "quote": "Performance effects were moderated by study domain (exercise > sport) and music tempo (fast > slow-to-medium)."
+   },
+   {
+    "scene": 5,
+    "pmid": "31804098",
+    "quote": "Overall, results supported the use of music listening across a range of physical activities"
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "fast music",
+    "pmids": [
+     "31804098"
+    ]
+   },
+   "b": {
+    "label": "slow or no music",
+    "pmids": [
+     "31804098"
+    ]
+   },
+   "verdict": "a",
+   "action": "Train to fast tracks, not a slow playlist."
+  },
+  "scenes": [
+   {
+    "narration": "Fast music makes training easier and better.",
+    "visual_title": "Fast Music",
+    "visual_subtitle": "easier and better",
+    "visual_type": "process",
+    "visual_instruction": "A lifter putting in earphones beside a loaded barbell, phone showing a playlist.",
+    "anatomy_focus": null,
+    "keyword": "earphones gym | phone playlist gym | barbell loaded"
+   },
+   {
+    "narration": "It does not change your heart rate; it changes how hard it feels.",
+    "visual_title": "Not Heart Rate",
+    "visual_subtitle": "perceived effort",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter mid-set on a squat, face strained, barbell on the back.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "hard squat set | barbell squat effort | gym strain"
+   },
+   {
+    "narration": "One review pooled 139 studies and 3,599 people.",
+    "visual_title": "139 Studies",
+    "visual_subtitle": "3,599 people",
+    "visual_type": "process",
+    "visual_instruction": "A stack of study printouts beside headphones on a desk.",
+    "anatomy_focus": null,
+    "keyword": "research papers desk | headphones desk | study documents"
+   },
+   {
+    "narration": "Performance rose a little, and the effect was bigger with faster tracks.",
+    "visual_title": "Bigger With Speed",
+    "visual_subtitle": "faster tracks",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter pulling a heavy barbell fast, headphones on.",
+    "anatomy_focus": "glutes",
+    "keyword": "fast deadlift | barbell speed | gym power"
+   },
+   {
+    "narration": "Pick fast music, not a slow playlist.",
+    "visual_title": "Verdict: Fast",
+    "visual_subtitle": "not slow",
+    "visual_type": "process",
+    "visual_instruction": "A lifter scrolling a phone playlist next to a barbell before a set.",
+    "anatomy_focus": null,
+    "keyword": "phone playlist gym | choosing music | gym bench phone"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "31804098",
+    "title": "Effects of music in exercise and sport: A meta-analytic review.",
+    "journal": "Psychological bulletin",
+    "year": "2020",
+    "abstract": "Regular physical activity has multifarious benefits for physical and mental health, and music has been found to exert positive effects on physical activity. Summative literature reviews and conceptual models have hypothesized potential benefits and salient mechanisms associated with music listening in exercise and sport contexts, although no large-scale objective summary of the literature has been conducted. A multilevel meta-analysis of 139 studies was used to quantify the effects of music listening in exercise and sport domains. In total, 598 effect sizes from four categories of potential benefits (i.e., psychological responses, physiological responses, psychophysical responses, and performance outcomes) were calculated based on 3,599 participants. Music was associated with significant beneficial effects on affective valence (g = 0.48, CI [0.39, 0.56]), physical performance (g = 0.31, CI [0.25, 0.36]), perceived exertion (g = 0.22, CI [0.14, 0.30]), and oxygen consumption (g = 0.15, CI [0.02, 0.27]). No significant benefit of music was found for heart rate (g = 0.07, CI [-0.03, 0.16]). Performance effects were moderated by study domain (exercise > sport) and music tempo (fast > slow-to-medium). Overall, results supported the use of music listening across a range of physical activities to promote more positive affective valence, enhance physical performance (i.e., ergogenic effect), reduce perceived exertion, and improve physiological efficiency. (PsycINFO Database Record (c) 2020 APA, all rights reserved).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31804098/",
+    "conclusion": "Overall, results supported the use of music listening across a range of physical activities to promote more positive affective valence, enhance physical performance (i.e., ergogenic effect), reduce perceived exertion, and improve physiological efficiency."
+   }
+  ]
+ }
+}
