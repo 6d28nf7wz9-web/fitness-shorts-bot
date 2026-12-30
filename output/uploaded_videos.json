@@ -1658,5 +1658,21 @@
     "uploaded_at": "2026-12-29T05:54:02.339175+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "U3Wy-DwLImY",
+    "script_hash": "d09891dde4c7d240",
+    "built_script_hash": "ed89a3286f0b7b1e",
+    "title": "Music and Lifting: Does Tempo Matter?",
+    "topic": "Music Against Silence",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Fast music makes training easier and better.",
+    "script_word_count": 47,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-30T05:20:39.600628+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
