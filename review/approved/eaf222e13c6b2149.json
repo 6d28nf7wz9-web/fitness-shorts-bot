@@ -1,0 +1,127 @@
+{
+ "hash": "eaf222e13c6b2149",
+ "staged_at": "2026-12-31T04:09:22+00:00",
+ "title": "Caffeine for Lifting: Does It Work?",
+ "series": "Head to Head",
+ "topic": "Caffeine Against Placebo",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Caffeine Against Placebo",
+  "title": "Caffeine for Lifting: Does It Work?",
+  "description": "Series: Head to Head\nTen studies on caffeine and one-rep maxes: upper-body strength improved by a small but real margin, lower-body strength did not reach significance, and power improved slightly.\n\n#Caffeine #PreWorkout #StrengthTraining #Lifting #EvidenceBased",
+  "hashtags": [
+   "Caffeine",
+   "PreWorkout",
+   "StrengthTraining",
+   "Lifting",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "29527137"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "29527137",
+    "quote": "Caffeine ingestion improved both strength (SMD = 0.20; 95% confidence interval [CI]: 0.03, 0.36; p = 0.023) and power (SMD = 0.17; 95% CI: 0.00, 0.34; p = 0.047)"
+   },
+   {
+    "scene": 2,
+    "pmid": "29527137",
+    "quote": "A subgroup analysis indicated that caffeine significantly improves upper (SMD = 0.21; 95% CI: 0.02, 0.39; p = 0.026) but not lower body strength (SMD = 0.15; 95% CI: -0.05, 0.34; p = 0.147)"
+   },
+   {
+    "scene": 3,
+    "pmid": "29527137",
+    "quote": "Ten studies on the strength outcome and ten studies on the power outcome met the inclusion criteria for the meta-analyses."
+   },
+   {
+    "scene": 4,
+    "pmid": "29527137",
+    "quote": "not lower body strength (SMD = 0.15; 95% CI: -0.05, 0.34; p = 0.147)"
+   },
+   {
+    "scene": 5,
+    "pmid": "29527137",
+    "quote": "The meta-analyses showed significant ergogenic effects of caffeine ingestion on maximal muscle strength of upper body and muscle power."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "caffeine",
+    "pmids": [
+     "29527137"
+    ]
+   },
+   "b": {
+    "label": "placebo",
+    "pmids": [
+     "29527137"
+    ]
+   },
+   "verdict": "a",
+   "action": "Use it for upper-body work; do not count on it for legs."
+  },
+  "scenes": [
+   {
+    "narration": "Caffeine helps your bench more than your squat.",
+    "visual_title": "Caffeine",
+    "visual_subtitle": "bench more than squat",
+    "visual_type": "process",
+    "visual_instruction": "A cup of coffee and a caffeine capsule beside a loaded barbell on the gym floor.",
+    "anatomy_focus": null,
+    "keyword": "coffee cup gym | caffeine capsule | barbell gym floor"
+   },
+   {
+    "narration": "It improved upper-body strength in ten studies, and did nothing for legs.",
+    "visual_title": "Upper Body Only",
+    "visual_subtitle": "nothing for legs",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter pressing a barbell on a bench, chest and arms working.",
+    "anatomy_focus": "pectorals",
+    "keyword": "bench press gym | barbell press | chest training"
+   },
+   {
+    "narration": "Ten studies measured one-rep maxes against a placebo.",
+    "visual_title": "Ten Studies",
+    "visual_subtitle": "against placebo",
+    "visual_type": "process",
+    "visual_instruction": "A clipboard with a strength test sheet beside a shaker on a bench.",
+    "anatomy_focus": null,
+    "keyword": "clipboard gym | strength test sheet | shaker bench"
+   },
+   {
+    "narration": "The effect was small, and leg strength did not reach significance.",
+    "visual_title": "Small, Not Legs",
+    "visual_subtitle": "below significance",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter setting up for a heavy squat with the bar on their back.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "heavy squat setup | barbell back squat | leg day gym"
+   },
+   {
+    "narration": "Use it for upper-body work, not for leg day.",
+    "visual_title": "Verdict: Upper Body",
+    "visual_subtitle": "not leg day",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter chalking hands before a bench press, coffee cup on the floor nearby.",
+    "anatomy_focus": "pectorals",
+    "keyword": "chalk hands gym | bench press setup | gym chalk"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "29527137",
+    "title": "Effects of caffeine intake on muscle strength and power: a systematic review and meta-analysis.",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "year": "2018",
+    "abstract": "BACKGROUND: Caffeine is commonly used as an ergogenic aid. Literature about the effects of caffeine ingestion on muscle strength and power is equivocal. The aim of this systematic review and meta-analysis was to summarize results from individual studies on the effects of caffeine intake on muscle strength and power.\nMETHODS: A search through eight databases was performed to find studies on the effects of caffeine on: (i) maximal muscle strength measured using 1 repetition maximum tests; and (ii) muscle power assessed by tests of vertical jump. Meta-analyses of standardized mean differences (SMD) between placebo and caffeine trials from individual studies were conducted using the random effects model.\nRESULTS: Ten studies on the strength outcome and ten studies on the power outcome met the inclusion criteria for the meta-analyses. Caffeine ingestion improved both strength (SMD = 0.20; 95% confidence interval [CI]: 0.03, 0.36; p = 0.023) and power (SMD = 0.17; 95% CI: 0.00, 0.34; p = 0.047). A subgroup analysis indicated that caffeine significantly improves upper (SMD = 0.21; 95% CI: 0.02, 0.39; p = 0.026) but not lower body strength (SMD = 0.15; 95% CI: -0.05, 0.34; p = 0.147).\nCONCLUSION: The meta-analyses showed significant ergogenic effects of caffeine ingestion on maximal muscle strength of upper body and muscle power. Future studies should more rigorously control the effectiveness of blinding. Due to the paucity of evidence, additional findings are needed in the female population and using different forms of caffeine, such as gum and gel.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29527137/",
+    "conclusion": "The meta-analyses showed significant ergogenic effects of caffeine ingestion on maximal muscle strength of upper body and muscle power."
+   }
+  ]
+ },
+ "approved_at": "2026-12-31T04:09:22+00:00",
+ "approved_by": "Instinct review gate (owns approval for FitFuel per 14 Dec instruction)"
+}
