@@ -1674,5 +1674,21 @@
     "uploaded_at": "2026-12-30T05:20:39.600628+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "yUOKu2RNrwM",
+    "script_hash": "eaf222e13c6b2149",
+    "built_script_hash": "65d088e1a24e2b5d",
+    "title": "Caffeine for Lifting: Does It Work?",
+    "topic": "Caffeine Against Placebo",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Caffeine helps your bench more than your squat.",
+    "script_word_count": 48,
+    "scene_count": 5,
+    "uploaded_at": "2026-12-31T05:20:23.221159+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
