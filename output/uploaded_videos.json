@@ -1690,5 +1690,21 @@
     "uploaded_at": "2026-12-31T05:20:23.221159+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "PWSHk9ajwhM",
+    "script_hash": "5968bc6943a739cf",
+    "built_script_hash": "e5a58e4ab67b27fd",
+    "title": "Citrulline Malate: Does It Help You Lift?",
+    "topic": "Citrulline Against Placebo",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Citrulline malate won't make you stronger.",
+    "script_word_count": 45,
+    "scene_count": 5,
+    "uploaded_at": "2027-01-01T05:20:27.894188+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
