@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-31T21:00:55.796522+00:00",
-  "data_through": "2026-12-29",
+  "generated_at": "2027-01-01T21:26:43.693865+00:00",
+  "data_through": "2026-12-30",
   "channel": {
     "identity_verified": true,
     "channel_id": "UC9t30aJ_9gSxrNaBhFvRnEg",
     "channel_title": "Fit Fuel",
     "subscribers": 10,
-    "total_channel_views_lifetime": 21262,
+    "total_channel_views_lifetime": 21306,
     "owner_provided_baseline_subscribers": 60,
     "subscriber_count_difference_vs_owner_baseline": -50
   },
   "last_90_days": {
-    "uploaded_public_shorts_in_log": 118,
-    "shorts_video_views_proxy": 10752,
-    "shorts_engaged_views": 2460,
-    "shorts_videos_with_analytics_rows": 107,
-    "shorts_upload_log_video_count": 118
+    "uploaded_public_shorts_in_log": 119,
+    "shorts_video_views_proxy": 10797,
+    "shorts_engaged_views": 2467,
+    "shorts_videos_with_analytics_rows": 108,
+    "shorts_upload_log_video_count": 119
   },
   "last_365_days": {
-    "channel_estimated_watch_minutes_all_content": 2162,
-    "channel_estimated_watch_hours_all_content": 36.03
+    "channel_estimated_watch_minutes_all_content": 2167,
+    "channel_estimated_watch_hours_all_content": 36.12
   },
   "standard_ads_revenue_milestones": {
     "subscribers_target": 1000,
