@@ -1,0 +1,151 @@
+{
+ "hash": "5968bc6943a739cf",
+ "staged_at": "2027-01-01T04:20:45+00:00",
+ "title": "Citrulline Malate: Does It Help You Lift?",
+ "series": "Head to Head",
+ "topic": "Citrulline Against Placebo",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Citrulline Against Placebo",
+  "title": "Citrulline Malate: Does It Help You Lift?",
+  "description": "Series: Head to Head\nFour studies found no gain in one-rep max strength from citrulline malate. A separate meta-analysis found about three extra reps before failure at six to eight grams, and lower soreness the next day.\n\n#Citrulline #PreWorkout #StrengthTraining #Lifting #EvidenceBased",
+  "hashtags": [
+   "Citrulline",
+   "PreWorkout",
+   "StrengthTraining",
+   "Lifting",
+   "EvidenceBased"
+  ],
+  "sources": [
+   "34176406",
+   "34010809",
+   "33308806"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "34176406",
+    "quote": "does not improve muscle strength in healthy and resistance-trained individuals"
+   },
+   {
+    "scene": 2,
+    "pmid": "34176406",
+    "quote": "The meta-analysis involved four studies and 138 assessments"
+   },
+   {
+    "scene": 3,
+    "pmid": "34010809",
+    "quote": "increased repetitions by 3 ± 5 (6.4 ± 7.9%) compared with placebo"
+   },
+   {
+    "scene": 4,
+    "pmid": "34010809",
+    "quote": "Supplementing with 6-8 g of CitMal 40-60 min before exercise"
+   },
+   {
+    "scene": 5,
+    "pmid": "33308806",
+    "quote": "Citrulline supplements significantly reduced post-exercise RPE and muscle soreness"
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "citrulline malate",
+    "pmids": [
+     "34010809",
+     "33308806"
+    ]
+   },
+   "b": {
+    "label": "placebo",
+    "pmids": [
+     "34176406"
+    ]
+   },
+   "verdict": "no_difference",
+   "action": "Do not buy it for a bigger max; it may add a few reps and take the edge off soreness."
+  },
+  "scenes": [
+   {
+    "narration": "Citrulline malate won't make you stronger.",
+    "visual_title": "Citrulline Malate",
+    "visual_subtitle": "won't make you stronger",
+    "visual_type": "process",
+    "visual_instruction": "A scoop of white citrulline powder tipped over an open shaker bottle, powder falling into it.",
+    "anatomy_focus": null,
+    "keyword": "protein powder scoop | supplement powder shaker | scoop powder closeup"
+   },
+   {
+    "narration": "Four studies found no gain in one-rep max strength.",
+    "visual_title": "No Strength Gain",
+    "visual_subtitle": "four studies, one-rep max",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter grinding through a heavy single-rep squat, the barbell loaded and the bar bending.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "heavy squat single rep | barbell squat gym | max effort squat"
+   },
+   {
+    "narration": "But it may add about three more reps before failure.",
+    "visual_title": "Three More Reps",
+    "visual_subtitle": "before you fail",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter pushing the last rep of a bench press with a spotter's hands hovering close.",
+    "anatomy_focus": "pectorals",
+    "keyword": "bench press last rep | spotter bench press | pushing reps gym"
+   },
+   {
+    "narration": "Six to eight grams, forty to sixty minutes before training.",
+    "visual_title": "Six to Eight Grams",
+    "visual_subtitle": "forty to sixty minutes before",
+    "visual_type": "process",
+    "visual_instruction": "A scoop of powder levelled on a small kitchen scale beside a shaker bottle.",
+    "anatomy_focus": null,
+    "keyword": "kitchen scale powder | scoop powder measuring | supplement prep counter"
+   },
+   {
+    "narration": "Buy it for reps and less soreness, not for strength.",
+    "visual_title": "Verdict: Reps, Not Max",
+    "visual_subtitle": "reps, not strength",
+    "visual_type": "process",
+    "visual_instruction": "A shaker bottle filled with a pale drink being closed, next to a gym bag on a bench.",
+    "anatomy_focus": null,
+    "keyword": "shaker bottle gym bag | drink shaker close | gym bag supplements"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "34176406",
+    "title": "Effects of Citrulline Malate Supplementation on Muscle Strength in Resistance-Trained Adults: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+    "journal": "Journal of dietary supplements",
+    "year": "2022",
+    "abstract": "Although the ergogenic mechanisms of supplementation with citrulline malate are well known, unclear findings regarding variables of muscle strength have been recorded. Such misleading findings in the literature illustrate the need for well-conducted meta-analysis research to elucidate the possible ergogenic impact, which could have major practical consequences for athletes and recreational practitioners seeking to optimize gains in muscle strength. The objective of this systematic review was to summarize the existing literature that evaluated the effects of citrulline malate supplementation on muscle strength outcomes from resistance exercise in resistance-trained individuals. A systematic electronic search in Medline and Scientific Electronic Library Online (SciELO) was completed in August 2020 identifying randomized controlled trials investigating the effect of citrulline malate supplementation on muscle strength in resistance-trained adults. A subsequent meta-analysis was performed. The meta-analysis involved four studies and 138 assessments (69 in citrulline-malate and 69 in placebo groups). We did not observe an overall effect favoring citrulline-malate supplementation (SMD95% = 0.13 [-0.21; 0.46]). Considering the lower (SMD95% = 0.06 [-0.47; 0.60]) and upper (SMD95% = 0.17 [-0.26; 0.60]) limbs, a non-significant overall effect was identified. The mean effects were similar for \"limbs\" (upper vs lower) [p = 0.763]. Accordingly, our findings suggest that citrulline malate supplementation does not improve muscle strength in healthy and resistance-trained individuals (PROSPERO registration number: CRD42020159338).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34176406/",
+    "conclusion": "our findings suggest that citrulline malate supplementation does not improve muscle strength in healthy and resistance-trained individuals"
+   },
+   {
+    "pmid": "34010809",
+    "title": "Acute Effect of Citrulline Malate on Repetition Performance During Strength Training: A Systematic Review and Meta-Analysis.",
+    "journal": "International journal of sport nutrition and exercise metabolism",
+    "year": "2021",
+    "abstract": "Citrulline malate (CitMal) is a dietary supplement that is suggested to enhance strength training performance. However, there is conflicting evidence on this matter. Thus, the purpose of this meta-analysis was to determine whether supplementing with CitMal prior to strength training could increase the total number of repetitions performed before reaching voluntary muscular failure. A systematic search was conducted wherein the inclusion criteria were double-blind, placebo-controlled studies in healthy participants that examined the effect of CitMal on repetitions to failure during upper body and lower body resistance exercises. The Hedges's g standardized mean differences (SMD) between the placebo and CitMal trials were calculated and used in a random effect model. Two separate subanalyses were performed for upper body and lower body exercises. Eight studies, including 137 participants who consisted of strength-trained men (n = 101) and women (n = 26) in addition to untrained men (n = 9), fulfilled the inclusion criteria. Across the studies, 14 single-joint and multijoint exercises were performed with an average of 51 ± 23 total repetitions during 5 ± 3 sets per exercise at ∼70% of one-repetition maximum. Supplementing with 6-8 g of CitMal 40-60 min before exercise increased repetitions by 3 ± 5 (6.4 ± 7.9%) compared with placebo (p = .022) with a small SMD (0.196). The subanalysis for the lower body resulted in a tendency for an effect of the supplement (8.1 ± 8.4%, SMD: 0.27, p = .051) with no significant effect for the upper body (5.7 ± 8.4%, SMD: 0.16, p = .131). The current analysis observed a small ergogenic effect of CitMal compared with placebo. Acute CitMal supplementation may, therefore, delay fatigue and enhance muscle endurance during high-intensity strength training.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34010809/",
+    "conclusion": "The current analysis observed a small ergogenic effect of CitMal compared with placebo."
+   },
+   {
+    "pmid": "33308806",
+    "title": "Effect of citrulline on post-exercise rating of perceived exertion, muscle soreness, and blood lactate levels: A systematic review and meta-analysis.",
+    "journal": "Journal of sport and health science",
+    "year": "2020",
+    "abstract": "BACKGROUND: Citrulline is one of the non-essential amino acids that is thought to improve exercise performance and reduce post-exercise muscle soreness. We conducted a systematic review and meta-analysis to determine the effect of citrulline supplements on the post-exercise rating of perceived exertion (RPE), muscle soreness, and blood lactate levels.\nMETHODS: A random effects model was used to calculate the effect sizes due to the high variability in the study design and study populations of the articles included. A systematic search of PubMed, Web of Science, and ClinicalTrials.gov was performed. Eligibility for study inclusion was limited to studies that were randomized controlled trials involving healthy individuals and that investigated the acute effect of citrulline supplements on RPE, muscle soreness, and blood lactate levels. The supplementation time frame was limited to 2 h before exercise. The types and number of participants, types of exercise tests performed, supplementation protocols for L-citrulline or citrulline malate, and primary (RPE and muscle soreness) and secondary (blood lactate level) study outcomes were extracted from the identified studies.\nRESULTS: The analysis included 13 eligible articles including a total of 206 participants. The most frequent dosage used in the studies was 8 g of citrulline malate. Citrulline supplementation significantly reduced RPE (n = 7, p = 0.03) and muscle soreness 24-h and 48-h after post-exercise (n = 7, p = 0.04; n = 6, p = 0.25, respectively). However, citrulline supplementation did not significantly reduce muscle soreness 72-h post-exercise (n = 4, p = 0.62) or lower blood lactate levels (n = 8, p = 0.17).\nCONCLUSION: Citrulline supplements significantly reduced post-exercise RPE and muscle soreness without affecting blood lactate levels.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33308806/",
+    "conclusion": "Citrulline supplements significantly reduced post-exercise RPE and muscle soreness without affecting blood lactate levels."
+   }
+  ]
+ },
+ "card": {
+  "note": "Written by hand from the abstracts of PMID 34176406 (strength), 34010809 (reps to failure) and 33308806 (soreness), while the generator's providers were failing. Every scene quotes a sentence from the stored abstract; the verdict is the strength meta-analysis's own wording, and the rep and soreness figures are the other two papers' own numbers."
+ },
+ "approved_at": "2027-01-01T04:20:45+00:00",
+ "approved_by": "Instinct (FitFuel review gate owner, authority granted 2026-12-14)"
+}
