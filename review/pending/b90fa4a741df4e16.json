@@ -1,0 +1,128 @@
+{
+ "hash": "b90fa4a741df4e16",
+ "staged_at": "2027-01-02T07:35:37+00:00",
+ "title": "Creatine: You Don't Need to Load",
+ "series": "Head to Head",
+ "topic": "Creatine Loading Against Daily Dosing",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Creatine Loading Against Daily Dosing",
+  "title": "Creatine: You Don't Need to Load",
+  "description": "Series: Head to Head\nTwenty grams a day for six days loads muscle creatine by about twenty percent. Three grams a day for twenty-eight days reaches the same place more slowly, with eighty-four grams instead of a hundred and twenty.\n\n#Creatine #StrengthTraining #Lifting #EvidenceBased #Supplements",
+  "hashtags": [
+   "Creatine",
+   "StrengthTraining",
+   "Lifting",
+   "EvidenceBased",
+   "Supplements"
+  ],
+  "sources": [
+   "8828669"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "8828669",
+    "quote": "a rapid way to \"creatine load\" human skeletal muscle is to ingest 20 g of creatine for 6 days"
+   },
+   {
+    "scene": 2,
+    "pmid": "8828669",
+    "quote": "Muscle total creatine concentration increased by approximately 20% after 6 days of creatine supplementation at a rate of 20 g/day."
+   },
+   {
+    "scene": 3,
+    "pmid": "8828669",
+    "quote": "Muscle total creatine concentration increased by approximately 20%"
+   },
+   {
+    "scene": 4,
+    "pmid": "8828669",
+    "quote": "A similar, but more gradual, 20% increase in muscle total creatine concentration was observed over a period of 28 days when supplementation was undertaken at a rate of 3 g/day."
+   },
+   {
+    "scene": 5,
+    "pmid": "8828669",
+    "quote": "The ingestion of 3 g creatine/day is in the long term likely to be as effective at raising tissue levels as this higher dose."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "loading 20 g",
+    "pmids": [
+     "8828669"
+    ]
+   },
+   "b": {
+    "label": "3 g a day",
+    "pmids": [
+     "8828669"
+    ]
+   },
+   "verdict": "no_difference",
+   "action": "Take 3 g a day and skip the loading week; it reaches the same level in 28 days."
+  },
+  "scenes": [
+   {
+    "narration": "They say you have to load creatine.",
+    "visual_title": "Creatine Loading",
+    "visual_subtitle": "you have to load",
+    "visual_type": "process",
+    "visual_instruction": "A scoop of white creatine powder tipped into a shaker bottle on a gym bench.",
+    "anatomy_focus": null,
+    "keyword": "protein powder scoop | supplement shaker gym | powder scoop closeup"
+   },
+   {
+    "narration": "Twenty grams a day for six days: a hundred and twenty grams.",
+    "visual_title": "Twenty A Day",
+    "visual_subtitle": "six days, 120 g",
+    "visual_type": "process",
+    "visual_instruction": "A row of small white powder scoops lined up on a dark kitchen counter, each level and full.",
+    "anatomy_focus": null,
+    "keyword": "supplement scoops counter | powder measuring spoons | kitchen prep powder"
+   },
+   {
+    "narration": "It lifts muscle creatine about twenty percent.",
+    "visual_title": "Plus Twenty",
+    "visual_subtitle": "muscle creatine",
+    "visual_type": "muscle_anatomy",
+    "visual_instruction": "A close shot of a forearm flexing, veins and muscle showing under gym light.",
+    "anatomy_focus": "forearm",
+    "keyword": "forearm flex muscle | arm muscle closeup | vascular forearm gym"
+   },
+   {
+    "narration": "Three grams a day for twenty-eight days does the same, slower.",
+    "visual_title": "Three A Day",
+    "visual_subtitle": "28 days, same",
+    "visual_type": "process",
+    "visual_instruction": "A single small scoop of powder beside a shaker, a calendar page visible on the counter.",
+    "anatomy_focus": null,
+    "keyword": "small scoop powder | shaker calendar kitchen | daily supplement routine"
+   },
+   {
+    "narration": "Eighty-four grams, not a hundred and twenty. Skip the load.",
+    "visual_title": "Skip The Load",
+    "visual_subtitle": "84 g, not 120",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter racking a barbell after a set, calm and unhurried, shaker on the floor.",
+    "anatomy_focus": "pectorals",
+    "keyword": "racking barbell gym | end of set gym | lifter resting barbell"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "8828669",
+    "title": "Muscle creatine loading in men.",
+    "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+    "year": "1996",
+    "abstract": "The effect of dietary creatine and supplementation on skeletal muscle creatine accumulation and subsequent degradation and on urinary creatinine excretion was investigated in 31 male subjects who ingested creatine in different quantities over varying time periods. Muscle total creatine concentration increased by approximately 20% after 6 days of creatine supplementation at a rate of 20 g/day. This elevated concentration was maintained when supplementation was continued at a rate of 2 g/day for a further 30 days. In the absence of 2 g/day supplementation, total creatine concentration gradually declined, such that 30 days after the cessation of supplementation the concentration was no different from the presupplementation value. During this period, urinary creatinine excretion was correspondingly increased. A similar, but more gradual, 20% increase in muscle total creatine concentration was observed over a period of 28 days when supplementation was undertaken at a rate of 3 g/day. In conclusion, a rapid way to \"creatine load\" human skeletal muscle is to ingest 20 g of creatine for 6 days. This elevated tissue concentration can then be maintained by ingestion of 2 g/day thereafter. The ingestion of 3 g creatine/day is in the long term likely to be as effective at raising tissue levels as this higher dose.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8828669/",
+    "conclusion": "The ingestion of 3 g creatine/day is in the long term likely to be as effective at raising tissue levels as this higher dose."
+   }
+  ]
+ },
+ "card": {
+  "note": "Written by hand from PMID 8828669 (Hultman 1996, muscle creatine loading) for the 3 Jan slot, and also the script used for the reel-grammar test cut. Every scene quotes a sentence from the stored abstract; the 20%, the 6-day and 28-day arms and the 3 g/day conclusion are the paper's own."
+ }
+}
