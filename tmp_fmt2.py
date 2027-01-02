@@ -45,7 +45,7 @@ def main():
             except Exception as ex:
                 row["error"] = str(ex)[:150]
             try:
-                q = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end,
+                q = ya.reports().query(ids="channel==MINE", startDate="2026-12-20", endDate="2026-12-31",
                                        filters="video==%s" % vid,
                                        metrics="audienceWatchRatio,relativeRetentionPerformance",
                                        dimensions="elapsedVideoTimeRatio", sort="elapsedVideoTimeRatio").execute()
