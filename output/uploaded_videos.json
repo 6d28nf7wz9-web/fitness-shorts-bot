@@ -1706,5 +1706,21 @@
     "uploaded_at": "2027-01-01T05:20:27.894188+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "uOnD4f8kh4w",
+    "script_hash": "b2e57508f15d05a8",
+    "built_script_hash": "273f97c6c38c8169",
+    "title": "Vitamin D for Strength: Does It Add Anything?",
+    "topic": "Vitamin D Against Training Alone",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "Vitamin D won't build muscle for you.",
+    "script_word_count": 51,
+    "scene_count": 5,
+    "uploaded_at": "2027-01-02T05:20:30.968215+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
