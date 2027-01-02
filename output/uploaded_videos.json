@@ -1722,5 +1722,21 @@
     "uploaded_at": "2027-01-02T05:20:30.968215+00:00",
     "privacy": "public",
     "status": "uploaded"
+  },
+  {
+    "video_id": "7oCh3fCF_vk",
+    "script_hash": "b90fa4a741df4e16",
+    "built_script_hash": "2237dffa72d1e318",
+    "title": "Creatine: You Don't Need to Load",
+    "topic": "Creatine Loading Against Daily Dosing",
+    "series": "Head to Head",
+    "episode_number": null,
+    "episode_topic": "",
+    "hook": "They say you have to load creatine.",
+    "script_word_count": 47,
+    "scene_count": 5,
+    "uploaded_at": "2027-01-02T11:20:29.126049+00:00",
+    "privacy": "public",
+    "status": "uploaded"
   }
 ]
