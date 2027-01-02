@@ -1,0 +1,128 @@
+{
+ "hash": "b2e57508f15d05a8",
+ "staged_at": "2027-01-02T04:30:16+00:00",
+ "title": "Vitamin D for Strength: Does It Add Anything?",
+ "series": "Head to Head",
+ "topic": "Vitamin D Against Training Alone",
+ "scenes": 5,
+ "script": {
+  "series": "Head to Head",
+  "topic": "Vitamin D Against Training Alone",
+  "title": "Vitamin D for Strength: Does It Add Anything?",
+  "description": "Series: Head to Head\nTwenty-eight trials, 1,675 people: vitamin D plus training against training alone. Blood levels rose, body composition and leg press strength did not, and knee extension gained about four kilos.\n\n#VitaminD #StrengthTraining #Lifting #EvidenceBased #Supplements",
+  "hashtags": [
+   "VitaminD",
+   "StrengthTraining",
+   "Lifting",
+   "EvidenceBased",
+   "Supplements"
+  ],
+  "sources": [
+   "41475020"
+  ],
+  "claims": [
+   {
+    "scene": 1,
+    "pmid": "41475020",
+    "quote": "Overall, muscular strength was not significantly affected"
+   },
+   {
+    "scene": 2,
+    "pmid": "41475020",
+    "quote": "A total of 28 studies with 1675 participants were included."
+   },
+   {
+    "scene": 3,
+    "pmid": "41475020",
+    "quote": "No significant effects were observed for BW, BMI, FM, BFP, FFM, or leg press strength (all P > .05)."
+   },
+   {
+    "scene": 4,
+    "pmid": "41475020",
+    "quote": "A modest but significant improvement was found in knee extension strength (WMD, 4.36 kg; P = .039)."
+   },
+   {
+    "scene": 5,
+    "pmid": "41475020",
+    "quote": "Vitamin D supplementation combined with exercise increases 25(OH)D levels but does not improve body composition more than exercise alone."
+   }
+  ],
+  "sides": {
+   "a": {
+    "label": "vitamin D plus training",
+    "pmids": [
+     "41475020"
+    ]
+   },
+   "b": {
+    "label": "training alone",
+    "pmids": [
+     "41475020"
+    ]
+   },
+   "verdict": "no_difference",
+   "action": "Check your level before buying it; added to training it changes little unless you are low."
+  },
+  "scenes": [
+   {
+    "narration": "Vitamin D won't build muscle for you.",
+    "visual_title": "Vitamin D",
+    "visual_subtitle": "won't build muscle",
+    "visual_type": "process",
+    "visual_instruction": "A vitamin D capsule held between two fingers in front of a supplement bottle on a gym bench.",
+    "anatomy_focus": null,
+    "keyword": "vitamin d capsule | supplement bottle pills | holding capsule closeup"
+   },
+   {
+    "narration": "Twenty-eight trials compared it against training alone.",
+    "visual_title": "Twenty-Eight Trials",
+    "visual_subtitle": "against training alone",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter pushing a loaded leg press sled with both feet, plates stacked on the machine.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "leg press machine gym | weighted leg press | gym leg training"
+   },
+   {
+    "narration": "Blood levels rose by thirty-four, but body composition and leg press did not move.",
+    "visual_title": "Blood Up, Lifts Flat",
+    "visual_subtitle": "blood up, lifts flat",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A lifter straining through a heavy leg press rep, hands gripping the sled handles.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "heavy leg press rep | leg press strain | gym legs loaded"
+   },
+   {
+    "narration": "Only knee extension gained, about four kilos, plus grip in older adults.",
+    "visual_title": "Only Knee Extension",
+    "visual_subtitle": "only knee extension",
+    "visual_type": "exercise_biomechanics",
+    "visual_instruction": "A person seated on a knee extension machine extending one leg against the pad.",
+    "anatomy_focus": "quadriceps",
+    "keyword": "knee extension machine | leg extension gym | seated leg extension"
+   },
+   {
+    "narration": "Check your level first, and supplement only if you are low.",
+    "visual_title": "Verdict: Test First",
+    "visual_subtitle": "test first, then decide",
+    "visual_type": "process",
+    "visual_instruction": "A supplement bottle and capsules on a kitchen counter beside a printed lab report.",
+    "anatomy_focus": null,
+    "keyword": "supplement bottle counter | capsules beside paper | vitamins kitchen table"
+   }
+  ],
+  "references": [
+   {
+    "pmid": "41475020",
+    "title": "Effects of Vitamin D Supplementation in Combination With Exercise Training on Body Composition and Muscular Strength in Adults: A Systematic Review and Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+    "journal": "Nutrition reviews",
+    "year": "2026",
+    "abstract": "CONTEXT: The combination of vitamin D supplementation and exercise has gained attention for its potential to improve body composition and muscular strength.\nOBJECTIVE: In this systematic review and meta-analysis we aimed to determine whether combining vitamin D supplementation with exercise is more effective than exercise alone in improving body composition and muscular strength in adults.\nDATA SOURCES: We systematically searched PubMed, Web of Science, and Scopus up to April 1, 2024.\nDATA EXTRACTION: Studies evaluating vitamin D supplementation combined with exercise versus exercise-only controls were included. Outcomes assessed were 25-hydroxyvitamin D [25(OH)D], body weight (BW), body mass index (BMI), fat mass (FM), body fat percentage (BFP), fat-free mass (FFM), and muscular strength (handgrip, leg press, and knee extension). Weighted mean differences (WMDs) were calculated. Fractional polynomial modeling was used to assess nonlinear associations between vitamin D dose (IU/wk), intervention duration, and outcomes.\nDATA ANALYSIS: A total of 28 studies with 1675 participants were included. Vitamin D combined with exercise significantly increased 25(OH)D levels compared to exercise alone (WMD, 34.11 nmol/L; P = .001). Subgroup analyses showed significant increases in 25(OH)D levels in both healthy and unhealthy adults. No significant effects were observed for BW, BMI, FM, BFP, FFM, or leg press strength (all P > .05). A modest but significant improvement was found in knee extension strength (WMD, 4.36 kg; P = .039). Additionally, handgrip strength improved significantly in older adults and in those receiving higher vitamin D doses.\nCONCLUSION: Vitamin D supplementation combined with exercise increases 25(OH)D levels but does not improve body composition more than exercise alone. Overall, muscular strength was not significantly affected; however, modest improvements were observed in knee extension strength and handgrip strength, particularly in older adults and those receiving higher vitamin D doses.\nSYSTEMATIC REVIEW REGISTRATION: PROSPERO registration No. CRD42024548619.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41475020/",
+    "conclusion": "Vitamin D supplementation combined with exercise increases 25(OH)D levels but does not improve body composition more than exercise alone."
+   }
+  ]
+ },
+ "card": {
+  "note": "Written by hand from PMID 41475020 (vitamin D plus exercise against exercise alone, 28 studies, 1675 participants) while the generator's providers were failing. Every scene quotes a sentence from the stored abstract; the 34 nmol/L, the flat leg press and body composition, and the 4.36 kg knee extension are the paper's own numbers."
+ }
+}
