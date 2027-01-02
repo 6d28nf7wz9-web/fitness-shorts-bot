@@ -199,7 +199,13 @@ def build_all(count: int, out_dir: Path, hook_png: Path | None = None,
     if len(shots) >= count:
         offset = _offset(len(shots))
         picks = [shots[(offset + i) % len(shots)] for i in range(count)]
-        safe = [p for p in shots if p.stem in HOOK_SAFE]
+        # The hook shot has to be one the opening boards can sit on, but it
+        # must not also be a shot the rest of the video already uses: on
+        # 2026-12-31 that put pose06 in beat 1 and beat 5 and the cut became
+        # two beats of the same shot. Prefer a hook-safe shot that is not
+        # already in picks; when every hook-safe shot is taken, keep the
+        # distinct shot the rotation gave us.
+        safe = [p for p in shots if p.stem in HOOK_SAFE and p not in picks[1:]]
         if safe:
             picks[0] = safe[offset % len(safe)]
         plates = []
