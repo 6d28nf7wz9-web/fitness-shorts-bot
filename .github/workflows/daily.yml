@@ -352,6 +352,19 @@ jobs:
       - name: Style checks (measured stylesheet)
         run: python style_checks.py --block
 
+      # Owner's decision, 2 Jan 2027: the 3 Jan slot publishes the reel-grammar
+      # cut that was approved from a draft, not the pipeline's own build. The
+      # approved file is committed at output/prebuilt/final.mp4 and replaces the
+      # built one here, after the style checks have run on the build, so the
+      # upload is the approved cut. Remove the file to go back to the normal
+      # build; nothing else in this workflow changes.
+      - name: Publish the approved prebuilt cut when one is queued
+        run: |
+          if [ -f output/prebuilt/final.mp4 ]; then
+            cp output/prebuilt/final.mp4 output/final.mp4
+            echo "Publishing the approved prebuilt cut ($(stat -c%s output/final.mp4) bytes)"
+          fi
+
       # Quota guard: on a day with a cap in publish_guard.py, a scheduled run
       # stops here instead of starting an upload it cannot finish.
       - name: Daily publish cap check
